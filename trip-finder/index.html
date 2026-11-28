@@ -564,7 +564,6 @@ select:disabled{opacity:.6}
               <span class="meter-sub" id="meter-sub"></span>
             </div>
           </div>
-          <p class="hint" id="ring-note" hidden></p>
           <div class="price-extra" hidden>
             <details class="breakdown" id="breakdown">
               <summary data-i18n="breakdownTitle">Πώς βγαίνει η τιμή</summary>
@@ -659,13 +658,18 @@ select:disabled{opacity:.6}
     return h >= T.nightFromHour && h < T.nightToHour;
   }
 
-  // The flat fare holds inside the centre ring only. For a place in the City of Athens the street decides (ringSide):
-  // inside = flat fare, outside = the meter, and when the ring cuts the street or the street is not known, both are shown.
+  // The flat fare holds inside the centre ring only. For a place in the City of Athens the street decides (ringSide).
+  // The owner's rule (29/11/2026): the passenger sees ONE price. Surely outside the ring = the meter; inside, or not sure
+  // (the ring cuts the street, the street is on its line, the address is not known) = the flat fare.
   function quote(area, time, bags, meet, street) {
     var night = isNight(time), meetFee = meet ? T.meet : 0;
     var side = area.ath ? ringSide(area, street) : (area.ring ? 'in' : '');
     var flat = (night ? T.flatNight : T.flatDay) + meetFee;
-    if (side === 'in') return { type: 'flat', night: night, meet: meetFee, from: flat, to: flat };
+    if (side && side !== 'out') {
+      var f = { type: 'flat', night: night, meet: meetFee, from: flat, to: flat };
+      if (side !== 'in') f.ring = side;   // not shown to the passenger; it tells the driver the address was not certain
+      return f;
+    }
     var rate = night ? T.kmNight : T.kmDay;
     var distance = cents(area.km * rate);
     bags = bags > 0 ? Math.floor(bags) : 0;
@@ -673,19 +677,12 @@ select:disabled{opacity:.6}
     var base = cents(T.flag + distance + T.airportFee + luggage);
     var meter = cents(base + meetFee);
     var prebook = meter < T.prebookUnder ? T.prebook : 0;
-    var q = {
+    return {
       type: 'est', night: night, km: area.km, rate: rate, distance: distance,
       bags: bags, luggage: luggage, meet: meetFee, meter: meter, prebook: prebook,
       from: cents(meter + prebook),
       to: cents(base * (1 + T.upper) + meetFee + prebook)
     };
-    q.meterFrom = q.from; q.meterTo = q.to;
-    if (side && side !== 'out') {
-      // either the flat fare or the meter: the price shown covers both
-      q.ring = side; q.flat = flat;
-      q.from = Math.min(q.from, flat); q.to = Math.max(q.to, flat);
-    }
-    return q;
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -966,7 +963,7 @@ select:disabled{opacity:.6}
     if (r === 'in' && full && weak) return 'in?';
     return r;
   }
-  // For a place in the City of Athens: 'in' = flat fare, 'out' = the meter, 'part' / 'edge' / 'unsure' = it may be either.
+  // For a place in the City of Athens: 'in' = inside the ring, 'out' = surely outside, 'part' / 'edge' / 'unsure' = it may be either.
   function ringSide(area, street) {
     var st = ringStreet(street, area.ath === 'out');
     if (area.ath === 'out') return st === 'in' ? 'unsure' : 'out';   // the place says outside; only a clear street inside raises the doubt
@@ -1037,10 +1034,6 @@ select:disabled{opacity:.6}
       bPrebook: 'Προμίσθωση (ποσό κάτω από {x})', bFrom: 'Από', bTo: 'Έως, με κίνηση και αναμονή',
       meterNone: 'Τιμή', meterNoneSub: 'Γράψτε την περιοχή', meterUnknownSub: 'με ταξίμετρο',
       meterFlat: 'Σταθερή τιμή', meterEst: 'Εκτίμηση',
-      ringSub: 'εντός δακτυλίου {f} σταθερή', bFlatIn: 'Αν είναι εντός δακτυλίου, σταθερή τιμή',
-      noteRing_part: 'Ο δακτύλιος κόβει αυτόν τον δρόμο. Εντός δακτυλίου ισχύει η σταθερή τιμή, εκτός το ταξίμετρο.',
-      noteRing_edge: 'Ο δρόμος είναι στο όριο του δακτυλίου. Εντός δακτυλίου ισχύει η σταθερή τιμή, εκτός το ταξίμετρο.',
-      noteRing_unsure: 'Εντός δακτυλίου ισχύει η σταθερή τιμή, εκτός το ταξίμετρο. Το επιβεβαιώνει ο οδηγός.',
       noteFlat: 'Τελική τιμή ανά ταξί.', noteUnknown: 'Η τιμή βγαίνει από το ταξίμετρο.', priceMeter: 'Με ταξίμετρο', noteEst: 'Η τιμή είναι εκτίμηση. Η τελική βγαίνει από το ταξίμετρο.',
       rateDay: 'ταρίφα ημέρας', rateNight: 'ταρίφα νύχτας',
       submit: 'Συνέχεια', next: 'Επόμενο', progress: 'Βήμα {n} από 4', stepEdit: 'Αλλαγή', paxOne: 'επιβάτης', paxMany: 'επιβάτες',
@@ -1121,10 +1114,6 @@ select:disabled{opacity:.6}
       bPrebook: 'Pre-booking fee (amount under {x})', bFrom: 'From', bTo: 'Up to, with traffic and waiting',
       meterNone: 'Price', meterNoneSub: 'Enter the area', meterUnknownSub: 'by the meter',
       meterFlat: 'Flat fare', meterEst: 'Estimate',
-      ringSub: 'inside the ring {f} flat', bFlatIn: 'If inside the ring, flat fare',
-      noteRing_part: 'The city-centre ring cuts this street. Inside the ring the flat fare applies, outside it the meter.',
-      noteRing_edge: 'This street is on the edge of the city-centre ring. Inside the ring the flat fare applies, outside it the meter.',
-      noteRing_unsure: 'Inside the city-centre ring the flat fare applies, outside it the meter. The driver confirms which.',
       noteFlat: 'Final price per taxi.', noteUnknown: 'The price comes from the meter.', priceMeter: 'By the meter', noteEst: 'This is an estimate. The final price comes from the meter.',
       rateDay: 'day rate', rateNight: 'night rate',
       submit: 'Continue', next: 'Next', progress: 'Step {n} of 4', stepEdit: 'Edit', paxOne: 'passenger', paxMany: 'passengers',
@@ -1159,7 +1148,7 @@ select:disabled{opacity:.6}
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '25' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '26' };
   var MINE_KEY = 'tripfinder-my-bookings';
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
@@ -1397,19 +1386,14 @@ select:disabled{opacity:.6}
       $('breakdown-rows').innerHTML = '';
       $('breakdown').hidden = true;
       $('price-note').textContent = F.areaText ? t('noteUnknown') : '';
-      $('ring-note').hidden = true;
       return;
     }
     $('breakdown').hidden = false;
     var q = quote(area, F.time, F.bagsL, meetOn(), $('street').value), text = fmtPrice(q, lang), price = $('meter-price');
     $('meter-label').textContent = t(q.type === 'flat' ? 'meterFlat' : 'meterEst');
     price.textContent = text;
-    $('meter-sub').textContent = t(q.night ? 'rateNight' : 'rateDay') + ' · ' +
-      (q.ring ? t('ringSub').replace('{f}', fmtWhole(q.flat, lang)) : t(q.type === 'flat' ? 'perTaxi' : 'meterEstNote'));
-    $('price-note').textContent = q.ring ? t('noteRing_' + q.ring) : t(q.type === 'flat' ? 'noteFlat' : 'noteEst');
-    // when the ring leaves the price open, the passenger is told why, right under the price
-    $('ring-note').hidden = !q.ring;
-    $('ring-note').textContent = q.ring ? t('noteRing_' + q.ring) : '';
+    $('meter-sub').textContent = t(q.night ? 'rateNight' : 'rateDay') + ' · ' + t(q.type === 'flat' ? 'perTaxi' : 'meterEstNote');
+    $('price-note').textContent = t(q.type === 'flat' ? 'noteFlat' : 'noteEst');
     if (q.type === 'flat') {
       rows = q.meet ? row(t('bFlat'), fmtMoney(q.from - q.meet, lang)) + row(t('bMeet'), fmtMoney(q.meet, lang)) + row(t('bFrom'), fmtMoney(q.from, lang), 'total')
         : row(t('bFlat'), fmtMoney(q.from, lang), 'total');
@@ -1420,9 +1404,8 @@ select:disabled{opacity:.6}
         (q.meet ? row(t('bMeet'), fmtMoney(q.meet, lang)) : '') +
         (q.bags ? row(t('bLuggage') + ' ' + q.bags + ' × ' + fmtMoney(T.luggage, lang), fmtMoney(q.luggage, lang)) : '') +
         (q.prebook ? row(t('bPrebook'), fmtMoney(q.prebook, lang)) : '') +
-        row(t('bFrom'), fmtMoney(q.meterFrom, lang), 'total') +
-        row(t('bTo'), fmtMoney(q.meterTo, lang)) +
-        (q.ring ? row(t('bFlatIn'), fmtMoney(q.flat, lang)) : '');
+        row(t('bFrom'), fmtMoney(q.from, lang), 'total') +
+        row(t('bTo'), fmtMoney(q.to, lang));
     }
     $('breakdown-rows').innerHTML = rows;
   }
@@ -1445,7 +1428,7 @@ select:disabled{opacity:.6}
       (b.flight ? fact(L.fFlight, b.flight) : '') + fact(L[b.dir === 'from' ? 'fBoarding' : 'fPassenger'], b.name) +
       fact(L.fPax, String(b.pax)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
       (withContact ? fact(L.fPhone, b.phoneIntl || b.phone) + fact(L.fEmail, b.email) : '') +
-      (withPrice === false ? '' : fact(L.fPrice, q ? fmtPrice(q, lang) + ' · ' + L[q.type === 'flat' ? 'flatWord' : 'estWord'] + (q.ring ? ' · ' + L.ringSub.replace('{f}', fmtWhole(q.flat, lang)) : '') : L.priceMeter, true)) +
+      (withPrice === false ? '' : fact(L.fPrice, q ? fmtPrice(q, lang) + ' · ' + L[q.type === 'flat' ? 'flatWord' : 'estWord'] : L.priceMeter, true)) +
       (noteOf(b) ? fact(L.fNote, noteOf(b), true) : '');
   }
 
@@ -1929,7 +1912,7 @@ select:disabled{opacity:.6}
       area: b.areaText, area_id: b.area || '', street: b.street, number: b.number || '', note: b.notes || '',
       pax: b.pax, bags_large: b.bagsL, bags_small: b.bagsS,
       name: b.name, phone: b.phone, country: b.phoneCountry || '', email: b.email, lang: S.lang,
-      shown: q ? (q.ring ? { from: q.from, to: q.to, type: q.type, ring: q.ring, flat: q.flat } : { from: q.from, to: q.to, type: q.type }) : { type: 'meter' },
+      shown: q ? (q.ring ? { from: q.from, to: q.to, type: q.type, ring: q.ring } : { from: q.from, to: q.to, type: q.type }) : { type: 'meter' },
       website: $('website').value
     };
   }
