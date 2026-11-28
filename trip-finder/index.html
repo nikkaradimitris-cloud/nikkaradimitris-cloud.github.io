@@ -616,7 +616,7 @@ select:disabled{opacity:.6}
     </section>
 
     <footer class="foot">
-      <p data-i18n="footer">Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά.</p>
+      <p data-i18n="footer">Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις: © OpenStreetMap.</p>
     </footer>
   </main>
 
@@ -722,9 +722,10 @@ select:disabled{opacity:.6}
 
   // Sample areas, matched from what the passenger types. Distances are approximate road km from the airport.
   // In the real app the map measures the distance from the full address.
+  /*AREA-START*/
   var AREAS = [
-    { id: 'center', ring: true, group: 'g1', el: 'Κέντρο Αθήνας (εντός δακτυλίου)', en: 'Athens city centre (inside the ring)', aliases: ['κεντρο', 'αθηνα', 'συνταγμα', 'πλακα', 'μοναστηρακι', 'ψυρρη', 'ψυρη', 'κολωνακι', 'θησειο', 'ομονοια', 'εξαρχεια', 'κουκακι', 'μακρυγιαννη', 'athens', 'athina', 'centre', 'center', 'syntagma', 'plaka', 'monastiraki', 'psyrri', 'psiri', 'kolonaki', 'thissio', 'thisio', 'omonia', 'exarchia', 'koukaki', 'makrygianni'] },
-    { id: 'piraeus', km: 46, port: true, group: 'g2', el: 'Πειραιάς (λιμάνι)', en: 'Piraeus (port)', aliases: ['πειραια', 'πειραιευσ', 'piraeus', 'pireas', 'peiraias'] },
+    { id: 'center', ring: true, group: 'g1', el: 'Κέντρο Αθήνας (εντός δακτυλίου)', en: 'Athens city centre (inside the ring)', aliases: ['κεντρο', 'αθηνα', 'συνταγμα', 'πλακα', 'μοναστηρακι', 'ψυρρη', 'ψυρη', 'κολωνακι', 'θησειο', 'ομονοια', 'εξαρχεια', 'κουκακι', 'μακρυγιαννη', 'αθηνων', 'athens', 'athina', 'centre', 'center', 'syntagma', 'plaka', 'monastiraki', 'psyrri', 'psiri', 'kolonaki', 'thissio', 'thisio', 'omonia', 'exarchia', 'koukaki', 'makrygianni'] },
+    { id: 'piraeus', km: 46, port: true, group: 'g2', el: 'Πειραιάς (λιμάνι)', en: 'Piraeus (port)', aliases: ['πειραιασ', 'πειραιευσ', 'πειραιωσ', 'piraeus', 'pireas'] },
     { id: 'rafina', km: 17, port: true, group: 'g2', el: 'Ραφήνα (λιμάνι)', en: 'Rafina (port)', aliases: ['ραφηνα', 'rafina'] },
     { id: 'lavrio', km: 38, port: true, group: 'g2', el: 'Λαύριο (λιμάνι)', en: 'Lavrio (port)', aliases: ['λαυριο', 'lavrio'] },
     { id: 'glyfada', km: 23, group: 'g3', el: 'Γλυφάδα', en: 'Glyfada', aliases: ['γλυφαδα', 'glyfada', 'glifada'] },
@@ -738,10 +739,19 @@ select:disabled{opacity:.6}
     { id: 'spata', km: 7, group: 'g5', el: 'Σπάτα', en: 'Spata', aliases: ['σπατα', 'spata'] },
     { id: 'artemida', km: 8, group: 'g5', el: 'Αρτέμιδα', en: 'Artemida', aliases: ['αρτεμιδα', 'αρτεμισ', 'λουτσα', 'artemida', 'artemis', 'loutsa'] },
     { id: 'markopoulo', km: 9, group: 'g5', el: 'Μαρκόπουλο', en: 'Markopoulo', aliases: ['μαρκοπουλο', 'markopoulo'] },
-    { id: 'portorafti', km: 16, group: 'g5', el: 'Πόρτο Ράφτη', en: 'Porto Rafti', aliases: ['πορτο ραφτη', 'porto rafti'] },
+    { id: 'portorafti', km: 16, group: 'g5', el: 'Πόρτο Ράφτη', en: 'Porto Rafti', aliases: ['πορτο ραφτη', 'porto rafti', 'λιμενασ μαρκοπουλου'] },
     { id: 'neasmyrni', km: 35, group: 'g6', el: 'Νέα Σμύρνη', en: 'Nea Smyrni', aliases: ['νεα σμυρνη', 'nea smyrni'] },
     { id: 'peristeri', km: 40, group: 'g6', el: 'Περιστέρι', en: 'Peristeri', aliases: ['περιστερι', 'peristeri'] }
   ];
+  // The rest of mainland Attica: name, name in Latin letters, kilometres by road from the airport. build.py writes the
+  // list here from data/areas-osm.txt (places from OpenStreetMap, distance along the fastest road route).
+  var AREAS_MORE = [["Αγία Βαρβάρα","Agia Varvara",44],["Άγιοι Ανάργυροι","Agii Anargyri",37],["Άγιος Δημήτριος","Agios Dimitrios",37],["Άγιος Ιωάννης Ρέντης","Agios Ioannis Rentis",44],["Άγιος Στέφανος","Agios Stefanos",45],["Αιγάλεω","Egaleo",42],["Αλεποχώρι","Alepochori",92],["Άλιμος","Alimos",40],["Ανάβυσσος","Anavyssos",31],["Ανθούσα","Anthousa",21],["Άνοιξη","Anixi",46],["Άνω Λιόσια","Ano Liosia",37],["Άνω Σούλι","Ano Souli",33],["Αργιθέα","Argithea",11],["Αργυρούπολη","Argyroupoli",37],["Ασπρόπυργος","Aspropyrgos",48],["Αυλώνας","Avlonas",68],["Αύρα","Avra",36],["Αφίδνες","Afidnes",52],["Αχαρνές","Acharnes",35],["Βάρη","Vari",19],["Βάρκιζα","Varkiza",21],["Βαρνάβας","Varnavas",59],["Βαρυμπόμπη","Varympompi",42],["Βίλια","Vilia",81],["Βλυχάδα","Vlychada",66],["Βριλήσσια","Vrilíssia",25],["Βύρωνας","Vyronas",32],["Γαλάτσι","Galatsi",34],["Γέρακας","Gerakas",20],["Γλυκά Νερά","Glyka Nera",21],["Γραμματικό","Grammatiko",35],["Δάφνη","Dafni",35],["Διόνυσος","Dionysos",39],["Διώνη","Dioni",14],["Δραπετσώνα","Drapetsona",50],["Δροσιά","Drosia",37],["Εκάλη","Ekali",35],["Ελευσίνα","Eleusis",56],["Ελληνικό","Elliniko",40],["Ερυθρές","Erythres",86],["Ζούμπερι","",19],["Ζωγράφου","Zografou",31],["Ηλιούπολη","Ilioupoli",34],["Ήμερος Τόπος","",50],["Ηράκλειο","Iraklio",31],["Θορικό","Thoriko",36],["Θρακομακεδόνες","Thrakomakedones",42],["Θυμάρι","Thymari",36],["Ίλιον","Ilion",38],["Καισαριανή","Kaisariani",31],["Κακή Θάλασσα","Kaki Thalassa",28],["Κάλαμος","Kalamos",68],["Καλλιθέα","Kallithea",38],["Καλύβια Θορικού","Kalyvia Thorikou",16],["Καμάρι","",80],["Καματερό","Kamatero",36],["Καπανδρίτι","Kapandriti",54],["Κάτω Σούλι","Kato Souli",33],["Κερατέα","Keratea",22],["Κερατσίνι","Keratsini",49],["Κινέτα","Kineta",85],["Κίτσι","Kitsi",15],["Κορυδαλλός","Korydallos",46],["Κορωπί","Koropi",10],["Κουβαράς","Kouvaras",20],["Κρυονέρι","Kryoneri",45],["Λαγονήσι","Lagonisi",24],["Λάκκα","",31],["Λεγρενά","Legrena",40],["Λεοντάρι","Leontari",18],["Λεοντάριο","Liontari",19],["Λυκόβρυση","Lykovrysi",31],["Μαγούλα","Magoula",53],["Μαλακάσα","Malakasa",60],["Μάνδρα","Mandra",55],["Μαραθώνας","Marathon",28],["Μαρκόπουλο Ωρωπού","Markopoulo Oropou",63],["Μάτι","",17],["Μαύρο Λιθάρι","Mavro Lithari",29],["Μέγαρα","Megara",73],["Μελίσσια","Melissia",27],["Μεταμόρφωση","Metamorfosi",33],["Μήλεσι","Milesi",65],["Μοσχάτο","Moschato",47],["Μπατσί","Mpatsi",85],["Μπλέ Λιμανάκι","Ble Limanaki",83],["Νέα Ερυθραία","Nea Erythrea",31],["Νέα Ζωή","",45],["Νέα Ιωνία","Nea Ionia",32],["Νέα Μάκρη","Nea Makri",20],["Νέα Παλάτια","Nea Palatia",71],["Νέα Πεντέλη","Nea Penteli",28],["Νέα Πέραμος","Nea Peramos",68],["Νέα Πολιτεία","Nea Politia",69],["Νέα Φιλαδέλφεια","Nea Filadelfia",35],["Νέα Χαλκηδόνα","Nea Chalkidona",36],["Νέο Φάληρο","Neo Faliro",47],["Νέο Ψυχικό","Neo Psychiko",27],["Νέος Βουτζάς","Neos Voutzas",16],["Νέος Κουβαράς","Neos Kouvaras",18],["Νίκαια","Nikea",46],["Ντράφι","Ntrafi",25],["Οινόη","Inoi",74],["Παιανία","Paiania",16],["Παλαιά Φώκαια","Palaia Phokaia",33],["Παλαιοχώρι","Palaiochori",67],["Παλλήνη","Pallini",19],["Παπάγος","",27],["Πάχη","Pachi",73],["Πεντέλη","Penteli",25],["Πέραμα","Perama",54],["Πετρούπολη","Petroupolis",41],["Πεύκη","Pefki",31],["Πικέρμι","Pikermi",12],["Πολυδένδρι","Polydendri",54],["Πόρτο Γερμενό","Porto Germeno",92],["Ροδόπολη","Rodopoli",39],["Σαρωνίδα","Saronis",29],["Σκάλα Ωρωπού","Skala Oropou",71],["Σκαραμαγκάς","Skaramangas",51],["Σταθμός Αφιδνών","Stathmos Afidnon",51],["Σταμάτα","Stamata",39],["Συκάμινο","Sykamino",73],["Ταύρος","Tavros",45],["Υμηττός","Ymittos",33],["Φιλοθέη","Filothei",30],["Φυλή","Fyli",42],["Χαϊδάρι","Chaidari",45],["Χαλκούτσι","Chalkoutsi",75],["Χολαργός","Cholargos",26],["Ψυχικό","Psychiko",32],["Ωρωπός","Oropos",71]];
+  // Other names people use for the same place.
+  var AREA_ALSO = {
+    'Άγιος Ιωάννης Ρέντης': ['ρεντη', 'ρεντησ'], 'Ηράκλειο': ['νεο ηρακλειο'], 'Αχαρνές': ['μενιδι', 'αχαρναι'], 'Ίλιον': ['ιλιο', 'νεα λιοσια'],
+    'Παπάγος': ['παπαγου'], 'Καλύβια Θορικού': ['καλυβια'], 'Ψυχικό': ['παλαιο ψυχικο'], 'Άγιος Δημήτριος': ['μπραχαμι'], 'Ζωγράφου': ['ζωγραφοσ'],
+    'Ελευσίνα': ['elefsina'], 'Μαραθώνας': ['marathonas'], 'Σαρωνίδα': ['saronida'], 'Πετρούπολη': ['petroupoli'], 'Βύρωνας': ['byron']
+  };
   var GROUPS = {
     g1: { el: 'Σταθερή τιμή', en: 'Flat fare' },
     g2: { el: 'Λιμάνια', en: 'Ports' },
@@ -758,45 +768,93 @@ select:disabled{opacity:.6}
     return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ')
       .replace(/[^a-z0-9α-ω]+/g, ' ').trim();
   }
-  // The same place is typed in many ways: «Πειραιάς», "Peiraias", "Pireas", "Piraias". Every spelling is reduced
-  // to how it sounds, in plain Latin letters, so that they all meet ("pireas"). It is a key for comparing, not a name.
-  var GR_PAIRS = [['ου', 'U'], ['αι', 'e'], ['ει', 'i'], ['οι', 'i'], ['υι', 'i'], ['αυ', 'av'], ['ευ', 'ev'], ['ηυ', 'iv'], ['μπ', 'b'], ['ντ', 'd'], ['γκ', 'g'], ['γγ', 'g'], ['τσ', 'ts'], ['τζ', 'tz']];
-  var GR_ONE = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 't', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'ks', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'τ': 't', 'υ': 'i', 'φ': 'v', 'χ': 'h', 'ψ': 'ps', 'ω': 'o' };
-  var LAT_PAIRS = [['ou', 'U'], ['ph', 'v'], ['th', 't'], ['ch', 'h'], ['kh', 'h'], ['gh', 'g'], ['gk', 'g'], ['gg', 'g'], ['mp', 'b'], ['nt', 'd'], ['ei', 'i'], ['oi', 'i'], ['ai', 'e'], ['ae', 'e'], ['y', 'i'], ['u', 'i'], ['w', 'o'], ['c', 'k'], ['q', 'k'], ['f', 'v'], ['b', 'v']];
-  function sound(text, x) {
-    var s = norm(text), i;
+  // The same place is typed in many ways: «Πειραιάς», "Peiraias", "Pireas", "Piraias". Every word is reduced to how it
+  // sounds, in plain Latin letters, so that they all meet ("pireas"). It is a key for comparing, never shown as a name.
+  var GR_PAIRS = [['ου', 'U'], ['αι', 'e'], ['ει', 'i'], ['οι', 'i'], ['υι', 'i'], ['μπ', 'b'], ['ντ', 'd'], ['γκ', 'g'], ['γγ', 'g'], ['τσ', 'ts'], ['τζ', 'tz']];
+  var GR_ONE = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 't', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'ks', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'τ': 't', 'υ': 'i', 'φ': 'f', 'χ': 'h', 'ψ': 'ps', 'ω': 'o' };
+  var LAT_PAIRS = [['ou', 'U'], ['ph', 'f'], ['th', 't'], ['ch', 'h'], ['kh', 'h'], ['gh', 'g'], ['gk', 'g'], ['gg', 'g'], ['mp', 'b'], ['nt', 'd'], ['ei', 'i'], ['oi', 'i'], ['ai', 'e'], ['ae', 'e'], ['y', 'i'], ['u', 'i'], ['w', 'o'], ['c', 'k'], ['q', 'k'], ['b', 'v']];
+  function sound(word, x) {
+    var s = norm(word).replace(/ /g, ''), i;
+    // αυ and ευ sound "af / ef" before a hard consonant or at the end of the word, "av / ev" otherwise
+    s = s.replace(/([αε])υ(?=[θκξπστφχψ]|$)/g, function (m, v) { return (v === 'α' ? 'a' : 'e') + 'f'; })
+      .replace(/([αε])υ/g, function (m, v) { return (v === 'α' ? 'a' : 'e') + 'v'; });
     for (i = 0; i < GR_PAIRS.length; i++) s = s.split(GR_PAIRS[i][0]).join(GR_PAIRS[i][1]);
     s = s.replace(/[α-ω]/g, function (ch) { return GR_ONE[ch] || ''; });
     for (i = 0; i < LAT_PAIRS.length; i++) s = s.split(LAT_PAIRS[i][0]).join(LAT_PAIRS[i][1]);
     // a Latin "x" stands for χ ("Xalandri") or for ξ ("Exarchia"): the caller tries both
-    return s.replace(/x/g, x || 'h').replace(/(.)\1+/g, '$1').replace(/ /g, '').toLowerCase();
+    return s.replace(/x/g, x || 'h').replace(/(.)\1+/g, '$1').toLowerCase();
+  }
+  function soundWords(text, x) {
+    return norm(text).split(' ').map(function (w) { return sound(w, x); }).filter(Boolean);
+  }
+  // Two spellings of one name, allowing for another ending: Πειραιάς / Πειραιά, Γλυφάδα / Γλυφάδας.
+  // 0 = the same, 1 or 2 = letters apart at the end, -1 = different names.
+  function near(a, b) {
+    if (a === b) return 0;
+    var s = a.length < b.length ? a : b, l = s === a ? b : a;
+    return s.length >= 4 && l.length - s.length <= 2 && l.indexOf(s) === 0 ? l.length - s.length : -1;
   }
   var AREA_KEYS = null;
-  function areaKeys() {
+  var FIRST_WORDS = { nea: 1, neo: 1, neos: 1, agios: 1, agia: 1, agi: 1, ano: 1, kato: 1, paleo: 1, palea: 1 };
+  function initAreas() {
     if (AREA_KEYS) return AREA_KEYS;
-    AREA_KEYS = [];
+    var keys = [], taken = {}, spare = {};
+    AREAS_MORE.forEach(function (r) {
+      AREAS.push({ id: sound(r[0]).slice(0, 40), km: r[2], el: r[0], en: r[1] || r[0], aliases: [r[0], r[1]].concat(AREA_ALSO[r[0]] || []).filter(Boolean) });
+    });
     AREAS.forEach(function (a) {
-      var seen = {};
       a.aliases.forEach(function (al) {
-        var k = sound(al);
-        if (k.length < 3 || seen[k]) return;
-        seen[k] = true; AREA_KEYS.push({ id: a.id, key: k });
+        var w = soundWords(al), k = w.join(''), rest;
+        if (k.length < 3) return;
+        if (!taken[k]) { taken[k] = a.id; keys.push({ id: a.id, key: k }); }
+        // «Σμύρνη» for «Νέα Σμύρνη», «Στέφανος» for «Άγιος Στέφανος»: kept only when no other place could be meant
+        rest = w.length > 1 && FIRST_WORDS[w[0]] ? w.slice(1).join('') : '';
+        if (rest.length >= 5) spare[rest] = spare[rest] && spare[rest] !== a.id ? '?' : a.id;
       });
     });
-    return AREA_KEYS;
-  }
-  // Best match for a typed area. A named suburb wins over a general word such as "Athens".
-  function matchArea(text) {
-    var qs = [sound(text), sound(text, 'ks')], best = null, bestLen = 0, center = false;
-    if (qs[0].length < 3) return '';
-    areaKeys().forEach(function (a) {
-      var hit = qs.some(function (q) { return q.indexOf(a.key) !== -1 || (q.length >= 4 && a.key.indexOf(q) === 0); });
-      if (!hit) return;
-      if (a.id === 'center') { center = true; return; }
-      if (a.key.length > bestLen) { best = a.id; bestLen = a.key.length; }
+    Object.keys(spare).forEach(function (k) {
+      if (spare[k] === '?' || taken[k]) return;
+      var clash = keys.some(function (x) { return x.id !== spare[k] && near(x.key, k) >= 0; });
+      if (!clash) { taken[k] = spare[k]; keys.push({ id: spare[k], key: k }); }
     });
-    return best || (center ? 'center' : '');
+    AREA_KEYS = keys;
+    return keys;
   }
+  // Best match for what was typed, word by word. The exact name wins, then the closest ending, then the longer name;
+  // a named place wins over a general word such as "Athens".
+  function matchArea(text) {
+    var keys = initAreas(), best = null, center = false, seen = {};
+    function check(g) {
+      if (g.length < 3 || seen[g]) return;
+      seen[g] = true;
+      keys.forEach(function (a) {
+        var d = near(g, a.key), score;
+        if (d < 0) return;
+        if (a.id === 'center') { center = true; return; }
+        score = (d === 0 ? 1000 : 500 - d * 100) + a.key.length;
+        if (!best || score > best.score) best = { id: a.id, score: score };
+      });
+    }
+    ['h', 'ks'].forEach(function (x) {
+      var w = soundWords(text, x), i, n;
+      for (i = 0; i < w.length; i++) {
+        for (n = 1; n <= 4 && i + n <= w.length; n++) check(w.slice(i, i + n).join(''));
+      }
+    });
+    if (best) return best.id;
+    if (center) return 'center';
+    // still typing: what is written so far is the beginning of one place only
+    var q = soundWords(text).join(''), only = '', many = false;
+    if (q.length >= 4) {
+      keys.forEach(function (a) {
+        if (a.key.indexOf(q) !== 0) return;
+        if (only && only !== a.id) many = true;
+        only = a.id;
+      });
+    }
+    return only && !many ? only : '';
+  }
+  initAreas(); /*AREA-END*/
 
   var MONTHS = {
     el: ['Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος', 'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος'],
@@ -812,7 +870,7 @@ select:disabled{opacity:.6}
   var I18N = {
     el: {
       chip: 'Δείγμα', chipTest: 'Δοκιμαστική', testNote: 'Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα.',
-      confTest: 'Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.', footerTest: 'Trip Finder · δοκιμαστική σελίδα.',
+      confTest: 'Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.', footerTest: 'Trip Finder · δοκιμαστική σελίδα. Αποστάσεις: © OpenStreetMap.',
       ccChip: 'Χώρα', ccChoose: 'Διαλέξτε χώρα', ccTop: 'Συχνές', ccAll: 'Όλες οι χώρες', ccAria: 'Χώρα του κινητού',
       errPhoneCountry: 'Διαλέξτε πρώτα χώρα από τη λίστα.', errPhoneShort: 'Λείπουν ψηφία από τον αριθμό.',
       errPhoneLong: 'Πολλά ψηφία. Γράψτε τον αριθμό χωρίς τον κωδικό χώρας.', errPhoneBad: 'Ο αριθμός δεν είναι σωστός για αυτή τη χώρα.',
@@ -888,11 +946,11 @@ select:disabled{opacity:.6}
       h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {h} ώρες πριν από την παραλαβή.',
       h2t: 'Σας επιβεβαιώνουμε', h2d: 'Με το όνομα και το κινητό του οδηγού σας.',
       h3t: 'Ξεκινάμε', h3d: 'Ο οδηγός είναι εκεί την ώρα που κλείσατε.',
-      footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά.'
+      footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις: © OpenStreetMap.'
     },
     en: {
       chip: 'Sample', chipTest: 'Test', testNote: 'Test page. Bookings are not carried out yet.',
-      confTest: 'Test page: the booking was recorded, but it will not be carried out.', footerTest: 'Trip Finder · test page.',
+      confTest: 'Test page: the booking was recorded, but it will not be carried out.', footerTest: 'Trip Finder · test page. Distances: © OpenStreetMap.',
       ccChip: 'Country', ccChoose: 'Choose country', ccTop: 'Common', ccAll: 'All countries', ccAria: 'Country of the mobile number',
       errPhoneCountry: 'Choose your country from the list first.', errPhoneShort: 'The number is missing digits.',
       errPhoneLong: 'Too many digits. Enter the number without the country code.', errPhoneBad: 'This number is not right for this country.',
@@ -968,12 +1026,12 @@ select:disabled{opacity:.6}
       h1t: 'Book online', h1d: 'At least {h} hours before pick-up.',
       h2t: 'We confirm', h2d: "With your driver's name and mobile number.",
       h3t: 'We go', h3d: 'Your driver is there at the time you booked.',
-      footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders.'
+      footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances: © OpenStreetMap.'
     }
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '23' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '24' };
   var MINE_KEY = 'tripfinder-my-bookings';
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
@@ -1412,6 +1470,11 @@ select:disabled{opacity:.6}
   }
 
   /* ---------- form ---------- */
+  // «Α3 601» typed on a Greek keyboard is the flight A3 601
+  var LOOKALIKE = { 'Α': 'A', 'Β': 'B', 'Ε': 'E', 'Ζ': 'Z', 'Η': 'H', 'Ι': 'I', 'Κ': 'K', 'Μ': 'M', 'Ν': 'N', 'Ο': 'O', 'Ρ': 'P', 'Τ': 'T', 'Υ': 'Y', 'Χ': 'X' };
+  function latinCode(v) {
+    return String(v || '').trim().toUpperCase().replace(/[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ]/g, function (ch) { return LOOKALIKE[ch]; });
+  }
   function readForm() {
     var pi = phoneInfo($('phone').value, F.country), areaText = $('area').value.trim();
     // Read from the field itself, not only while typing: autofill and restored pages fill fields without telling the page.
@@ -1420,7 +1483,7 @@ select:disabled{opacity:.6}
       dir: F.dir, area: F.area, areaText: areaText, street: $('street').value.trim(),
       number: $('number').value.trim(),
       date: F.date, time: $('time').value,
-      flight: F.dir === 'from' ? $('flight').value.trim().toUpperCase() : '', name: $('name').value.trim(), pax: F.pax, bagsL: F.bagsL, bagsS: F.bagsS,
+      flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, bagsL: F.bagsL, bagsS: F.bagsS,
       phone: pi.e164 || $('phone').value.trim(), phoneIntl: pi.intl, phoneCountry: pi.country, phoneState: pi.state,
       email: $('email').value.trim(), notes: $('note').value.trim(), who: F.dir === 'from' && $('who').checked, meet: meetOn()
     };
