@@ -147,6 +147,7 @@ select:disabled{opacity:.6}
 .testnote{margin:0;padding:8px 12px;border:1.5px solid var(--sign);border-radius:10px;font-size:.9rem;font-weight:600}
 .is-site .tabs,.is-site #confirm-drivers{display:none}
 #review-error{margin:0}
+.why{margin:6px 0 0;font-size:.72rem;line-height:1.35;color:var(--muted);word-break:break-word}
 .review-actions .btn:disabled{opacity:.6;cursor:default}
 .ends{display:grid;gap:10px;background:var(--ground);border:1.5px solid var(--line);border-radius:12px;padding:12px}
 .ends > div{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;align-items:start}
@@ -571,6 +572,7 @@ select:disabled{opacity:.6}
             <p class="hint" id="price-note"></p>
           </div>
           <p class="err" id="review-error" role="alert" hidden></p>
+          <p class="why" id="review-why" hidden></p>
           <div class="actions review-actions">
             <button type="button" class="btn btn-sign" id="review-confirm" data-i18n="revConfirm">Επιβεβαίωση κράτησης</button>
             <button type="button" class="btn" id="review-edit" data-i18n="revEdit">Διόρθωση</button>
@@ -756,17 +758,42 @@ select:disabled{opacity:.6}
     return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ')
       .replace(/[^a-z0-9α-ω]+/g, ' ').trim();
   }
+  // The same place is typed in many ways: «Πειραιάς», "Peiraias", "Pireas", "Piraias". Every spelling is reduced
+  // to how it sounds, in plain Latin letters, so that they all meet ("pireas"). It is a key for comparing, not a name.
+  var GR_PAIRS = [['ου', 'U'], ['αι', 'e'], ['ει', 'i'], ['οι', 'i'], ['υι', 'i'], ['αυ', 'av'], ['ευ', 'ev'], ['ηυ', 'iv'], ['μπ', 'b'], ['ντ', 'd'], ['γκ', 'g'], ['γγ', 'g'], ['τσ', 'ts'], ['τζ', 'tz']];
+  var GR_ONE = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 't', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'ks', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'τ': 't', 'υ': 'i', 'φ': 'v', 'χ': 'h', 'ψ': 'ps', 'ω': 'o' };
+  var LAT_PAIRS = [['ou', 'U'], ['ph', 'v'], ['th', 't'], ['ch', 'h'], ['kh', 'h'], ['gh', 'g'], ['gk', 'g'], ['gg', 'g'], ['mp', 'b'], ['nt', 'd'], ['ei', 'i'], ['oi', 'i'], ['ai', 'e'], ['ae', 'e'], ['y', 'i'], ['u', 'i'], ['w', 'o'], ['c', 'k'], ['q', 'k'], ['f', 'v'], ['b', 'v']];
+  function sound(text, x) {
+    var s = norm(text), i;
+    for (i = 0; i < GR_PAIRS.length; i++) s = s.split(GR_PAIRS[i][0]).join(GR_PAIRS[i][1]);
+    s = s.replace(/[α-ω]/g, function (ch) { return GR_ONE[ch] || ''; });
+    for (i = 0; i < LAT_PAIRS.length; i++) s = s.split(LAT_PAIRS[i][0]).join(LAT_PAIRS[i][1]);
+    // a Latin "x" stands for χ ("Xalandri") or for ξ ("Exarchia"): the caller tries both
+    return s.replace(/x/g, x || 'h').replace(/(.)\1+/g, '$1').replace(/ /g, '').toLowerCase();
+  }
+  var AREA_KEYS = null;
+  function areaKeys() {
+    if (AREA_KEYS) return AREA_KEYS;
+    AREA_KEYS = [];
+    AREAS.forEach(function (a) {
+      var seen = {};
+      a.aliases.forEach(function (al) {
+        var k = sound(al);
+        if (k.length < 3 || seen[k]) return;
+        seen[k] = true; AREA_KEYS.push({ id: a.id, key: k });
+      });
+    });
+    return AREA_KEYS;
+  }
   // Best match for a typed area. A named suburb wins over a general word such as "Athens".
   function matchArea(text) {
-    var q = norm(text), best = null, bestLen = 0, center = false;
-    if (q.length < 3) return '';
-    AREAS.forEach(function (a) {
-      a.aliases.forEach(function (al) {
-        var hit = q.indexOf(al) !== -1 || (q.length >= 4 && al.indexOf(q) === 0);
-        if (!hit) return;
-        if (a.id === 'center') { center = true; return; }
-        if (al.length > bestLen) { best = a.id; bestLen = al.length; }
-      });
+    var qs = [sound(text), sound(text, 'ks')], best = null, bestLen = 0, center = false;
+    if (qs[0].length < 3) return '';
+    areaKeys().forEach(function (a) {
+      var hit = qs.some(function (q) { return q.indexOf(a.key) !== -1 || (q.length >= 4 && a.key.indexOf(q) === 0); });
+      if (!hit) return;
+      if (a.id === 'center') { center = true; return; }
+      if (a.key.length > bestLen) { best = a.id; bestLen = a.key.length; }
     });
     return best || (center ? 'center' : '');
   }
@@ -946,10 +973,10 @@ select:disabled{opacity:.6}
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '23' };
   var MINE_KEY = 'tripfinder-my-bookings';
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
-  var NET = { sending: false, calendarAt: 0 };
+  var NET = { sending: false, calendarAt: 0, attempt: 0 };
   var PH = window.libphonenumber || null;        // the numbering rules of every country
   var MAX_MONTHS = 5;
   var STEP = { pax: { min: 1, max: 4 }, bagsL: { min: 0, max: 8 }, bagsS: { min: 0, max: 8 } };
@@ -1056,7 +1083,7 @@ select:disabled{opacity:.6}
     $('area-label').textContent = t(dirTitle());
     if (BACKEND) {
       $('chip').textContent = t('chipTest');
-      $('test-note').textContent = t('testNote');
+      $('test-note').textContent = t('testNote') + (BACKEND && BACKEND.version ? ' · v' + BACKEND.version : '');
       $('confirm-note').textContent = t('confTest');
       var foot = document.querySelector('#view-customer .foot p');
       if (foot) foot.textContent = t('footerTest');
@@ -1386,9 +1413,11 @@ select:disabled{opacity:.6}
 
   /* ---------- form ---------- */
   function readForm() {
-    var pi = phoneInfo($('phone').value, F.country);
+    var pi = phoneInfo($('phone').value, F.country), areaText = $('area').value.trim();
+    // Read from the field itself, not only while typing: autofill and restored pages fill fields without telling the page.
+    if (areaText !== F.areaText) { F.areaText = areaText; F.area = matchArea(areaText); renderMeter(); }
     return {
-      dir: F.dir, area: F.area, areaText: $('area').value.trim(), street: $('street').value.trim(),
+      dir: F.dir, area: F.area, areaText: areaText, street: $('street').value.trim(),
       number: $('number').value.trim(),
       date: F.date, time: $('time').value,
       flight: F.dir === 'from' ? $('flight').value.trim().toUpperCase() : '', name: $('name').value.trim(), pax: F.pax, bagsL: F.bagsL, bagsS: F.bagsS,
@@ -1630,7 +1659,10 @@ select:disabled{opacity:.6}
     if (!res.ok) { go(stepOf(res.first)); focusFirstError(res.first); return; }
     pending = res.values;
     F.secret = newSecret();   // one per visit to the check screen: pressing «Επιβεβαίωση» twice never makes two bookings
-    $('review-error').hidden = true;
+    $('review-error').hidden = true; hideWhy();
+    // While the passenger reads the check screen the page talks to the server once more: the clock and the closed
+    // days are fresh, and the connection is already open when «Επιβεβαίωση» is pressed.
+    if (BACKEND) loadCalendar();
     showPanel('review');
     renderReview();
     settleSoon(true);
@@ -1639,23 +1671,23 @@ select:disabled{opacity:.6}
 
   function editBooking() {
     if (NET.sending) return;
-    $('review-error').hidden = true;
+    $('review-error').hidden = true; hideWhy();
     pending = null;
     showPanel('form');
     settleSoon(true);
   }
 
   /* ---------- the server (real page only; in the sample everything stays on this device) ---------- */
-  function api(fn, body) {
+  function api(fn, body, ms) {
     var ctl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 15000);
     return fetch(BACKEND.url + '/rest/v1/rpc/' + fn, {
       method: 'POST', cache: 'no-store', signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'application/json', apikey: BACKEND.key },
       body: JSON.stringify(body || {})
     }).then(function (r) {
       clearTimeout(timer);
-      if (!r.ok) throw new Error('http ' + r.status);
+      if (!r.ok) { var e = new Error('http ' + r.status); e.http = r.status; throw e; }
       return r.json();
     }, function (e) { clearTimeout(timer); throw e; });
   }
@@ -1695,7 +1727,7 @@ select:disabled{opacity:.6}
   function renderSending() {
     $('review-confirm').disabled = NET.sending;
     $('review-edit').disabled = NET.sending;
-    $('review-confirm').textContent = t(NET.sending ? 'sending' : 'revConfirm');
+    $('review-confirm').textContent = NET.sending ? t('sending') + (NET.attempt > 1 ? ' ' + NET.attempt + '/' + SEND_PLAN.length : '') : t('revConfirm');
   }
   function reviewError(key) {
     var e = $('review-error');
@@ -1712,24 +1744,71 @@ select:disabled{opacity:.6}
     } catch (e) { /* the booking is on the server either way */ }
   }
 
+  // A phone on the move loses its connection for a moment all the time. The booking is sent up to three times before
+  // the passenger is asked to do anything. The secret is the same every time, so the server keeps one booking only.
+  var SEND_PLAN = [{ wait: 0, ms: 10000 }, { wait: 800, ms: 10000 }, { wait: 2000, ms: 15000 }];
+  function secs(ms) { return (ms / 1000).toFixed(1) + 's'; }
+  function describe(e, ms) {
+    var what = e && e.http ? 'HTTP ' + e.http : ((e && e.name) || 'Error') + (e && e.message ? ' ' + String(e.message).slice(0, 48) : '');
+    return what + ' ' + secs(ms);
+  }
+  function hideWhy() { var w = $('review-why'); if (w) { w.hidden = true; w.textContent = ''; } }
+  function showWhy(text) {
+    var w = $('review-why');
+    if (!w || !BACKEND || !BACKEND.test) return;
+    w.textContent = text; w.hidden = false; settleSoon(true);
+  }
+  // Test page only: why the booking did not leave. Whoever sends us a picture of the screen sends us this line too.
+  function explainFailure(tries) {
+    if (!BACKEND || !BACKEND.test) return;
+    var c = navigator.connection, kind = c && (c.type || c.effectiveType) ? ' (' + [c.type, c.effectiveType].filter(Boolean).join(' ') + ')' : '';
+    var base = 'Τεχνικά: ' + tries.map(function (x, i) { return (i + 1) + ') ' + x; }).join(' · ') +
+      ' | δίκτυο: ' + (navigator.onLine === false ? 'όχι' : 'ναι') + kind;
+    showWhy(base + ' | έλεγχος…');
+    var t0 = Date.now(), ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    var reach = fetch(BACKEND.url + '/rest/v1/', { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function () { clearTimeout(timer); return 'ναι ' + secs(Date.now() - t0); },
+            function (e) { clearTimeout(timer); return 'όχι (' + describe(e, Date.now() - t0) + ')'; });
+    var cal = api('tf_public_calendar', {}, 8000)
+      .then(function () { return 'ναι ' + secs(Date.now() - t0); }, function (e) { return 'όχι (' + describe(e, Date.now() - t0) + ')'; });
+    Promise.all([reach, cal]).then(function (r) {
+      if (!$('review-why').hidden) showWhy(base + ' | διακομιστής: ' + r[0] + ' | ημερολόγιο: ' + r[1]);
+    });
+  }
+
   function sendBooking(b) {
     if (NET.sending) return;
-    NET.sending = true; $('review-error').hidden = true; renderSending();
-    api('tf_create_booking', { p: payloadOf(b) }).then(function (r) {
-      NET.sending = false; renderSending();
-      if (r && r.ok && r.ref) {
-        b.id = r.ref; b.driver = 0; b.sample = false;
-        rememberMine(b, r.ref);
-        lastBooking = b; pending = null; tried = {}; F.secret = '';
-        showPanel('confirm'); renderConfirm(); settleSoon(true);
-        $('confirm').focus({ preventScroll: true });
-        return;
-      }
-      refused(r && r.error);
-    }, function () {
-      NET.sending = false; renderSending();
-      reviewError('errSend');
-    });
+    var body = { p: payloadOf(b) }, tries = [];
+    NET.sending = true; $('review-error').hidden = true; hideWhy();
+    (function attempt(i) {
+      var t0 = Date.now();
+      NET.attempt = i + 1; renderSending();
+      api('tf_create_booking', body, SEND_PLAN[i].ms).then(function (r) {
+        NET.sending = false; NET.attempt = 0; renderSending();
+        if (r && r.ok && r.ref) {
+          b.id = r.ref; b.driver = 0; b.sample = false;
+          rememberMine(b, r.ref);
+          lastBooking = b; pending = null; tried = {}; F.secret = '';
+          showPanel('confirm'); renderConfirm(); settleSoon(true);
+          $('confirm').focus({ preventScroll: true });
+          return;
+        }
+        refused(r && r.error);
+      }, function (e) {
+        tries.push(describe(e, Date.now() - t0));
+        // an answer such as 400 or 401 will not change by asking again; a lost connection or a busy server might
+        var final = e && e.http >= 400 && e.http < 500 && e.http !== 408 && e.http !== 429;
+        if (!final && i + 1 < SEND_PLAN.length) {
+          NET.attempt = i + 2; renderSending();     // «Αποστολή… 2/3»: the passenger sees that the page has not given up
+          setTimeout(function () { attempt(i + 1); }, SEND_PLAN[i + 1].wait);
+          return;
+        }
+        NET.sending = false; NET.attempt = 0; renderSending();
+        reviewError('errSend');
+        explainFailure(tries);
+      });
+    })(0);
   }
 
   // The server said no. A problem with one answer goes back to its step; anything else is explained on the check screen.
@@ -1737,7 +1816,11 @@ select:disabled{opacity:.6}
   var FIELD_ERR = { dir: 'errDir', time: 'errTime', date: 'errDate', area: 'errArea', street: 'errStreet', flight: 'errFlight', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
   function refused(code) {
     var field = REFUSED_FIELD[code];
-    if (!field) { reviewError(code === 'too_many' ? 'errTooMany' : (code === 'busy' ? 'errBusy' : 'errSend')); return; }
+    if (!field) {
+      reviewError(code === 'too_many' ? 'errTooMany' : (code === 'busy' ? 'errBusy' : 'errSend'));
+      if (code !== 'too_many' && code !== 'busy') showWhy('Τεχνικά: ο διακομιστής απάντησε «' + String(code || '—').slice(0, 40) + '»');
+      return;
+    }
     if (code === 'day_full' && pending) {
       if (S.fullDays.indexOf(pending.date) === -1) S.fullDays.push(pending.date);
       F.date = ''; F.time = '';
