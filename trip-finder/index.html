@@ -564,6 +564,7 @@ select:disabled{opacity:.6}
               <span class="meter-sub" id="meter-sub"></span>
             </div>
           </div>
+          <p class="hint" id="ring-note" hidden></p>
           <div class="price-extra" hidden>
             <details class="breakdown" id="breakdown">
               <summary data-i18n="breakdownTitle">Πώς βγαίνει η τιμή</summary>
@@ -616,7 +617,7 @@ select:disabled{opacity:.6}
     </section>
 
     <footer class="foot">
-      <p data-i18n="footer">Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις: © OpenStreetMap.</p>
+      <p data-i18n="footer">Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.</p>
     </footer>
   </main>
 
@@ -658,12 +659,13 @@ select:disabled{opacity:.6}
     return h >= T.nightFromHour && h < T.nightToHour;
   }
 
-  function quote(area, time, bags, meet) {
+  // The flat fare holds inside the centre ring only. For a place in the City of Athens the street decides (ringSide):
+  // inside = flat fare, outside = the meter, and when the ring cuts the street or the street is not known, both are shown.
+  function quote(area, time, bags, meet, street) {
     var night = isNight(time), meetFee = meet ? T.meet : 0;
-    if (area.ring) {
-      var flat = (night ? T.flatNight : T.flatDay) + meetFee;
-      return { type: 'flat', night: night, meet: meetFee, from: flat, to: flat };
-    }
+    var side = area.ath ? ringSide(area, street) : (area.ring ? 'in' : '');
+    var flat = (night ? T.flatNight : T.flatDay) + meetFee;
+    if (side === 'in') return { type: 'flat', night: night, meet: meetFee, from: flat, to: flat };
     var rate = night ? T.kmNight : T.kmDay;
     var distance = cents(area.km * rate);
     bags = bags > 0 ? Math.floor(bags) : 0;
@@ -671,12 +673,19 @@ select:disabled{opacity:.6}
     var base = cents(T.flag + distance + T.airportFee + luggage);
     var meter = cents(base + meetFee);
     var prebook = meter < T.prebookUnder ? T.prebook : 0;
-    return {
+    var q = {
       type: 'est', night: night, km: area.km, rate: rate, distance: distance,
       bags: bags, luggage: luggage, meet: meetFee, meter: meter, prebook: prebook,
       from: cents(meter + prebook),
       to: cents(base * (1 + T.upper) + meetFee + prebook)
     };
+    q.meterFrom = q.from; q.meterTo = q.to;
+    if (side && side !== 'out') {
+      // either the flat fare or the meter: the price shown covers both
+      q.ring = side; q.flat = flat;
+      q.from = Math.min(q.from, flat); q.to = Math.max(q.to, flat);
+    }
+    return q;
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -724,7 +733,10 @@ select:disabled{opacity:.6}
   // In the real app the map measures the distance from the full address.
   /*AREA-START*/
   var AREAS = [
-    { id: 'center', ring: true, group: 'g1', el: 'Κέντρο Αθήνας (εντός δακτυλίου)', en: 'Athens city centre (inside the ring)', aliases: ['κεντρο', 'αθηνα', 'συνταγμα', 'πλακα', 'μοναστηρακι', 'ψυρρη', 'ψυρη', 'κολωνακι', 'θησειο', 'ομονοια', 'εξαρχεια', 'κουκακι', 'μακρυγιαννη', 'αθηνων', 'athens', 'athina', 'centre', 'center', 'syntagma', 'plaka', 'monastiraki', 'psyrri', 'psiri', 'kolonaki', 'thissio', 'thisio', 'omonia', 'exarchia', 'koukaki', 'makrygianni'] },
+    // Neighbourhoods that lie wholly inside the ring (their centre is more than 400 m inside the line): flat fare, unless the street says otherwise.
+    { id: 'center', ring: true, ath: 'in', km: 34, group: 'g1', el: 'Κέντρο Αθήνας (εντός δακτυλίου)', en: 'Athens city centre (inside the ring)', aliases: ['κεντρο', 'συνταγμα', 'πλακα', 'μοναστηρακι', 'ψυρρη', 'ψυρη', 'κολωνακι', 'θησειο', 'εξαρχεια', 'κουκακι', 'μακρυγιαννη', 'αναφιωτικα', 'πευκακια', 'αστεροσκοπειο', 'ακροπολη', 'μετσ', 'ασυρματοσ', 'πετραλωνα', 'ανω πετραλωνα', 'γαργαρεττα', 'centre', 'center', 'syntagma', 'plaka', 'monastiraki', 'psyrri', 'psiri', 'kolonaki', 'thissio', 'thisio', 'exarchia', 'koukaki', 'makrygianni', 'anafiotika', 'acropolis', 'akropoli', 'mets', 'petralona'] },
+    // "Athens" alone says nothing about the ring: the street decides.
+    { id: 'athens', ring: true, ath: 'city', km: 34, group: 'g1', el: 'Αθήνα', en: 'Athens', aliases: ['αθηνα', 'αθηνων', 'athens', 'athina', 'athen', 'athenes', 'atene', 'atenas'] },
     { id: 'piraeus', km: 46, port: true, group: 'g2', el: 'Πειραιάς (λιμάνι)', en: 'Piraeus (port)', aliases: ['πειραιασ', 'πειραιευσ', 'πειραιωσ', 'piraeus', 'pireas'] },
     { id: 'rafina', km: 17, port: true, group: 'g2', el: 'Ραφήνα (λιμάνι)', en: 'Rafina (port)', aliases: ['ραφηνα', 'rafina'] },
     { id: 'lavrio', km: 38, port: true, group: 'g2', el: 'Λαύριο (λιμάνι)', en: 'Lavrio (port)', aliases: ['λαυριο', 'lavrio'] },
@@ -746,6 +758,13 @@ select:disabled{opacity:.6}
   // The rest of mainland Attica: name, name in Latin letters, kilometres by road from the airport. build.py writes the
   // list here from data/areas-osm.txt (places from OpenStreetMap, distance along the fastest road route).
   var AREAS_MORE = [["Αγία Βαρβάρα","Agia Varvara",44],["Άγιοι Ανάργυροι","Agii Anargyri",37],["Άγιος Δημήτριος","Agios Dimitrios",37],["Άγιος Ιωάννης Ρέντης","Agios Ioannis Rentis",44],["Άγιος Στέφανος","Agios Stefanos",45],["Αιγάλεω","Egaleo",42],["Αλεποχώρι","Alepochori",92],["Άλιμος","Alimos",40],["Ανάβυσσος","Anavyssos",31],["Ανθούσα","Anthousa",21],["Άνοιξη","Anixi",46],["Άνω Λιόσια","Ano Liosia",37],["Άνω Σούλι","Ano Souli",33],["Αργιθέα","Argithea",11],["Αργυρούπολη","Argyroupoli",37],["Ασπρόπυργος","Aspropyrgos",48],["Αυλώνας","Avlonas",68],["Αύρα","Avra",36],["Αφίδνες","Afidnes",52],["Αχαρνές","Acharnes",35],["Βάρη","Vari",19],["Βάρκιζα","Varkiza",21],["Βαρνάβας","Varnavas",59],["Βαρυμπόμπη","Varympompi",42],["Βίλια","Vilia",81],["Βλυχάδα","Vlychada",66],["Βριλήσσια","Vrilíssia",25],["Βύρωνας","Vyronas",32],["Γαλάτσι","Galatsi",34],["Γέρακας","Gerakas",20],["Γλυκά Νερά","Glyka Nera",21],["Γραμματικό","Grammatiko",35],["Δάφνη","Dafni",35],["Διόνυσος","Dionysos",39],["Διώνη","Dioni",14],["Δραπετσώνα","Drapetsona",50],["Δροσιά","Drosia",37],["Εκάλη","Ekali",35],["Ελευσίνα","Eleusis",56],["Ελληνικό","Elliniko",40],["Ερυθρές","Erythres",86],["Ζούμπερι","",19],["Ζωγράφου","Zografou",31],["Ηλιούπολη","Ilioupoli",34],["Ήμερος Τόπος","",50],["Ηράκλειο","Iraklio",31],["Θορικό","Thoriko",36],["Θρακομακεδόνες","Thrakomakedones",42],["Θυμάρι","Thymari",36],["Ίλιον","Ilion",38],["Καισαριανή","Kaisariani",31],["Κακή Θάλασσα","Kaki Thalassa",28],["Κάλαμος","Kalamos",68],["Καλλιθέα","Kallithea",38],["Καλύβια Θορικού","Kalyvia Thorikou",16],["Καμάρι","",80],["Καματερό","Kamatero",36],["Καπανδρίτι","Kapandriti",54],["Κάτω Σούλι","Kato Souli",33],["Κερατέα","Keratea",22],["Κερατσίνι","Keratsini",49],["Κινέτα","Kineta",85],["Κίτσι","Kitsi",15],["Κορυδαλλός","Korydallos",46],["Κορωπί","Koropi",10],["Κουβαράς","Kouvaras",20],["Κρυονέρι","Kryoneri",45],["Λαγονήσι","Lagonisi",24],["Λάκκα","",31],["Λεγρενά","Legrena",40],["Λεοντάρι","Leontari",18],["Λεοντάριο","Liontari",19],["Λυκόβρυση","Lykovrysi",31],["Μαγούλα","Magoula",53],["Μαλακάσα","Malakasa",60],["Μάνδρα","Mandra",55],["Μαραθώνας","Marathon",28],["Μαρκόπουλο Ωρωπού","Markopoulo Oropou",63],["Μάτι","",17],["Μαύρο Λιθάρι","Mavro Lithari",29],["Μέγαρα","Megara",73],["Μελίσσια","Melissia",27],["Μεταμόρφωση","Metamorfosi",33],["Μήλεσι","Milesi",65],["Μοσχάτο","Moschato",47],["Μπατσί","Mpatsi",85],["Μπλέ Λιμανάκι","Ble Limanaki",83],["Νέα Ερυθραία","Nea Erythrea",31],["Νέα Ζωή","",45],["Νέα Ιωνία","Nea Ionia",32],["Νέα Μάκρη","Nea Makri",20],["Νέα Παλάτια","Nea Palatia",71],["Νέα Πεντέλη","Nea Penteli",28],["Νέα Πέραμος","Nea Peramos",68],["Νέα Πολιτεία","Nea Politia",69],["Νέα Φιλαδέλφεια","Nea Filadelfia",35],["Νέα Χαλκηδόνα","Nea Chalkidona",36],["Νέο Φάληρο","Neo Faliro",47],["Νέο Ψυχικό","Neo Psychiko",27],["Νέος Βουτζάς","Neos Voutzas",16],["Νέος Κουβαράς","Neos Kouvaras",18],["Νίκαια","Nikea",46],["Ντράφι","Ntrafi",25],["Οινόη","Inoi",74],["Παιανία","Paiania",16],["Παλαιά Φώκαια","Palaia Phokaia",33],["Παλαιοχώρι","Palaiochori",67],["Παλλήνη","Pallini",19],["Παπάγος","",27],["Πάχη","Pachi",73],["Πεντέλη","Penteli",25],["Πέραμα","Perama",54],["Πετρούπολη","Petroupolis",41],["Πεύκη","Pefki",31],["Πικέρμι","Pikermi",12],["Πολυδένδρι","Polydendri",54],["Πόρτο Γερμενό","Porto Germeno",92],["Ροδόπολη","Rodopoli",39],["Σαρωνίδα","Saronis",29],["Σκάλα Ωρωπού","Skala Oropou",71],["Σκαραμαγκάς","Skaramangas",51],["Σταθμός Αφιδνών","Stathmos Afidnon",51],["Σταμάτα","Stamata",39],["Συκάμινο","Sykamino",73],["Ταύρος","Tavros",45],["Υμηττός","Ymittos",33],["Φιλοθέη","Filothei",30],["Φυλή","Fyli",42],["Χαϊδάρι","Chaidari",45],["Χαλκούτσι","Chalkoutsi",75],["Χολαργός","Cholargos",26],["Ψυχικό","Psychiko",32],["Ωρωπός","Oropos",71]];
+  // Neighbourhoods of the City of Athens outside the ring ('out') or next to its line ('maybe'): name, Latin name, km,
+  // side, other names. build.py writes the list here from data/athens-areas.txt.
+  var AREAS_ATH = [["Ιλίσια","Ilisia",32,"maybe",["ilissia"]],["Αμπελόκηποι","Ampelokipoi",34,"maybe",["ambelokipi"]],["Γκάζι","Gazi",36,"maybe",["gkazi"]],["Γκύζη","Gyzi",35,"maybe",["gkyzi"]],["Κάτω Πετράλωνα","Kato Petralona",37,"maybe",[]],["Κεραμεικός","Kerameikos",36,"maybe",["κεραμικος"]],["Κουντουριώτικα","Kountouriotika",32,"maybe",[]],["Κυνοσάργους","Kynosargous",35,"maybe",[]],["Λυκαβηττός","Lykavittos",33,"maybe",["lycabettus"]],["Μεταξουργείο","Metaxourgeio",36,"maybe",["metaxourgio"]],["Νέος Κόσμος","Neos Kosmos",35,"maybe",[]],["Ομόνοια","Omonia",35,"maybe",["omonoia"]],["Παγκράτι","Pangrati",32,"maybe",["pagkrati"]],["Πλατεία Βάθης","Plateia Vathis",36,"maybe",["βαθη","vathi"]],["Πλατεία Βικτωρίας","Victoria Square",36,"maybe",["βικτωρια","victoria"]],["Προφήτης Δανιήλ","Profitis Daniil",37,"maybe",[]],["Ρουφ","Rouf",38,"maybe",[]],["Φιλοπάππου","Filopappou",36,"maybe",["philopappou"]],["Ακαδημία Πλάτωνος","Akadimia Platonos",38,"out",[]],["Άνω Κυψέλη","Ano Kypseli",35,"out",[]],["Άνω Πατήσια","Ano Patisia",37,"out",[]],["Βοτανικός","Votanikos",38,"out",[]],["Γηροκομείο","Girokomeio",33,"out",[]],["Γκράβα","Gkrava",36,"out",["grava"]],["Γουδή","Goudi",31,"out",[]],["Δουργούτι","Dourgouti",35,"out",[]],["Ελληνορώσων","Ellinoroson",33,"out",[]],["Ερυθρός Σταυρός","Erythros Stavros",31,"out",[]],["Θυμαράκια","Thymarakia",39,"out",[]],["Κάτω Πατήσια","Kato Patisia",38,"out",[]],["Κολοκυνθού","Kolokynthou",39,"out",[]],["Κολωνός","Kolonos",38,"out",[]],["Κυψέλη","Kypseli",35,"out",[]],["Λαμπρινή","Lamprini",34,"out",[]],["Λόφος Σκουζέ","Lofos Skouze",38,"out",[]],["Νέα Κυψέλη","Nea Kypseli",34,"out",[]],["Πατήσια","Patisia",38,"out",["patissia"]],["Πλατεία Αμερικής","Plateia Amerikis",38,"out",[]],["Πλατεία Κολιάτσου","Plateia Koliatsou",38,"out",[]],["Πολύγωνο","Polygono",34,"out",[]],["Προμπονά","Prompona",34,"out",[]],["Ριζούπολη","Rizoupoli",34,"out",[]],["Σεπόλια","Sepolia",38,"out",[]],["Σταθμός Λαρίσης","Stathmos Larisis",37,"out",["larissa station"]],["Τρεις Γέφυρες","Treis Gefyres",38,"out",[]]];
+  // The streets of the City of Athens that reach inside the ring, from data/ring-streets.txt: 'in' = the whole street is
+  // inside, 'part' = one part inside and one outside, 'edge' = a street of the ring's line or right next to it;
+  // 'last' and 'one' = words of these names that also belong to streets outside the ring.
+  var RING_SRC = {"in":"Αβάντων;Αβησσυνίας;Αγ. Ισιδώρου;Αγαθάρχου;Αγαθημέρου;Αγαθίου;Αγαθοδαίμονος;Αγάθωνος;Αγαμέμνονος;Αγγ. Πυρρή;Αγγελικάρα;Αγγελικής Χατζημιχάλη;Αγγέλου Βλάχου;Αγγέλου Γέροντα;Αγήνορος;Αγησιλάου;Αγίας Αικατερίνης;Αγίας Ειρήνης;Αγίας Ελεούσης;Αγίας Θέκλας;Αγίας Μαρίνας;Αγίας Φιλοθέης;Αγίου Δημητρίου;Αγίου Κωνσταντίνου;Αγίου Μάρκου;Αγίου Νικολάου;Αγίου Σπυρίδωνος;Αγίου Φιλίππου;Αγίων Ασωμάτων;Αγίων Πάντων;Αγκύλης;Αγλαονίκης;Αγλαύρου;Αγναντων;Αγνάντων;Άγρας;Αγράφων;Αδραστού;Αδριανού;Αερόπης;Αετίωνος;Αθαμάντος;Αθανασίας;Αθανάσιου Διάκου;Αθηναΐδος;Αθηναίου;Αθηνάς;Αθηνοδώρου;Αιγηίδων;Αιδεσίου;Αιθαλιδων;Αιθερίας;Αίθρας;Αιξωνέων;Αιολέων;Αιολίδος;Αιόλου;Αισχίνου;Αισχύλου;Αίσωνος;Αισώπου;Ακαδημίας;Ακάδημου;Ακάμαντος;Ακταίου;Άλδου Μανουτίου;Αλέξανδρου Σούτσου;Αλεξίνου;Αλιμουσίων;Αλιμπέρτη;Αλκιδάμαντος;Αλκίμου;Αλκινόης;Αλκίφρονος;Αλκμήνης;Αλμείδα;Αλμωπίας;Αλόπης;Άλυος;Αλωπεκής;Αμαζόνων;Αμερικής;Αμπάτη;Αμυνάνδρου;Αμύντα;Αμφικτύονος;Αμφιτρύωνος;Αναγνώστη Αρ.;Αναγνωστοπούλου;Αναξαγόρα;Αναπαύσεως;Αναπήρων Πολέμου;Αναστασίου Ζίννη;Αναστάσιου Τσόχα;Ανδοκίδου;Ανδρέα Μεταξά;Ανδρούτσου Γ.;Ανεξαρτησίας;Ανθίμου Γαζή;Ανθίου;Ανθίππου;Ανταίου;Αντιμαχίδου;Αντίπατρου;Αντισθένους;Αντίστρατου;Αντιφώντος;Αντωνιάδου;Αξαρλιάν Αθανασίου;Απελλού;Αποκαύκων;Απολλοδώρου;Απολλωνίου;Απόλλωνος;Αποστόλου Παύλου;Αραβαντινού;Αρακύνθου;Αράτου;Αραχώβης;Αρβάλη;Αργέντη;Αργυρίου;Αργυρουπόλεως;Αρδηττού;Αρετούσας;Άρεως;Αριανίτου;Αρισταγόρα;Αρισταίου;Αριστείδου;Αριστίππου;Αριστοβούλου;Αριστογείτονος;Αριστοδήμου;Αριστόνικου;Αριστοξένου;Αριστοφάνους;Αριστοφώντος;Αρίωνος;Αρκάδων;Αρκεσιλάου;Αρκτίνου;Αρματωλών και Κλεφτών;Αρμοδίου;Άρνης;Αρριανού;Αρσάκη;Αρτέμιδος;Αρτεμισίου;Αρχελάου;Αρχιμήδους;Αρχυτα;Ασημάκη Φωτήλα;Ασκληπιού;Ασπασίας;Αστεροσκοπείου;Άστιγγος;Ατρέως;Αυλητών;Αυλίδος;Αυτοκρατόρων Αγγέλων;Αυτομέδοντος;Αφροδίτης;Αχαιού;Αχαιών;Βάκχου;Βαλαβάνη;Βαλαωρίτου;Βαλσαμώνος;Βαλτετσίου;Βαρνούντος;Βασιλείου Βουλγαροκτόνου;Βασιλέως Γεωργίου Α';Βασιλέως Ηρακλείου;Βασιλέως Κωνσταντίνου;Βασίλης;Βασιλικής;Βασιλίσσης Αμαλίας;Βασιλίσσης Όλγας;Βασσάνη;Βατάτζη;Βεΐκου;Βελισσαρίου;Βελισσάριου;Βερανζέρου;Βερβαίνων;Βερσή;Βηλαρά;Βησσαρίωνος;Βίτωνος;Βλασσοπούλου;Βλαχάβα;Βλαχερνών;Βλαχοπούλου;Βονασέρα;Βορέου;Βουκουρεστίου;Βούλγαρη;Βουλής;Βούρβαχη;Βουρνάζου;Βουτιέ;Βρισηίδος;Βρύγου;Βρυσακίου;Βυζάντιου Χρήστου;Βύρωνος;Βύσσης;Βώνου;Γ.Γενναδίου;Γαλανού;Γαλατείας;Γαληνού;Γαμβέτα;Γαριβάλδι;Γέλωνος;Γενναδίου Ιωάννη;Γενναίου Κολοκοτρώνη;Γερανίου;Γερμανικού;Γεροστάθη;Γεωρ. Μπονάνου;Γεωργάκη Ολυμπίου;Γεωργίου Γενναδίου;Γεωργίου Σταύρου;Γιαννετάκη;Γιατράκου;Γκαρνόφσκυ;Γκίκα;Γκιώνη;Γκούρα;Γκουφιέ;Γλάδστωνος;Γλαύκιου;Γλαύκου;Γλύκωνος;Γοργίου;Γουέμστερ;Γραβιάς;Γρανικού;Γρηγορίου Θεολόγου;Γριβαίων;Γριβογιώργου;Γρύλλου;Δαιδαλιδών;Δαιδάλου;Δαμέου;Δαναών;Δανια;Δαπόντε;Δασκαλογιάννη;Δαυίδ Ντανζε;Δαφνομήλη;Δεινάρχου;Δεινοκράτους;Δεινοχάρους;Δεληγιάννη;Δεληγιώργη;Δελφών;Δεξαμενής;Δεξίλεω;Δεξίππου;Δερβενίων;Δέφνερ;Δηλιάδος;Δημάκη;Δημητρίου Αιγινήτου;Δημητρίου Παυλίδη;Δημητρίου Σούτσου;Δημοκρίτου;Δημοφώντος;Δημοχάρους;Διαγόρα;Διαμαντοπούλου;Διγενή Ακρίτα;Διδότου;Διδούς;Δικαίου;Διογένους;Διομείας;Διονυσίου Αβραμιώτου;Διονυσίου Αρεοπαγίτου;Διοσκουρίδου;Διοσκούρων;Διοφάντου;Διπλάρη;Διπύλου;Διώνης;Δόμπολη;Δοντά;Δοντα Σ.;Δοξαπατρή;Δορυλαίου;Δραγατσανίου;Δράκου;Δρυάδων;Δρυόπων;Δυοβουνιώτη;Δώρας Δ' Ίστρια;Δωριέων;Δώρου;Έβρου;Εδουάρδου Λω;Ειρήνης Αθηναίας;Εκάλης;Έλενας Βενιζέλου;Ελίκης;Ελλανίκου;Έλληνος;Εμμανουήλ Μπενάκη;Επακρέων;Επαμεινώνδα;Επικούρου;Επικτήτου;Επιμενίδου;Επιμηθέως;Επιφανούς;Επιχάρμου;Επταχάλκου;Ερατοσθένους;Ερεσσού;Ερεχθείου;Ερεχθέως;Ερμού;Έρσης;Ερυσίχθονος;Ερωτόκριτου;Ευαγγελιστρίας;Ευαγγέλου Γιάνναρη;Ευάδνης;Ευβούλου;Ευγενίου Βουλγάρεως;Ευέλπιδος Ρογκάκου;Ευζώνων;Εύηνου;Ευκλείας;Ευμορφοπούλου;Ευντού;Ευπολίδος;Ευπομπου;Ευριπίδου;Ευρυμέδοντος;Ευρυνόμης;Ευρυσθέως;Ευρώπης;Ευρώτα;Ευτυχίδου;Ευφορίωνος;Ευφράνορος;Εφεστίων;Εφύρας;Ζαΐμη;Ζαλεύκου;Ζαλόγγου;Ζαλοκώστα;Ζαν Μωρεάς;Ζάππα;Ζάππειο;Ζαχαρίτσα;Ζεύξιδος;Ζήνωνος;Ζήτρου;Ζωγράφου;Ζωναρά;Ζωοδόχου Πηγής;Ζωσιμάδων;Ζωσίμου;Ήβης;Ηγησάνδρου;Ηγίου;Ηλία Πουλοπούλου;Ηλία Ρογκάκου;Ηλιοδώρου;Ηούς;Ηπίτου;Ηραίων;Ηρακλειδών;Ηρακλείτου;Ηράκλειτου;Ηρακλέους;Ήρας;Ηριδανού;Ηροδότου;Ηροφίλης;Ηροφίλου;Ηρώδου Αττικού;Ηρώνδα;Ήρωνος;Ησιόδου;Ησιόνης;Ηφαίστου;Θαλού;Θεανούς;Θεάτρου;Θέμιδος;Θεμιστοκλέους;Θεόδωρου Γεωμέτρου;Θεόδωρου Νέγρη;Θεοκρίτου;Θεοπόμπου;Θεοτόκη Ν.;Θεοφιλοπούλου;Θεόφιλου;Θεοφράστου;Θερρικλειδών;Θέσπιδος;Θεσσαλού;Θέωνος;Θεωρίας;Θηραμένους;Θησείου;Θησέως;Θόλου;Θορικίων;Θουκυδίδου;Θρασυβούλου;Θρασύλλου;Θράσωνος;Θριασίων;Θωμόπουλου;Ι. Αθανασιάδου;Ιασίου;Ιάσονος;Ιβύκου;Ιγγλέση;Ιδομενέως;Ιερού Λόχου;Ικτίνου;Ιμεραίου;Ιολάου;Ιόλης;Ιουλίου Σμιθ;Ιουστινιανού;Ιππάρχου;Ιπποδάμου;Ιπποθοντιδων;Ιπποκράτους;Ιππομέδοντος;Ιππονίκου;Ίριδος;Ισαύρων;Ιωάννη Ξανθάκη;Ιωάννου Διαμαντή Πατέρα;Ιωάννου Παπαρηγοπούλου;Ιώνων;Ιωσήφ Δαμασκηνού;Ιωσήφ των Ρόγων;Κ. Νερη;Καβαλλότι;Καβάσιλα;Καΐρη;Κακουργιοδικείου;Κάλαισχρου;Καλαμίδα;Καλαμιώτου;Καλίππου;Καλκών;Καλλέργη;Καλλιδρομίου;Καλλικράτους;Καλλιμάχου;Καλλιρόης;Καλλισθένους;Καλλισπέρη;Καλογριώνη;Καλυψούς;Καματερού;Κανάρη;Κάνιγγος;Καντακουζηνού;Καπλανών;Καπνικαρέας;Καποδιστρίου;Καραγιώργη Σερβίας;Καραϊσκάκη;Καραμάνου;Καραολή & Δημητρίου;Καρατζά;Καραχρήστου;Καρέα;Καρερ;Καρνεάδου;Καρόρη;Καρτάλη;Καρυάτιδων;Καρύδη;Καρύτση;Κασσιανής;Κατσικογιάννη;Καψάλη;Κέβητος;Κειριάδων;Κέκροπος;Κέλσου;Κεραμεικού;Κηρυκείου;Κηφισοδότου;Κιάφας;Κλαδά;Κλάδου;Κλειδήμου;Κλεισθένους;Κλεισόβης;Κλειτίου;Κλειτομάχου;Κλεομβρότου;Κλεομένους;Κλεψύδρας;Κλημεντος;Κόδρικα;Κόδρου;Κοίλης;Κοκκίνη;Κολοκοτρώνη;Κολοκυνθούς;Κολωνάκι;Κομνηνών;Κόνιαρη Ιωάννου;Κορίννης;Κορνάρου;Κοροίβου;Κορυζή;Κορώνης;Κοσμά Αιτωλού;Κοσμά Μελωδού;Κοσμά Μπαλάνου;Κοτυαίου;Κουμά;Κουμαριανού;Κουμουνδούρου;Κουμπάρη;Κουντουριώτου;Κούτουλα;Κουτσοδήμου;Κραναού;Κρατίνου;Κρησίλα;Κριεζή;Κριεζώτου;Κριτολάου;Κτενά;Κτησιβίου;Κτησίου;Κτησιφώντος;Κυβέλης;Κυδαθηναίων;Κυδαντίδων;Κυκλώπων;Κυμαίων;Κυναιγείρου;Κυνέτου;Κυνίσκας;Κυνουρίας;Κυρρήστου;Κωλέττη;Κωνσταντίνου Βεντήρη;Κωνσταντίνου Ιατρίδου;Κωνσταντίνου Τσάτσου;Λαζαίων;Λαμάχου;Λαμπαρδή;Λάμψακου;Λασκάρεως;Λάσπα;Λασσάνη;Λάχητος;Λαχούρη;Λεβέντη;Λέκκα;Λεμπέση;Λεπενιώτου;Λεωκορίου;Λεωνίδου;Λεωχάρους;Λιάκου;Λιβίνη;Λιθακιας;Λιμπονά;Λογγίνου;Λογοθέτη;Λόντου;Λουκά Νίκα;Λουκιανού;Λούρου;Λυκαβηττού;Λυκαονίας;Λυκείου;Λυκίας;Λυκομιδών;Λυκούργου;Λυσικράτους;Λυσίου;Λυσίππου;Μ. Ψελλού;Μακεδόνων;Μακρή;Μακρυγιάννη;Μαλαμού;Μάνης;Μαντζάκου;Μάντζαρου;Μαντζεβελάκη;Μαρασλή;Μαργαρίτη;Μαρίκας Κοτοπούλη;Μάρκου Αυρήλιου;Μάρκου Ευγενικού;Μάρκου Μουσούρη;Μάρκου Μουσούρου;Μάρκου Μπότσαρη;Μαρως Σταμου;Μασσαλίας;Ματρόζου;Μαυρικίου;Μαυροβουνιώτου;Μαυροκορδάτου;Μαυρομιχάλη;Μεθώνης;Μεϊντάνη;Μελά Μιχ.;Μελάνθιου;Μελεάγρου;Μελιδώνη;Μελίνας Μερκούρη;Μελισσού;Μελιταίων;Μελλά Μιχ.;Μεναίχμου;Μενάνδρου;Μενελάου;Μέντορος;Μένωνος;Μέρλιν;Μεσολογγίου;Μεσσαπίου;Μεταγένους;Μετσόβου;Μέτωνος;Μηλιώνη;Μηνιάτη;Μητρομάρα;Μητροπόλεως;Μητρώου;Μητσαίων;Μιαούλη;Μίκωνος;Μιλτιάδου;Μιμνέρμου;Μινιάκ;Μιρτσιέφσκυ;Μισαραλιώτου;Μνησικλέους;Μοναστηράκι;Μονεμβασίας;Μονής Αστερίου;Μονής Πετράκη;Μουρούζη;Μουσαίου;Μουσών;Μπέλες;Μπένση Β.;Μπεραντζόφσκυ;Μπόταση;Μπουμπουλίνας;Μυκάλης;Μυκηνών;Μυρμιδόνων;Μυρωνίδου;Μύσωνος;Μωραΐτη Α.;Ν. Π. Δημητρακοπούλου;Ναϊάδων;Νάκου;Νάρση;Ναυαρίνου;Ναυάρχου Αποστόλη;Ναυάρχου Βούλγαρη;Ναυάρχου Νικοδήμου;Νεζέρ;Νεοκλέους;Νεοφύτου Βάμβα;Νεοφύτου Δούκα;Νέστου;Νεφέλης;Νηλέως;Νήσου;Νικάνδρου;Νίκης;Νικηταρά;Νικηφόρου;Νικηφόρου Ουρανού;Νικίου;Νικολάου Κ.;Νικοσθένους;Νικοτσάρα;Νορμανού;Νοταρά;Νότη Μπότσαρη;Ξανθίππου;Ξενάρχου;Ξενοκλέους;Ξενοκράτους;Ξενοφάνους;Ξενοφίλου;Ξενοφώντος;Ξιφίου;Ξούθου;Οδεμησίου;Οδός Παναθηναίων;Οδυσσέα Ανδρούτσου;Όθρυος;Όθωνος;Οικονόμου;Οίτης;Οκτάβιου Μερλιέ;Ολυμπίου Διός;Ομήρου;Ομόνοια;Ορέστου;Ορλώφ;Ορφανού;Οτρυνέων;Π. Κυριάκου;Παδοβά;Παλαιας Αγοράς;Παλαιολόγου Μπενιζέλου;Παλαιών Πατρών Γερμανού;Παλιγγενεσίας;Παλλάδος;Πάλλαντος;Παλληναίων;Παμφίλης;Παναγιώτη Μπενάκη;Παναθηναικού;Παναιτωλίου;Πανδρόσου;Πανδώρου;Πανεπιστημίου;Πανός;Παντοπούλου;Παπαγιάννη Αρ.;Παπαδήμα;Παπαδόπουλου Χρ.;Παπανικολή;Παπατσώνη;Παπατσώρη;Παππά Αρ.;Παραμυθιάς;Παρθενώνος;Παρμενίδου;Παρνασσού;Πάροδος Νεφέλης;Πάροδος Σωτήρος;Πασιτέλους;Παστέρ;Πατούσα;Πατριάρχου Γρηγορίου Ε';Πατριάρχου Ιωακείμ;Πατριάρχου Σεργίου;Πατριάρχου Φωτίου;Πατρώου;Παυσανίου;Πελασγών;Πελοπίδα;Πεντέλης;Περδίκα;Περιάνδρου;Περικλέους;Περραιβού;Περσέως;Πέρση;Πεσμαζόγλου;Πετμεζά;Πετράκη;Πέτρου Κόκκαλη;Πέτρου Σαρόγλου;Πετσόβου;Πηγά Μελετίου;Πηλέως;Πικανίδη;Πινδάρου;Πινότση;Πιτάνης;Πιττάκη;Πιττακού;Πλ. Αγίου Δημητρίου;Πλαπούτα;Πλαταιών;Πλατεία Αβησσυνίας;Πλατεία Αγίας Ειρήνης;Πλατεία Αγίας Μαρίνας;Πλατεία Αγίου Γεωργίου Καρύτση;Πλατεία Αγίου Κωνσταντίνου;Πλατεία Αγίου Σπυρίδωνος;Πλατεία Αγίων Αναργύρων;Πλατεία Αγίων Ασωμάτων;Πλατεία Αγίων Θεοδώρων;Πλατεία Αμαλίας Μερκούρη;Πλατεία Βαρνάβα;Πλατεία Δεξαμενής;Πλατεία Ελευθερίας;Πλατεία Ηρώων;Πλατεία Θεάτρου;Πλατεία Κουντουριώτου;Πλατεία Κυνοσάργους;Πλατεία Κωστή Παλαμά;Πλατεία Μητροπόλεως;Πλατεία Ομονοίας;Πλατεία Πλαστήρα;Πλατεία Προσκόπων;Πλατεία Σκουζέ;Πλατεία Σταδίου;Πλατεία Συντάγματος;Πλατεία Ταξιαρχών;Πλατεία Φιλικής Εταιρείας;Πλειάδος;Πλήθωνος;Πλούταρχου;Πλωτίνου;Πνυκός;Πνυταγόρα;Ποικίλης;Πολεμοκράτους;Πολέμωνος;Πολυβίου;Πολυγνώτου;Πολυδάμαντος;Πολυκλείτου;Πολυτεχνείου;Πολυφήμου;Πορίνου;Πουλχερίας;Πραμάντων;Πραξίου;Πραξιτέλους;Πρασσά Γ.;Προαιρεσίου;Προδίκου;Πρόκλου;Προμάχου;Προπυλαίων;Πρυτανείου;Πρωταγόρα;Πρωτογένους;Πτελέας;Πτολεμαΐδος;Πτολεμαίων;Πτώου;Πυγμαλίωνος;Πυλάδου;Πυλάρου;Πυργοτέλους;Πύρρωνος;Ραγκαβά;Ραζηκότζικα;Ραμνουσίων;Ρατζιέρη;Ρέας;Ρεθύμνου;Ρεντη Θ.;Ρήγα Παλαμήδου;Ρήγα Φεραίου;Ρηγίλλης;Ριζάρη;Ροβέρτου Γκάλλι;Ροϊκού;Ρόμβης;Ρομπέρ;Ρούμελης;Ρώμα;Ρωμανού Μελωδού;Σαλαμίνος;Σαμουήλ Καλογήρου;Σανταρόζα;Σαπφούς;Σαρανταπήχου;Σαριπόλου;Σαρρή;Σατωβριάνδου;Σαχτούρη;Σγουρού Λέοντος;Σέκερη;Σελινούντος;Σέλλεϋ;Σεμιτέλου;Σέχου Δέσπως;Σιλανίωνος;Σιμωνίδου;Σίνα;Σισίνη Γεωργίου;Σισμάνη;Σκαμβωνίδων;Σκόπα;Σκοπετέα;Σκουζέ;Σκουλενίου;Σκουφά;Σκούφου;Σκυλίτση;Σμολένσκυ;Σολωμού;Σόλωνος;Σορβόλου;Σουηδίας;Σουλίου;Σουλτάνη;Σουρή;Σοφιανού;Σοφοκλέους;Σπευσίππου;Σπινθάρου;Σπύρου Λούη;Σπύρου Τρικούπη;Στ. Γεροδήμου;Σταδίου;Σταθά;Στάθη Γεροδήμου;Σταθογιάννη;Στάικου;Στασινού;Σταύρου Γεωργίου;Στειριέων;Στησικλέους;Στησιχόρου;Στίλπωνος;Στοά Αγίας Φιλοθέης;Στοά Ανατολής;Στοά Αρσακείου;Στοά Β. Παπαχρυσάνθου;Στοά Βοιβόνδα;Στοά Γ. Κωνσταντακοπουλου;Στοά Γ. Μάντακα;Στοά Δημητρίου Σερμπίνη;Στοά Ειρηνοδικείου;Στοά Εμπόρων;Στοά Εστίας;Στοά Ευριπίδου;Στοά Θεοφιλάτου;Στοά Κ. Δαβάκη;Στοά Καλλιγά;Στοά Κολοκοτρώνη;Στοά Λέκκα;Στοά Λυκούργου;Στοά Μαρκοπούλου Αγίου Μάρκου;Στοά Μιχαήλ Κ. Λεμού;Στοά Ν. Καραλόπουλου;Στοά Ν. Χαραγκιώνη;Στοά Νικολούδη;Στοά Ομονοίας;Στοά Όπερας;Στοά Παλλάδος;Στοά Παππού;Στοά Πεσμαζόγλου;Στοά Πετροπούλου;Στοά Πλάκας;Στοά Πραξιτέλους;Στοά Πύρρου;Στοά Τιτανία;Στοά Τοσίτσα;Στοά του Βιβλίου;Στοά των Αθανάτων;Στοά Φέξη;Στοά Φιξ;Στοά Χ. Μπολάνη;Στοά Χατζηστεφάνου;Στοά Χρ. Βυζαντίου;Στρατηγοπούλου;Στρατηγού Ιωάννου;Στρατηγού Κοντούλη;Στρατηγού Ροδίου;Στρατηγού Σπύρου Μήλιου;Στρατιωτικού Συνδέσμου;Στράτωνος;Στρέιτ;Συήνης;Συμμαχιδών;Συνεσίου Κυρήνης;Σύνταγμα;Σφακτηρίας;Σφηττίων;Σχολείου;Σωκράτους;Σωστράτου;Σωτήρος;Σωφρονίσκου;Τάιχμαν;Τάκη;Ταντάλου;Ταξιαρχών;Τελεσίλης;Τέλλου;Τερπάνδρου;Τζαβέλλα;Τζιραίων;Τζωρτζ;Τηλαύγη;Τηλεμάχου;Τιθώνου;Τιμανθους;Τιμαρχου;Τιμοδήμου;Τιμολέοντος;Τιμολέοντος Βάσσου;Τιμολέοντος Φιλήμονος;Τιμοξένους;Τίμωνος;Τομπάζη;Τοσίτσα;Τουρναβίτη;Τούσα Μπότσαρη;Τραπεζουντίου;Τριβολη;Τριβωνιανού;Τριπόδων;Τρίπου;Τριών Ιεραρχών;Τρώων;Τσαγκάρη;Τσακάλωφ;Τσαμαδού;Τσάμη Καρατάσου;Τσικλητήρα;Τσιμισκή;Τυδέως;Τυμφρηστού;Τυρταίου;Υβρίου;Υλλεών;Υπατίας;Υπάτρου;Υπερείδου;Υπερίωνος;Υψηλάντου;Φαίδρας;Φαίδρου;Φαιναρέτης;Φαινου;Φαλήρου;Φαναριωτών;Φαρμάκη;Φειδίου;Φερεκράτους;Φερεκύδου;Φιγαλείας;Φιλελλήνων;Φιλήμονος Ι.;Φιλήμονος Τιμ.;Φιλοδήμου;Φιλομούσου Εταιρείας;Φιλοπάππου;Φιλοποίμενος;Φιλοστράτου;Φιλοχόρου;Φιλώτα;Φίξ;Φλαμαριων;Φλέσσα;Φοίβου;Φράττι;Φρυνίχου;Φυλασίων;Φυλλίδος;Φωκιανού;Φωκίωνος;Φώκου;Φωκυλίδου;Φωτάκου;Φωτιάδου;Χαβρίου;Χαιρεφώντος;Χαλκηδόνος;Χαλκοκονδύλη;Χαραλάμπη;Χαρβούρη;Χάρητος;Χατζηγιάννη Μέξη;Χατζηκώστα;Χατζημιχάλη;Χατζηχρήστου;Χείρωνος;Χερσώνος;Χέρσωνος;Χιλλ;Χλωρίδος;Χοϊδά;Χρήστου Βουρνάζου;Χρήστου Λαδά;Χριστοκοπίδου;Χριστοπούλου;Χρυσανθακοπουλου;Χρύσανθου Σερρών;Χρυσάφη;Χρυσολωρά;Χρυσοσπηλιωτίσσης;Χρυσοστόμου;Ψαλλίδα;Ψαμάθης;Ψαρομηλίγκου;Ψύλλα;Ωγύγου;Ωριγένους;Ώρκαρτ;Ωρολογά","part":"3ης Σεπτεμβρίου;Αγίου Ανδρέου;Αγίου Θωμά;Αγίου Όρους;Αγίων Αναργύρων;Ακομινάτου;Αλκμάνος;Αντήνορος;Αντιλόχου;Αριστοτέλους;Αρτέμωνος;Βασιλέως Αλεξάνδρου;Βασιλέως Γεωργίου Β΄;Βασιλίσσης Σοφίας;Βουλιαγμένης;Δεινοστράτου;Δημητρέσσα;Δικαιάρχου;Διονυσίου Αιγινήτου;Εκαταίου;Εμπεδοκλέους;Ευδόξου;Ευφρονίου;Εχελιδών;Ηλιουπόλεως;Θαρύπου;Θεοδωρήτου Βρεσθένης;Θερμοπυλών;Θεσσαλονίκης;Ιππώνακτος;Καισαρείας;Κερασούντος;Κλεάνθους;Κλεοβούλου;Κολωνού;Κυρίλλου Λουκάρεως;Λαγουμιτζή;Μανδροκλέους;Μαραθώνος;Μαυροματαίων;Μεγάλου Αλεξάνδρου;Μενεκράτους;Μπουκουβάλα;Μυλλέρου;Νικομάχου;Ξάνθου;Ξενίας;Παναθηναίων;Παπαδιαμαντοπούλου;Παρασκευοπούλου;Πατριάρχου Ιερεμίου;Περσεφόνης;Πολυκλέους;Ποντοηράκλειας;Προφήτου Δανιήλ;Πυθέου;Πύρρου;Ραβινέ;Σινώπης;Στουρνάρη;Τρίτωνος;Φαραντάτων;Φιλοξένου;Φρύνης;Φωτομάρα;Χαριλάου Τρικούπη","edge":"28ης Οκτωβρίου;Αλεξάνδρας;Αλεξανδρουπόλεως;Αλμπέρ Καμύ;Αμβροσίου Φραντζή;Ανακρέοντος;Αναξίμανδρου;Αναχαρσίδος;Ανδρέα Μιχαλακοπούλου;Ανδρέα Συγγρού;Αργεντινής Δημοκρατίας;Αχιλλέως;Βεγορίτιδος;Βρυάξιδος;Διογενίδη;Ελευθερίου Βενιζέλου;Εριγόνης;Ερμιόνης;Ευπατρίδων;Ζαχάρωφ;Ηλία Ηλιού;Θέμελη;Θεσπρωτέως;Θέτιδος;Ιερά Οδός;Ιεροθέου;Ιωλκού;Καζαντζή;Καπετάν Βάρδα;Καπετάν Ρέμπελου;Καρόλου;Κελεού;Κρέμου;Κρότωνος;Κωνσταντινουπόλεως;Λάμπρου Κατσώνη;Λαοδικείας;Λεύκτρων;Λητούς;Μαιάνδρου;Μάρνη;Μεγάρων;Μέρμπακα;Μεσογείων;Μιχαλακοπούλου;Μυκονίου;Παναγή Τσαλδάρη;Παπαρρηγοπούλου;Πάρ. Δικαιάρχου;Πάροδος Συγγρού;Πατησίων;Πειραιώς;Πλ. Αιγύπτου;Πλατεία Γερμανού Χριστιανουπόλεως;Πλατεία Ελπίδας;Πλατεία Καραϊσκάκη;Πλατεία Προφήτη Ηλία;Προκνης;Πυθαγόρα;Ραψάνης;Σικελίας;Σπύρου Μερκούρη;Συγγρού;Τερψιχόρης;Υμηττού;Φειδιππίδου;Φραντζή;Χαμοστέρνας","last":"αιτωλου;αλεξανδρου;βλαχου;γενναδιου;γερμανου;γεωργιου;γιανναρη;γρηγοριου;δημητριου;διακου;ειρηνης;ηρακλειου;θεολογου;θωμα;ιατριδου;ιωαννη;ιωαννου;κωνσταντινου;μαρκου;μελετιου;μεταξα;μπενακη;νεγρη;νικολαου;παλαμα;παπαρηγοπουλου;παυλου;σερρων;σμιθ;σουτσου;σοφιας;σταυρου;συγγρου;τσαλδαρη;φιλιππου;χρηστου","one":"αγαμεμνονος;αγησιλαου;αντωνιαδου;αριστοτελους;βυζαντιου;γενναδιου;διογενους;ζηνωνος;καιρη;λεκκα;μακρυγιαννη;μωραιτη;νικηφορου;νικολαου;νοταρα;οικονομου;παπαδοπουλου;παππα;πυρρου;τζωρτζ;φωκιωνος;χρυσοστομου"};
   // Other names people use for the same place.
   var AREA_ALSO = {
     'Άγιος Ιωάννης Ρέντης': ['ρεντη', 'ρεντησ'], 'Ηράκλειο': ['νεο ηρακλειο'], 'Αχαρνές': ['μενιδι', 'αχαρναι'], 'Ίλιον': ['ιλιο', 'νεα λιοσια'],
@@ -772,7 +791,7 @@ select:disabled{opacity:.6}
   // sounds, in plain Latin letters, so that they all meet ("pireas"). It is a key for comparing, never shown as a name.
   var GR_PAIRS = [['ου', 'U'], ['αι', 'e'], ['ει', 'i'], ['οι', 'i'], ['υι', 'i'], ['μπ', 'b'], ['ντ', 'd'], ['γκ', 'g'], ['γγ', 'g'], ['τσ', 'ts'], ['τζ', 'tz']];
   var GR_ONE = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 't', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'ks', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'τ': 't', 'υ': 'i', 'φ': 'f', 'χ': 'h', 'ψ': 'ps', 'ω': 'o' };
-  var LAT_PAIRS = [['ou', 'U'], ['ph', 'f'], ['th', 't'], ['ch', 'h'], ['kh', 'h'], ['gh', 'g'], ['gk', 'g'], ['gg', 'g'], ['mp', 'b'], ['nt', 'd'], ['ei', 'i'], ['oi', 'i'], ['ai', 'e'], ['ae', 'e'], ['y', 'i'], ['u', 'i'], ['w', 'o'], ['c', 'k'], ['q', 'k'], ['b', 'v']];
+  var LAT_PAIRS = [['ou', 'U'], ['ph', 'f'], ['th', 't'], ['ch', 'h'], ['kh', 'h'], ['gh', 'g'], ['gk', 'g'], ['gg', 'g'], ['ng', 'g'], ['mp', 'b'], ['mb', 'b'], ['nt', 'd'], ['ei', 'i'], ['oi', 'i'], ['ai', 'e'], ['ae', 'e'], ['y', 'i'], ['u', 'i'], ['w', 'o'], ['c', 'k'], ['q', 'k'], ['b', 'v']];
   function sound(word, x) {
     var s = norm(word).replace(/ /g, ''), i;
     // αυ and ευ sound "af / ef" before a hard consonant or at the end of the word, "av / ev" otherwise
@@ -802,6 +821,9 @@ select:disabled{opacity:.6}
     AREAS_MORE.forEach(function (r) {
       AREAS.push({ id: sound(r[0]).slice(0, 40), km: r[2], el: r[0], en: r[1] || r[0], aliases: [r[0], r[1]].concat(AREA_ALSO[r[0]] || []).filter(Boolean) });
     });
+    AREAS_ATH.forEach(function (r) {
+      AREAS.push({ id: sound(r[0]).slice(0, 40), km: r[2], ath: r[3], el: r[0], en: r[1] || r[0], aliases: [r[0], r[1]].concat(r[4] || []).filter(Boolean) });
+    });
     AREAS.forEach(function (a) {
       a.aliases.forEach(function (al) {
         var w = soundWords(al), k = w.join(''), rest;
@@ -823,14 +845,14 @@ select:disabled{opacity:.6}
   // Best match for what was typed, word by word. The exact name wins, then the closest ending, then the longer name;
   // a named place wins over a general word such as "Athens".
   function matchArea(text) {
-    var keys = initAreas(), best = null, center = false, seen = {};
+    var keys = initAreas(), best = null, general = '', seen = {};
     function check(g) {
       if (g.length < 3 || seen[g]) return;
       seen[g] = true;
       keys.forEach(function (a) {
         var d = near(g, a.key), score;
         if (d < 0) return;
-        if (a.id === 'center') { center = true; return; }
+        if (a.id === 'center' || a.id === 'athens') { if (a.id === 'center' || !general) general = a.id; return; }
         score = (d === 0 ? 1000 : 500 - d * 100) + a.key.length;
         if (!best || score > best.score) best = { id: a.id, score: score };
       });
@@ -842,7 +864,7 @@ select:disabled{opacity:.6}
       }
     });
     if (best) return best.id;
-    if (center) return 'center';
+    if (general) return general;
     // still typing: what is written so far is the beginning of one place only
     var q = soundWords(text).join(''), only = '', many = false;
     if (q.length >= 4) {
@@ -853,6 +875,104 @@ select:disabled{opacity:.6}
       });
     }
     return only && !many ? only : '';
+  }
+
+  /* ---------- the centre ring, street by street ---------- */
+  // Words that are not part of a street's name: kinds of road, the city, the country.
+  var ST_DROP = {};
+  ('οδοσ οδ λεωφοροσ λεωφορου λεωφ λ πλατεια πλατειασ πλ παροδοσ παρ στοα αθηνα ελλαδα αττικη τκ και ξενοδοχειο οροφοσ αριθμοσ αρ ' +
+    'street str st avenue ave av road rd square sq odos leoforos leof plateia platia pl stoa parodos athens athina athen greece hellas attica attiki tk and hotel floor no number')
+    .split(' ').forEach(function (w) { ST_DROP[w] = 1; });
+  function streetWords(text, x) {
+    return norm(text).split(' ').filter(function (w) { return w && !/^\d/.test(w) && !ST_DROP[w]; })
+      .map(function (w) { return sound(w, x); }).filter(Boolean);
+  }
+  var STREETS = null;
+  function initStreets() {
+    if (STREETS) return STREETS;
+    var list = [], alsoLast = {}, alsoOne = {};
+    RING_SRC.last.split(';').forEach(function (w) { if (w.trim()) alsoLast[sound(w)] = 1; });
+    RING_SRC.one.split(';').forEach(function (w) { if (w.trim()) alsoOne[sound(w)] = 1; });
+    ['in', 'part', 'edge'].forEach(function (cls) {
+      RING_SRC[cls].split(';').forEach(function (name) {
+        var w = streetWords(name), main, mains, last;
+        if (!w.length) return;
+        // «Αγ.», «Χρ.», «Β΄» are helpers; the name stands on its long words
+        main = w.map(function (k) { return k.length >= 4; });
+        if (main.indexOf(true) < 0) main = w.map(function () { return true; });
+        mains = main.filter(Boolean).length;
+        last = w[main.lastIndexOf(true)];
+        list.push({
+          cls: cls, w: w, main: main, mains: mains, lastAt: main.lastIndexOf(true),
+          // the same word also names a street outside the ring: on its own it does not settle the matter
+          shaky: mains > 1 && !!alsoLast[last], weak: mains === 1 && !!alsoOne[last]
+        });
+      });
+    });
+    STREETS = list;
+    return list;
+  }
+  // A typed word against a word of a street's name: 3 = the same, 2 = another ending (Ακαδημία / Ακαδημίας),
+  // 1 = shortened («Βασ.» for «Βασιλίσσης», or «Αγ.» in the list for a typed «Αγίου»), 0 = another word.
+  function wordHit(t, e, exact) {
+    if (t === e) return 3;
+    var s = t.length < e.length ? t : e, l = s === t ? e : t;
+    // one letter at the end, no more: «Διώνης» is not «Διονυσίου»
+    if (!exact && s.length >= 5 && l.length - s.length === 1 && l.indexOf(s) === 0) return 2;
+    return s.length <= 4 && l.indexOf(s) === 0 ? 1 : 0;
+  }
+  // Is this the street? Every typed word must be a word of its name, so «Φωκίωνος Νέγρη» is not «Φωκίωνος».
+  // 2 = all its long words were typed; 1 = only some, the last one among them («Τρικούπη» for «Χαριλάου Τρικούπη»,
+  // «Αρεοπαγίτου» for «Διονυσίου Αρεοπαγίτου»); 0 = no.
+  function streetFit(g, e, exact) {
+    var used = [], i, j, h, best, at, hit = 0, solid = 0;
+    for (i = 0; i < g.length; i++) {
+      best = 0; at = -1;
+      for (j = 0; j < e.w.length; j++) {
+        if (used[j]) continue;
+        h = wordHit(g[i], e.w[j], exact);
+        if (h > best) { best = h; at = j; }
+      }
+      if (!best) return 0;
+      used[at] = best;
+    }
+    for (j = 0; j < e.w.length; j++) {
+      if (!e.main[j] || !used[j]) continue;
+      hit++;
+      if (used[j] >= 2) solid++;
+    }
+    if (!solid) return 0;
+    if (hit === e.mains) return 2;
+    return used[e.lastAt] >= 2 ? 1 : 0;
+  }
+  // Where the typed street stands: 'in' = inside the ring, 'in?' = inside, unless the passenger means a longer name
+  // outside it, 'part' = cut by the ring, or two streets with different answers, 'edge' = on the ring's line,
+  // '' = not a street that reaches inside the ring. exact = no allowance for another ending and no short forms.
+  function ringStreet(text, exact) {
+    var list = initStreets(), full = null, some = null, weak = false, shaky = false;
+    ['h', 'ks'].forEach(function (x) {
+      var w = streetWords(text, x);
+      if (!w.length || w.length > 6) return;
+      list.forEach(function (e) {
+        var f = streetFit(w, e, exact);
+        if (f === 2) { full = full || {}; full[e.cls] = 1; if (e.weak) weak = true; }
+        else if (f === 1 && !exact) { some = some || {}; some[e.cls] = 1; if (e.shaky) shaky = true; }
+      });
+    });
+    var seen = full || some, r;
+    if (!seen) return '';
+    r = seen['in'] ? (seen.part || seen.edge ? 'part' : 'in') : (seen.part ? 'part' : 'edge');
+    if (r === 'in' && !full && shaky) return 'part';
+    if (r === 'in' && full && weak) return 'in?';
+    return r;
+  }
+  // For a place in the City of Athens: 'in' = flat fare, 'out' = the meter, 'part' / 'edge' / 'unsure' = it may be either.
+  function ringSide(area, street) {
+    var st = ringStreet(street, area.ath === 'out');
+    if (area.ath === 'out') return st === 'in' ? 'unsure' : 'out';   // the place says outside; only a clear street inside raises the doubt
+    if (st === 'in?') return area.ath === 'in' ? 'in' : 'part';
+    if (st) return st;
+    return area.ath === 'in' ? 'in' : 'unsure';
   }
   initAreas(); /*AREA-END*/
 
@@ -870,7 +990,7 @@ select:disabled{opacity:.6}
   var I18N = {
     el: {
       chip: 'Δείγμα', chipTest: 'Δοκιμαστική', testNote: 'Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα.',
-      confTest: 'Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.', footerTest: 'Trip Finder · δοκιμαστική σελίδα. Αποστάσεις: © OpenStreetMap.',
+      confTest: 'Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.', footerTest: 'Trip Finder · δοκιμαστική σελίδα. Αποστάσεις και οδοί: © OpenStreetMap.',
       ccChip: 'Χώρα', ccChoose: 'Διαλέξτε χώρα', ccTop: 'Συχνές', ccAll: 'Όλες οι χώρες', ccAria: 'Χώρα του κινητού',
       errPhoneCountry: 'Διαλέξτε πρώτα χώρα από τη λίστα.', errPhoneShort: 'Λείπουν ψηφία από τον αριθμό.',
       errPhoneLong: 'Πολλά ψηφία. Γράψτε τον αριθμό χωρίς τον κωδικό χώρας.', errPhoneBad: 'Ο αριθμός δεν είναι σωστός για αυτή τη χώρα.',
@@ -917,6 +1037,10 @@ select:disabled{opacity:.6}
       bPrebook: 'Προμίσθωση (ποσό κάτω από {x})', bFrom: 'Από', bTo: 'Έως, με κίνηση και αναμονή',
       meterNone: 'Τιμή', meterNoneSub: 'Γράψτε την περιοχή', meterUnknownSub: 'με ταξίμετρο',
       meterFlat: 'Σταθερή τιμή', meterEst: 'Εκτίμηση',
+      ringSub: 'εντός δακτυλίου {f} σταθερή', bFlatIn: 'Αν είναι εντός δακτυλίου, σταθερή τιμή',
+      noteRing_part: 'Ο δακτύλιος κόβει αυτόν τον δρόμο. Εντός δακτυλίου ισχύει η σταθερή τιμή, εκτός το ταξίμετρο.',
+      noteRing_edge: 'Ο δρόμος είναι στο όριο του δακτυλίου. Εντός δακτυλίου ισχύει η σταθερή τιμή, εκτός το ταξίμετρο.',
+      noteRing_unsure: 'Εντός δακτυλίου ισχύει η σταθερή τιμή, εκτός το ταξίμετρο. Το επιβεβαιώνει ο οδηγός.',
       noteFlat: 'Τελική τιμή ανά ταξί.', noteUnknown: 'Η τιμή βγαίνει από το ταξίμετρο.', priceMeter: 'Με ταξίμετρο', noteEst: 'Η τιμή είναι εκτίμηση. Η τελική βγαίνει από το ταξίμετρο.',
       rateDay: 'ταρίφα ημέρας', rateNight: 'ταρίφα νύχτας',
       submit: 'Συνέχεια', next: 'Επόμενο', progress: 'Βήμα {n} από 4', stepEdit: 'Αλλαγή', paxOne: 'επιβάτης', paxMany: 'επιβάτες',
@@ -946,11 +1070,11 @@ select:disabled{opacity:.6}
       h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {h} ώρες πριν από την παραλαβή.',
       h2t: 'Σας επιβεβαιώνουμε', h2d: 'Με το όνομα και το κινητό του οδηγού σας.',
       h3t: 'Ξεκινάμε', h3d: 'Ο οδηγός είναι εκεί την ώρα που κλείσατε.',
-      footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις: © OpenStreetMap.'
+      footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.'
     },
     en: {
       chip: 'Sample', chipTest: 'Test', testNote: 'Test page. Bookings are not carried out yet.',
-      confTest: 'Test page: the booking was recorded, but it will not be carried out.', footerTest: 'Trip Finder · test page. Distances: © OpenStreetMap.',
+      confTest: 'Test page: the booking was recorded, but it will not be carried out.', footerTest: 'Trip Finder · test page. Distances and streets: © OpenStreetMap.',
       ccChip: 'Country', ccChoose: 'Choose country', ccTop: 'Common', ccAll: 'All countries', ccAria: 'Country of the mobile number',
       errPhoneCountry: 'Choose your country from the list first.', errPhoneShort: 'The number is missing digits.',
       errPhoneLong: 'Too many digits. Enter the number without the country code.', errPhoneBad: 'This number is not right for this country.',
@@ -997,6 +1121,10 @@ select:disabled{opacity:.6}
       bPrebook: 'Pre-booking fee (amount under {x})', bFrom: 'From', bTo: 'Up to, with traffic and waiting',
       meterNone: 'Price', meterNoneSub: 'Enter the area', meterUnknownSub: 'by the meter',
       meterFlat: 'Flat fare', meterEst: 'Estimate',
+      ringSub: 'inside the ring {f} flat', bFlatIn: 'If inside the ring, flat fare',
+      noteRing_part: 'The city-centre ring cuts this street. Inside the ring the flat fare applies, outside it the meter.',
+      noteRing_edge: 'This street is on the edge of the city-centre ring. Inside the ring the flat fare applies, outside it the meter.',
+      noteRing_unsure: 'Inside the city-centre ring the flat fare applies, outside it the meter. The driver confirms which.',
       noteFlat: 'Final price per taxi.', noteUnknown: 'The price comes from the meter.', priceMeter: 'By the meter', noteEst: 'This is an estimate. The final price comes from the meter.',
       rateDay: 'day rate', rateNight: 'night rate',
       submit: 'Continue', next: 'Next', progress: 'Step {n} of 4', stepEdit: 'Edit', paxOne: 'passenger', paxMany: 'passengers',
@@ -1026,12 +1154,12 @@ select:disabled{opacity:.6}
       h1t: 'Book online', h1d: 'At least {h} hours before pick-up.',
       h2t: 'We confirm', h2d: "With your driver's name and mobile number.",
       h3t: 'We go', h3d: 'Your driver is there at the time you booked.',
-      footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances: © OpenStreetMap.'
+      footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances and streets: © OpenStreetMap.'
     }
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '24' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '25' };
   var MINE_KEY = 'tripfinder-my-bookings';
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
@@ -1078,7 +1206,7 @@ select:disabled{opacity:.6}
   function streetLine(b) { return b.street ? b.street + (b.number ? ' ' + b.number : '') : (b.address || ''); }
   function areaLine(b, lang) { var a = areaById(b.area); return b.areaText || (a ? a[lang] : ''); }
   function placeLine(b, lang) { return streetLine(b) + ', ' + areaLine(b, lang); }
-  function quoteFor(b) { var a = areaById(b.area); return a ? quote(a, b.time, b.bagsL, b.dir === 'from' && b.meet) : null; }
+  function quoteFor(b) { var a = areaById(b.area); return a ? quote(a, b.time, b.bagsL, b.dir === 'from' && b.meet, b.street) : null; }
   function noteOf(b) { return b.notes || b.place || ''; }
   function ends(b, lang) {
     var ap = I18N[lang][b.dir === 'from' ? (b.meet ? 'apArrIn' : 'apArr') : 'apDep'], pl = placeLine(b, lang);
@@ -1125,6 +1253,18 @@ select:disabled{opacity:.6}
     if (S.fullDays.indexOf(iso) !== -1) return 'full';
     if (slotsFor(iso, nowMs).length === 0) return 'late';
     return 'open';
+  }
+  // On the last evening of a month no day of it can be booked any more: the calendar then opens on the next month.
+  // Left alone once the passenger has turned the page or picked a day.
+  var calTouched = false;
+  function openMonthWithDays() {
+    if (calTouched || F.date) return;
+    var nowMs = athensNowMs(), tp = parts(todayIso(nowMs)), c = { y: tp.y, m: tp.m }, n, d, days;
+    for (n = 0; n < 2; n++) {
+      days = new Date(Date.UTC(c.y, c.m, 0)).getUTCDate();
+      for (d = 1; d <= days; d++) if (dayStatus(isoDate(c.y, c.m, d), nowMs) === 'open') { CAL.customer = c; return; }
+      c = shiftMonth(c, 1);
+    }
   }
 
   /* ---------- rendering: shared ---------- */
@@ -1257,14 +1397,19 @@ select:disabled{opacity:.6}
       $('breakdown-rows').innerHTML = '';
       $('breakdown').hidden = true;
       $('price-note').textContent = F.areaText ? t('noteUnknown') : '';
+      $('ring-note').hidden = true;
       return;
     }
     $('breakdown').hidden = false;
-    var q = quote(area, F.time, F.bagsL, meetOn()), text = fmtPrice(q, lang), price = $('meter-price');
+    var q = quote(area, F.time, F.bagsL, meetOn(), $('street').value), text = fmtPrice(q, lang), price = $('meter-price');
     $('meter-label').textContent = t(q.type === 'flat' ? 'meterFlat' : 'meterEst');
     price.textContent = text;
-    $('meter-sub').textContent = t(q.night ? 'rateNight' : 'rateDay') + ' · ' + t(q.type === 'flat' ? 'perTaxi' : 'meterEstNote');
-    $('price-note').textContent = t(q.type === 'flat' ? 'noteFlat' : 'noteEst');
+    $('meter-sub').textContent = t(q.night ? 'rateNight' : 'rateDay') + ' · ' +
+      (q.ring ? t('ringSub').replace('{f}', fmtWhole(q.flat, lang)) : t(q.type === 'flat' ? 'perTaxi' : 'meterEstNote'));
+    $('price-note').textContent = q.ring ? t('noteRing_' + q.ring) : t(q.type === 'flat' ? 'noteFlat' : 'noteEst');
+    // when the ring leaves the price open, the passenger is told why, right under the price
+    $('ring-note').hidden = !q.ring;
+    $('ring-note').textContent = q.ring ? t('noteRing_' + q.ring) : '';
     if (q.type === 'flat') {
       rows = q.meet ? row(t('bFlat'), fmtMoney(q.from - q.meet, lang)) + row(t('bMeet'), fmtMoney(q.meet, lang)) + row(t('bFrom'), fmtMoney(q.from, lang), 'total')
         : row(t('bFlat'), fmtMoney(q.from, lang), 'total');
@@ -1275,8 +1420,9 @@ select:disabled{opacity:.6}
         (q.meet ? row(t('bMeet'), fmtMoney(q.meet, lang)) : '') +
         (q.bags ? row(t('bLuggage') + ' ' + q.bags + ' × ' + fmtMoney(T.luggage, lang), fmtMoney(q.luggage, lang)) : '') +
         (q.prebook ? row(t('bPrebook'), fmtMoney(q.prebook, lang)) : '') +
-        row(t('bFrom'), fmtMoney(q.from, lang), 'total') +
-        row(t('bTo'), fmtMoney(q.to, lang));
+        row(t('bFrom'), fmtMoney(q.meterFrom, lang), 'total') +
+        row(t('bTo'), fmtMoney(q.meterTo, lang)) +
+        (q.ring ? row(t('bFlatIn'), fmtMoney(q.flat, lang)) : '');
     }
     $('breakdown-rows').innerHTML = rows;
   }
@@ -1299,7 +1445,7 @@ select:disabled{opacity:.6}
       (b.flight ? fact(L.fFlight, b.flight) : '') + fact(L[b.dir === 'from' ? 'fBoarding' : 'fPassenger'], b.name) +
       fact(L.fPax, String(b.pax)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
       (withContact ? fact(L.fPhone, b.phoneIntl || b.phone) + fact(L.fEmail, b.email) : '') +
-      (withPrice === false ? '' : fact(L.fPrice, q ? fmtPrice(q, lang) + ' · ' + L[q.type === 'flat' ? 'flatWord' : 'estWord'] : L.priceMeter, true)) +
+      (withPrice === false ? '' : fact(L.fPrice, q ? fmtPrice(q, lang) + ' · ' + L[q.type === 'flat' ? 'flatWord' : 'estWord'] + (q.ring ? ' · ' + L.ringSub.replace('{f}', fmtWhole(q.flat, lang)) : '') : L.priceMeter, true)) +
       (noteOf(b) ? fact(L.fNote, noteOf(b), true) : '');
   }
 
@@ -1763,6 +1909,7 @@ select:disabled{opacity:.6}
       if (typeof d.now === 'number') SKEW = d.now - Date.now();
       if (Array.isArray(d.full_days)) S.fullDays = d.full_days.filter(function (x) { return ISO_RE.test(x); });
       if (F.date && S.fullDays.indexOf(F.date) !== -1) { F.date = ''; F.time = ''; }
+      openMonthWithDays();
       renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteps();
     }, function () { /* no connection right now: the page still works, and sending the booking will say so */ });
   }
@@ -1782,7 +1929,7 @@ select:disabled{opacity:.6}
       area: b.areaText, area_id: b.area || '', street: b.street, number: b.number || '', note: b.notes || '',
       pax: b.pax, bags_large: b.bagsL, bags_small: b.bagsS,
       name: b.name, phone: b.phone, country: b.phoneCountry || '', email: b.email, lang: S.lang,
-      shown: q ? { from: q.from, to: q.to, type: q.type } : { type: 'meter' },
+      shown: q ? (q.ring ? { from: q.from, to: q.to, type: q.type, ring: q.ring, flat: q.flat } : { from: q.from, to: q.to, type: q.type }) : { type: 'meter' },
       website: $('website').value
     };
   }
@@ -1937,6 +2084,7 @@ select:disabled{opacity:.6}
     if (nav) {
       if (nav.disabled) return;
       CAL[mode] = shiftMonth(CAL[mode], +nav.getAttribute('data-nav'));
+      if (mode === 'customer') calTouched = true;
       renderCal(elId, mode);
       again = $(nav.id);
       if (again && !again.disabled) again.focus();
@@ -1992,7 +2140,7 @@ select:disabled{opacity:.6}
       }
     });
     ['street', 'number', 'flight', 'name', 'phone', 'email'].forEach(function (id) {
-      $(id).addEventListener('input', function () { liveValidate(); });
+      $(id).addEventListener('input', function () { if (id === 'street') renderMeter(); liveValidate(); });
     });
     $('who').addEventListener('change', function () { liveValidate(); });
     $('country').addEventListener('change', function () {
@@ -2050,6 +2198,7 @@ select:disabled{opacity:.6}
     F = blankForm();
     CAL.customer = { y: tp.y, m: tp.m };
     CAL.drivers = { y: tp.y, m: tp.m };
+    openMonthWithDays();
     bind();
     VP.w = window.innerWidth; VP.base = freeHeight();
     if (BACKEND) {   // the real page: closed days and bookings live on the server, not on this device
