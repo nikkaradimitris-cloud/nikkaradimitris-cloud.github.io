@@ -614,7 +614,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v30</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v31</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -928,12 +928,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // The owner's rule (29/11/2026): the passenger sees ONE price. Surely outside the ring = the meter; inside, or not sure
   // (the ring cuts the street, the address is not known) = the flat fare. On a street of the ring's line the number
   // decides: the side facing out = the meter, the side facing the centre = the flat fare, no number = the flat fare.
+  // The pick-up inside the airport (+15 €) goes with the meter only, never with the flat fare (the owner, 29/11/2026).
   function quote(area, time, bags, meet, street, number) {
     var night = isNight(time), meetFee = meet ? T.meet : 0;
     var side = area.ath ? ringSide(area, street, number) : (area.ring ? 'in' : '');
-    var flat = (night ? T.flatNight : T.flatDay) + meetFee;
     if (side && side !== 'out') {
-      var f = { type: 'flat', night: night, meet: meetFee, from: flat, to: flat };
+      var flat = night ? T.flatNight : T.flatDay;
+      var f = { type: 'flat', night: night, meet: 0, from: flat, to: flat };
       if (side !== 'in') f.ring = side;   // not shown to the passenger; it tells the driver the address was not certain
       return f;
     }
@@ -1444,7 +1445,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '30' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '31' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1701,12 +1702,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   function renderFlightMode() {
     $('f-flight').hidden = F.dir !== 'from';
-    $('f-meet').hidden = F.dir !== 'from';
-    if (F.dir !== 'from') meetTip(false);
+    renderMeetMode();
     $('meet-label').textContent = t('meetLabel');
   }
-  // Pick-up inside the airport: only for rides from the airport.
-  function meetOn() { return F.dir === 'from' && $('meet').checked; }
+  // Pick-up inside the airport (+15 €): only from the airport, and only on the meter. Inside the ring, or when the page is
+  // not sure of the address (both are the flat fare), there is none (the owner, 29/11/2026): the box goes away, unticked.
+  function meetAllowed() {
+    var area = F.dir === 'from' && areaById(F.area);
+    return !!area && quote(area, F.time, F.bagsL, false, $('street').value, $('number').value).type === 'est';
+  }
+  function renderMeetMode() {
+    var ok = meetAllowed();
+    $('f-meet').hidden = !ok;
+    if (!ok) { $('meet').checked = false; meetTip(false); }
+  }
+  function meetOn() { return $('meet').checked && meetAllowed(); }
   // The «i» next to the airport pick-up opens a bubble that explains it; a tap anywhere else closes it.
   function meetTip(open) {
     var on = open === undefined ? $('meet-tip').hidden : open;
@@ -1754,6 +1764,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   function renderMeter() {
     var area = areaById(F.area), lang = S.lang, rows = '';
+    renderMeetMode();
     if (!area) {
       $('meter-label').textContent = t('meterNone');
       $('meter-price').textContent = '—';
@@ -1770,8 +1781,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('meter-sub').textContent = t(q.night ? 'rateNight' : 'rateDay') + ' · ' + t(q.type === 'flat' ? 'perTaxi' : 'meterEstNote');
     $('price-note').textContent = t(q.type === 'flat' ? 'noteFlat' : 'noteEst');
     if (q.type === 'flat') {
-      rows = q.meet ? row(t('bFlat'), fmtMoney(q.from - q.meet, lang)) + row(t('bMeet'), fmtMoney(q.meet, lang)) + row(t('bFrom'), fmtMoney(q.from, lang), 'total')
-        : row(t('bFlat'), fmtMoney(q.from, lang), 'total');
+      rows = row(t('bFlat'), fmtMoney(q.from, lang), 'total');
     } else {
       rows = row(t('bFlag'), fmtMoney(T.flag, lang)) +
         row(q.km + ' km × ' + fmtMoney(q.rate, lang), fmtMoney(q.distance, lang)) +
@@ -1789,7 +1799,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var lang = S.lang;
     $('fare-day').textContent = T.flatDay;
     $('fare-night').textContent = T.flatNight;
-    $('tariff-a').innerHTML = row(t('tDay'), fmtMoney(T.flatDay, lang)) + row(t('tNight'), fmtMoney(T.flatNight, lang)) + row(t('tMeet'), '+' + fmtMoney(T.meet, lang));
+    $('tariff-a').innerHTML = row(t('tDay'), fmtMoney(T.flatDay, lang)) + row(t('tNight'), fmtMoney(T.flatNight, lang));
     $('tariff-b').innerHTML = row(t('tFlag'), fmtMoney(T.flag, lang)) + row(t('tKmDay'), fmtMoney(T.kmDay, lang)) +
       row(t('tKmNight'), fmtMoney(T.kmNight, lang)) + row(t('tAirport'), fmtMoney(T.airportFee, lang)) + row(t('tLuggage'), fmtMoney(T.luggage, lang)) + row(t('tMeet'), fmtMoney(T.meet, lang)) + row(t('tPrebook'), fmtMoney(T.prebook, lang));
   }
@@ -2602,7 +2612,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       $(id).addEventListener('change', function () {
         if (!F.dir) delete tried[2];
         F.dir = $('dir-to').checked ? 'to' : ($('dir-from').checked ? 'from' : '');
-        renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode();
+        renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode(); renderMeter();
         validate(['dir']);
         liveValidate();
       });
