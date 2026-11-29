@@ -294,9 +294,7 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
 .perk svg{width:28px;height:28px}
 .perk h3{font-size:1.05rem;line-height:1.05}
 .perk p{font-size:.88rem;color:var(--muted)}
-.plain{margin-top:18px;font-weight:600;max-width:36em}
 .onboard{display:flex;flex-direction:column;gap:14px;margin-top:12px}
-.onboard .plain{margin-top:0}
 .tariffs{display:grid;gap:18px}
 .hero .section{padding:22px 0 4px}
 /* the price list and «how it works» are closed tabs: one tap opens, one tap closes */
@@ -554,6 +552,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .tms-slot.is-on{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);box-shadow:0 8px 18px -12px rgba(190,140,0,.95)}
 .tms-slot:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px var(--halo)}
 @media (min-width:600px){.tms .ccs-in{max-height:82vh}}
+
+/* the airport pick-up: below the note, with an «i» whose bubble explains it */
+.meet{position:relative}
+.meet > label.check-box{padding-right:50px}
+.info-btn{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;padding:0;min-height:0;border:0;border-radius:999px;background:transparent;color:var(--muted);transition:background-color .15s ease,color .15s ease}
+.info-btn[aria-expanded="true"]{color:var(--ink);background:var(--tint)}
+.info-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--halo)}
+.tip{position:absolute;right:0;bottom:calc(100% + 10px);z-index:20;width:min(330px,100%);margin:0;padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--panel);font-size:.9rem;font-weight:500;line-height:1.45;box-shadow:0 16px 34px -14px rgba(0,0,0,.55);animation:tipIn .16s ease}
+.tip::after{content:'';position:absolute;right:19px;bottom:-6px;width:12px;height:12px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+@keyframes tipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tip{animation:none}}
 </style>
 </head>
 <body>
@@ -610,7 +619,6 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
               <h3 data-i18n="p4">Professional drivers</h3>
         </div>
           </div>
-          <p class="plain" data-i18n="onboardNote">A regular yellow taxi. It is not a VIP or limousine service.</p>
         </div>
         <section class="section fold" aria-labelledby="tariff-title">
           <details>
@@ -680,9 +688,6 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <label for="flight" data-i18n="flight">Flight number</label>
                 <p class="err" id="flight-err" hidden></p>
               </div>
-              <div class="field" id="f-meet" hidden>
-                <label class="check check-box" for="meet"><input type="checkbox" id="meet"><span id="meet-label">Παραλαβή μέσα από το αεροδρόμιο (+15 €)</span></label>
-              </div>
               <div class="addrbox" id="addrbox" hidden>
                 <p class="where-title" id="area-label">Address</p>
                 <div class="field fl" id="f-area">
@@ -705,6 +710,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <div class="field fl" id="f-note">
                   <input type="text" id="note" autocomplete="off" placeholder=" " enterkeyhint="go">
                   <label for="note" data-i18n="note">Note for the driver (optional)</label>
+                </div>
+                <div class="field meet" id="f-meet" hidden>
+                  <label class="check check-box" for="meet"><input type="checkbox" id="meet"><span id="meet-label">Παραλαβή μέσα από το αεροδρόμιο (+15 €)</span></label>
+                  <button type="button" class="info-btn" id="meet-info" aria-expanded="false" aria-controls="meet-tip" data-i18n-aria="infoAria" aria-label="What does this mean?"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.6"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>
+                  <p class="tip" id="meet-tip" role="note" data-i18n="meetInfo" hidden>Enjoy your arrival. With this service, the driver comes inside the airport to meet you and walks you to the car.</p>
                 </div>
               </div>
           </div>
@@ -1243,7 +1253,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       areaTo: 'Πού πηγαίνετε;', areaFrom: 'Από πού σας παίρνουμε;', areaNone: 'Διεύθυνση',
       endPickup: 'Παραλαβή', endDrop: 'Προορισμός', endYours: 'γράψτε τη διεύθυνση πιο κάτω',
       apArr: 'Αεροδρόμιο Αθηνών, αφίξεις', apArrIn: 'Αεροδρόμιο Αθηνών, αφίξεις · παραλαβή μέσα από το αεροδρόμιο',
-      meetLabel: 'Παραλαβή μέσα από το αεροδρόμιο (+{m})', bMeet: 'Παραλαβή μέσα από το αεροδρόμιο', tMeet: 'Παραλαβή μέσα από το αεροδρόμιο', apDep: 'Αεροδρόμιο Αθηνών, αναχωρήσεις',
+      meetLabel: 'Παραλαβή μέσα από το αεροδρόμιο (+{m})', infoAria: 'Τι σημαίνει;',
+      meetInfo: 'Απολαύστε την άφιξή σας. Σε αυτήν την παροχή, ο οδηγός θα έρθει μέσα στο αεροδρόμιο να σας παραλάβει και να σας οδηγήσει στο όχημα.', bMeet: 'Παραλαβή μέσα από το αεροδρόμιο', tMeet: 'Παραλαβή μέσα από το αεροδρόμιο', apDep: 'Αεροδρόμιο Αθηνών, αναχωρήσεις',
       area: 'Περιοχή', areaPh: 'π.χ. Πλάκα', street: 'Οδός', streetPh: 'π.χ. Ερμού', streetPort: 'Πύλη ή πλοίο', streetPortPh: 'π.χ. Πύλη Ε7',
       number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση για τον οδηγό (προαιρετικό)',
       noteKm: 'Σημείωση δείγματος: τα χιλιόμετρα είναι κατά προσέγγιση. Στην κανονική σελίδα θα τα μετράει ο χάρτης από τη διεύθυνση.',
@@ -1288,7 +1299,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       p2: 'Εμφιαλωμένο νερό',
       p3: 'Φορτιστής κινητού',
       p4: 'Επαγγελματίες οδηγοί',
-      onboardNote: 'Κανονικό κίτρινο ταξί. Δεν είναι υπηρεσία VIP ή λιμουζίνα.',
+      
       tariffTitle: 'Ο τιμοκατάλογος',
       tariffA: 'Αεροδρόμιο ↔ κέντρο, εντός δακτυλίου', tariffB: 'Άλλες περιοχές, με ταξίμετρο',
       tDay: 'Ημέρα, 05:00–24:00', tNight: 'Νύχτα, 00:00–05:00',
@@ -1325,7 +1336,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       areaTo: 'Where are you going?', areaFrom: 'Where do we pick you up?', areaNone: 'Address',
       endPickup: 'Pick-up', endDrop: 'Drop-off', endYours: 'enter the address below',
       apArr: 'Athens Airport, arrivals', apArrIn: 'Athens Airport, arrivals · pick-up inside the airport',
-      meetLabel: 'Pick-up inside the airport (+{m})', bMeet: 'Pick-up inside the airport', tMeet: 'Pick-up inside the airport', apDep: 'Athens Airport, departures',
+      meetLabel: 'Pick-up inside the airport (+{m})', infoAria: 'What does this mean?',
+      meetInfo: 'Enjoy your arrival. With this service, the driver comes inside the airport to meet you and walks you to the car.', bMeet: 'Pick-up inside the airport', tMeet: 'Pick-up inside the airport', apDep: 'Athens Airport, departures',
       area: 'Area', areaPh: 'e.g. Plaka', street: 'Street', streetPh: 'e.g. Ermou', streetPort: 'Gate or ship', streetPortPh: 'e.g. Gate E7',
       number: 'Number', numberPh: 'e.g. 12', note: 'Note for the driver (optional)',
       noteKm: 'Sample note: distances are approximate. On the real page the map will measure them from the address.',
@@ -1370,7 +1382,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       p2: 'Bottled water',
       p3: 'Phone charger',
       p4: 'Professional drivers',
-      onboardNote: 'A regular yellow taxi. It is not a VIP or limousine service.',
+      
       tariffTitle: 'The fares',
       tariffA: 'Airport ↔ centre, inside the ring', tariffB: 'Other areas, on the meter',
       tDay: 'Day, 05:00–24:00', tNight: 'Night, 00:00–05:00',
@@ -1622,10 +1634,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderFlightMode() {
     $('f-flight').hidden = F.dir !== 'from';
     $('f-meet').hidden = F.dir !== 'from';
+    if (F.dir !== 'from') meetTip(false);
     $('meet-label').textContent = t('meetLabel');
   }
   // Pick-up inside the airport: only for rides from the airport.
   function meetOn() { return F.dir === 'from' && $('meet').checked; }
+  // The «i» next to the airport pick-up opens a bubble that explains it; a tap anywhere else closes it.
+  function meetTip(open) {
+    var on = open === undefined ? $('meet-tip').hidden : open;
+    $('meet-tip').hidden = !on;
+    $('meet-info').setAttribute('aria-expanded', String(on));
+  }
 
   // Rides from the airport: Athens Airport lets the driver board only the person named in the booking.
   function renderNameMode() {
@@ -1991,6 +2010,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function go(n, align) {
+    meetTip(false);
     var a = document.activeElement;
     if (isText(a)) a.blur();   // the keyboard goes away, so the next step opens on the whole screen
     setTyping(false);
@@ -2517,6 +2537,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       if (BACKEND && !document.hidden && Date.now() - NET.calendarAt > 5 * 60000) loadCalendar();
     });
     $('meet').addEventListener('change', function () { renderMeter(); });
+    $('meet-info').addEventListener('click', function () { meetTip(); });
+    document.addEventListener('click', function (ev) {
+      if (!$('meet-tip').hidden && !ev.target.closest('#meet-tip, #meet-info')) meetTip(false);
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('meet-tip').hidden) meetTip(false); });
     // «Κλείστε ταξί» at the top of the page (phones): down to the booking form in one tap
     document.querySelector('.go-book').addEventListener('click', function (ev) {
       ev.preventDefault();
