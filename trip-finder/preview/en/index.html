@@ -533,6 +533,27 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .ccs-row .ok{flex:none;width:20px;height:20px}
 .ccs-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
 @media (min-width:600px){.ccs-in{height:auto;border-radius:20px}}
+
+/* the time: a button like the fields, and a sheet of times grouped by part of the day */
+.tm-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+#f-time{position:relative}
+.tm-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border:1.5px solid var(--field-line);border-radius:14px;background:var(--field);color:var(--ink);text-align:left;transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
+.tm-btn .tm-val{font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tm-btn.is-empty .tm-val{font-family:var(--font-body);font-weight:500;font-size:1rem;letter-spacing:0;color:var(--muted)}
+.tm-btn svg{flex:none;color:var(--muted)}
+.tm-btn:disabled{opacity:.55;cursor:default}
+.tm-btn:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 4px var(--halo)}
+.has-err .tm-btn{border-color:var(--full)}
+.is-flash .tm-btn{animation:tf-pulse .6s ease-in-out 3}
+.tms .ccs-in{height:auto;max-height:calc(100% - 48px)}
+.tms-sub{margin-top:6px;color:var(--muted);font-weight:600;font-size:.9rem}
+.tms-list{padding:0 12px 28px}
+.tms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 4px}
+.tms-slot{min-height:52px;border:1.5px solid var(--field-line);border-radius:12px;background:var(--field);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:1.4rem;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;transition:background-color .12s ease,border-color .12s ease,transform .1s ease}
+.tms-slot:active{transform:scale(.96)}
+.tms-slot.is-on{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);box-shadow:0 8px 18px -12px rgba(190,140,0,.95)}
+.tms-slot:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px var(--halo)}
+@media (min-width:600px){.tms .ccs-in{max-height:82vh}}
 </style>
 </head>
 <body>
@@ -639,8 +660,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           </div>
           <div class="wpane" id="pane-2" role="group" aria-labelledby="sn-2" hidden>
               <div class="field" id="f-time">
-                <label for="time" data-i18n="time">Pick-up time (Greek time)</label>
-                <select id="time" disabled></select>
+                <label for="time-btn" data-i18n="time">Pick-up time (Greek time)</label>
+                <button type="button" class="tm-btn is-empty" id="time-btn" aria-haspopup="dialog" disabled><span class="tm-val" id="time-val">Διαλέξτε πρώτα ημέρα</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+                <select id="time" class="tm-native" tabindex="-1" aria-hidden="true" disabled></select>
                 <p class="hint" data-i18n="leadHint">We take bookings up to 5 hours before pick-up.</p>
                 <p class="err" id="time-err" hidden></p>
               </div>
@@ -797,6 +819,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         </div>
         <div class="ccs-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input type="text" id="ccs-q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="ccSearch" placeholder="Search: country or code" data-i18n-aria="ccSearch" aria-label="Search: country or code"></div>
         <div class="ccs-list" id="ccs-list"></div>
+      </div>
+    </div>
+
+    <div class="ccs tms" id="tms" role="dialog" aria-modal="true" aria-labelledby="tms-title" hidden>
+      <div class="ccs-in">
+        <div class="ccs-head">
+          <div><p class="ccs-title" id="tms-title" data-i18n="tmTitle">Pick-up time</p><p class="tms-sub" id="tms-sub"></p></div>
+          <button type="button" class="ccs-x" id="tms-x" data-i18n-aria="ccClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        </div>
+        <div class="ccs-list tms-list" id="tms-list"></div>
       </div>
     </div>
   </main>
@@ -1218,7 +1250,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       calPrev: 'Προηγούμενος μήνας', calNext: 'Επόμενος μήνας',
       legOpen: 'Διαθέσιμη', legFull: 'Πλήρες', fullTag: 'Πλήρες',
       dateChosen: 'Ημέρα:', dateNone: 'Διαλέξτε ημέρα στο ημερολόγιο.',
-      time: 'Ώρα παραλαβής (ώρα Ελλάδας)', timeFirstDay: 'Διαλέξτε πρώτα ημέρα', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
+      time: 'Ώρα παραλαβής (ώρα Ελλάδας)', timeFirstDay: 'Διαλέξτε πρώτα ημέρα', tmTitle: 'Ώρα παραλαβής', tmGreek: 'ώρα Ελλάδας', tmNone: 'Δεν υπάρχουν ελεύθερες ώρες αυτή τη μέρα.',
+      partNight: 'Νύχτα · νυχτερινή τιμή', partMorning: 'Πρωί', partAfternoon: 'Απόγευμα', partEvening: 'Βράδυ', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
       leadHint: 'Δεχόμαστε κρατήσεις έως {h} ώρες πριν από την παραλαβή.',
       flight: 'Αριθμός πτήσης', flightPh: 'π.χ. A3 601',
       pax: 'Επιβάτες', paxHint: 'Έως 4 ανά ταξί',
@@ -1299,7 +1332,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       calPrev: 'Previous month', calNext: 'Next month',
       legOpen: 'Available', legFull: 'Fully booked', fullTag: 'Full',
       dateChosen: 'Day:', dateNone: 'Choose a day on the calendar.',
-      time: 'Pick-up time (Greek time)', timeFirstDay: 'Choose a day first', timeChoose: 'Choose a time', nightTag: 'night',
+      time: 'Pick-up time (Greek time)', timeFirstDay: 'Choose a day first', tmTitle: 'Pick-up time', tmGreek: 'Greek time', tmNone: 'No free times on this day.',
+      partNight: 'Night · night fare', partMorning: 'Morning', partAfternoon: 'Afternoon', partEvening: 'Evening', timeChoose: 'Choose a time', nightTag: 'night',
       leadHint: 'We take bookings up to {h} hours before pick-up.',
       flight: 'Flight number', flightPh: 'e.g. A3 601',
       pax: 'Passengers', paxHint: 'Up to 4 per taxi',
@@ -1530,6 +1564,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!F.date) {
       sel.innerHTML = '<option value="">' + esc(t('timeFirstDay')) + '</option>';
       sel.disabled = true; F.time = '';
+      renderTimeButton();
       return;
     }
     var slots = slotsFor(F.date, athensNowMs());
@@ -1539,6 +1574,42 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       h += '<option value="' + s + '"' + (s === F.time ? ' selected' : '') + '>' + s + (isNight(s) ? ' · ' + esc(t('nightTag')) : '') + '</option>';
     });
     sel.innerHTML = h; sel.disabled = false;
+    renderTimeButton();
+    if (SHEET.id === 'tms') renderTimeList();
+  }
+  function renderTimeButton() {
+    $('time-btn').disabled = !F.date;
+    $('time-btn').classList.toggle('is-empty', !F.time);
+    $('time-val').textContent = F.time || t(F.date ? 'timeChoose' : 'timeFirstDay');
+  }
+  // The free times of the chosen day, by part of the day, as on a departures board.
+  var PARTS = [['partNight', 0, 300], ['partMorning', 300, 720], ['partAfternoon', 720, 1080], ['partEvening', 1080, 1440]];
+  function renderTimeList() {
+    var slots = F.date ? slotsFor(F.date, athensNowMs()) : [], out = '';
+    PARTS.forEach(function (part) {
+      var mine = slots.filter(function (x) { var m = +x.slice(0, 2) * 60 + +x.slice(3, 5); return m >= part[1] && m < part[2]; });
+      if (!mine.length) return;
+      out += '<p class="ccs-sec">' + esc(t(part[0])) + '</p><div class="tms-grid">' + mine.map(function (x) {
+        return '<button type="button" class="tms-slot' + (x === F.time ? ' is-on' : '') + '" data-t="' + x + '">' + x + '</button>';
+      }).join('') + '</div>';
+    });
+    $('tms-list').innerHTML = out || '<p class="ccs-none">' + esc(t('tmNone')) + '</p>';
+    $('tms-sub').textContent = F.date ? fmtDate(F.date, S.lang) + ' · ' + t('tmGreek') : '';
+  }
+  function openTimes() {
+    if (!F.date || SHEET.id) return;
+    renderTimeList();
+    $('tms-list').scrollTop = 0;
+    openSheet('tms');
+    var on = $('tms-list').querySelector('.tms-slot.is-on');
+    if (on) on.scrollIntoView({ block: 'center' });
+  }
+  function pickTime(x) {
+    var sel = $('time');
+    sel.value = x;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    closeSheet();
+    $('time-btn').focus({ preventScroll: true });
   }
 
   function renderDateOut() {
@@ -1792,11 +1863,27 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderCountries() {
     if (!PH) { $('cc').hidden = true; $('f-phone').classList.remove('has-cc'); return; }
     renderCountryChip();
-    if (CCS.open) renderCountryList();
+    if (SHEET.id === 'ccs') renderCountryList();
   }
   // The list of countries: a sheet over the page, with flags, the usual countries first, and a search
   // by name (in Greek or English, with or without accents) or by code.
-  var CCS = { open: false, pushed: false };
+  // One sheet at a time over the page (countries, times); the phone's «back» closes it instead of leaving the page.
+  var SHEET = { id: '', pushed: false };
+  function openSheet(id) {
+    if (SHEET.id) return;
+    SHEET.id = id;
+    $(id).hidden = false;
+    document.documentElement.classList.add('ccs-open');
+    try { history.pushState({ sheet: id }, ''); SHEET.pushed = true; } catch (e) { SHEET.pushed = false; }
+    $(id + '-x').focus({ preventScroll: true });
+  }
+  function closeSheet(byBack) {
+    if (!SHEET.id) return;
+    $(SHEET.id).hidden = true;
+    document.documentElement.classList.remove('ccs-open');
+    if (SHEET.pushed && !byBack) { try { history.back(); } catch (e) { /* nothing to undo */ } }
+    SHEET.id = ''; SHEET.pushed = false;
+  }
   function plain(v) { return String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ'); }
   function renderCountryList() {
     var lang = S.lang, byCode = {};
@@ -1823,25 +1910,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('ccs-list').innerHTML = out;
   }
   function openCountries() {
-    if (!PH || CCS.open) return;
-    CCS.open = true;
+    if (!PH || SHEET.id) return;
     $('ccs-q').value = '';
     renderCountryList();
-    $('ccs').hidden = false;
-    document.documentElement.classList.add('ccs-open');
-    // the phone's «back» closes the list instead of leaving the page
-    try { history.pushState({ ccs: 1 }, ''); CCS.pushed = true; } catch (e) { CCS.pushed = false; }
     $('ccs-list').scrollTop = 0;
-    $('ccs-x').focus({ preventScroll: true });
+    openSheet('ccs');
   }
-  function closeCountries(byBack) {
-    if (!CCS.open) return;
-    CCS.open = false;
-    $('ccs').hidden = true;
-    document.documentElement.classList.remove('ccs-open');
-    if (CCS.pushed && !byBack) { try { history.back(); } catch (e) { /* nothing to undo */ } }
-    CCS.pushed = false;
-  }
+  function closeCountries(byBack) { if (SHEET.id === 'ccs') closeSheet(byBack); }
   function pickCountry(c) {
     F.country = c;
     closeCountries();
@@ -2105,7 +2180,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function focusFirstError(first) {
     flashField(first);
-    var target = first === 'date' ? null : $(first === 'dir' ? 'dir-from' : first);
+    var target = first === 'date' ? null : $(first === 'dir' ? 'dir-from' : (first === 'time' ? 'time-btn' : first));
     if (target) target.focus({ preventScroll: true });
     if (!isText(target) || !phoneLike()) setTyping(false);
     settleSoon(true);
@@ -2396,7 +2471,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       });
     });
     $('area').addEventListener('input', function () { F.areaText = $('area').value.trim(); F.area = matchArea(F.areaText); renderMeter(); liveValidate(); });
-    $('time').addEventListener('change', function () { F.time = $('time').value; renderMeter(); liveValidate(); });
+    $('time').addEventListener('change', function () { F.time = $('time').value; renderTimeButton(); renderMeter(); liveValidate(); });
     // Digits typed into the name are dropped straight away
     $('name').addEventListener('input', function () {
       var el = $('name');
@@ -2425,7 +2500,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         if (first) { ev.preventDefault(); pickCountry(first.getAttribute('data-cc')); }
       }
     });
-    window.addEventListener('popstate', function () { if (CCS.open) closeCountries(true); });
+    window.addEventListener('popstate', function () { if (SHEET.id) closeSheet(true); });
+    $('time-btn').addEventListener('click', openTimes);
+    $('tms-x').addEventListener('click', function () { closeSheet(); $('time-btn').focus({ preventScroll: true }); });
+    $('tms').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.tms-slot');
+      if (b) pickTime(b.getAttribute('data-t'));
+      else if (ev.target === $('tms')) closeSheet();   // the dark space around the sheet
+    });
+    $('tms').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { closeSheet(); $('time-btn').focus({ preventScroll: true }); }
+    });
     $('phone').addEventListener('input', adoptTypedCountry);
     $('phone').addEventListener('change', tidyPhone);
     document.addEventListener('visibilitychange', function () {
