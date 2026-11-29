@@ -405,15 +405,17 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
 .book.is-typing .wpane,.book.is-typing .addrbox,.book.is-typing #pane-3{gap:6px}
 .book.is-typing .wpane{animation:none}
 .book.is-typing .where-title{display:none}
-.book.is-typing .field.fl{--fh:44px;--fpt:18px;--fpb:3px;--flt:5px}
+/* --grow (0-6 px) is set by the script when there is room left above the keyboard: the fields then take back
+   their usual height (owner, 29/11: the fields got squeezed with the keyboard up). At 6 px they are exactly as usual. */
+.book.is-typing .field.fl{--fh:calc(44px + var(--grow,0px));--fpt:calc(18px + var(--grow,0px) / 2);--fpb:calc(3px + var(--grow,0px) / 3);--flt:calc(5px + var(--grow,0px) / 3)}
 .book.is-typing .seg2 label{min-height:46px;padding:5px 10px;font-size:.9rem}
 .book.is-typing .seg2 .pict{width:32px;height:32px;border-radius:10px}
-.book.is-typing .field > label.check-box{padding:5px 10px;font-size:.86rem;line-height:1.25}
+.book.is-typing .field > label.check-box{padding:calc(5px + var(--grow,0px) / 2) 10px;font-size:.86rem;line-height:1.25}
 .book.is-typing .check-box input{width:20px;height:20px}
 .book.is-typing .wpane .rule{font-size:.78rem;padding:6px 9px;line-height:1.35}
 .book.is-typing .rule-check{gap:5px}
 .book.is-typing .hint{font-size:.78rem;margin-top:4px}
-.book.is-typing .cta-wide{margin-top:8px;min-height:44px}
+.book.is-typing .cta-wide{margin-top:8px;min-height:calc(44px + var(--grow,0px))}
 /* Smaller phones: only the fields being typed and the button remain */
 .book.is-tight .wiz-nav,.book.is-tight #f-dir,.book.is-tight #f-meet,.book.is-tight #f-who,.book.is-tight .hint{display:none}
 /* Last resort, very short screens: the button stays pinned just above the keyboard */
@@ -2053,7 +2055,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     typing = on;
     var card = $('book-card');
     card.classList.toggle('is-typing', on);
-    if (on) VP.sawKb = false; else card.classList.remove('is-tight', 'is-over');
+    if (on) VP.sawKb = false; else { card.classList.remove('is-tight', 'is-over'); card.style.removeProperty('--grow'); }
   }
 
   // While typing: the whole step stays if it fits above the keyboard; if not, only the text fields and the button.
@@ -2061,9 +2063,24 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var card = $('book-card');
     var room = Math.min(freeHeight(), VP.kb || VP.base - KB_GUESS) - EDGE - 4;
     card.classList.remove('is-tight', 'is-over');
-    if (card.offsetHeight <= room) return;
+    card.style.setProperty('--grow', '0px');
+    var h0 = card.offsetHeight;
+    if (h0 <= room) { growFields(card, room, h0); return; }
     card.classList.add('is-tight');
     if (card.offsetHeight > room) card.classList.add('is-over');
+  }
+
+  // Room left above the keyboard goes back to the fields, up to their usual height on this screen
+  // (50 px; 46 on screens up to 700 px tall; 44 up to 660). The screen height without the keyboard decides.
+  function growFields(card, room, h0) {
+    var max = VP.base > 700 ? 6 : VP.base > 660 ? 2 : 0;
+    if (!max || room - h0 < 1) return;
+    card.style.setProperty('--grow', max + 'px');
+    var h1 = card.offsetHeight;
+    if (h1 <= room) return;
+    var g = h1 > h0 ? Math.floor(max * (room - h0) / (h1 - h0)) : 0;
+    for (; g > 0; g--) { card.style.setProperty('--grow', g + 'px'); if (card.offsetHeight <= room) return; }
+    card.style.setProperty('--grow', '0px');
   }
 
   // Puts the card where the step shows: its top edge at the top of the free screen. If the card is taller than
