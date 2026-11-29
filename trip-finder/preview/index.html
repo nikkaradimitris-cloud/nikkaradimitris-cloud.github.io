@@ -120,7 +120,7 @@ textarea{min-height:76px;resize:vertical}
 select:disabled{opacity:.6}
 ::placeholder{color:var(--muted);opacity:.85}
 .err{color:var(--full);font-size:.86rem;font-weight:600;margin-top:6px}
-.has-err input,.has-err select,.has-err .cal,.has-err .seg2{border-color:var(--full)}
+.has-err input,.has-err select,.has-err .cal,.has-err .seg2 label{border-color:var(--full)}
 /* Text fields carry their label inside them (it moves up once the field is in use), so a step stays short
    enough to sit above the on-screen keyboard. A message about a mistake takes the label's place. */
 .field.fl{position:relative;--fh:50px;--fpt:21px;--fpb:5px;--flt:7px}
@@ -140,10 +140,31 @@ select:disabled{opacity:.6}
 .field.fl.has-cc.has-err > label{opacity:1}
 .field.fl.has-cc > .err{position:static;margin-top:5px;font-size:.84rem;line-height:1.3;white-space:normal;overflow:visible}
 .cc{position:absolute;left:0;top:0;width:102px;height:var(--fh)}
-.cc select{position:absolute;left:0;top:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;cursor:pointer}
-.cc-chip{position:absolute;left:5px;top:5px;right:0;bottom:5px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:.88rem;white-space:nowrap;pointer-events:none}
+.cc-chip{position:absolute;left:5px;top:5px;right:0;bottom:5px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:.88rem;white-space:nowrap;cursor:pointer;min-height:0}
+.cc-flag{font-size:1.15rem;line-height:1}
 .cc.is-empty .cc-chip{border-color:var(--sign)}
-.cc select:focus-visible + .cc-chip{outline:3px solid currentColor;outline-offset:1px}
+.cc-chip:focus-visible{outline:3px solid currentColor;outline-offset:1px}
+/* the country list: a sheet over the page, in the page's colours (the phone's own list looked foreign) */
+html.ccs-open,html.ccs-open body{overflow:hidden}
+.ccs{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+.ccs[hidden]{display:none}
+.ccs-in{width:100%;max-width:480px;height:100%;max-height:100%;display:flex;flex-direction:column;background:var(--ground);color:var(--ink)}
+.ccs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1.5px solid var(--line)}
+.ccs-title{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:1;margin:0}
+.ccs-x{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;padding:0;min-height:0}
+.ccs-search{padding:10px 16px 8px}
+.ccs-search input{width:100%}
+.ccs-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px}
+.ccs-sec{margin:14px 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ccs-row{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;font-size:1rem}
+.ccs-row .f{font-size:1.45rem;line-height:1;width:1.6em;flex:none;text-align:center}
+.ccs-row .n{flex:1;min-width:0}
+.ccs-row .d{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.ccs-row.is-on{font-weight:700}
+.ccs-row.is-on .n::after{content:' ✓'}
+.ccs-row:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.ccs-none{padding:18px 4px;color:var(--muted)}
+@media (min-width:600px){.ccs{align-items:center}.ccs-in{height:auto;max-height:82vh;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}}
 .field.is-nocountry .cc-chip{border-color:var(--full);color:var(--full)}
 .rule{border:1.5px solid var(--ink);border-left:6px solid var(--sign);border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:500;background:var(--panel);overflow-wrap:anywhere}
 .rule b{font-weight:700}
@@ -175,11 +196,12 @@ select:disabled{opacity:.6}
 .where-title{font-family:var(--font-display);font-weight:800;font-size:1.4rem;line-height:1;text-transform:uppercase;letter-spacing:.01em;margin-bottom:-4px}
 .addr{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:start}
 .addr.is-port{grid-template-columns:minmax(0,1fr)}
-.seg2{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;position:relative}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
 .seg2 input{position:absolute;opacity:0;pointer-events:none}
-.seg2 label{margin:0;padding:12px 6px;text-align:center;cursor:pointer;font-weight:600;font-size:.93rem;display:flex;align-items:center;justify-content:center}
+.seg2 label{margin:0;padding:12px 8px;min-height:56px;text-align:center;cursor:pointer;font-weight:700;font-size:.95rem;line-height:1.2;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:12px;background:var(--panel);box-shadow:0 2px 0 var(--ink)}
+.seg2 label:active{transform:translateY(2px);box-shadow:none}
 .seg2 input:checked + label{background:var(--ink);color:var(--panel)}
-.seg2 input:focus-visible + label{outline:3px solid currentColor;outline-offset:-5px}
+.seg2 input:focus-visible + label{outline:3px solid currentColor;outline-offset:2px}
 
 /* Calendar */
 .cal{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--ground)}
@@ -385,7 +407,7 @@ select:disabled{opacity:.6}
 .book.is-typing .wpane{animation:none}
 .book.is-typing .where-title{display:none}
 .book.is-typing .field.fl{--fh:44px;--fpt:18px;--fpb:3px;--flt:5px}
-.book.is-typing .seg2 label{padding:8px 6px;font-size:.9rem}
+.book.is-typing .seg2 label{min-height:46px;padding:8px 6px;font-size:.9rem}
 .book.is-typing .field > label.check-box{padding:5px 10px;font-size:.86rem;line-height:1.25}
 .book.is-typing .check-box input{width:20px;height:20px}
 .book.is-typing .wpane .rule{font-size:.78rem;padding:6px 9px;line-height:1.35}
@@ -599,10 +621,9 @@ select:disabled{opacity:.6}
               </div>
               <div class="field fl has-cc" id="f-phone">
                 <input type="tel" id="phone" autocomplete="tel-national" inputmode="tel" data-i18n-ph="phonePh" placeholder="Χωρίς τον κωδικό χώρας" enterkeyhint="next">
-                <label for="phone" data-i18n="phone">Κινητό (WhatsApp)</label>
+                <label for="phone" data-i18n="phone">Κινητό</label>
                 <div class="cc is-empty" id="cc">
-                  <select id="country" autocomplete="tel-country-code" data-i18n-aria="ccAria" aria-label="Χώρα του κινητού"></select>
-                  <span class="cc-chip" aria-hidden="true"><span id="cc-text">Χώρα</span><svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
+                  <button type="button" class="cc-chip" id="cc-btn" aria-haspopup="dialog" data-i18n-aria="ccAria" aria-label="Χώρα του κινητού"><span class="cc-flag" id="cc-flag" aria-hidden="true"></span><span id="cc-text">Χώρα</span><svg width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></button>
                 </div>
                 <p class="err" id="phone-err" hidden></p>
               </div>
@@ -658,6 +679,17 @@ select:disabled{opacity:.6}
     <footer class="foot">
       <p data-i18n="footer">Trip Finder · δοκιμαστική σελίδα. Αποστάσεις και οδοί: © OpenStreetMap.</p>
     </footer>
+
+    <div class="ccs" id="ccs" role="dialog" aria-modal="true" aria-labelledby="ccs-title" hidden>
+      <div class="ccs-in">
+        <div class="ccs-head">
+          <p class="ccs-title" id="ccs-title" data-i18n="ccAria">Χώρα του κινητού</p>
+          <button type="button" class="ccs-x" id="ccs-x" data-i18n-aria="ccClose" aria-label="Κλείσιμο"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        </div>
+        <div class="ccs-search"><input type="text" id="ccs-q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="ccSearch" placeholder="Αναζήτηση: χώρα ή κωδικός" data-i18n-aria="ccSearch" aria-label="Αναζήτηση: χώρα ή κωδικός"></div>
+        <div class="ccs-list" id="ccs-list"></div>
+      </div>
+    </div>
   </main>
 
   <!-- ===================== Drivers board (Greek only) ===================== -->
@@ -1049,6 +1081,7 @@ select:disabled{opacity:.6}
       chip: 'Δείγμα', chipTest: 'Δοκιμαστική', testNote: 'Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα.',
       confTest: 'Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.', footerTest: 'Trip Finder · δοκιμαστική σελίδα. Αποστάσεις και οδοί: © OpenStreetMap.',
       ccChip: 'Χώρα', ccChoose: 'Διαλέξτε χώρα', ccTop: 'Συχνές', ccAll: 'Όλες οι χώρες', ccAria: 'Χώρα του κινητού',
+      ccSearch: 'Αναζήτηση: χώρα ή κωδικός', ccNone: 'Δεν βρέθηκε χώρα.', ccClose: 'Κλείσιμο',
       errPhoneCountry: 'Διαλέξτε πρώτα χώρα από τη λίστα.', errPhoneShort: 'Λείπουν ψηφία από τον αριθμό.',
       errPhoneLong: 'Πολλά ψηφία. Γράψτε τον αριθμό χωρίς τον κωδικό χώρας.', errPhoneBad: 'Ο αριθμός δεν είναι σωστός για αυτή τη χώρα.',
       errPhoneCheck: 'Ελέγξτε χώρα και αριθμό. Αν είναι σωστά, πατήστε ξανά «Συνέχεια».',
@@ -1088,7 +1121,7 @@ select:disabled{opacity:.6}
       ruleFrom: '<b>Κανονισμός Αεροδρομίου Αθηνών:</b> το όνομα πρέπει να ισχύει και ο επιβάτης να βρίσκεται στον τόπο επιβίβασης μαζί με τους συνταξιδιώτες του.',
       whoLabel: 'Επιβεβαιώνω',
       revRule: 'Ο επιβάτης <b>{name}</b> πρέπει να βρίσκεται στον τόπο επιβίβασης και να επιβιβαστεί μόνος του ή μαζί με τους συνταξιδιώτες του.',
-      fBoarding: 'Επιβάτης της κράτησης', phone: 'Κινητό (WhatsApp)', phonePh: 'Χωρίς τον κωδικό χώρας',
+      fBoarding: 'Επιβάτης της κράτησης', phone: 'Κινητό', phonePh: 'Χωρίς τον κωδικό χώρας',
       breakdownTitle: 'Πώς βγαίνει η τιμή',
       bFlat: 'Σταθερή τιμή αεροδρόμιο ↔ δακτύλιος', bFlag: 'Σημαία', bAirport: 'Τέλος αεροδρομίου', bLuggage: 'Βαλίτσες',
       bPrebook: 'Προμίσθωση (ποσό κάτω από {x})', bFrom: 'Από', bTo: 'Έως, με κίνηση και αναμονή',
@@ -1129,6 +1162,7 @@ select:disabled{opacity:.6}
       chip: 'Sample', chipTest: 'Test', testNote: 'Test page. Bookings are not carried out yet.',
       confTest: 'Test page: the booking was recorded, but it will not be carried out.', footerTest: 'Trip Finder · test page. Distances and streets: © OpenStreetMap.',
       ccChip: 'Country', ccChoose: 'Choose country', ccTop: 'Common', ccAll: 'All countries', ccAria: 'Country of the mobile number',
+      ccSearch: 'Search: country or code', ccNone: 'No country found.', ccClose: 'Close',
       errPhoneCountry: 'Choose your country from the list first.', errPhoneShort: 'The number is missing digits.',
       errPhoneLong: 'Too many digits. Enter the number without the country code.', errPhoneBad: 'This number is not right for this country.',
       errPhoneCheck: 'Check the country and the number. If they are right, press «Continue» again.',
@@ -1168,7 +1202,7 @@ select:disabled{opacity:.6}
       ruleFrom: '<b>Athens Airport rule:</b> the name must be real and the passenger must be at the pick-up point together with their fellow travellers.',
       whoLabel: 'I confirm',
       revRule: '<b>{name}</b> must be at the pick-up point and board the taxi, alone or with their fellow travellers.',
-      fBoarding: 'Passenger named in the booking', phone: 'Mobile (WhatsApp)', phonePh: 'Without the country code',
+      fBoarding: 'Passenger named in the booking', phone: 'Mobile', phonePh: 'Without the country code',
       breakdownTitle: 'How the price is worked out',
       bFlat: 'Flat fare, airport ↔ city-centre ring', bFlag: 'Flag fall', bAirport: 'Airport fee', bLuggage: 'Suitcases',
       bPrebook: 'Pre-booking fee (amount under {x})', bFrom: 'From', bTo: 'Up to, with traffic and waiting',
@@ -1269,7 +1303,7 @@ select:disabled{opacity:.6}
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', area: '', areaText: '', date: '', time: '', pax: 1, bagsL: 0, bagsS: 0, country: '', phoneWarned: '', secret: '' }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', area: '', areaText: '', date: '', time: '', pax: 1, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -1417,11 +1451,10 @@ select:disabled{opacity:.6}
   function renderNameMode() {
     var from = F.dir === 'from';
     $('name-label').textContent = t(from ? 'nameFrom' : 'name');
-    $('name-hint').textContent = from ? '' : t('nameHint');
-    $('name-hint').hidden = from;
+    $('name-hint').hidden = true;   // its sentence is in the box to tick below, in both directions
     $('name').setAttribute('placeholder', from ? t('nameFromPh') : ' ');
-    $('f-who').hidden = !from;
-    $('who-rule').innerHTML = t('ruleFrom');
+    $('f-who').hidden = false;
+    $('who-rule').innerHTML = from ? t('ruleFrom') : esc(t('nameHint'));
     $('who-label').textContent = t('whoLabel');
   }
 
@@ -1613,12 +1646,24 @@ select:disabled{opacity:.6}
 
   // Countries most passengers come from go first; then the whole list in the page's language.
   var CC_TOP = ['GR', 'CY', 'GB', 'US', 'DE', 'FR', 'IT', 'ES', 'NL', 'CH', 'AU', 'CA', 'IL'];
-  var regionNames = { lang: '', dn: null };
+  var regionNames = {};
   function regionName(iso, lang) {
     try {
-      if (regionNames.lang !== lang) { regionNames.dn = new Intl.DisplayNames([lang], { type: 'region' }); regionNames.lang = lang; }
-      return regionNames.dn.of(iso) || iso;
+      regionNames[lang] = regionNames[lang] || new Intl.DisplayNames([lang], { type: 'region' });
+      return regionNames[lang].of(iso) || iso;
     } catch (e) { return iso; }
+  }
+  // The flag from the two letters: the phone draws it (a computer without flags shows the two letters).
+  function flagOf(iso) {
+    return String.fromCodePoint(0x1F1E6 + iso.charCodeAt(0) - 65, 0x1F1E6 + iso.charCodeAt(1) - 65);
+  }
+  // A first guess from the phone's own settings (e.g. de-DE → Germany). The passenger sees it on the button and can change it;
+  // a number that does not fit the country is questioned anyway, and a number typed with +44… sets its own country.
+  function defaultCountry() {
+    if (!PH) return '';
+    var ok = PH.getCountries(), r = browserRegions();
+    for (var i = 0; i < r.length; i++) if (ok.indexOf(r[i]) !== -1) return r[i];
+    return '';
   }
   function browserRegions() {
     var out = [], langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
@@ -1629,22 +1674,69 @@ select:disabled{opacity:.6}
     return out;
   }
   function renderCountryChip() {
-    $('cc').classList.toggle('is-empty', !F.country);
-    $('cc-text').textContent = F.country && PH ? F.country + ' +' + PH.getCountryCallingCode(F.country) : t('ccChip');
+    var on = !!(F.country && PH);
+    $('cc').classList.toggle('is-empty', !on);
+    $('cc-flag').textContent = on ? flagOf(F.country) : '';
+    $('cc-flag').hidden = !on;
+    $('cc-text').textContent = on ? '+' + PH.getCountryCallingCode(F.country) : t('ccChip');
   }
   function renderCountries() {
-    var sel = $('country');
     if (!PH) { $('cc').hidden = true; $('f-phone').classList.remove('has-cc'); return; }
-    var all = PH.getCountries(), byCode = {}, lang = S.lang;
-    var named = all.map(function (c) { return (byCode[c] = { c: c, n: regionName(c, lang), d: PH.getCountryCallingCode(c) }); });
-    named.sort(function (a, b) { return a.n.localeCompare(b.n, lang); });
-    var top = browserRegions().concat(CC_TOP).filter(function (c, i, arr) { return arr.indexOf(c) === i && byCode[c]; }).slice(0, 14);
-    function opt(o) { return '<option value="' + o.c + '">' + esc(o.n) + ' (+' + o.d + ')</option>'; }
-    sel.innerHTML = '<option value="">' + esc(t('ccChoose')) + '</option>' +
-      '<optgroup label="' + esc(t('ccTop')) + '">' + top.map(function (c) { return opt(byCode[c]); }).join('') + '</optgroup>' +
-      '<optgroup label="' + esc(t('ccAll')) + '">' + named.map(opt).join('') + '</optgroup>';
-    sel.value = F.country || '';
     renderCountryChip();
+    if (CCS.open) renderCountryList();
+  }
+  // The list of countries: a sheet over the page, with flags, the usual countries first, and a search
+  // by name (in Greek or English, with or without accents) or by code.
+  var CCS = { open: false, pushed: false };
+  function plain(v) { return String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ'); }
+  function renderCountryList() {
+    var lang = S.lang, byCode = {};
+    var named = PH.getCountries().map(function (c) {
+      return (byCode[c] = { c: c, n: regionName(c, lang), k: plain(regionName(c, 'el') + ' ' + regionName(c, 'en')), d: String(PH.getCountryCallingCode(c)) });
+    });
+    named.sort(function (a, b) { return a.n.localeCompare(b.n, lang); });
+    function row(o) {
+      return '<button type="button" class="ccs-row' + (o.c === F.country ? ' is-on' : '') + '" data-cc="' + o.c + '"><span class="f" aria-hidden="true">' +
+        flagOf(o.c) + '</span><span class="n">' + esc(o.n) + '</span><span class="d">+' + o.d + '</span></button>';
+    }
+    var q = plain($('ccs-q').value.trim()).replace(/^(\+|00)/, ''), out;
+    if (q) {
+      var digits = /^\d+$/.test(q);
+      var hits = named.filter(function (o) { return digits ? o.d.indexOf(q) === 0 : o.k.indexOf(q) !== -1 || o.c.toLowerCase() === q; });
+      out = hits.length ? hits.map(row).join('') : '<p class="ccs-none">' + esc(t('ccNone')) + '</p>';
+    } else {
+      var top = (F.country ? [F.country] : []).concat(browserRegions(), CC_TOP)
+        .filter(function (c, i, arr) { return arr.indexOf(c) === i && byCode[c]; }).slice(0, 14);
+      out = '<p class="ccs-sec">' + esc(t('ccTop')) + '</p>' + top.map(function (c) { return row(byCode[c]); }).join('') +
+        '<p class="ccs-sec">' + esc(t('ccAll')) + '</p>' + named.map(row).join('');
+    }
+    $('ccs-list').innerHTML = out;
+  }
+  function openCountries() {
+    if (!PH || CCS.open) return;
+    CCS.open = true;
+    $('ccs-q').value = '';
+    renderCountryList();
+    $('ccs').hidden = false;
+    document.documentElement.classList.add('ccs-open');
+    // the phone's «back» closes the list instead of leaving the page
+    try { history.pushState({ ccs: 1 }, ''); CCS.pushed = true; } catch (e) { CCS.pushed = false; }
+    $('ccs-list').scrollTop = 0;
+    $('ccs-x').focus({ preventScroll: true });
+  }
+  function closeCountries(byBack) {
+    if (!CCS.open) return;
+    CCS.open = false;
+    $('ccs').hidden = true;
+    document.documentElement.classList.remove('ccs-open');
+    if (CCS.pushed && !byBack) { try { history.back(); } catch (e) { /* nothing to undo */ } }
+    CCS.pushed = false;
+  }
+  function pickCountry(c) {
+    F.country = c;
+    closeCountries();
+    renderCountryChip(); liveValidate();
+    $('phone').focus({ preventScroll: true });
   }
   // A number typed or pasted with its code (+44… or 0044…) sets the country by itself.
   function adoptTypedCountry() {
@@ -1652,7 +1744,7 @@ select:disabled{opacity:.6}
     if (!PH || !/^\s*(\+|00)/.test(raw)) return;
     var pi = phoneInfo(raw, F.country);
     if (pi.country && (pi.state === 'ok' || pi.state === 'check') && pi.country !== F.country) {
-      F.country = pi.country; $('country').value = pi.country;
+      F.country = pi.country;
       renderCountryChip(); liveValidate();
     }
   }
@@ -1678,7 +1770,7 @@ select:disabled{opacity:.6}
       date: F.date, time: $('time').value,
       flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, bagsL: F.bagsL, bagsS: F.bagsS,
       phone: pi.e164 || $('phone').value.trim(), phoneIntl: pi.intl, phoneCountry: pi.country, phoneState: pi.state,
-      email: $('email').value.trim(), notes: $('note').value.trim(), who: F.dir === 'from' && $('who').checked, meet: meetOn()
+      email: $('email').value.trim(), notes: $('note').value.trim(), who: F.dir === 'from' && $('who').checked, tick: $('who').checked, meet: meetOn()
     };
   }
 
@@ -1864,7 +1956,7 @@ select:disabled{opacity:.6}
       time: dateOk && v.time && slotsFor(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
       flight: v.dir !== 'from' || (/\d/.test(v.flight) && v.flight.replace(/\s/g, '').length >= 3) ? null : 'errFlight',
       name: /\d/.test(v.name) ? 'errNameDigits' : (letters >= 2 ? null : 'errName'),
-      who: v.dir !== 'from' || v.who ? null : 'errWho',
+      who: v.tick ? null : 'errWho',
       phone: phoneError(v),
       email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? null : 'errEmail'
     };
@@ -2198,11 +2290,22 @@ select:disabled{opacity:.6}
       $(id).addEventListener('input', function () { if (id === 'street' || id === 'number') renderMeter(); liveValidate(); });
     });
     $('who').addEventListener('change', function () { liveValidate(); });
-    $('country').addEventListener('change', function () {
-      F.country = $('country').value;
-      renderCountryChip(); liveValidate();
-      if (F.country) $('phone').focus({ preventScroll: true });
+    $('cc-btn').addEventListener('click', openCountries);
+    $('ccs-x').addEventListener('click', function () { closeCountries(); $('cc-btn').focus({ preventScroll: true }); });
+    $('ccs').addEventListener('click', function (ev) {
+      var row = ev.target.closest('.ccs-row');
+      if (row) pickCountry(row.getAttribute('data-cc'));
+      else if (ev.target === $('ccs')) closeCountries();   // the dark space around the list, on big screens
     });
+    $('ccs-q').addEventListener('input', renderCountryList);
+    $('ccs').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { closeCountries(); $('cc-btn').focus({ preventScroll: true }); }
+      if (ev.key === 'Enter' && ev.target === $('ccs-q')) {
+        var first = $('ccs-list').querySelector('.ccs-row');
+        if (first) { ev.preventDefault(); pickCountry(first.getAttribute('data-cc')); }
+      }
+    });
+    window.addEventListener('popstate', function () { if (CCS.open) closeCountries(true); });
     $('phone').addEventListener('input', adoptTypedCountry);
     $('phone').addEventListener('change', tidyPhone);
     document.addEventListener('visibilitychange', function () {
