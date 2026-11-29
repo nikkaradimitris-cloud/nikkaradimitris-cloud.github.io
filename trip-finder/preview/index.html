@@ -161,7 +161,6 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
 .ccs-row .n{flex:1;min-width:0}
 .ccs-row .d{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
 .ccs-row.is-on{font-weight:700}
-.ccs-row.is-on .n::after{content:' ✓'}
 .ccs-row:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
 .ccs-none{padding:18px 4px;color:var(--muted)}
 @media (min-width:600px){.ccs{align-items:center}.ccs-in{height:auto;max-height:82vh;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}}
@@ -198,10 +197,13 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
 .addr.is-port{grid-template-columns:minmax(0,1fr)}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
 .seg2 input{position:absolute;opacity:0;pointer-events:none}
-.seg2 label{margin:0;padding:12px 8px;min-height:56px;text-align:center;cursor:pointer;font-weight:700;font-size:.95rem;line-height:1.2;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:12px;background:var(--panel);box-shadow:0 2px 0 var(--ink)}
-.seg2 label:active{transform:translateY(2px);box-shadow:none}
-.seg2 input:checked + label{background:var(--ink);color:var(--panel)}
-.seg2 input:focus-visible + label{outline:3px solid currentColor;outline-offset:2px}
+.seg2 label{margin:0;min-height:64px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;border:1.5px solid var(--field-line);border-radius:16px;background:var(--field);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.2;text-align:left;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.seg2 .pict{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--sign);color:var(--sign-ink);transition:background-color .15s ease,color .15s ease}
+.seg2 .pict svg{width:26px;height:26px}
+.seg2 label:active{transform:scale(.98)}
+.seg2 input:checked + label{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);box-shadow:0 10px 22px -14px rgba(190,140,0,.95)}
+.seg2 input:checked + label .pict{background:var(--sign-ink);color:var(--sign)}
+.seg2 input:focus-visible + label{outline:none;border-color:var(--focus);box-shadow:0 0 0 4px var(--halo)}
 
 /* Calendar */
 .cal{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--ground)}
@@ -407,7 +409,8 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
 .book.is-typing .wpane{animation:none}
 .book.is-typing .where-title{display:none}
 .book.is-typing .field.fl{--fh:44px;--fpt:18px;--fpb:3px;--flt:5px}
-.book.is-typing .seg2 label{min-height:46px;padding:8px 6px;font-size:.9rem}
+.book.is-typing .seg2 label{min-height:46px;padding:5px 10px;font-size:.9rem}
+.book.is-typing .seg2 .pict{width:32px;height:32px;border-radius:10px}
 .book.is-typing .field > label.check-box{padding:5px 10px;font-size:.86rem;line-height:1.25}
 .book.is-typing .check-box input{width:20px;height:20px}
 .book.is-typing .wpane .rule{font-size:.78rem;padding:6px 9px;line-height:1.35}
@@ -424,6 +427,113 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
   .wpane{animation:none}
   *{scroll-behavior:auto !important}
 }
+
+/* ===== One look for the whole page (29/11, owner: «beautiful, modern, organised: a page a passenger trusts»).
+   Surfaces lift a little, fields are soft and get a yellow ring when in use, choices are cards with the airport
+   pictograms, a mistake blinks where it is. Colours and edges only: sizes stay with the rules above, so every step
+   still fits the screen. ===== */
+:root{
+  --ground:#F1F2F4;--panel:#FFFFFF;--muted:#5D626C;--line:#DEE0E4;
+  --field:#F6F7F9;--field-line:#D8DBE0;--edge:#E7E9ED;--box-line:#9AA0A8;--sign-edge:#E0B000;
+  --focus:#16181B;--halo:rgba(255,207,0,.6);--tint:rgba(255,207,0,.2);
+  --err-halo:rgba(179,38,30,.16);--err-pulse:rgba(179,38,30,.42);
+  --lift:0 1px 2px rgba(17,24,39,.05),0 16px 36px -20px rgba(17,24,39,.32);
+  --plane:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(-40 12 12)' d='M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E0F11;--panel:#1A1C1F;--muted:#A3A7AF;--line:#2E3136;
+    --field:#121316;--field-line:#353940;--edge:#26292E;--box-line:#6E737B;--sign-edge:#FFCF00;
+    --focus:#FFCF00;--halo:rgba(255,207,0,.26);--tint:rgba(255,207,0,.14);
+    --err-halo:rgba(255,138,128,.18);--err-pulse:rgba(255,138,128,.48);
+    --lift:0 0 0 1px rgba(255,255,255,.035),0 18px 40px -22px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E0F11;--panel:#1A1C1F;--muted:#A3A7AF;--line:#2E3136;
+  --field:#121316;--field-line:#353940;--edge:#26292E;--box-line:#6E737B;--sign-edge:#FFCF00;
+  --focus:#FFCF00;--halo:rgba(255,207,0,.26);--tint:rgba(255,207,0,.14);
+  --err-halo:rgba(255,138,128,.18);--err-pulse:rgba(255,138,128,.48);
+  --lift:0 0 0 1px rgba(255,255,255,.035),0 18px 40px -22px rgba(0,0,0,.9);
+}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* header */
+.chip{border:0;background:var(--tint);letter-spacing:.06em;padding:3px 9px}
+.lang{border:0;background:var(--field);padding:3px;gap:2px;box-shadow:inset 0 0 0 1px var(--field-line)}
+.lang-btn{border-radius:999px;min-height:34px;padding:6px 13px}
+.lang-btn[aria-pressed="true"],.lang-btn[aria-current="true"]{box-shadow:0 3px 8px -3px rgba(0,0,0,.45)}
+.lang-btn:focus-visible,.tab:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.testnote{border:0;background:var(--tint);border-radius:12px;padding:10px 14px}
+
+/* first screen */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;max-width:100%;letter-spacing:.01em;text-transform:none;font-size:.84rem;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:6px 13px 6px 10px;box-shadow:0 1px 2px rgba(17,24,39,.05)}
+.eyebrow::before{content:'';flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--plane) center/contain no-repeat;mask:var(--plane) center/contain no-repeat}
+.lead{color:var(--muted)}
+.btn{border-radius:14px;border-color:var(--field-line);background:var(--panel);transition:transform .1s ease,box-shadow .15s ease,filter .15s ease}
+.btn-primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn-sign,.cta{background:var(--sign);color:var(--sign-ink);border:0;border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 22px -14px rgba(190,140,0,.95)}
+.btn-sign:active,.cta:active,.btn:active{transform:translateY(1px);filter:brightness(.97)}
+.btn-sign:focus-visible,.cta:focus-visible{outline:none;box-shadow:0 0 0 4px var(--halo)}
+.faresign{border-radius:18px;box-shadow:var(--lift)}
+.section{border-top:0}
+.perks{gap:10px}
+.perk{border-top:0;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:12px;gap:8px}
+.perk svg{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--tint)}
+.fold details{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:0 16px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.fold + .fold{margin-top:10px}
+.fold summary::after{width:10px;height:10px;border-right-width:2.5px;border-bottom-width:2.5px}
+.fold summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:12px}
+
+/* the booking card */
+.card{border-color:var(--edge);border-radius:22px;box-shadow:var(--lift)}
+.wiz-nav{border-bottom-color:var(--edge)}
+.sn:not(.is-current):not(.is-done) .sn-n{border-color:var(--field-line)}
+.sn.is-current .sn-n{box-shadow:0 0 0 4px var(--tint)}
+input[type=text],input[type=tel],input[type=email],select,textarea{background:var(--field);border-color:var(--field-line);border-radius:14px;transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
+input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focus,textarea:focus{outline:none;background:var(--panel);border-color:var(--focus);box-shadow:0 0 0 4px var(--halo)}
+.has-err input,.has-err select,.has-err textarea{border-color:var(--full)}
+.has-err input:focus,.has-err select:focus,.has-err textarea:focus{border-color:var(--full);box-shadow:0 0 0 4px var(--err-halo)}
+.cc-chip{border-radius:10px;border-color:var(--field-line);background:var(--panel)}
+.cc-chip:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px var(--halo)}
+.day{border-radius:12px}
+.day.is-sel{background:var(--sign);color:var(--sign-ink);border-color:var(--sign)}
+.st-btn{border-color:var(--field-line);background:var(--field)}
+.field > label.check-box{border-color:var(--field-line);border-radius:14px;background:var(--field)}
+.rule{border:1.5px solid var(--field-line);border-left:4px solid var(--sign);border-radius:14px;background:var(--field)}
+.has-err .rule{border-color:var(--full);box-shadow:0 0 0 4px var(--err-halo)}
+.check input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--box-line);border-radius:7px;background:var(--panel);display:inline-grid;place-content:center;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.check input[type=checkbox]::before{content:'';width:12px;height:12px;background:var(--sign-ink);clip-path:polygon(4% 55%,17% 42%,40% 64%,84% 14%,97% 27%,40% 90%);transform:scale(0);transition:transform .12s ease}
+.check input[type=checkbox]:checked{background:var(--sign);border-color:var(--sign-edge)}
+.check input[type=checkbox]:checked::before{transform:scale(1)}
+.check input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 4px var(--halo)}
+.has-err .check input[type=checkbox]{border-color:var(--full);box-shadow:0 0 0 4px var(--err-halo)}
+.has-err .seg2 label{border-color:var(--full)}
+#who-err,#dir-err{display:flex;gap:6px;align-items:flex-start}
+#who-err::before,#dir-err::before{content:'!';flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--full);color:var(--panel);font-size:.75rem;font-weight:800;line-height:1}
+@keyframes tf-pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 7px var(--err-pulse)}}
+@keyframes tf-nudge{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.is-flash input:not([type=radio]),.is-flash select,.is-flash textarea,.is-flash .cal,.is-flash .seg2 label{animation:tf-pulse .6s ease-in-out 3}
+.is-flash .rule{animation:tf-pulse .6s ease-in-out 3,tf-nudge .32s ease}
+@media (prefers-reduced-motion:reduce){.is-flash *,.is-flash .rule{animation:none !important}}
+
+/* the country sheet */
+.ccs{background:rgba(10,11,13,.5)}
+.ccs-in{background:var(--panel);height:calc(100% - 12px);border-radius:20px 20px 0 0;box-shadow:0 -12px 32px -12px rgba(0,0,0,.4)}
+.ccs-head{border-bottom:0;padding:16px 16px 8px}
+.ccs-x{border:0;background:var(--field);border-radius:999px;width:40px;height:40px}
+.ccs-search{position:relative;padding:4px 16px 12px;border-bottom:1px solid var(--edge)}
+.ccs-search svg{position:absolute;left:30px;top:calc(50% - 4px);transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.ccs-search input{padding-left:44px;min-height:48px}
+.ccs-list{padding:4px 10px 28px}
+.ccs-sec{margin:16px 8px 6px;font-size:.84rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ccs-row{border-bottom:0;border-radius:12px;padding:8px 10px;min-height:54px;gap:14px}
+.ccs-row:active{background:var(--field)}
+.ccs-row .f{font-size:1.6rem}
+.ccs-row.is-on{background:var(--tint)}
+.ccs-row .ok{flex:none;width:20px;height:20px}
+.ccs-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+@media (min-width:600px){.ccs-in{height:auto;border-radius:20px}}
 </style>
 </head>
 <body>
@@ -539,8 +649,8 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
           <div class="wpane" id="pane-3" role="group" aria-labelledby="sn-3" hidden>
               <div class="field" id="f-dir">
                 <div class="seg2">
-                  <input type="radio" name="dir" id="dir-from" value="from"><label for="dir-from" data-i18n="dirFrom">Από το αεροδρόμιο</label>
-                  <input type="radio" name="dir" id="dir-to" value="to"><label for="dir-to" data-i18n="dirTo">Προς το αεροδρόμιο</label>
+                  <input type="radio" name="dir" id="dir-from" value="from"><label for="dir-from"><span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg></span><span data-i18n="dirFrom">Από το αεροδρόμιο</span></label>
+                  <input type="radio" name="dir" id="dir-to" value="to"><label for="dir-to"><span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(-30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg></span><span data-i18n="dirTo">Προς το αεροδρόμιο</span></label>
                 </div>
                 <p class="err" id="dir-err" hidden></p>
               </div>
@@ -686,7 +796,7 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
           <p class="ccs-title" id="ccs-title" data-i18n="ccAria">Χώρα του κινητού</p>
           <button type="button" class="ccs-x" id="ccs-x" data-i18n-aria="ccClose" aria-label="Κλείσιμο"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
-        <div class="ccs-search"><input type="text" id="ccs-q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="ccSearch" placeholder="Αναζήτηση: χώρα ή κωδικός" data-i18n-aria="ccSearch" aria-label="Αναζήτηση: χώρα ή κωδικός"></div>
+        <div class="ccs-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input type="text" id="ccs-q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="ccSearch" placeholder="Αναζήτηση: χώρα ή κωδικός" data-i18n-aria="ccSearch" aria-label="Αναζήτηση: χώρα ή κωδικός"></div>
         <div class="ccs-list" id="ccs-list"></div>
       </div>
     </div>
@@ -1132,7 +1242,7 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
       submit: 'Συνέχεια', next: 'Επόμενο', progress: 'Βήμα {n} από 4', stepEdit: 'Αλλαγή', paxOne: 'επιβάτης', paxMany: 'επιβάτες',
       errDir: 'Διαλέξτε «Από» ή «Προς» το αεροδρόμιο.', errArea: 'Γράψτε την περιοχή.', errStreet: 'Γράψτε την οδό.', errStreetPort: 'Γράψτε την πύλη ή το πλοίο.', errNumber: 'Γράψτε τον αριθμό.',
       errDate: 'Διαλέξτε μια διαθέσιμη ημέρα.', errTime: 'Διαλέξτε ώρα παραλαβής.',
-      errFlight: 'Γράψτε τον αριθμό πτήσης, π.χ. A3 601.', errName: 'Γράψτε το όνομα του επιβάτη.', errNameDigits: 'Το όνομα δεν δέχεται αριθμούς.', errNameFull: 'Γράψτε όνομα και επώνυμο του επιβάτη.', errWho: 'Πατήστε «Επιβεβαιώνω».',
+      errFlight: 'Γράψτε τον αριθμό πτήσης, π.χ. A3 601.', errName: 'Γράψτε το όνομα του επιβάτη.', errNameDigits: 'Το όνομα δεν δέχεται αριθμούς.', errNameFull: 'Γράψτε όνομα και επώνυμο του επιβάτη.', errWho: 'Για να συνεχίσετε, τσεκάρετε το «Επιβεβαιώνω».',
       errPhone: 'Γράψτε το κινητό σας.', errEmail: 'Γράψτε ένα σωστό email.',
       revTitle: 'Ελέγξτε την κράτηση', revLead: 'Δείτε αν η διεύθυνση, η ημέρα και η ώρα είναι σωστές.',
       revConfirm: 'Επιβεβαίωση κράτησης', revEdit: 'Διόρθωση',
@@ -1213,7 +1323,7 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
       submit: 'Continue', next: 'Next', progress: 'Step {n} of 4', stepEdit: 'Edit', paxOne: 'passenger', paxMany: 'passengers',
       errDir: 'Choose «From» or «To» the airport.', errArea: 'Enter the area.', errStreet: 'Enter the street.', errStreetPort: 'Enter the gate or the ship.', errNumber: 'Enter the number.',
       errDate: 'Choose an available day.', errTime: 'Choose a pick-up time.',
-      errFlight: 'Enter the flight number, e.g. A3 601.', errName: "Enter the passenger's name.", errNameDigits: 'The name cannot contain numbers.', errNameFull: "Enter the passenger's first and last name.", errWho: 'Tick «I confirm».',
+      errFlight: 'Enter the flight number, e.g. A3 601.', errName: "Enter the passenger's name.", errNameDigits: 'The name cannot contain numbers.', errNameFull: "Enter the passenger's first and last name.", errWho: 'To continue, tick «I confirm».',
       errPhone: 'Enter your mobile number.', errEmail: 'Enter a valid email address.',
       revTitle: 'Check your booking', revLead: 'Check that the address, the day and the time are right.',
       revConfirm: 'Confirm booking', revEdit: 'Edit',
@@ -1697,7 +1807,8 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
     named.sort(function (a, b) { return a.n.localeCompare(b.n, lang); });
     function row(o) {
       return '<button type="button" class="ccs-row' + (o.c === F.country ? ' is-on' : '') + '" data-cc="' + o.c + '"><span class="f" aria-hidden="true">' +
-        flagOf(o.c) + '</span><span class="n">' + esc(o.n) + '</span><span class="d">+' + o.d + '</span></button>';
+        flagOf(o.c) + '</span><span class="n">' + esc(o.n) + '</span><span class="d">+' + o.d + '</span>' +
+        (o.c === F.country ? '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '') + '</button>';
     }
     var q = plain($('ccs-q').value.trim()).replace(/^(\+|00)/, ''), out;
     if (q) {
@@ -1984,7 +2095,17 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
     $('confirm').hidden = which !== 'confirm';
   }
 
+  function flashField(first) {
+    var el = first === 'date' ? $('cal') : $(first === 'dir' ? 'dir-from' : first), box = el && el.closest('.field');
+    if (!box) return;
+    box.classList.remove('is-flash');
+    void box.offsetWidth;   // starts the blinking again on every press
+    box.classList.add('is-flash');
+    clearTimeout(flashField.t);
+    flashField.t = setTimeout(function () { box.classList.remove('is-flash'); }, 2200);
+  }
   function focusFirstError(first) {
+    flashField(first);
     var target = first === 'date' ? null : $(first === 'dir' ? 'dir-from' : first);
     if (target) target.focus({ preventScroll: true });
     if (!isText(target) || !phoneLike()) setTyping(false);
