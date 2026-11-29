@@ -583,14 +583,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 #f-pay .pay-head{display:block}
 @media (max-height:700px){.days5 .day{min-height:72px;padding:7px 2px}.days5 .day-n{font-size:1.6rem}#f-pay{padding-top:9px}}
 /* v30: a forgotten field blinks yellow, not red (the owner, 29/11). «Πλήρες» on a day stays red: it is not a mistake. */
-:root{--warn:#FFCF00;--warn-halo:rgba(255,207,0,.38);--warn-pulse:rgba(255,207,0,.9)}
+:root{--warn:#FFCF00;--warn-halo:rgba(255,207,0,.26);--warn-pulse:rgba(255,207,0,.5)}
 .err{color:var(--ink)}
-.has-err input,.has-err select,.has-err textarea,.has-err .cal,.has-err .seg2 label,.has-err .tm-btn,.has-err .rule,.has-err .check input[type=checkbox]{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-halo)}
+.has-err input,.has-err select,.has-err textarea,.has-err .cal,.has-err .seg2 label,.has-err .tm-btn,.has-err .rule,.has-err .check input[type=checkbox]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-halo)}
 .has-err input:focus,.has-err select:focus,.has-err textarea:focus{border-color:var(--warn);box-shadow:0 0 0 4px var(--warn-halo)}
 .has-err .check{color:inherit}
 #pay-err{display:flex;gap:6px;align-items:flex-start}
 #who-err::before,#dir-err::before,#pay-err::before{content:'!';flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--sign);color:var(--sign-ink);font-size:.75rem;font-weight:800;line-height:1}
-@keyframes tf-pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 8px var(--warn-pulse)}}
+@keyframes tf-pulse{0%,100%{box-shadow:0 0 0 2px var(--warn-halo)}50%{box-shadow:0 0 0 5px var(--warn-pulse)}}
+/* gently: two slow pulses, no shake (owner, 29/11: «πιο διακριτικά και λιγότερες φορές») */
+.is-flash input:not([type=radio]),.is-flash select,.is-flash textarea,.is-flash .cal,.is-flash .seg2 label,.is-flash .tm-btn,.is-flash .rule{animation:tf-pulse 1s ease-in-out 2}
+.field.is-nocountry .cc-chip{border-color:var(--warn);color:var(--ink);box-shadow:0 0 0 2px var(--warn-halo)}
 /* the mobile field keeps its label when it is missing: its example stays hidden until the field is in use (they overlapped) */
 .field.fl.has-cc.has-err > input:not(:focus)::placeholder{color:transparent}
 </style>
@@ -791,13 +794,6 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <p class="hint" id="name-hint">Ο οδηγός θα διασταυρώσει το όνομα και τον προορισμό πριν επιβιβαστείτε.</p>
                 <p class="err" id="name-err" hidden></p>
               </div>
-              <div class="field" id="f-who" hidden>
-                <div class="rule rule-check">
-                  <p id="who-rule"></p>
-                  <label class="check" for="who"><input type="checkbox" id="who"><span id="who-label"></span></label>
-                </div>
-                <p class="err" id="who-err" hidden></p>
-              </div>
               <div class="field fl has-cc" id="f-phone">
                 <input type="tel" id="phone" autocomplete="tel-national" inputmode="tel" data-i18n-ph="phonePh" placeholder="Without the country code" enterkeyhint="next">
                 <label for="phone" data-i18n="phone">Mobile</label>
@@ -810,6 +806,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <input type="email" id="email" autocomplete="email" inputmode="email" placeholder=" " enterkeyhint="done">
                 <label for="email">Email</label>
                 <p class="err" id="email-err" hidden></p>
+              </div>
+              <div class="field" id="f-who" hidden>
+                <div class="rule rule-check">
+                  <p id="who-rule"></p>
+                  <label class="check" for="who"><input type="checkbox" id="who"><span id="who-label"></span></label>
+                </div>
+                <p class="err" id="who-err" hidden></p>
               </div>
           </div>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
@@ -1937,9 +1940,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // a number that does not fit the country is questioned anyway, and a number typed with +44… sets its own country.
   function defaultCountry() {
     if (!PH) return '';
-    var ok = PH.getCountries(), r = browserRegions();
+    var ok = PH.getCountries(), r = browserRegions().concat(languageRegions());
     for (var i = 0; i < r.length; i++) if (ok.indexOf(r[i]) !== -1) return r[i];
     return '';
+  }
+  // A phone set to a language without a region («el» rather than «el-GR»): the country where that language is mainly spoken.
+  // English, Spanish, Portuguese, Arabic… are spoken in too many countries: no guess, the number decides.
+  var LANG_CC = { el: 'GR', it: 'IT', de: 'DE', fr: 'FR', nl: 'NL', pl: 'PL', cs: 'CZ', sk: 'SK', hu: 'HU', ro: 'RO', bg: 'BG', sr: 'RS', hr: 'HR', sl: 'SI',
+    sv: 'SE', da: 'DK', fi: 'FI', nb: 'NO', no: 'NO', nn: 'NO', is: 'IS', et: 'EE', lv: 'LV', lt: 'LT', uk: 'UA', he: 'IL', iw: 'IL', tr: 'TR', ja: 'JP', ko: 'KR' };
+  function languageRegions() {
+    var out = [], langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var c = LANG_CC[String(langs[i]).toLowerCase().split(/[-_]/)[0]];
+      if (c && out.indexOf(c) === -1) out.push(c);
+    }
+    return out;
   }
   function browserRegions() {
     var out = [], langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
@@ -2014,7 +2029,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function closeCountries(byBack) { if (SHEET.id === 'ccs') closeSheet(byBack); }
   function pickCountry(c) {
-    F.country = c;
+    F.country = c; F.countryPicked = true;   // chosen by hand: the page no longer changes it by itself
     closeCountries();
     renderCountryChip(); liveValidate();
     $('phone').focus({ preventScroll: true });
@@ -2022,7 +2037,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // A number typed or pasted with its code (+44… or 0044…) sets the country by itself.
   function adoptTypedCountry() {
     var raw = $('phone').value;
-    if (!PH || !/^\s*(\+|00)/.test(raw)) return;
+    if (!PH) return;
+    if (!/^\s*(\+|00)/.test(raw)) {
+      // Without a code: a number that is a whole Greek number, and does not fit the country guessed from the phone, is Greek (owner, 29/11:
+      // «ο κωδικός κινητού δεν μπαίνει αυτόματα»). A country chosen by hand is left alone.
+      if (F.countryPicked || F.country === 'GR' || phoneInfo(raw, F.country).state === 'ok') return;
+      if (phoneInfo(raw, 'GR').state === 'ok') { F.country = 'GR'; renderCountryChip(); liveValidate(); }
+      return;
+    }
     var pi = phoneInfo(raw, F.country);
     if (pi.country && (pi.state === 'ok' || pi.state === 'check') && pi.country !== F.country) {
       F.country = pi.country;
@@ -2057,7 +2079,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   // The booking panel shows one step at a time. The yellow button checks that step and moves on.
   var STEPS = 5;
-  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: ['pay'], 5: ['name', 'who', 'phone', 'email'] };
+  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: ['pay'], 5: ['name', 'phone', 'email', 'who'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -2239,7 +2261,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     list[at + 1].focus({ preventScroll: true });
   }
 
-  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'who', 'phone', 'email'];
+  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who'];
 
   function checks(v) {
     var nowMs = athensNowMs(), dateOk = !!v.date && dayStatus(v.date, nowMs) === 'open';
