@@ -582,6 +582,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 #f-pay{border-top:1px solid var(--line);padding-top:12px;gap:8px}
 #f-pay .pay-head{display:block}
 @media (max-height:700px){.days5 .day{min-height:72px;padding:7px 2px}.days5 .day-n{font-size:1.6rem}#f-pay{padding-top:9px}}
+/* v30: a forgotten field blinks yellow, not red (the owner, 29/11). «Πλήρες» on a day stays red: it is not a mistake. */
+:root{--warn:#FFCF00;--warn-halo:rgba(255,207,0,.38);--warn-pulse:rgba(255,207,0,.9)}
+.err{color:var(--ink)}
+.has-err input,.has-err select,.has-err textarea,.has-err .cal,.has-err .seg2 label,.has-err .tm-btn,.has-err .rule,.has-err .check input[type=checkbox]{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-halo)}
+.has-err input:focus,.has-err select:focus,.has-err textarea:focus{border-color:var(--warn);box-shadow:0 0 0 4px var(--warn-halo)}
+.has-err .check{color:inherit}
+#pay-err{display:flex;gap:6px;align-items:flex-start}
+#who-err::before,#dir-err::before,#pay-err::before{content:'!';flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--sign);color:var(--sign-ink);font-size:.75rem;font-weight:800;line-height:1}
+@keyframes tf-pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 8px var(--warn-pulse)}}
+/* the mobile field keeps its label when it is missing: its example stays hidden until the field is in use (they overlapped) */
+.field.fl.has-cc.has-err > input:not(:focus)::placeholder{color:transparent}
 </style>
 </head>
 <body>
@@ -619,7 +630,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <p class="faresign-foot" data-i18n="signFoot">Price per taxi, for addresses inside the city-centre ring.</p>
         </div>
         <div class="onboard" aria-labelledby="onboard-title" role="group">
-          <h2 id="onboard-title" data-i18n="onboardTitle">In the taxi</h2>
+          <h2 id="onboard-title" data-i18n="onboardTitle">Amenities</h2>
           <div class="perks">
             <div class="perk">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 3.5l3 2.5 3-2.5M9 20.500l3-2.5 3 2.5"/></svg>
@@ -634,7 +645,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
               <h3 data-i18n="p3">Phone charger</h3>
         </div>
             <div class="perk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M3.500 10.500h6M14.500 10.500h6M12 14.500V21"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.500 21v-1.500a5.500 5.500 0 0 1 5.500-5.500h4a5.500 5.500 0 0 1 5.500 5.500V21"/></svg>
               <h3 data-i18n="p4">Professional drivers</h3>
         </div>
           </div>
@@ -1324,7 +1335,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
       fPickup: 'Παραλαβή', fDrop: 'Προορισμός', fWhen: 'Πότε', tzNote: '(ώρα Ελλάδας)', fPhone: 'Κινητό', fEmail: 'Email', fNote: 'Σημείωση για τον οδηγό', fFlight: 'Πτήση', fPassenger: 'Επιβάτης', fPax: 'Άτομα', fBags: 'Αποσκευές', fPrice: 'Τιμή',
       airport: 'Αεροδρόμιο', flatWord: 'σταθερή τιμή', estWord: 'εκτίμηση',
-      onboardTitle: 'Μέσα στο ταξί',
+      onboardTitle: 'Παροχές',
       p1: 'Κλιματισμός',
       p2: 'Εμφιαλωμένο νερό',
       p3: 'Φορτιστής κινητού',
@@ -1409,7 +1420,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
       fPickup: 'Pick-up', fDrop: 'Drop-off', fWhen: 'When', tzNote: '(Greek time)', fPhone: 'Mobile', fEmail: 'Email', fNote: 'Note for the driver', fFlight: 'Flight', fPassenger: 'Passenger', fPax: 'People', fBags: 'Luggage', fPrice: 'Price',
       airport: 'Airport', flatWord: 'flat fare', estWord: 'estimate',
-      onboardTitle: 'In the taxi',
+      onboardTitle: 'Amenities',
       p1: 'Air conditioning',
       p2: 'Bottled water',
       p3: 'Phone charger',
