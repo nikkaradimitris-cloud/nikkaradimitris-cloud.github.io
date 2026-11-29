@@ -566,6 +566,23 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .tip::after{content:'';position:absolute;right:19px;bottom:-6px;width:12px;height:12px;background:inherit;border-radius:2px;transform:rotate(45deg)}
 @keyframes tipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tip{animation:none}}
+/* v30: the passenger picks one of the next five days (bookings up to 4 days ahead) */
+.days5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days5 .day{height:auto;min-height:84px;padding:9px 2px;gap:4px;border:1.5px solid var(--field-line);background:var(--field)}
+.days5 .day-w{font-size:.8rem;font-weight:700;line-height:1.1;white-space:nowrap}
+.days5 .day-n{font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:.9}
+.days5 .day-m{font-size:.78rem;font-weight:600;color:var(--muted);line-height:1.1}
+.days5 .day.is-sel{background:var(--sign);color:var(--sign-ink);border-color:var(--sign);box-shadow:0 10px 22px -14px rgba(190,140,0,.95)}
+.days5 .day.is-sel .day-m{color:inherit}
+.days5 .day.is-off{border-color:transparent;background:transparent}
+.days5 .day.is-full{border-color:transparent}
+.days5 .day.is-full .day-n{font-size:1.9rem}
+.days5 .day:not(:disabled):active{transform:scale(.97)}
+.days5 .day:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 4px var(--halo)}
+/* v30: how a ride to the airport is paid, in the taxi */
+#f-pay{border-top:1px solid var(--line);padding-top:12px;gap:8px}
+#f-pay .pay-head{display:block}
+@media (max-height:700px){.days5 .day{min-height:72px;padding:7px 2px}.days5 .day-n{font-size:1.6rem}#f-pay{padding-top:9px}}
 </style>
 </head>
 <body>
@@ -583,7 +600,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v29</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v30</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -748,6 +765,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                   </div>
                 </div>
               </div>
+              <div class="field" id="f-pay" hidden>
+                <div class="pay-head"><span class="stepper-label" data-i18n="payTitle">Τρόπος πληρωμής</span><span class="stepper-hint" data-i18n="payHint">Πληρώνετε στο ταξί, κατά την αποβίβαση.</span></div>
+                <div class="seg2">
+                  <input type="radio" name="pay" id="pay-cash" value="cash"><label for="pay-cash"><span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span data-i18n="payCash">Μετρητά</span></label>
+                  <input type="radio" name="pay" id="pay-card" value="card"><label for="pay-card"><span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><span data-i18n="payCard">Κάρτα</span></label>
+                </div>
+                <p class="err" id="pay-err" hidden></p>
+              </div>
           </div>
           <div class="wpane" id="pane-5" role="group" aria-labelledby="sn-5" hidden>
               <div class="field fl" id="f-name">
@@ -873,7 +898,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     nightFromHour: 0,
     nightToHour: 5,
     upper: 0.20,         // το «έως» πάνω από το «από»
-    leadHours: 5         // κράτηση το αργότερο τόσες ώρες πριν
+    leadHours: 5,        // κράτηση το αργότερο τόσες ώρες πριν
+    daysAhead: 4         // κράτηση το νωρίτερο τόσες μέρες πριν (σήμερα + 4)
   };
 
   function cents(v) { return Math.round(v * 100) / 100; }
@@ -1262,7 +1288,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση για τον οδηγό (προαιρετικό)',
       noteKm: 'Σημείωση δείγματος: τα χιλιόμετρα είναι κατά προσέγγιση. Στην κανονική σελίδα θα τα μετράει ο χάρτης από τη διεύθυνση.',
       calPrev: 'Προηγούμενος μήνας', calNext: 'Επόμενος μήνας',
-      legOpen: 'Διαθέσιμη', legFull: 'Πλήρες', fullTag: 'Πλήρες',
+      legOpen: 'Διαθέσιμη', legFull: 'Πλήρες', fullTag: 'Πλήρες', dToday: 'Σήμερα', dTomorrow: 'Αύριο',
+      payTitle: 'Τρόπος πληρωμής', payHint: 'Πληρώνετε στο ταξί, κατά την αποβίβαση.', payCash: 'Μετρητά', payCard: 'Κάρτα',
+      errPay: 'Διαλέξτε «Μετρητά» ή «Κάρτα».', fPay: 'Πληρωμή', inTaxi: 'στο ταξί',
       dateChosen: 'Ημέρα:', dateNone: 'Διαλέξτε ημέρα στο ημερολόγιο.',
       time: 'Ώρα παραλαβής (ώρα Ελλάδας)', timeFirstDay: 'Διαλέξτε πρώτα ημέρα', tmTitle: 'Ώρα παραλαβής', tmGreek: 'ώρα Ελλάδας', tmNone: 'Δεν υπάρχουν ελεύθερες ώρες αυτή τη μέρα.',
       partNight: 'Νύχτα · νυχτερινή τιμή', partMorning: 'Πρωί', partAfternoon: 'Απόγευμα', partEvening: 'Βράδυ', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
@@ -1345,7 +1373,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       number: 'Number', numberPh: 'e.g. 12', note: 'Note for the driver (optional)',
       noteKm: 'Sample note: distances are approximate. On the real page the map will measure them from the address.',
       calPrev: 'Previous month', calNext: 'Next month',
-      legOpen: 'Available', legFull: 'Fully booked', fullTag: 'Full',
+      legOpen: 'Available', legFull: 'Fully booked', fullTag: 'Full', dToday: 'Today', dTomorrow: 'Tomorrow',
+      payTitle: 'Payment', payHint: 'You pay in the taxi, at drop-off.', payCash: 'Cash', payCard: 'Card',
+      errPay: 'Choose «Cash» or «Card».', fPay: 'Payment', inTaxi: 'in the taxi',
       dateChosen: 'Day:', dateNone: 'Choose a day on the calendar.',
       time: 'Pick-up time (Greek time)', timeFirstDay: 'Choose a day first', tmTitle: 'Pick-up time', tmGreek: 'Greek time', tmNone: 'No free times on this day.',
       partNight: 'Night · night fare', partMorning: 'Morning', partAfternoon: 'Afternoon', partEvening: 'Evening', timeChoose: 'Choose a time', nightTag: 'night',
@@ -1400,7 +1430,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '29' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '30' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1461,7 +1491,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', area: '', areaText: '', date: '', time: '', pax: 1, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '' }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', pax: 1, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -1483,7 +1513,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return [
       { id: 'S1', dir: 'from', area: 'center', areaText: 'Πλάκα', street: 'Αδριανού', number: '40', date: addDays(today, 1), time: '14:30', flight: 'BA 632', name: 'Emma Clarke', pax: 2, bagsL: 2, bagsS: 1, phone: '+44 7700 900123', email: 'emma@example.com', notes: '' },
-      { id: 'S2', dir: 'to', area: 'glyfada', areaText: 'Γλυφάδα', street: 'Λεωφ. Ποσειδώνος', number: '10', date: addDays(today, 2), time: '03:30', flight: '', name: 'James Miller', pax: 1, bagsL: 1, bagsS: 1, phone: '+44 7700 900456', email: 'james@example.com', notes: '' },
+      { id: 'S2', dir: 'to', area: 'glyfada', areaText: 'Γλυφάδα', street: 'Λεωφ. Ποσειδώνος', number: '10', date: addDays(today, 2), time: '03:30', flight: '', pay: 'cash', name: 'James Miller', pax: 1, bagsL: 1, bagsS: 1, phone: '+44 7700 900456', email: 'james@example.com', notes: '' },
       { id: 'S3', dir: 'from', area: 'piraeus', areaText: 'Πειραιάς', street: 'Πύλη', number: 'Ε7', date: addDays(today, 2), time: '10:00', flight: 'LH 1750', name: 'Sophie Martin', pax: 4, bagsL: 4, bagsS: 2, phone: '+44 7700 900789', email: 'sophie@example.com', notes: 'Έχουν πλοίο στις 12:30.' }
     ].map(function (b) { b.sample = true; b.driver = S.seedDriver[b.id] || 0; return b; });
   }
@@ -1492,8 +1522,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function dayStatus(iso, nowMs) {
-    if (iso < todayIso(nowMs)) return 'past';
+    var today = todayIso(nowMs);
+    if (iso < today) return 'past';
     if (S.fullDays.indexOf(iso) !== -1) return 'full';
+    if (iso > addDays(today, T.daysAhead)) return 'far';   // the owner (29/11): bookings up to 4 days ahead
     if (slotsFor(iso, nowMs).length === 0) return 'late';
     return 'open';
   }
@@ -1539,7 +1571,26 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return '<div class="row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><span class="dots"></span><span class="amt">' + esc(amount) + '</span></div>';
   }
 
+  // The passenger's calendar: today and the next four days, in one row. No months to turn.
+  function renderDays(elId) {
+    var el = $(elId), L = I18N[S.lang], nowMs = athensNowMs(), today = todayIso(nowMs), h = '<div class="days5">';
+    for (var i = 0; i <= T.daysAhead; i++) {
+      var iso = addDays(today, i), st = dayStatus(iso, nowMs), p = parts(iso), dis = st !== 'open', sel = !dis && F.date === iso, cls = 'day';
+      if (st === 'past' || st === 'late' || st === 'far') cls += ' is-off';
+      if (st === 'full') cls += ' is-full';
+      if (sel) cls += ' is-sel';
+      var w = i === 0 ? L.dToday : (i === 1 ? L.dTomorrow : DOW_SHORT[S.lang][new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()]);
+      h += '<button type="button" class="' + cls + '" id="' + elId + '-d' + p.d + '" data-day="' + iso + '"' + (dis ? ' disabled' : '') +
+        ' aria-pressed="' + sel + '" aria-label="' + esc(fmtDate(iso, S.lang) + (st === 'full' ? ', ' + L.legFull : '')) + '">' +
+        '<span class="day-w">' + esc(w) + '</span><span class="day-n">' + p.d + '</span>' +
+        (st === 'full' ? '<span class="day-tag">' + esc(L.fullTag) + '</span>' : '<span class="day-m">' + esc(MON_SHORT[S.lang][p.m - 1]) + '</span>') +
+        '</button>';
+    }
+    el.innerHTML = h + '</div>';
+  }
+
   function renderCal(elId, mode) {
+    if (mode === 'customer') { renderDays(elId); return; }
     var el = $(elId), cal = CAL[mode], lang = mode === 'drivers' ? 'el' : S.lang, L = I18N[lang];
     var nowMs = athensNowMs(), today = todayIso(nowMs), tp = parts(today);
     var minIdx = monthIndex({ y: tp.y, m: tp.m }), idx = monthIndex(cal);
@@ -1666,6 +1717,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('area-label').textContent = t(dirTitle());
   }
 
+  // Rides to the airport are paid in the taxi at drop-off: cash or card, nothing preselected (the owner, 29/11).
+  function renderPayMode() {
+    $('f-pay').hidden = F.dir !== 'to';
+    $('pay-cash').checked = F.pay === 'cash';
+    $('pay-card').checked = F.pay === 'card';
+  }
+  function payText(b, lang) {
+    var L = I18N[lang];
+    return L[b.pay === 'card' ? 'payCard' : 'payCash'] + ', ' + L.inTaxi;
+  }
+
   function renderSteppers() {
     Object.keys(STEP).forEach(function (k) {
       $(k + '-val').textContent = F[k];
@@ -1726,6 +1788,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fact(L.fWhen, fmtDate(b.date, lang) + ' · ' + b.time + ' ' + L.tzNote, true) +
       (b.flight ? fact(L.fFlight, b.flight) : '') + fact(L[b.dir === 'from' ? 'fBoarding' : 'fPassenger'], b.name) +
       fact(L.fPax, String(b.pax)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
+      (b.dir === 'to' && b.pay ? fact(L.fPay, payText(b, lang), true) : '') +
       (withContact ? fact(L.fPhone, b.phoneIntl || b.phone) + fact(L.fEmail, b.email) : '') +
       (withPrice === false ? '' : fact(L.fPrice, q ? fmtPrice(q, lang) + ' · ' + L[q.type === 'flat' ? 'flatWord' : 'estWord'] : L.priceMeter, true)) +
       (noteOf(b) ? fact(L.fNote, noteOf(b), true) : '');
@@ -1747,7 +1810,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function renderCustomer() {
-    renderDirMode(); renderFlightMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
+    renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
     renderReview(); renderConfirm();
     renderSteps();
     liveValidate();
@@ -1768,7 +1831,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       '<div class="route"><div><span class="rk">Παραλαβή</span><span class="rv">' + esc(pickup) + '</span></div>' +
       '<div><span class="rk">Προορισμός</span><span class="rv">' + esc(drop) + '</span></div></div>' +
       '<dl class="facts">' + (b.flight ? fact('Πτήση', b.flight) : '') + fact('Επιβάτης', b.name) + fact('Άτομα', String(b.pax)) +
-      fact('Αποσκευές', fmtBags(b.bagsL, b.bagsS, 'el')) + fact('Τιμή', price, true) + (noteOf(b) ? fact('Σημείωση', noteOf(b), true) : '') + '</dl>';
+      fact('Αποσκευές', fmtBags(b.bagsL, b.bagsS, 'el')) + fact('Τιμή', price, true) +
+      (b.dir === 'to' && b.pay ? fact('Πληρωμή', payText(b, 'el'), true) : '') + (noteOf(b) ? fact('Σημείωση', noteOf(b), true) : '') + '</dl>';
     if (status === 'new') {
       h += '<div class="actions"><button type="button" class="btn btn-primary" id="take-' + esc(b.id) + '" data-act="take" data-id="' + esc(b.id) + '">Την παίρνω</button></div>';
     } else if (status === 'mine') {
@@ -1972,7 +2036,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     // Read from the field itself, not only while typing: autofill and restored pages fill fields without telling the page.
     if (areaText !== F.areaText) { F.areaText = areaText; F.area = matchArea(areaText); renderMeter(); }
     return {
-      dir: F.dir, area: F.area, areaText: areaText, street: $('street').value.trim(),
+      dir: F.dir, pay: F.dir === 'to' ? F.pay : '', area: F.area, areaText: areaText, street: $('street').value.trim(),
       number: $('number').value.trim(),
       date: F.date, time: $('time').value,
       flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, bagsL: F.bagsL, bagsS: F.bagsS,
@@ -1983,7 +2047,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   // The booking panel shows one step at a time. The yellow button checks that step and moves on.
   var STEPS = 5;
-  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: [], 5: ['name', 'who', 'phone', 'email'] };
+  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: ['pay'], 5: ['name', 'who', 'phone', 'email'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -2165,7 +2229,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     list[at + 1].focus({ preventScroll: true });
   }
 
-  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'name', 'who', 'phone', 'email'];
+  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'who', 'phone', 'email'];
 
   function checks(v) {
     var nowMs = athensNowMs(), dateOk = !!v.date && dayStatus(v.date, nowMs) === 'open';
@@ -2178,6 +2242,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       date: dateOk ? null : 'errDate',
       time: dateOk && v.time && slotsFor(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
       flight: v.dir !== 'from' || (/\d/.test(v.flight) && v.flight.replace(/\s/g, '').length >= 3) ? null : 'errFlight',
+      pay: v.dir !== 'to' || v.pay === 'cash' || v.pay === 'card' ? null : 'errPay',
       name: /\d/.test(v.name) ? 'errNameDigits' : (letters >= 2 ? null : 'errName'),
       who: v.tick ? null : 'errWho',
       phone: phoneError(v),
@@ -2298,6 +2363,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var q = quoteFor(b);
     return {
       secret: F.secret, dir: b.dir, date: b.date, time: b.time, flight: b.flight || '', who: !!b.who, meet: !!b.meet,
+      pay: b.dir === 'to' ? (b.pay || '') : '',
       area: b.areaText, area_id: b.area || '', street: b.street, number: b.number || '', note: b.notes || '',
       pax: b.pax, bags_large: b.bagsL, bags_small: b.bagsS,
       name: b.name, phone: b.phone, country: b.phoneCountry || '', email: b.email, lang: S.lang,
@@ -2394,8 +2460,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   // The server said no. A problem with one answer goes back to its step; anything else is explained on the check screen.
-  var REFUSED_FIELD = { dir: 'dir', time: 'time', too_soon: 'time', day_full: 'date', area: 'area', street: 'street', flight: 'flight', who: 'who', name: 'name', phone: 'phone', email: 'email' };
-  var FIELD_ERR = { dir: 'errDir', time: 'errTime', date: 'errDate', area: 'errArea', street: 'errStreet', flight: 'errFlight', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
+  var REFUSED_FIELD = { dir: 'dir', time: 'time', too_soon: 'time', day_full: 'date', area: 'area', street: 'street', flight: 'flight', pay: 'pay', who: 'who', name: 'name', phone: 'phone', email: 'email' };
+  var FIELD_ERR = { dir: 'errDir', time: 'errTime', date: 'errDate', area: 'errArea', street: 'errStreet', flight: 'errFlight', pay: 'errPay', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
   function refused(code) {
     var field = REFUSED_FIELD[code];
     if (!field) {
@@ -2503,8 +2569,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       $(id).addEventListener('change', function () {
         if (!F.dir) delete tried[2];
         F.dir = $('dir-to').checked ? 'to' : ($('dir-from').checked ? 'from' : '');
-        renderDirMode(); renderFlightMode(); renderNameMode();
+        renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode();
         validate(['dir']);
+        liveValidate();
+      });
+    });
+    ['pay-cash', 'pay-card'].forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        F.pay = $('pay-card').checked ? 'card' : ($('pay-cash').checked ? 'cash' : '');
+        validate(['pay']);
         liveValidate();
       });
     });
