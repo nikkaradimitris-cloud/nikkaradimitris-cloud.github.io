@@ -256,15 +256,17 @@ html.ccs-open,html.ccs-open body{overflow:hidden}
 .cta-wide{width:100%;min-height:52px;font-size:1.05rem;margin-top:16px}
 /* Booking panel: step bar 1-4, one step at a time, the yellow button right under the fields, nothing scrolls */
 .book > h2{margin-bottom:12px}
-.wiz-nav{list-style:none;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.wiz-nav{list-style:none;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
 .wiz-nav li{min-width:0}
-.sn{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:4px 0;border-radius:10px;color:var(--muted);font-size:.74rem;font-weight:600;line-height:1.2}
+.sn{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:4px 0;border-radius:10px;color:var(--muted);font-size:.66rem;font-weight:600;line-height:1.2}
 .sn:disabled{opacity:.45;cursor:default}
 .sn-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;font-family:var(--font-display);font-weight:800;font-size:1.15rem;line-height:1;padding-top:2px}
 .sn.is-current,.sn.is-done{color:var(--ink)}
 .sn.is-current .sn-n{background:var(--sign);border-color:var(--sign);color:var(--sign-ink)}
 .sn.is-done .sn-n{background:var(--ok);border-color:var(--ok);color:var(--panel)}
 .sn-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v32: 6 βήματα· στα στενά κινητά λίγο μικρότερα γράμματα, για να χωράει ολόκληρο το «Διαδρομή» (μετρημένο: ≥2 px περιθώριο από 360 px) */
+@media (max-width:370px){.sn{font-size:.63rem;letter-spacing:-.01em}}
 .wpane{display:flex;flex-direction:column;gap:12px;animation:paneIn .3s ease}
 @keyframes paneIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 .facts-tight{gap:8px 12px}
@@ -614,7 +616,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v31</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v32</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -674,7 +676,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <details>
           <summary><h2 id="how-title" data-i18n="howTitle">Πώς γίνεται</h2></summary>
           <ol class="steps">
-            <li><h3 data-i18n="h1t">Κλείνετε online</h3><p data-i18n="h1d">Τουλάχιστον 5 ώρες πριν από την παραλαβή.</p></li>
+            <li><h3 data-i18n="h1t">Κλείνετε online</h3><p data-i18n="h1d">Τουλάχιστον 2 ώρες πριν από την παραλαβή.</p></li>
             <li><h3 data-i18n="h2t">Σας επιβεβαιώνουμε</h3><p data-i18n="h2d">Με το όνομα και το κινητό του οδηγού σας.</p></li>
             <li><h3 data-i18n="h3t">Ξεκινάμε</h3><p data-i18n="h3d">Ο οδηγός είναι εκεί την ώρα που κλείσατε.</p></li>
           </ol>
@@ -691,7 +693,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             <li><button type="button" class="sn" id="sn-2" data-go="2"><span class="sn-n" id="sn-n-2">2</span><span class="sn-l" data-i18n="n2">Ώρα</span></button></li>
             <li><button type="button" class="sn" id="sn-3" data-go="3"><span class="sn-n" id="sn-n-3">3</span><span class="sn-l" data-i18n="n3">Διαδρομή</span></button></li>
             <li><button type="button" class="sn" id="sn-4" data-go="4"><span class="sn-n" id="sn-n-4">4</span><span class="sn-l" data-i18n="n4">Επιβάτες</span></button></li>
-            <li><button type="button" class="sn" id="sn-5" data-go="5"><span class="sn-n" id="sn-n-5">5</span><span class="sn-l" data-i18n="n5">Στοιχεία</span></button></li>
+            <li><button type="button" class="sn" id="sn-5" data-go="5"><span class="sn-n" id="sn-n-5">5</span><span class="sn-l" data-i18n="n5">Βαλίτσες</span></button></li>
+            <li><button type="button" class="sn" id="sn-6" data-go="6"><span class="sn-n" id="sn-n-6">6</span><span class="sn-l" data-i18n="n6">Στοιχεία</span></button></li>
           </ol>
           <div class="wpane" id="pane-1" role="group" aria-labelledby="sn-1">
               <div class="field" id="f-date">
@@ -705,7 +708,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <label for="time-btn" data-i18n="time">Ώρα παραλαβής (ώρα Ελλάδας)</label>
                 <button type="button" class="tm-btn is-empty" id="time-btn" aria-haspopup="dialog" disabled><span class="tm-val" id="time-val">Διαλέξτε πρώτα ημέρα</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
                 <select id="time" class="tm-native" tabindex="-1" aria-hidden="true" disabled></select>
-                <p class="hint" data-i18n="leadHint">Δεχόμαστε κρατήσεις έως 5 ώρες πριν από την παραλαβή.</p>
+                <p class="hint" data-i18n="leadHint">Δεχόμαστε κρατήσεις έως 2 ώρες πριν από την παραλαβή.</p>
                 <p class="err" id="time-err" hidden></p>
               </div>
           </div>
@@ -755,13 +758,25 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <div class="wpane" id="pane-4" role="group" aria-labelledby="sn-4" hidden>
               <div>
                 <div class="stepper">
-                  <div><span class="stepper-label" data-i18n="pax">Επιβάτες</span><span class="stepper-hint" data-i18n="paxHint">Έως 4 ανά ταξί</span></div>
+                  <div><span class="stepper-label" data-i18n="pax">Ενήλικες</span><span class="stepper-hint" data-i18n="paxHint">12 ετών και άνω</span></div>
                   <div class="stepper-ctl">
                     <button type="button" class="st-btn" id="pax-dec" data-step="pax" data-d="-1" data-i18n-aria="less" aria-label="Λιγότερα">−</button>
                     <output id="pax-val" aria-live="polite">1</output>
                     <button type="button" class="st-btn" id="pax-inc" data-step="pax" data-d="1" data-i18n-aria="more" aria-label="Περισσότερα">+</button>
                   </div>
                 </div>
+                <div class="stepper">
+                  <div><span class="stepper-label" data-i18n="kids">Παιδιά κάτω των 12</span><span class="stepper-hint" data-i18n="kidsHint">Έως 4 άτομα ανά ταξί, μαζί με τους ενήλικες</span></div>
+                  <div class="stepper-ctl">
+                    <button type="button" class="st-btn" id="kids-dec" data-step="kids" data-d="-1" data-i18n-aria="less" aria-label="Λιγότερα">−</button>
+                    <output id="kids-val" aria-live="polite">0</output>
+                    <button type="button" class="st-btn" id="kids-inc" data-step="kids" data-d="1" data-i18n-aria="more" aria-label="Περισσότερα">+</button>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div class="wpane" id="pane-5" role="group" aria-labelledby="sn-5" hidden>
+              <div>
                 <div class="stepper">
                   <div><span class="stepper-label" data-i18n="bagsL">Μεγάλες αποσκευές</span><span class="stepper-hint" data-i18n="bagsLHint">Βαλίτσες</span></div>
                   <div class="stepper-ctl">
@@ -788,7 +803,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <p class="err" id="pay-err" hidden></p>
               </div>
           </div>
-          <div class="wpane" id="pane-5" role="group" aria-labelledby="sn-5" hidden>
+          <div class="wpane" id="pane-6" role="group" aria-labelledby="sn-6" hidden>
               <div class="field fl" id="f-name">
                 <input type="text" id="name" autocomplete="name" placeholder=" " autocapitalize="words" enterkeyhint="next">
                 <label for="name" id="name-label">Όνομα επιβάτη</label>
@@ -912,7 +927,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     nightFromHour: 0,
     nightToHour: 5,
     upper: 0.20,         // το «έως» πάνω από το «από»
-    leadHours: 5,        // κράτηση το αργότερο τόσες ώρες πριν
+    leadHours: 2,        // κράτηση το αργότερο τόσες ώρες πριν (v32· ήταν 5)
+    maxPeople: 4,        // άτομα ανά ταξί, ενήλικες και παιδιά μαζί
     daysAhead: 4         // κράτηση το νωρίτερο τόσες μέρες πριν (σήμερα + 4)
   };
 
@@ -1291,7 +1307,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       signDay: 'Ημέρα · 05:00\u2060–\u206024:00', signNight: 'Νύχτα · 00:00\u2060–\u206005:00',
       signFoot: 'Τιμή ανά ταξί, για διευθύνσεις εντός δακτυλίου.',
       bookTitle: 'Κλείστε το ταξί σας', goBook: 'Κλείστε ταξί',
-      n1: 'Ημέρα', n2: 'Ώρα', n3: 'Διαδρομή', n4: 'Επιβάτες', n5: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
+      n1: 'Ημέρα', n2: 'Ώρα', n3: 'Διαδρομή', n4: 'Επιβάτες', n5: 'Βαλίτσες', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
       s1: 'Ημέρα και ώρα', s2: 'Διαδρομή', s3: 'Επιβάτες και αποσκευές', s4: 'Τα στοιχεία σας',
       dirFrom: 'Από το αεροδρόμιο', dirTo: 'Προς το αεροδρόμιο',
       areaTo: 'Πού πηγαίνετε;', areaFrom: 'Από πού σας παίρνουμε;', areaNone: 'Διεύθυνση',
@@ -1311,7 +1327,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       partNight: 'Νύχτα · νυχτερινή τιμή', partMorning: 'Πρωί', partAfternoon: 'Απόγευμα', partEvening: 'Βράδυ', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
       leadHint: 'Δεχόμαστε κρατήσεις έως {h} ώρες πριν από την παραλαβή.',
       flight: 'Αριθμός πτήσης', flightPh: 'π.χ. A3 601',
-      pax: 'Επιβάτες', paxHint: 'Έως 4 ανά ταξί',
+      pax: 'Ενήλικες', paxHint: '12 ετών και άνω',
+      kids: 'Παιδιά κάτω των 12', kidsHint: 'Έως 4 άτομα ανά ταξί, μαζί με τους ενήλικες',
       bagsL: 'Μεγάλες αποσκευές', bagsLHint: 'Βαλίτσες',
       bagsS: 'Μικρές αποσκευές', bagsSHint: 'Χειραποσκευές',
       less: 'Λιγότερα', more: 'Περισσότερα',
@@ -1376,7 +1393,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       signDay: 'Day · 05:00\u2060–\u206024:00', signNight: 'Night · 00:00\u2060–\u206005:00',
       signFoot: 'Price per taxi, for addresses inside the city-centre ring.',
       bookTitle: 'Book your taxi', goBook: 'Book a taxi',
-      n1: 'Day', n2: 'Time', n3: 'Ride', n4: 'People', n5: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
+      n1: 'Day', n2: 'Time', n3: 'Ride', n4: 'People', n5: 'Bags', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
       s1: 'Day and time', s2: 'Your ride', s3: 'Passengers and luggage', s4: 'Your details',
       dirFrom: 'From the airport', dirTo: 'To the airport',
       areaTo: 'Where are you going?', areaFrom: 'Where do we pick you up?', areaNone: 'Address',
@@ -1396,7 +1413,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       partNight: 'Night · night fare', partMorning: 'Morning', partAfternoon: 'Afternoon', partEvening: 'Evening', timeChoose: 'Choose a time', nightTag: 'night',
       leadHint: 'We take bookings up to {h} hours before pick-up.',
       flight: 'Flight number', flightPh: 'e.g. A3 601',
-      pax: 'Passengers', paxHint: 'Up to 4 per taxi',
+      pax: 'Adults', paxHint: '12 and over',
+      kids: 'Children under 12', kidsHint: 'Up to 4 people per taxi, adults included',
       bagsL: 'Large bags', bagsLHint: 'Suitcases',
       bagsS: 'Small bags', bagsSHint: 'Cabin bags',
       less: 'Fewer', more: 'More',
@@ -1445,7 +1463,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '31' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '32' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1453,7 +1471,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
   var PH = window.libphonenumber || null;        // the numbering rules of every country
   var MAX_MONTHS = 5;
-  var STEP = { pax: { min: 1, max: 4 }, bagsL: { min: 0, max: 8 }, bagsS: { min: 0, max: 8 } };
+  var STEP = { pax: { min: 1, max: 4 }, kids: { min: 0, max: 3 }, bagsL: { min: 0, max: 8 }, bagsS: { min: 0, max: 8 } };
+  var PEOPLE = ['pax', 'kids'];                  // ενήλικες και παιδιά: μαζί έως T.maxPeople ανά ταξί
   var S = null;                                  // saved state
   var F = null;                                  // the form being filled
   var CAL = { customer: null, drivers: null };   // months on screen
@@ -1482,6 +1501,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var p = parts(iso), dow = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
     return DOW_SHORT[lang][dow] + ' ' + p.d + ' ' + MON_SHORT[lang][p.m - 1];
   }
+  // «2 ενήλικες + 1 παιδί» (το pax της φόρμας είναι οι ενήλικες· τα παιδιά κάτω των 12 χωριστά)
+  function fmtPeople(adults, kids, lang) {
+    var a = adults || 0, k = kids || 0;
+    var out = lang === 'en' ? a + (a === 1 ? ' adult' : ' adults') : a + (a === 1 ? ' ενήλικας' : ' ενήλικες');
+    if (k) out += lang === 'en' ? ' + ' + k + (k === 1 ? ' child' : ' children') : ' + ' + k + (k === 1 ? ' παιδί' : ' παιδιά');
+    return out;
+  }
   function fmtBags(l, s, lang) {
     if (!l && !s) return lang === 'en' ? 'none' : 'καμία';
     var out = [];
@@ -1506,7 +1532,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', pax: 1, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '' }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -1752,11 +1778,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return L[b.pay === 'card' ? 'payCard' : 'payCash'] + ', ' + L.inTaxi;
   }
 
+  function peopleFull() { return F.pax + F.kids >= T.maxPeople; }
   function renderSteppers() {
     Object.keys(STEP).forEach(function (k) {
       $(k + '-val').textContent = F[k];
       $(k + '-dec').disabled = F[k] <= STEP[k].min;
-      $(k + '-inc').disabled = F[k] >= STEP[k].max;
+      $(k + '-inc').disabled = F[k] >= STEP[k].max || (PEOPLE.indexOf(k) !== -1 && peopleFull());
     });
   }
 
@@ -1811,7 +1838,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return fact(L.fPickup, e.pickup, true) + fact(L.fDrop, e.drop, true) +
       fact(L.fWhen, fmtDate(b.date, lang) + ' · ' + b.time + ' ' + L.tzNote, true) +
       (b.flight ? fact(L.fFlight, b.flight) : '') + fact(L[b.dir === 'from' ? 'fBoarding' : 'fPassenger'], b.name) +
-      fact(L.fPax, String(b.pax)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
+      fact(L.fPax, fmtPeople(b.pax, b.kids, lang)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
       (b.dir === 'to' && b.pay ? fact(L.fPay, payText(b, lang), true) : '') +
       (withContact ? fact(L.fPhone, b.phoneIntl || b.phone) + fact(L.fEmail, b.email) : '') +
       (withPrice === false ? '' : fact(L.fPrice, q ? fmtPrice(q, lang) + ' · ' + L[q.type === 'flat' ? 'flatWord' : 'estWord'] : L.priceMeter, true)) +
@@ -1854,7 +1881,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       (night ? '<span class="pill pill-night">Νύχτα</span>' : '') + (b.sample ? '<span class="pill pill-ex">Παράδειγμα</span>' : '') + '</div></div>' +
       '<div class="route"><div><span class="rk">Παραλαβή</span><span class="rv">' + esc(pickup) + '</span></div>' +
       '<div><span class="rk">Προορισμός</span><span class="rv">' + esc(drop) + '</span></div></div>' +
-      '<dl class="facts">' + (b.flight ? fact('Πτήση', b.flight) : '') + fact('Επιβάτης', b.name) + fact('Άτομα', String(b.pax)) +
+      '<dl class="facts">' + (b.flight ? fact('Πτήση', b.flight) : '') + fact('Επιβάτης', b.name) + fact('Άτομα', fmtPeople(b.pax, b.kids, 'el')) +
       fact('Αποσκευές', fmtBags(b.bagsL, b.bagsS, 'el')) + fact('Τιμή', price, true) +
       (b.dir === 'to' && b.pay ? fact('Πληρωμή', payText(b, 'el'), true) : '') + (noteOf(b) ? fact('Σημείωση', noteOf(b), true) : '') + '</dl>';
     if (status === 'new') {
@@ -2082,15 +2109,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       dir: F.dir, pay: F.dir === 'to' ? F.pay : '', area: F.area, areaText: areaText, street: $('street').value.trim(),
       number: $('number').value.trim(),
       date: F.date, time: $('time').value,
-      flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, bagsL: F.bagsL, bagsS: F.bagsS,
+      flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, kids: F.kids, bagsL: F.bagsL, bagsS: F.bagsS,
       phone: pi.e164 || $('phone').value.trim(), phoneIntl: pi.intl, phoneCountry: pi.country, phoneState: pi.state,
       email: $('email').value.trim(), notes: $('note').value.trim(), who: F.dir === 'from' && $('who').checked, tick: $('who').checked, meet: meetOn()
     };
   }
 
   // The booking panel shows one step at a time. The yellow button checks that step and moves on.
-  var STEPS = 5;
-  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: ['pay'], 5: ['name', 'phone', 'email', 'who'] };
+  var STEPS = 6;
+  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: [], 5: ['pay'], 6: ['name', 'phone', 'email', 'who'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -2408,7 +2435,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       secret: F.secret, dir: b.dir, date: b.date, time: b.time, flight: b.flight || '', who: !!b.who, meet: !!b.meet,
       pay: b.dir === 'to' ? (b.pay || '') : '',
       area: b.areaText, area_id: b.area || '', street: b.street, number: b.number || '', note: b.notes || '',
-      pax: b.pax, bags_large: b.bagsL, bags_small: b.bagsS,
+      // pax = όλα τα άτομα (ενήλικες + παιδιά)· children = πόσα από αυτά είναι κάτω των 12
+      pax: b.pax + (b.kids || 0), children: b.kids || 0, bags_large: b.bagsL, bags_small: b.bagsS,
       name: b.name, phone: b.phone, country: b.phoneCountry || '', email: b.email, lang: S.lang,
       shown: q ? (q.ring ? { from: q.from, to: q.to, type: q.type, ring: q.ring } : { from: q.from, to: q.to, type: q.type }) : { type: 'meter' },
       website: $('website').value
@@ -2693,6 +2721,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       if (!b || b.disabled) return;
       var k = b.getAttribute('data-step'), next = F[k] + (+b.getAttribute('data-d'));
       if (next < STEP[k].min || next > STEP[k].max) return;
+      if (PEOPLE.indexOf(k) !== -1 && next > F[k] && peopleFull()) return;
       F[k] = next; renderSteppers();
       if (k === 'bagsL') renderMeter();
     });
