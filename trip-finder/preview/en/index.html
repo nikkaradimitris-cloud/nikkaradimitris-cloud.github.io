@@ -41,6 +41,7 @@ html.wf body{visibility:hidden}
   --meter-ink:#F2F1EA;
   --full:#B3261E;
   --ok:#1B7A52;
+  --warn-bg:#FFF3C4;--warn-line:#C99A00;--warn-ink:#16181B;
   --font-display:"TF Sign","Sofia Sans Extra Condensed","HelveticaNeue-CondensedBold","Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif;
   --font-body:"TF Text","Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
@@ -48,13 +49,13 @@ html.wf body{visibility:hidden}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ground:#111214;--panel:#1C1E21;--ink:#F2F1EA;--muted:#A6A9B0;--line:#383B40;
-    --meter:#000000;--full:#FF8A80;--ok:#6FD3A6;
+    --meter:#000000;--full:#FF8A80;--ok:#6FD3A6;--warn-bg:#33290A;--warn-line:#C99A00;--warn-ink:#F2F1EA;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --ground:#111214;--panel:#1C1E21;--ink:#F2F1EA;--muted:#A6A9B0;--line:#383B40;
-  --meter:#000000;--full:#FF8A80;--ok:#6FD3A6;
+  --meter:#000000;--full:#FF8A80;--ok:#6FD3A6;--warn-bg:#33290A;--warn-line:#C99A00;--warn-ink:#F2F1EA;
   color-scheme:dark;
 }
 
@@ -557,6 +558,30 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .tms-slot:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px var(--halo)}
 @media (min-width:600px){.tms .ccs-in{max-height:82vh}}
 
+/* the flight (rides from the airport, v34): what we know of it, the suggested pick-up time, and the warnings */
+.fl-note{display:flex;align-items:center;gap:6px;margin:-2px 2px 0;font-size:.92rem;font-weight:600;color:var(--ok)}
+.fl-note.is-wait{color:var(--muted);font-weight:500}
+.fl-note svg{flex:none}
+.fl-card{display:flex;flex-direction:column;gap:8px}
+.fl-row,.fl-sug{padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.fl-row{display:flex;align-items:center;gap:12px}
+.fl-row > svg{flex:none;color:var(--ink)}
+.fl-t{flex:1;min-width:0}
+.fl-t b,.fl-sug b,.fl-warn b{display:block;font-weight:700;line-height:1.3}
+.fl-t small{display:block;color:var(--muted);font-size:.88rem}
+.fl-pass{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--ground);font-size:.74rem;font-weight:700}
+.fl-land{flex:none;text-align:right;font-family:var(--font-display);font-weight:800;font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums}
+.fl-land small{display:block;margin-top:3px;font-family:var(--font-body);font-weight:600;font-size:.72rem;color:var(--muted)}
+.fl-sug p,.fl-warn p{margin:3px 0 0;font-size:.9rem;line-height:1.4}
+.fl-sug p{color:var(--muted)}
+.fl-warn{padding:12px 14px;border:1.5px solid var(--warn-line);border-radius:14px;background:var(--warn-bg);color:var(--warn-ink)}
+.fl-warn .fl-go{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:12px;background:var(--meter);color:var(--meter-ink);font-weight:700}
+.fl-warn small{display:block;margin-top:8px;text-align:center;font-size:.84rem;opacity:.8}
+.rev-warn{margin:10px 0 0;font-size:.92rem;line-height:1.4}
+.tm-btn .tm-tag{flex:none;margin-left:auto;margin-right:-4px;padding:3px 9px;border-radius:999px;background:var(--sign);color:var(--sign-ink);font-size:.75rem;font-weight:700}
+.tm-btn .tm-tag[hidden]{display:none}
+.tms-slot.is-sug:not(.is-on){border-color:var(--sign);border-width:2.5px}
+
 /* the airport pick-up: below the note, with an «i» whose bubble explains it */
 .meet{position:relative}
 .meet > label.check-box{padding-right:50px}
@@ -615,7 +640,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v33</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v34</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -688,30 +713,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
         <form id="booking-form" novalidate>
           <ol class="wiz-nav" aria-label="Βήματα κράτησης">
-            <li><button type="button" class="sn" id="sn-1" data-go="1"><span class="sn-n" id="sn-n-1">1</span><span class="sn-l" data-i18n="n1">Day</span></button></li>
-            <li><button type="button" class="sn" id="sn-2" data-go="2"><span class="sn-n" id="sn-n-2">2</span><span class="sn-l" data-i18n="n2">Time</span></button></li>
-            <li><button type="button" class="sn" id="sn-3" data-go="3"><span class="sn-n" id="sn-n-3">3</span><span class="sn-l" data-i18n="n3">Ride</span></button></li>
+            <li><button type="button" class="sn" id="sn-1" data-go="1"><span class="sn-n" id="sn-n-1">1</span><span class="sn-l" data-i18n="n1">Ride</span></button></li>
+            <li><button type="button" class="sn" id="sn-2" data-go="2"><span class="sn-n" id="sn-n-2">2</span><span class="sn-l" data-i18n="n2">Day</span></button></li>
+            <li><button type="button" class="sn" id="sn-3" data-go="3"><span class="sn-n" id="sn-n-3">3</span><span class="sn-l" data-i18n="n3">Time</span></button></li>
             <li><button type="button" class="sn" id="sn-4" data-go="4"><span class="sn-n" id="sn-n-4">4</span><span class="sn-l" data-i18n="n4">People</span></button></li>
             <li><button type="button" class="sn" id="sn-5" data-go="5"><span class="sn-n" id="sn-n-5">5</span><span class="sn-l" data-i18n="n5">Bags</span></button></li>
             <li><button type="button" class="sn" id="sn-6" data-go="6"><span class="sn-n" id="sn-n-6">6</span><span class="sn-l" data-i18n="n6">Details</span></button></li>
           </ol>
-          <div class="wpane" id="pane-1" role="group" aria-labelledby="sn-1">
-              <div class="field" id="f-date">
-                <div class="cal" id="cal" data-mode="customer"></div>
-                <p class="date-out" id="date-out" aria-live="polite" hidden></p>
-                <p class="err" id="date-err" hidden></p>
-              </div>
-          </div>
-          <div class="wpane" id="pane-2" role="group" aria-labelledby="sn-2" hidden>
-              <div class="field" id="f-time">
-                <label for="time-btn" data-i18n="time">Pick-up time (Greek time)</label>
-                <button type="button" class="tm-btn is-empty" id="time-btn" aria-haspopup="dialog" disabled><span class="tm-val" id="time-val">Διαλέξτε πρώτα ημέρα</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
-                <select id="time" class="tm-native" tabindex="-1" aria-hidden="true" disabled></select>
-                <p class="hint" data-i18n="leadHint">We take bookings up to 30 minutes before pick-up.</p>
-                <p class="err" id="time-err" hidden></p>
-              </div>
-          </div>
-          <div class="wpane" id="pane-3" role="group" aria-labelledby="sn-3" hidden>
+          <div class="wpane" id="pane-3" role="group" aria-labelledby="sn-1">
               <div class="field" id="f-dir">
                 <div class="seg2">
                   <input type="radio" name="dir" id="dir-from" value="from"><label for="dir-from"><span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg></span><span data-i18n="dirFrom">From the airport</span></label>
@@ -724,6 +733,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <label for="flight" data-i18n="flight">Flight number</label>
                 <p class="err" id="flight-err" hidden></p>
               </div>
+              <div class="fl-note" id="flight-info" aria-live="polite" hidden></div>
               <div class="addrbox" id="addrbox" hidden>
                 <p class="where-title" id="area-label">Address</p>
                 <div class="field fl" id="f-area">
@@ -753,6 +763,24 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                   <p class="tip" id="meet-tip" role="note" data-i18n="meetInfo" hidden>Enjoy your arrival. With this service, the driver comes inside the airport to meet you and walks you to the car.</p>
                 </div>
               </div>
+          </div>
+          <div class="wpane" id="pane-1" role="group" aria-labelledby="sn-2" hidden>
+              <div class="field" id="f-date">
+                <div class="cal" id="cal" data-mode="customer"></div>
+                <p class="date-out" id="date-out" aria-live="polite" hidden></p>
+                <p class="err" id="date-err" hidden></p>
+              </div>
+          </div>
+          <div class="wpane" id="pane-2" role="group" aria-labelledby="sn-3" hidden>
+              <div class="fl-card" id="fl-card" aria-live="polite" hidden></div>
+              <div class="field" id="f-time">
+                <label for="time-btn" data-i18n="time">Pick-up time (Greek time)</label>
+                <button type="button" class="tm-btn is-empty" id="time-btn" aria-haspopup="dialog" disabled><span class="tm-val" id="time-val">Διαλέξτε πρώτα ημέρα</span><span class="tm-tag" id="time-tag" data-i18n="flTag" hidden>suggested</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+                <select id="time" class="tm-native" tabindex="-1" aria-hidden="true" disabled></select>
+                <p class="hint" data-i18n="leadHint">We take bookings up to 30 minutes before pick-up.</p>
+                <p class="err" id="time-err" hidden></p>
+              </div>
+              <div class="fl-warn" id="fl-warn" aria-live="polite" hidden></div>
           </div>
           <div class="wpane" id="pane-4" role="group" aria-labelledby="sn-4" hidden>
               <div>
@@ -837,6 +865,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <div class="confirm" id="review" tabindex="-1" hidden>
           <h3 data-i18n="revTitle">Check your booking</h3>
           <dl class="facts facts-tight" id="review-facts"></dl>
+          <p class="fl-warn rev-warn" id="review-flight" hidden></p>
           <p class="rule" id="review-rule" hidden></p>
           <div class="meter">
             <div class="meter-read" aria-live="polite">
@@ -995,6 +1024,49 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function monthIndex(c) { return c.y * 12 + (c.m - 1); }
   function shiftMonth(c, n) { var i = monthIndex(c) + n; return { y: Math.floor(i / 12), m: (i % 12) + 1 }; }
+
+  // v34 · Rides from the airport: the pick-up comes after the flight (the owner, 30/11/2026).
+  // The first half hour at least `gap` minutes after the landing: 15′ for the luggage, 25′ with passport control.
+  function pickupAfter(day, land, gap) {
+    var m = +land.slice(0, 2) * 60 + +land.slice(3, 5) + gap, d = day;
+    m = Math.ceil(m / 30) * 30;
+    while (m >= 1440) { m -= 1440; d = addDays(d, 1); }
+    return { date: d, time: pad(Math.floor(m / 60)) + ':' + pad(m % 60) };
+  }
+  // When the flight lands on `day` (Athens), from the rows of its page (day of departure, departure and arrival time):
+  // that day itself if listed, else the same weekday one, two or three weeks earlier (airlines repeat their week).
+  // '' = it does not land that day.
+  function landingOn(rows, day) {
+    for (var w = 0; w <= 3; w++) {
+      var src = addDays(day, -7 * w), hit = '';
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i], ld = r.arr < r.dep ? addDays(r.d, 1) : r.d;
+        if (ld === src && (!hit || r.arr < hit)) hit = r.arr;
+      }
+      if (hit) return hit;
+    }
+    return '';
+  }
+  // What to tell the passenger for the day he chose:
+  //   match – the pick-up is on that day (land; time = the suggested pick-up)
+  //   other – the pick-up falls on another day (date, time): a late landing, or he chose the wrong day
+  //   none  – the flight does not land around that day
+  function flightPlan(rows, day, gap) {
+    function at(d, kind) {
+      var land = landingOn(rows, d);
+      if (!land) return null;
+      var p = pickupAfter(d, land, gap);
+      return { kind: kind || (p.date === day ? 'match' : 'other'), landDate: d, land: land, date: p.date, time: p.time };
+    }
+    var same = at(day);
+    if (same) return same;
+    var before = at(addDays(day, -1));
+    if (before && before.date === day) return before;   // landed late the evening before: pick-up after midnight
+    var after = at(addDays(day, 1), 'other');
+    if (after) return after;
+    if (before) { before.kind = 'other'; return before; }
+    return { kind: 'none' };
+  }
   /*PURE-END*/
 
   function athensNowMs() {
@@ -1306,7 +1378,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       signDay: 'Ημέρα · 05:00\u2060–\u206024:00', signNight: 'Νύχτα · 00:00\u2060–\u206005:00',
       signFoot: 'Τιμή ανά ταξί, για διευθύνσεις εντός δακτυλίου.',
       bookTitle: 'Κλείστε το ταξί σας', goBook: 'Κλείστε ταξί',
-      n1: 'Ημέρα', n2: 'Ώρα', n3: 'Διαδρομή', n4: 'Επιβάτες', n5: 'Βαλίτσες', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
+      n1: 'Διαδρομή', n2: 'Ημέρα', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Βαλίτσες', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
       s1: 'Ημέρα και ώρα', s2: 'Διαδρομή', s3: 'Επιβάτες και αποσκευές', s4: 'Τα στοιχεία σας',
       dirFrom: 'Από το αεροδρόμιο', dirTo: 'Προς το αεροδρόμιο',
       areaTo: 'Πού πηγαίνετε;', areaFrom: 'Από πού σας παίρνουμε;', areaNone: 'Διεύθυνση',
@@ -1325,6 +1397,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       time: 'Ώρα παραλαβής (ώρα Ελλάδας)', timeFirstDay: 'Διαλέξτε πρώτα ημέρα', tmTitle: 'Ώρα παραλαβής', tmGreek: 'ώρα Ελλάδας', tmNone: 'Δεν υπάρχουν ελεύθερες ώρες αυτή τη μέρα.',
       partNight: 'Νύχτα · νυχτερινή τιμή', partMorning: 'Πρωί', partAfternoon: 'Απόγευμα', partEvening: 'Βράδυ', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
       leadHint: 'Δεχόμαστε κρατήσεις έως {lead} πριν από την παραλαβή.',
+      flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
+      flAthens: 'Αθήνα', flLands: 'φτάνει', flPass: 'Έλεγχος διαβατηρίων', flSuggest: 'Προτείνουμε {time}', flTag: 'προτείνεται',
+      flBags: 'Οι βαλίτσες βγαίνουν σε 20–30 λεπτά μετά την προσγείωση.', flBagsPass: 'Με τον έλεγχο διαβατηρίων και τις βαλίτσες χρειάζονται 30–40 λεπτά.',
+      flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
+      flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
+      flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
       flight: 'Αριθμός πτήσης', flightPh: 'π.χ. A3 601',
       pax: 'Ενήλικες', paxHint: '12 ετών και άνω',
       kids: 'Παιδιά κάτω των 12', kidsHint: 'Έως 4 άτομα ανά ταξί, μαζί με τους ενήλικες',
@@ -1392,7 +1470,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       signDay: 'Day · 05:00\u2060–\u206024:00', signNight: 'Night · 00:00\u2060–\u206005:00',
       signFoot: 'Price per taxi, for addresses inside the city-centre ring.',
       bookTitle: 'Book your taxi', goBook: 'Book a taxi',
-      n1: 'Day', n2: 'Time', n3: 'Ride', n4: 'People', n5: 'Bags', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
+      n1: 'Ride', n2: 'Day', n3: 'Time', n4: 'People', n5: 'Bags', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
       s1: 'Day and time', s2: 'Your ride', s3: 'Passengers and luggage', s4: 'Your details',
       dirFrom: 'From the airport', dirTo: 'To the airport',
       areaTo: 'Where are you going?', areaFrom: 'Where do we pick you up?', areaNone: 'Address',
@@ -1411,6 +1489,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       time: 'Pick-up time (Greek time)', timeFirstDay: 'Choose a day first', tmTitle: 'Pick-up time', tmGreek: 'Greek time', tmNone: 'No free times on this day.',
       partNight: 'Night · night fare', partMorning: 'Morning', partAfternoon: 'Afternoon', partEvening: 'Evening', timeChoose: 'Choose a time', nightTag: 'night',
       leadHint: 'We take bookings up to {lead} before pick-up.',
+      flLooking: 'Looking up the flight…', flFrom: 'from {city}', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
+      flAthens: 'Athens', flLands: 'lands', flPass: 'Passport control', flSuggest: 'We suggest {time}', flTag: 'suggested',
+      flBags: 'Luggage comes out 20–30 minutes after landing.', flBagsPass: 'With passport control and luggage it takes 30–40 minutes.',
+      flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
+      flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
+      flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
       flight: 'Flight number', flightPh: 'e.g. A3 601',
       pax: 'Adults', paxHint: '12 and over',
       kids: 'Children under 12', kidsHint: 'Up to 4 people per taxi, adults included',
@@ -1462,7 +1546,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '33' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '34' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1677,6 +1761,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       sel.innerHTML = '<option value="">' + esc(t('timeFirstDay')) + '</option>';
       sel.disabled = true; F.time = '';
       renderTimeButton();
+      renderFlightTime();
       return;
     }
     var slots = slotsFor(F.date, athensNowMs());
@@ -1687,7 +1772,140 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     });
     sel.innerHTML = h; sel.disabled = false;
     renderTimeButton();
+    renderFlightTime();
     if (SHEET.id === 'tms') renderTimeList();
+  }
+
+  /* ---------- v34 · the flight (rides from the airport) ----------
+     The page asks the server (tf-flight-info) about the flight number. The answer has the flight's rows (day, departure,
+     arrival) for today and ~3 weeks back; flightPlan() turns them into the landing on the chosen day and the suggested
+     pick-up. Nothing is ever forbidden: a time that does not suit the flight only gets a warning (the owner, 30/11/2026). */
+  // The cities flights come from, in Greek (the flight page gives them in English).
+  var CITY_EL = {
+    HER: 'Ηράκλειο', SKG: 'Θεσσαλονίκη', RHO: 'Ρόδος', CHQ: 'Χανιά', CFU: 'Κέρκυρα', JTR: 'Σαντορίνη', JMK: 'Μύκονος', KGS: 'Κως',
+    ZTH: 'Ζάκυνθος', EFL: 'Κεφαλονιά', PVK: 'Πρέβεζα', KLX: 'Καλαμάτα', MJT: 'Μυτιλήνη', SMI: 'Σάμος', IOA: 'Ιωάννινα', KVA: 'Καβάλα',
+    AXD: 'Αλεξανδρούπολη', LXS: 'Λήμνος', PAS: 'Πάρος', MLO: 'Μήλος', JNX: 'Νάξος', JKH: 'Χίος', KIT: 'Κύθηρα', LRS: 'Λέρος',
+    AOK: 'Κάρπαθος', JSI: 'Σκιάθος', SKU: 'Σκύρος', KZS: 'Καστελλόριζο', JSH: 'Σητεία', KSO: 'Καστοριά', KZI: 'Κοζάνη', VOL: 'Βόλος',
+    GPA: 'Αράξος', JIK: 'Ικαρία', JSY: 'Σύρος', KSJ: 'Κάσος', LCA: 'Λάρνακα', PFO: 'Πάφος',
+    LHR: 'Λονδίνο', LGW: 'Λονδίνο', STN: 'Λονδίνο', LTN: 'Λονδίνο', LCY: 'Λονδίνο', MAN: 'Μάντσεστερ', BHX: 'Μπέρμιγχαμ',
+    BRS: 'Μπρίστολ', EDI: 'Εδιμβούργο', GLA: 'Γλασκώβη', DUB: 'Δουβλίνο', CDG: 'Παρίσι', ORY: 'Παρίσι', LYS: 'Λυών', NCE: 'Νίκαια',
+    MRS: 'Μασσαλία', FCO: 'Ρώμη', CIA: 'Ρώμη', MXP: 'Μιλάνο', LIN: 'Μιλάνο', BGY: 'Μπέργκαμο', VCE: 'Βενετία', BLQ: 'Μπολόνια',
+    NAP: 'Νάπολη', PSA: 'Πίζα', FLR: 'Φλωρεντία', TRN: 'Τορίνο', CTA: 'Κατάνια', PMO: 'Παλέρμο', BRI: 'Μπάρι', FRA: 'Φρανκφούρτη',
+    MUC: 'Μόναχο', BER: 'Βερολίνο', DUS: 'Ντίσελντορφ', HAM: 'Αμβούργο', STR: 'Στουτγκάρδη', CGN: 'Κολωνία', VIE: 'Βιέννη',
+    ZRH: 'Ζυρίχη', GVA: 'Γενεύη', BSL: 'Βασιλεία', AMS: 'Άμστερνταμ', BRU: 'Βρυξέλλες', CRL: 'Βρυξέλλες', MAD: 'Μαδρίτη',
+    BCN: 'Βαρκελώνη', LIS: 'Λισαβόνα', CPH: 'Κοπεγχάγη', ARN: 'Στοκχόλμη', OSL: 'Όσλο', HEL: 'Ελσίνκι', WAW: 'Βαρσοβία',
+    KRK: 'Κρακοβία', PRG: 'Πράγα', BUD: 'Βουδαπέστη', OTP: 'Βουκουρέστι', SOF: 'Σόφια', BEG: 'Βελιγράδι', TIA: 'Τίρανα',
+    SKP: 'Σκόπια', LJU: 'Λιουμπλιάνα', ZAG: 'Ζάγκρεμπ', IST: 'Κωνσταντινούπολη', SAW: 'Κωνσταντινούπολη', TLV: 'Τελ Αβίβ',
+    DXB: 'Ντουμπάι', DOH: 'Ντόχα', AUH: 'Άμπου Ντάμπι', CAI: 'Κάιρο', AMM: 'Αμμάν', BEY: 'Βηρυτός', RUH: 'Ριάντ', JED: 'Τζέντα',
+    JFK: 'Νέα Υόρκη', EWR: 'Νέα Υόρκη', ORD: 'Σικάγο', YYZ: 'Τορόντο', YUL: 'Μόντρεαλ', SIN: 'Σιγκαπούρη'
+  };
+  var FL = { code: '', label: '', st: '', data: null, seq: 0, timer: 0, filled: '', sug: '' };
+  var ICON_OK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var ICON_LAND = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg>';
+
+  function flightKey() {
+    var v = latinCode($('flight').value).replace(/[^A-Z0-9]/g, '');
+    return F.dir === 'from' && /\d/.test(v) && v.length >= 3 ? v : '';
+  }
+  function cityName(d) { return (S.lang === 'el' && CITY_EL[d.from]) || d.city || d.from; }
+  // Asks the server about the flight number: 0,7″ after the last key, at once when the field is left.
+  function lookFlight(now) {
+    clearTimeout(FL.timer); FL.timer = 0;
+    if (!now) { FL.timer = setTimeout(function () { lookFlight(true); }, 700); return; }
+    var key = flightKey();
+    if (key === FL.code && (FL.st === 'wait' || FL.st === 'ok' || FL.st === 'none')) return;
+    FL.code = key; FL.label = latinCode($('flight').value); FL.data = null; FL.filled = '';
+    FL.st = key && BACKEND ? 'wait' : '';
+    renderFlight();
+    if (!FL.st) return;
+    var seq = ++FL.seq, ctl = window.AbortController ? new AbortController() : null;
+    var stop = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(BACKEND.url + '/functions/v1/tf-flight-info', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ flight: key }), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (seq !== FL.seq) return;
+      if (d && d.ok && d.rows && d.rows.length) { FL.st = 'ok'; FL.data = d; }
+      else if (d && d.reason === 'none') { FL.st = 'none'; FL.label = d.code || FL.label; }
+      else FL.st = 'err';   // the server could not tell: the page goes on as if it had not asked
+    }).catch(function () { if (seq === FL.seq) FL.st = 'err'; }).then(function () {
+      clearTimeout(stop);
+      if (seq === FL.seq) renderFlight();
+    });
+  }
+  function renderFlight() { renderFlightInfo(); renderFlightTime(); }
+  // Under the flight number: whose flight it is and where it comes from, or that we cannot find it.
+  function renderFlightInfo() {
+    var el = $('flight-info'), h = '', cls = 'fl-note';
+    if (F.dir === 'from' && FL.code && FL.code === flightKey()) {
+      if (FL.st === 'wait') { h = esc(t('flLooking')); cls += ' is-wait'; }
+      else if (FL.st === 'ok') h = ICON_OK + '<span>' + esc((FL.data.airline ? FL.data.airline + ' · ' : '') + t('flFrom').replace('{city}', cityName(FL.data))) + '</span>';
+      else if (FL.st === 'none') { cls = 'fl-warn'; h = '<b>' + esc(t('flNone').replace('{code}', FL.label)) + '</b><p>' + esc(t('flNoneHint')) + '</p>'; }
+    }
+    el.className = cls; el.innerHTML = h; el.hidden = !h;
+  }
+  function flightGap() { return FL.data && FL.data.passport ? 25 : 15; }
+  function flightPlanNow() {
+    if (F.dir !== 'from' || FL.st !== 'ok' || !F.date || !FL.code || FL.code !== flightKey()) return null;
+    var p = flightPlan(FL.data.rows, F.date, flightGap()), now = athensNowMs();
+    // a landing on a day already gone helps nobody: as if it did not fly around that day
+    if (p.kind === 'other' && dayStatus(p.date, now) === 'past') return { kind: 'none' };
+    return p;
+  }
+  function slotOpen(iso, time) { var now = athensNowMs(); return dayStatus(iso, now) === 'open' && slotsFor(iso, now).indexOf(time) !== -1; }
+  function changeBtn(iso, time, label) {
+    return '<button type="button" class="fl-go" data-fl-day="' + iso + '" data-fl-time="' + time + '">' + esc(label) + '</button>';
+  }
+  // Above the time: the flight and the suggested pick-up. Below it: a warning when the time does not suit the flight.
+  function renderFlightTime() {
+    var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '';
+    if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
+    if (p) {
+      var why = t(d.passport ? 'flBagsPass' : 'flBags');
+      card = '<div class="fl-row">' + ICON_LAND + '<div class="fl-t"><b>' + esc(d.code + (d.airline ? ' · ' + d.airline : '')) + '</b><small>' +
+        esc(cityName(d) + ' → ' + t('flAthens')) + '</small>' + (d.passport ? '<span class="fl-pass">' + esc(t('flPass')) + '</span>' : '') + '</div>' +
+        (p.kind === 'none' ? '' : '<div class="fl-land">' + esc(p.land) + '<small>' + esc(p.landDate === F.date ? t('flLands') : fmtDate(p.landDate, S.lang)) + '</small></div>') + '</div>';
+      if (p.kind === 'match') {
+        sug = p.time;
+        card += '<div class="fl-sug"><b>' + esc(t('flSuggest').replace('{time}', p.time)) + '</b><p>' + esc(why) + '</p></div>';
+        var key = FL.code + '|' + F.date;
+        if (!F.time && FL.filled !== key && slotOpen(F.date, p.time)) {   // once; the passenger can still change it
+          FL.filled = key; F.time = p.time; $('time').value = p.time; renderTimeButton(); renderMeter(); liveValidate();
+        }
+        if (F.time && F.time < p.time) {
+          warn = '<b>' + esc(t('flEarly').replace('{land}', p.land)) + '</b><p>' + esc(why) + '</p>' +
+            (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '') +
+            '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
+        }
+      } else if (p.kind === 'other') {
+        var late = p.landDate === F.date;   // lands that day, but after ~23:15: the pick-up is after midnight
+        warn = '<b>' + esc(late ? t('flEarly').replace('{land}', p.land) : t('flOtherDay')) + '</b><p>' +
+          esc(late ? t('flLateText').replace('{day}', fmtDate(p.date, S.lang))
+            : t('flOtherText').replace('{day}', fmtDate(p.landDate, S.lang)).replace('{land}', p.land).replace('{chosen}', fmtDate(F.date, S.lang))) + '</p>' +
+          (slotOpen(p.date, p.time) ? changeBtn(p.date, p.time, t('flChangeDay').replace('{day}', fmtDate(p.date, S.lang)).replace('{time}', p.time)) : '');
+      } else warn = '<b>' + esc(t('flNoFly')) + '</b><p>' + esc(t('flNoFlyText')) + '</p>';
+    }
+    FL.sug = sug;
+    $('fl-card').innerHTML = card; $('fl-card').hidden = !card;
+    $('fl-warn').innerHTML = warn; $('fl-warn').hidden = !warn;
+    $('time-tag').hidden = !(sug && F.time === sug);
+  }
+  // «Αλλαγή σε …»: the day (if another) and the time the flight suits
+  function setDayTime(iso, time) {
+    if (iso !== F.date) { F.date = iso; renderCal('cal', 'customer'); renderDateOut(); }
+    renderTimes();
+    F.time = time; $('time').value = time;
+    renderTimeButton(); renderMeter(); renderFlightTime(); liveValidate();
+  }
+  // The same warning, in words, on the screen where the passenger checks the booking
+  function flightReviewText() {
+    var p = flightPlanNow();
+    if (!p) return '';
+    if (p.kind === 'match') return F.time && F.time < p.time ? t('flEarly').replace('{land}', p.land) + '. ' + t('flSuggest').replace('{time}', p.time) + '.' : '';
+    if (p.kind === 'other') {
+      return p.landDate === F.date ? t('flEarly').replace('{land}', p.land) + '. ' + t('flLateText').replace('{day}', fmtDate(p.date, S.lang))
+        : t('flOtherText').replace('{day}', fmtDate(p.landDate, S.lang)).replace('{land}', p.land).replace('{chosen}', fmtDate(F.date, S.lang));
+    }
+    return t('flNoFly') + '.';
   }
   function renderTimeButton() {
     $('time-btn').disabled = !F.date;
@@ -1702,7 +1920,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       var mine = slots.filter(function (x) { var m = +x.slice(0, 2) * 60 + +x.slice(3, 5); return m >= part[1] && m < part[2]; });
       if (!mine.length) return;
       out += '<p class="ccs-sec">' + esc(t(part[0])) + '</p><div class="tms-grid">' + mine.map(function (x) {
-        return '<button type="button" class="tms-slot' + (x === F.time ? ' is-on' : '') + '" data-t="' + x + '">' + x + '</button>';
+        return '<button type="button" class="tms-slot' + (x === F.time ? ' is-on' : '') + (x === FL.sug ? ' is-sug' : '') + '" data-t="' + x + '">' + x + '</button>';
       }).join('') + '</div>';
     });
     $('tms-list').innerHTML = out || '<p class="ccs-none">' + esc(t('tmNone')) + '</p>';
@@ -1857,6 +2075,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var r = $('review-rule');
     r.hidden = pending.dir !== 'from';
     r.innerHTML = pending.dir === 'from' ? t('revRule').replace('{name}', esc(pending.name)) : '';
+    var fw = $('review-flight'), msg = pending.dir === 'from' ? flightReviewText() : '';
+    fw.textContent = msg; fw.hidden = !msg;
   }
 
   function renderConfirm() {
@@ -1866,7 +2086,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function renderCustomer() {
-    renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
+    renderDirMode(); renderFlightMode(); renderFlightInfo(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
     renderReview(); renderConfirm();
     renderSteps();
     liveValidate();
@@ -2122,7 +2342,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   // The booking panel shows one step at a time. The yellow button checks that step and moves on.
   var STEPS = 6;
-  var STEP_FIELDS = { 1: ['date'], 2: ['time'], 3: ['dir', 'flight', 'area', 'street', 'number'], 4: [], 5: ['pay'], 6: ['name', 'phone', 'email', 'who'] };
+  // v34: the route comes first, so the flight is known before the day and the time (the owner, 30/11/2026).
+  // Step n shows the pane PANE[n]; the panes keep their old numbers (1 day, 2 time, 3 route).
+  var PANE = [0, 3, 1, 2, 4, 5, 6];
+  var STEP_FIELDS = { 1: ['dir', 'flight', 'area', 'street', 'number'], 2: ['date'], 3: ['time'], 4: [], 5: ['pay'], 6: ['name', 'phone', 'email', 'who'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -2142,7 +2365,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     for (var k = 1; k <= STEPS; k++) if (F.visited[k]) reached = k;
     for (var n = 1; n <= STEPS; n++) {
       var cur = n === F.step, done = !cur && !!F.visited[n] && stepComplete(n, c), b = $('sn-' + n);
-      $('pane-' + n).hidden = !cur;
+      $('pane-' + PANE[n]).hidden = !cur;
       b.disabled = n > reached;
       b.classList.toggle('is-current', cur);
       b.classList.toggle('is-done', done);
@@ -2643,9 +2866,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('lang-en').addEventListener('click', function (ev) { pickLang('en', ev); });
     ['dir-from', 'dir-to'].forEach(function (id) {
       $(id).addEventListener('change', function () {
-        if (!F.dir) delete tried[2];
+        if (!F.dir) delete tried[stepOf('dir')];   // the fields that appear now are not marked at once
         F.dir = $('dir-to').checked ? 'to' : ($('dir-from').checked ? 'from' : '');
         renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode(); renderMeter();
+        lookFlight(true);
         validate(['dir']);
         liveValidate();
       });
@@ -2658,7 +2882,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       });
     });
     $('area').addEventListener('input', function () { F.areaText = $('area').value.trim(); F.area = matchArea(F.areaText); renderMeter(); liveValidate(); });
-    $('time').addEventListener('change', function () { F.time = $('time').value; renderTimeButton(); renderMeter(); liveValidate(); });
+    $('time').addEventListener('change', function () { F.time = $('time').value; renderTimeButton(); renderMeter(); renderFlightTime(); liveValidate(); });
+    $('flight').addEventListener('change', function () { lookFlight(true); });
+    $('fl-warn').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.fl-go');
+      if (b) setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time'));
+    });
     // Digits typed into the name are dropped straight away
     $('name').addEventListener('input', function () {
       var el = $('name');
@@ -2669,7 +2898,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       }
     });
     ['street', 'number', 'flight', 'name', 'phone', 'email'].forEach(function (id) {
-      $(id).addEventListener('input', function () { if (id === 'street' || id === 'number') renderMeter(); liveValidate(); });
+      $(id).addEventListener('input', function () { if (id === 'street' || id === 'number') renderMeter(); if (id === 'flight') lookFlight(); liveValidate(); });
     });
     $('who').addEventListener('change', function () { liveValidate(); });
     $('cc-btn').addEventListener('click', openCountries);
