@@ -615,7 +615,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v32</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v33</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -675,7 +675,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <details>
           <summary><h2 id="how-title" data-i18n="howTitle">How it works</h2></summary>
           <ol class="steps">
-            <li><h3 data-i18n="h1t">Book online</h3><p data-i18n="h1d">At least 2 hours before pick-up.</p></li>
+            <li><h3 data-i18n="h1t">Book online</h3><p data-i18n="h1d">At least 30 minutes before pick-up.</p></li>
             <li><h3 data-i18n="h2t">We confirm</h3><p data-i18n="h2d">With your driver's name and mobile number.</p></li>
             <li><h3 data-i18n="h3t">We go</h3><p data-i18n="h3d">Your driver is there at the time you booked.</p></li>
           </ol>
@@ -707,7 +707,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <label for="time-btn" data-i18n="time">Pick-up time (Greek time)</label>
                 <button type="button" class="tm-btn is-empty" id="time-btn" aria-haspopup="dialog" disabled><span class="tm-val" id="time-val">Διαλέξτε πρώτα ημέρα</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
                 <select id="time" class="tm-native" tabindex="-1" aria-hidden="true" disabled></select>
-                <p class="hint" data-i18n="leadHint">We take bookings up to 2 hours before pick-up.</p>
+                <p class="hint" data-i18n="leadHint">We take bookings up to 30 minutes before pick-up.</p>
                 <p class="err" id="time-err" hidden></p>
               </div>
           </div>
@@ -926,7 +926,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     nightFromHour: 0,
     nightToHour: 5,
     upper: 0.20,         // το «έως» πάνω από το «από»
-    leadHours: 2,        // κράτηση το αργότερο τόσες ώρες πριν (v32· ήταν 5)
+    leadMinutes: 30,     // κράτηση το αργότερο τόσα λεπτά πριν (ΔΟΚΙΜΕΣ 30/11: 30· κανονικά 120· v32: 2 ώρες, πριν 5)
     maxPeople: 4,        // άτομα ανά ταξί, ενήλικες και παιδιά μαζί
     daysAhead: 4         // κράτηση το νωρίτερο τόσες μέρες πριν (σήμερα + 4)
   };
@@ -990,7 +990,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return a;
   })();
   function slotsFor(iso, nowMs) {
-    var min = nowMs + T.leadHours * 3600000;
+    var min = nowMs + T.leadMinutes * 60000;
     return ALL_SLOTS.filter(function (s) { return wallMs(iso, s) >= min; });
   }
   function monthIndex(c) { return c.y * 12 + (c.m - 1); }
@@ -1324,7 +1324,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       dateChosen: 'Ημέρα:', dateNone: 'Διαλέξτε ημέρα στο ημερολόγιο.',
       time: 'Ώρα παραλαβής (ώρα Ελλάδας)', timeFirstDay: 'Διαλέξτε πρώτα ημέρα', tmTitle: 'Ώρα παραλαβής', tmGreek: 'ώρα Ελλάδας', tmNone: 'Δεν υπάρχουν ελεύθερες ώρες αυτή τη μέρα.',
       partNight: 'Νύχτα · νυχτερινή τιμή', partMorning: 'Πρωί', partAfternoon: 'Απόγευμα', partEvening: 'Βράδυ', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
-      leadHint: 'Δεχόμαστε κρατήσεις έως {h} ώρες πριν από την παραλαβή.',
+      leadHint: 'Δεχόμαστε κρατήσεις έως {lead} πριν από την παραλαβή.',
       flight: 'Αριθμός πτήσης', flightPh: 'π.χ. A3 601',
       pax: 'Ενήλικες', paxHint: '12 ετών και άνω',
       kids: 'Παιδιά κάτω των 12', kidsHint: 'Έως 4 άτομα ανά ταξί, μαζί με τους ενήλικες',
@@ -1368,7 +1368,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tFlag: 'Σημαία', tKmDay: 'Χιλιόμετρο, 05:00–24:00', tKmNight: 'Χιλιόμετρο, 00:00–05:00',
       tAirport: 'Τέλος αεροδρομίου', tLuggage: 'Βαλίτσα, η καθεμία', tPrebook: 'Προμίσθωση, σε ποσό κάτω από {x}',
       howTitle: 'Πώς γίνεται',
-      h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {h} ώρες πριν από την παραλαβή.',
+      h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {lead} πριν από την παραλαβή.',
       h2t: 'Σας επιβεβαιώνουμε', h2d: 'Με το όνομα και το κινητό του οδηγού σας.',
       h3t: 'Ξεκινάμε', h3d: 'Ο οδηγός είναι εκεί την ώρα που κλείσατε.',
       footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.'
@@ -1410,7 +1410,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       dateChosen: 'Day:', dateNone: 'Choose a day on the calendar.',
       time: 'Pick-up time (Greek time)', timeFirstDay: 'Choose a day first', tmTitle: 'Pick-up time', tmGreek: 'Greek time', tmNone: 'No free times on this day.',
       partNight: 'Night · night fare', partMorning: 'Morning', partAfternoon: 'Afternoon', partEvening: 'Evening', timeChoose: 'Choose a time', nightTag: 'night',
-      leadHint: 'We take bookings up to {h} hours before pick-up.',
+      leadHint: 'We take bookings up to {lead} before pick-up.',
       flight: 'Flight number', flightPh: 'e.g. A3 601',
       pax: 'Adults', paxHint: '12 and over',
       kids: 'Children under 12', kidsHint: 'Up to 4 people per taxi, adults included',
@@ -1454,7 +1454,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tFlag: 'Flag fall', tKmDay: 'Per km, 05:00–24:00', tKmNight: 'Per km, 00:00–05:00',
       tAirport: 'Airport fee', tLuggage: 'Per suitcase', tPrebook: 'Pre-booking fee, on amounts under {x}',
       howTitle: 'How it works',
-      h1t: 'Book online', h1d: 'At least {h} hours before pick-up.',
+      h1t: 'Book online', h1d: 'At least {lead} before pick-up.',
       h2t: 'We confirm', h2d: "With your driver's name and mobile number.",
       h3t: 'We go', h3d: 'Your driver is there at the time you booked.',
       footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances and streets: © OpenStreetMap.'
@@ -1462,7 +1462,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '32' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '33' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1483,9 +1483,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // «2 ώρες», «1 ώρα», «30 λεπτά» / «2 hours», «30 minutes»
+  function leadText(lang) {
+    var m = T.leadMinutes, h = m / 60, en = lang === 'en';
+    if (m % 60) return m + (en ? ' minutes' : ' λεπτά');
+    return h + (en ? (h === 1 ? ' hour' : ' hours') : (h === 1 ? ' ώρα' : ' ώρες'));
+  }
   function t(k) {
     var d = I18N[S.lang] || I18N.el, v = d[k] != null ? d[k] : (I18N.el[k] != null ? I18N.el[k] : k);
-    return String(v).replace('{h}', T.leadHours).replace('{x}', fmtWhole(T.prebookUnder, S.lang)).replace('{m}', fmtWhole(T.meet, S.lang));
+    return String(v).replace('{lead}', leadText(S.lang)).replace('{x}', fmtWhole(T.prebookUnder, S.lang)).replace('{m}', fmtWhole(T.meet, S.lang));
   }
 
   function fmtMoney(v, lang) { var s = v.toFixed(2); return lang === 'en' ? '€' + s : s.replace('.', ',') + '\u00A0€'; }
