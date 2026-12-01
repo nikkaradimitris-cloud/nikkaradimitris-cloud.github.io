@@ -641,7 +641,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v34</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v35</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1026,11 +1026,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function monthIndex(c) { return c.y * 12 + (c.m - 1); }
   function shiftMonth(c, n) { var i = monthIndex(c) + n; return { y: Math.floor(i / 12), m: (i % 12) + 1 }; }
 
-  // v34 · Rides from the airport: the pick-up comes after the flight (the owner, 30/11/2026).
-  // The first half hour at least `gap` minutes after the landing: 15′ for the luggage, 25′ with passport control.
+  // v34–35 · Rides from the airport: the pick-up comes after the flight (the owner, 30/11 and 1/12/2026).
+  // Landing + `gap` minutes (30 for the luggage, 45 with passport control), rounded DOWN to 5 minutes:
+  // better the driver waits a little than the passenger comes out and the car is not there.
   function pickupAfter(day, land, gap) {
     var m = +land.slice(0, 2) * 60 + +land.slice(3, 5) + gap, d = day;
-    m = Math.ceil(m / 30) * 30;
+    m = Math.floor(m / 5) * 5;
     while (m >= 1440) { m -= 1440; d = addDays(d, 1); }
     return { date: d, time: pad(Math.floor(m / 60)) + ':' + pad(m % 60) };
   }
@@ -1400,7 +1401,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       leadHint: 'Δεχόμαστε κρατήσεις έως {lead} πριν από την παραλαβή.',
       flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
       flAthens: 'Αθήνα', flLands: 'φτάνει', flPass: 'Έλεγχος διαβατηρίων', flSuggest: 'Προτείνουμε {time}', flTag: 'προτείνεται',
-      flBags: 'Οι βαλίτσες βγαίνουν σε 20–30 λεπτά μετά την προσγείωση.', flBagsPass: 'Με τον έλεγχο διαβατηρίων και τις βαλίτσες χρειάζονται 30–40 λεπτά.',
+      flBags: 'Υπολογίζουμε 30 λεπτά μετά την προσγείωση, για τις βαλίτσες.', flBagsPass: 'Υπολογίζουμε 45 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων και τις βαλίτσες.',
       flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
       flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
       flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
@@ -1492,7 +1493,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       leadHint: 'We take bookings up to {lead} before pick-up.',
       flLooking: 'Looking up the flight…', flFrom: 'from {city}', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
       flAthens: 'Athens', flLands: 'lands', flPass: 'Passport control', flSuggest: 'We suggest {time}', flTag: 'suggested',
-      flBags: 'Luggage comes out 20–30 minutes after landing.', flBagsPass: 'With passport control and luggage it takes 30–40 minutes.',
+      flBags: 'We allow 30 minutes after landing for your luggage.', flBagsPass: 'We allow 45 minutes after landing for passport control and your luggage.',
       flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
       flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
       flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
@@ -1547,7 +1548,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '34' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '35' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1765,7 +1766,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       renderFlightTime();
       return;
     }
-    var slots = slotsFor(F.date, athensNowMs());
+    var slots = timeChoices(F.date, athensNowMs());
     if (slots.indexOf(F.time) === -1) F.time = '';
     var h = '<option value="">' + esc(t('timeChoose')) + '</option>';
     slots.forEach(function (s) {
@@ -1833,7 +1834,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       if (seq === FL.seq) renderFlight();
     });
   }
-  function renderFlight() { renderFlightInfo(); renderFlightTime(); }
+  // the suggested time may be a new choice in the list: the list is rebuilt (it ends with renderFlightTime)
+  function renderFlight() { renderFlightInfo(); if (F.date) renderTimes(); else renderFlightTime(); }
   // Under the flight number: whose flight it is and where it comes from, or that we cannot find it.
   function renderFlightInfo() {
     var el = $('flight-info'), h = '', cls = 'fl-note';
@@ -1844,7 +1846,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     el.className = cls; el.innerHTML = h; el.hidden = !h;
   }
-  function flightGap() { return FL.data && FL.data.passport ? 25 : 15; }
+  function flightGap() { return FL.data && FL.data.passport ? 45 : 30; }
+  // The suggested pick-up of the flight on that day ('' if none): it is offered even if it is not a half hour (v35).
+  function flightSuggestion(iso) {
+    if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
+    var p = flightPlan(FL.data.rows, iso, flightGap());
+    return p.kind === 'match' ? p.time : '';
+  }
+  // The times the passenger can choose that day: the half hours, and the flight's suggested time among them.
+  function timeChoices(iso, now) {
+    var slots = slotsFor(iso, now), x = flightSuggestion(iso);
+    if (x && slots.indexOf(x) === -1 && wallMs(iso, x) >= now + T.leadMinutes * 60000) slots = slots.concat([x]).sort();
+    return slots;
+  }
   function flightPlanNow() {
     if (F.dir !== 'from' || FL.st !== 'ok' || !F.date || !FL.code || FL.code !== flightKey()) return null;
     var p = flightPlan(FL.data.rows, F.date, flightGap()), now = athensNowMs();
@@ -1852,7 +1866,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (p.kind === 'other' && dayStatus(p.date, now) === 'past') return { kind: 'none' };
     return p;
   }
-  function slotOpen(iso, time) { var now = athensNowMs(); return dayStatus(iso, now) === 'open' && slotsFor(iso, now).indexOf(time) !== -1; }
+  function slotOpen(iso, time) { var now = athensNowMs(); return dayStatus(iso, now) === 'open' && timeChoices(iso, now).indexOf(time) !== -1; }
   function changeBtn(iso, time, label) {
     return '<button type="button" class="fl-go" data-fl-day="' + iso + '" data-fl-time="' + time + '">' + esc(label) + '</button>';
   }
@@ -1878,7 +1892,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
         }
       } else if (p.kind === 'other') {
-        var late = p.landDate === F.date;   // lands that day, but after ~23:15: the pick-up is after midnight
+        var late = p.landDate === F.date;   // lands that day, but late: the pick-up is after midnight
         warn = '<b>' + esc(late ? t('flEarly').replace('{land}', p.land) : t('flOtherDay')) + '</b><p>' +
           esc(late ? t('flLateText').replace('{day}', fmtDate(p.date, S.lang))
             : t('flOtherText').replace('{day}', fmtDate(p.landDate, S.lang)).replace('{land}', p.land).replace('{chosen}', fmtDate(F.date, S.lang))) + '</p>' +
@@ -1916,7 +1930,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // The free times of the chosen day, by part of the day, as on a departures board.
   var PARTS = [['partNight', 0, 300], ['partMorning', 300, 720], ['partAfternoon', 720, 1080], ['partEvening', 1080, 1440]];
   function renderTimeList() {
-    var slots = F.date ? slotsFor(F.date, athensNowMs()) : [], out = '';
+    var slots = F.date ? timeChoices(F.date, athensNowMs()) : [], out = '';
     PARTS.forEach(function (part) {
       var mine = slots.filter(function (x) { var m = +x.slice(0, 2) * 60 + +x.slice(3, 5); return m >= part[1] && m < part[2]; });
       if (!mine.length) return;
@@ -2539,7 +2553,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       street: !v.dir || v.street.length >= 2 ? null : 'errStreet',
       number: null,   // the street number is optional
       date: dateOk ? null : 'errDate',
-      time: dateOk && v.time && slotsFor(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
+      time: dateOk && v.time && timeChoices(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
       flight: v.dir !== 'from' || (/\d/.test(v.flight) && v.flight.replace(/\s/g, '').length >= 3) ? null : 'errFlight',
       pay: v.dir !== 'to' || v.pay === 'cash' || v.pay === 'card' ? null : 'errPay',
       name: /\d/.test(v.name) ? 'errNameDigits' : (letters >= 2 ? null : 'errName'),
