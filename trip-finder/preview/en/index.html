@@ -681,7 +681,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v41</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v42</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -863,6 +863,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                   </div>
                 </div>
               </div>
+              <div class="fl-warn" id="bags-warn" aria-live="polite" hidden></div>
               <div class="field" id="f-pay" hidden>
                 <div class="pay-head"><span class="stepper-label" data-i18n="payTitle">Payment</span><span class="stepper-hint" data-i18n="payHint">You pay in the taxi, at drop-off.</span></div>
                 <div class="seg2">
@@ -1493,6 +1494,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
       flAthens: 'Αθήνα', flLands: 'φτάνει', flPass: 'Έλεγχος διαβατηρίων', flSuggest: 'Προτείνουμε {time}', flTag: 'προτείνεται',
       flBags: 'Υπολογίζουμε 25 λεπτά μετά την προσγείωση, για τις βαλίτσες.', flBagsPass: 'Υπολογίζουμε 45 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων και τις βαλίτσες.',
+      flHand: 'Υπολογίζουμε 15 λεπτά μετά την προσγείωση: έχετε μόνο χειραποσκευή.', flHandPass: 'Υπολογίζουμε 35 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων: έχετε μόνο χειραποσκευή.',
+      handT: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', hand: 'Χωρίς βαλίτσες βγαίνετε περίπου 15 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
+      handPass: 'Χωρίς βαλίτσες, μετά τον έλεγχο διαβατηρίων, βγαίνετε περίπου 35 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
       flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
       flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
       flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
@@ -1570,6 +1574,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       pushOn: 'Ενεργοποίηση ειδοποιήσεων',
       pushOk: 'Θα λαμβάνετε ειδοποιήσεις για αυτή την κράτηση σε αυτό το κινητό.',
       pushFail: 'Οι ειδοποιήσεις δεν ενεργοποιήθηκαν. Δοκιμάστε ξανά.',
+      pushLater: 'Οι ειδοποιήσεις δεν ενεργοποιήθηκαν. Μπορείτε να τις ανοίξετε αργότερα από το «Η κράτησή μου».',
       iosTitle: 'Σώστε τη σελίδα στο iPhone',
       ios1: 'Πατήστε «Κοινοποίηση» στο Safari (το τετράγωνο με το βέλος προς τα πάνω).',
       ios2: 'Διαλέξτε «Προσθήκη στην οθόνη Αφετηρίας» και πατήστε «Προσθήκη».',
@@ -1634,6 +1639,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       flLooking: 'Looking up the flight…', flFrom: 'from {city}', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
       flAthens: 'Athens', flLands: 'lands', flPass: 'Passport control', flSuggest: 'We suggest {time}', flTag: 'suggested',
       flBags: 'We allow 25 minutes after landing for your luggage.', flBagsPass: 'We allow 45 minutes after landing for passport control and your luggage.',
+      flHand: 'We allow 15 minutes after landing: you have cabin bags only.', flHandPass: 'We allow 35 minutes after landing, for passport control: you have cabin bags only.',
+      handT: 'Cabin bags only: you are out sooner', hand: 'With no luggage to collect you are out about 15 minutes after landing. We suggest {time}.',
+      handPass: 'With no luggage to collect, after passport control, you are out about 35 minutes after landing. We suggest {time}.',
       flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
       flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
       flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
@@ -1703,6 +1711,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       pushOn: 'Turn on notifications',
       pushOk: 'You will get notifications for this booking on this phone.',
       pushFail: 'Notifications were not turned on. Please try again.',
+      pushLater: 'Notifications were not turned on. You can turn them on later from «My booking».',
       iosTitle: 'Save this page on your iPhone',
       ios1: 'In Safari, tap «Share» (the square with the arrow pointing up).',
       ios2: 'Choose «Add to Home Screen» and tap «Add».',
@@ -1733,7 +1742,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '41', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '42', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2034,7 +2043,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     el.className = cls; el.innerHTML = h; el.hidden = !h;
   }
-  function flightGap() { return FL.data && FL.data.passport ? 45 : 25; }
+  // v42 (owner, 1/12/2026): «Μεγάλες αποσκευές» 0 (said at step 5): no luggage belt, out sooner.
+  function handOnly() { return F.dir === 'from' && !!F.visited[5] && F.bagsL === 0; }
+  function flightGap() { return FL.data && FL.data.passport ? (handOnly() ? 35 : 45) : (handOnly() ? 15 : 25); }
+  // At step 5: the time chosen was for luggage: an earlier one, if the passenger wants it.
+  function renderBagsWarn() {
+    renderFlightTime();   // the time step says the same (suggestion and reason) when the passenger goes back to it
+    var p = handOnly() ? flightPlanNow() : null, h = '';
+    if (p && p.kind === 'match' && F.time && F.time > p.time && slotOpen(F.date, p.time)) {
+      h = '<b>' + esc(t('handT')) + '</b><p>' + esc(t(FL.data.passport ? 'handPass' : 'hand').replace('{time}', p.time)) + '</p>' +
+        changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) + '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
+    }
+    $('bags-warn').innerHTML = h; $('bags-warn').hidden = !h;
+  }
   // The suggested pick-up of the flight on that day ('' if none): it is offered even if it is not a half hour (v35).
   function flightSuggestion(iso) {
     if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
@@ -2063,7 +2084,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '';
     if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
     if (p) {
-      var why = t(d.passport ? 'flBagsPass' : 'flBags');
+      var why = t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
       card = '<div class="fl-row">' + ICON_LAND + '<div class="fl-t"><b>' + esc(d.code + (d.airline ? ' · ' + d.airline : '')) + '</b><small>' +
         esc(cityName(d) + ' → ' + t('flAthens')) + '</small>' + (d.passport ? '<span class="fl-pass">' + esc(t('flPass')) + '</span>' : '') + '</div>' +
         (p.kind === 'none' ? '' : '<div class="fl-land">' + esc(p.land) + '<small>' + esc(p.landDate === F.date ? t('flLands') : fmtDate(p.landDate, S.lang)) + '</small></div>') + '</div>';
@@ -2211,6 +2232,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       $(k + '-dec').disabled = F[k] <= STEP[k].min;
       $(k + '-inc').disabled = F[k] >= STEP[k].max || (PEOPLE.indexOf(k) !== -1 && peopleFull());
     });
+    renderBagsWarn();
   }
 
   function tick(el) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
@@ -2588,6 +2610,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     F.step = n;
     F.visited[n] = true;
     renderSteps();
+    renderBagsWarn();
     if (align) settleSoon(true);
   }
 
@@ -3049,6 +3072,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (left > 0 && left < wait) wait = left + 1500;
     MINE.timer = setTimeout(loadMine, wait);
   }
+  function mineFresh() { if (BACKEND && MINE.secret && !$('mine').hidden && !MINE.busy) loadMine(); }
   function loadMine() {
     var secret = MINE.secret, gen = ++MINE.gen;
     clearTimeout(MINE.timer);
@@ -3189,18 +3213,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!pushCan()) return 'nopush';
     if (Notification.permission === 'denied') return 'denied';
     if (SAVE.prompt && !SAVE.installed && !standalone()) return 'install';
-    return Notification.permission === 'granted' ? 'done' : 'push';   // v41: allowed once: on for this booking too
+    if (Notification.permission === 'granted') return 'done';   // v41: allowed once: on for this booking too
+    return SAVE.failed ? 'failed' : 'push';   // v42: not turned on: the booking goes on, no second ask here
   }
   function renderSave() {
     if (!$('save')) return;
     var m = saveMode(), st = $('save-state');
-    var key = { inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone' }[m]
+    var key = { inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone', failed: 'pushLater' }[m]
       || SAVE.msg || ((SAVE.installed || standalone()) && m === 'push' ? 'saveSaved' : '');
     st.textContent = key ? t(key) + (m === 'done' && !SAVE.installed && !standalone() ? ' ' + t('saveMenu') : '') : ''; st.hidden = !key;
     st.classList.toggle('is-ok', m === 'done');
     $('save-go').textContent = t(m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
     $('save-go').disabled = SAVE.busy;
-    $('save-later').hidden = m !== 'install' && m !== 'push';
+    $('save-later').hidden = true;   // v42 (owner, 1/12/2026): no «Όχι τώρα»
   }
   function showSave() {
     SAVE.msg = '';
@@ -3220,7 +3245,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (m === 'push') {
       SAVE.busy = true; SAVE.msg = ''; renderSave();
       askPush().then(function (sub) { SAVE.sub = sub; }, function () {
-        SAVE.msg = Notification.permission === 'denied' ? '' : 'pushFail';
+        SAVE.failed = true;   // refused or closed without an answer: «Συνέχεια», and «Η κράτησή μου» offers it again
       }).then(function () { SAVE.busy = false; renderSave(); });
       return;
     }
@@ -3502,6 +3527,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       var b = ev.target.closest('.fl-go');
       if (b) setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time'));
     });
+    $('bags-warn').addEventListener('click', function (ev) {   // v42: only cabin bags, the earlier time
+      var b = ev.target.closest('.fl-go');
+      if (b) { setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time')); renderBagsWarn(); }
+    });
     // Digits typed into the name are dropped straight away
     $('name').addEventListener('input', function () {
       var el = $('name');
@@ -3637,11 +3666,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       window.addEventListener('appinstalled', function () { SAVE.installed = true; SAVE.prompt = null; renderSave(); });
       if (pushCan()) {
         navigator.serviceWorker.register(swUrl()).catch(function () { /* notifications stay off */ });
-        navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'tf-open' && e.data.ref) openByRef(e.data.ref); });
+        navigator.serviceWorker.addEventListener('message', function (e) {
+          if (e.data && e.data.type === 'tf-open' && e.data.ref) openByRef(e.data.ref);
+          if (e.data && e.data.type === 'tf-refresh') mineFresh();   // v42: a notification came: the page shows the same
+        });
       }
       if (!mineFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
-      document.addEventListener('visibilitychange', function () {   // v41: booked meanwhile in the other window
-        if (document.visibilityState === 'visible' && !NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') return;
+        if (!NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();   // v41: booked meanwhile in the other window
+        mineFresh();   // v42: what changed while the passenger was elsewhere (e.g. a driver took it)
       });
     }
   }
