@@ -641,7 +641,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v35</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v36</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1027,7 +1027,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function shiftMonth(c, n) { var i = monthIndex(c) + n; return { y: Math.floor(i / 12), m: (i % 12) + 1 }; }
 
   // v34–35 · Rides from the airport: the pick-up comes after the flight (the owner, 30/11 and 1/12/2026).
-  // Landing + `gap` minutes (30 for the luggage, 45 with passport control), rounded DOWN to 5 minutes:
+  // Landing + `gap` minutes (25 for the luggage, 45 with passport control; 30 → 25 on 1/12), rounded DOWN to 5 minutes:
   // better the driver waits a little than the passenger comes out and the car is not there.
   function pickupAfter(day, land, gap) {
     var m = +land.slice(0, 2) * 60 + +land.slice(3, 5) + gap, d = day;
@@ -1401,7 +1401,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       leadHint: 'Δεχόμαστε κρατήσεις έως {lead} πριν από την παραλαβή.',
       flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
       flAthens: 'Αθήνα', flLands: 'φτάνει', flPass: 'Έλεγχος διαβατηρίων', flSuggest: 'Προτείνουμε {time}', flTag: 'προτείνεται',
-      flBags: 'Υπολογίζουμε 30 λεπτά μετά την προσγείωση, για τις βαλίτσες.', flBagsPass: 'Υπολογίζουμε 45 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων και τις βαλίτσες.',
+      flBags: 'Υπολογίζουμε 25 λεπτά μετά την προσγείωση, για τις βαλίτσες.', flBagsPass: 'Υπολογίζουμε 45 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων και τις βαλίτσες.',
       flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
       flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
       flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
@@ -1493,7 +1493,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       leadHint: 'We take bookings up to {lead} before pick-up.',
       flLooking: 'Looking up the flight…', flFrom: 'from {city}', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
       flAthens: 'Athens', flLands: 'lands', flPass: 'Passport control', flSuggest: 'We suggest {time}', flTag: 'suggested',
-      flBags: 'We allow 30 minutes after landing for your luggage.', flBagsPass: 'We allow 45 minutes after landing for passport control and your luggage.',
+      flBags: 'We allow 25 minutes after landing for your luggage.', flBagsPass: 'We allow 45 minutes after landing for passport control and your luggage.',
       flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
       flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
       flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
@@ -1548,7 +1548,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '35' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '36' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1846,7 +1846,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     el.className = cls; el.innerHTML = h; el.hidden = !h;
   }
-  function flightGap() { return FL.data && FL.data.passport ? 45 : 30; }
+  function flightGap() { return FL.data && FL.data.passport ? 45 : 25; }
   // The suggested pick-up of the flight on that day ('' if none): it is offered even if it is not a half hour (v35).
   function flightSuggestion(iso) {
     if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
