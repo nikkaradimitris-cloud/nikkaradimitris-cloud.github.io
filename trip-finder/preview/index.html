@@ -687,7 +687,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v42</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v43</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -944,7 +944,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <p class="save-why" data-i18n="saveWhy">Για να λαμβάνετε ειδοποιήσεις, να βρείτε τον οδηγό σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένει ο οδηγός.</p>
           <p class="save-state" id="save-state" aria-live="polite" hidden></p>
           <button type="button" class="btn btn-sign cta-wide" id="save-go" data-i18n="saveNext">Συνέχεια</button>
-          <button type="button" class="save-later" id="save-later" data-i18n="saveLater" hidden>Όχι τώρα</button>
+          <button type="button" class="save-later" id="save-later" data-i18n="saveHere" hidden>Συνέχεια εδώ, χωρίς ειδοποιήσεις</button>
         </div>
 
         <div class="confirm" id="confirm" tabindex="-1" hidden>
@@ -1569,7 +1569,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       // v40: αποθήκευση στο κινητό και ειδοποιήσεις (τα λόγια του ιδιοκτήτη, 1/12 13:23)
       saveTitle: 'Αποθηκεύστε τη σελίδα στο κινητό',
       saveWhy: 'Για να λαμβάνετε ειδοποιήσεις, να βρείτε τον οδηγό σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένει ο οδηγός.',
-      saveInstall: 'Αποθήκευση στο κινητό', savePush: 'Ενεργοποίηση ειδοποιήσεων', saveNext: 'Συνέχεια', saveLater: 'Όχι τώρα',
+      saveInstall: 'Αποθήκευση στο κινητό', savePush: 'Ενεργοποίηση ειδοποιήσεων', saveNext: 'Συνέχεια', saveHere: 'Συνέχεια εδώ, χωρίς ειδοποιήσεις',
+      chromeGo: 'Άνοιγμα στο Chrome',
+      saveChrome: 'Οι ειδοποιήσεις λειτουργούν μέσω Chrome. Η κράτησή σας θα συνεχίσει εκεί από αυτό το βήμα.',
+      saveChromeBack: 'Αν δεν άνοιξε το Chrome, μπορείτε να συνεχίσετε εδώ, χωρίς ειδοποιήσεις.',
+      mineChrome: 'Οι ειδοποιήσεις λειτουργούν μέσω Chrome.',
       saveSaved: 'Η σελίδα σώθηκε στο κινητό. Τώρα ενεργοποιήστε τις ειδοποιήσεις.',
       saveDone: 'Οι ειδοποιήσεις είναι ενεργές.',
       saveMenu: 'Για να βρίσκετε τη σελίδα εύκολα, σώστε την και από το μενού του browser: «Προσθήκη στην αρχική οθόνη».',
@@ -1706,7 +1710,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       revDriver: "You will see the driver's name and the car's plate in «My booking», half an hour before your pick-up.",
       saveTitle: 'Save this page on your phone',
       saveWhy: 'To get notifications, find your driver, follow your booking and be guided to the exit where your driver waits for you.',
-      saveInstall: 'Save on my phone', savePush: 'Turn on notifications', saveNext: 'Continue', saveLater: 'Not now',
+      saveInstall: 'Save on my phone', savePush: 'Turn on notifications', saveNext: 'Continue', saveHere: 'Continue here, without notifications',
+      chromeGo: 'Open in Chrome',
+      saveChrome: 'Notifications work through Chrome. Your booking will continue there from this step.',
+      saveChromeBack: 'If Chrome did not open, you can continue here, without notifications.',
+      mineChrome: 'Notifications work through Chrome.',
       saveSaved: 'The page is saved on your phone. Now turn on notifications.',
       saveDone: 'Notifications are on.',
       saveMenu: 'To find the page easily, also save it from your browser menu: «Add to Home screen».',
@@ -1748,7 +1756,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '42', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '43', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -3054,16 +3062,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('mine-how').hidden = !how;
     $('mine-how-list').innerHTML = how ? mineHowKeys(d).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
     // v40: notifications for this booking on this phone (on iPhone only from the page saved on the Home Screen)
-    var canPush = !!d && !mineOver(d) && pushCan() && (!isIOS() || standalone()) && !pushedRefs()[d.ref];
+    // v43: on Android in another browser the same button opens this booking in Chrome (#b=…), where they work
+    var toCh = !!d && !mineOver(d) && wantChrome() && !pushedRefs()[d.ref];
+    var canPush = !toCh && !!d && !mineOver(d) && pushCan() && (!isIOS() || standalone()) && !pushedRefs()[d.ref];
     var iosHow = !!d && !mineOver(d) && !!BACKEND && isIOS() && !standalone();
     if (canPush && Notification.permission === 'granted' && !MINE.pushBusy && !PUSH_AUTO[d.ref]) {   // v41: allowed once: no tap needed
       PUSH_AUTO[d.ref] = true; setTimeout(minePush, 0);
     }
-    $('mine-push-go').hidden = !canPush;
+    $('mine-push-go').hidden = !canPush && !toCh;
+    $('mine-push-go').textContent = t(toCh ? 'chromeGo' : 'pushOn');
     $('mine-push-go').disabled = !!MINE.pushBusy;
-    $('mine-push-note').textContent = MINE.pushMsg ? t(MINE.pushMsg) : '';
-    $('mine-push-note').hidden = !MINE.pushMsg;
-    $('mine-push').hidden = !canPush && !MINE.pushMsg;
+    var pushNote = toCh ? 'mineChrome' : MINE.pushMsg;
+    $('mine-push-note').textContent = pushNote ? t(pushNote) : '';
+    $('mine-push-note').hidden = !pushNote;
+    $('mine-push').hidden = !canPush && !toCh && !MINE.pushMsg;
     $('mine-ios').innerHTML = iosHow ? iosHowHtml() : ''; $('mine-ios').hidden = !iosHow;
     when.textContent = can ? t(d.dir === 'from' ? 'mineWhenFrom' : 'mineWhenTo') : '';
     when.hidden = !when.textContent;
@@ -3177,6 +3189,36 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function standalone() { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function isIOS() { var u = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
   function inAppBrowser() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|Snapchat/i.test(navigator.userAgent || ''); }
+  // v43 (owner, 1/12/2026): on Android the notifications arrive reliably only through Chrome (from a page saved by an
+  // «ad blocker» browser they did not come with the browser closed). Any other browser, and the browsers inside apps
+  // (Facebook, Viber…), get «Άνοιγμα στο Chrome»: the same page opens in Chrome and the booking goes on there from the
+  // same step (the booking half done travels in the address, #d=…, never to a server). In Chrome nothing is asked.
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent || '') || !!(navigator.userAgentData && navigator.userAgentData.platform === 'Android');
+  }
+  function inChrome() {
+    var b = navigator.userAgentData && navigator.userAgentData.brands, u = navigator.userAgent || '', i;
+    if (b && b.length) { for (i = 0; i < b.length; i++) if (b[i] && b[i].brand === 'Google Chrome') return true; return false; }
+    return /Chrome\/\d/.test(u) && !/; wv\)|Version\/\d|SamsungBrowser|EdgA?\/|OPR\/|OPT\/|YaBrowser|UCBrowser|DuckDuckGo|Firefox|Vivaldi|MiuiBrowser|HuaweiBrowser|HeyTapBrowser/i.test(u);
+  }
+  function wantChrome() { return !!BACKEND && isAndroid() && !inChrome(); }
+  // The same address, opened by Android in Chrome (intent link). Without Chrome on the phone, Android offers it in Play.
+  function chromeUrl(hash) {
+    var l = window.location;
+    return 'intent://' + l.host + l.pathname + l.search + (hash || '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+  function toChrome(hash) {
+    var a = document.createElement('a');
+    a.href = chromeUrl(hash); a.rel = 'noopener'; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    // Back on this page (Chrome did not open, or the passenger came back): from now on it may also go on here.
+    setTimeout(function () { SAVE.chromeTried = true; renderSave(); }, 2500);
+  }
+  function packDraft(d) {
+    var bytes = new TextEncoder().encode(JSON.stringify({ F: d.F, els: d.els })), bin = '', i;
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return window.btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
   function pushCan() { return !!(BACKEND && BACKEND.vapid && window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); }
   function pushedRefs() { try { return JSON.parse(window.localStorage.getItem(PUSH_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function markPushed(ref) { try { var m = pushedRefs(); m[ref] = Date.now(); window.localStorage.setItem(PUSH_KEY, JSON.stringify(m)); } catch (e) { /* the button shows again */ } }
@@ -3222,10 +3264,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   function saveWanted() {
     if (!BACKEND || !phoneLike() || SAVE.skipped || SAVE.sub) return false;
+    if (wantChrome()) return true;   // v43: even saved from another browser, and even if it allowed notifications
     return !(standalone() && pushCan() && Notification.permission === 'granted');
   }
   function saveMode() {
     if (SAVE.sub) return 'done';
+    if (wantChrome()) return 'chrome';   // v43
     if (inAppBrowser()) return 'inapp';
     if (isIOS() && !standalone()) return 'ios';
     if (!pushCan()) return 'nopush';
@@ -3237,13 +3281,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderSave() {
     if (!$('save')) return;
     var m = saveMode(), st = $('save-state');
-    var key = { inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone', failed: 'pushLater' }[m]
+    var key = { chrome: SAVE.chromeTried ? 'saveChromeBack' : 'saveChrome', inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone', failed: 'pushLater' }[m]
       || SAVE.msg || ((SAVE.installed || standalone()) && m === 'push' ? 'saveSaved' : '');
     st.textContent = key ? t(key) + (m === 'done' && !SAVE.installed && !standalone() ? ' ' + t('saveMenu') : '') : ''; st.hidden = !key;
     st.classList.toggle('is-ok', m === 'done');
-    $('save-go').textContent = t(m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
+    $('save-go').textContent = t(m === 'chrome' ? 'chromeGo' : m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
     $('save-go').disabled = SAVE.busy;
-    $('save-later').hidden = true;   // v42 (owner, 1/12/2026): no «Όχι τώρα»
+    // v42 (owner, 1/12/2026): no «Όχι τώρα». v43: only after «Άνοιγμα στο Chrome», for a phone where Chrome did not open.
+    $('save-later').hidden = !(m === 'chrome' && SAVE.chromeTried);
   }
   function showSave() {
     SAVE.msg = '';
@@ -3251,8 +3296,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('save').focus({ preventScroll: true });
   }
   function saveGo() {
-    var m = saveMode(), p;
+    var m = saveMode(), p, d;
     if (SAVE.busy) return;
+    if (m === 'chrome') {
+      draftSave(); d = draftRead();
+      toChrome(d && !d.done && d.F && d.els ? '#d=' + packDraft(d) : '');
+      return;
+    }
     if (m === 'install') {
       p = SAVE.prompt; SAVE.prompt = null; SAVE.busy = true; renderSave();
       Promise.resolve(p.prompt()).then(function () { return p.userChoice; }).then(function (c) {
@@ -3328,9 +3378,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (saveWanted()) showSave(); else toReview();
     return true;
   }
+  // v43: the booking half done, brought here by «Άνοιγμα στο Chrome» from another browser (#d=…): it goes on from
+  // «Αποθηκεύστε», as on the page saved on the phone. The address bar loses it at once.
+  function draftFromHash() {
+    var m = /^#d=([A-Za-z0-9_-]{8,})$/.exec(window.location.hash || ''), d = null;
+    if (!m || !BACKEND) return false;
+    try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) { /* it stays in the address bar */ }
+    try { d = JSON.parse(new TextDecoder().decode(keyBytes(m[1]))); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !d.F || typeof d.F !== 'object' || !d.els || typeof d.els !== 'object') return false;
+    draftWrite({ id: newSecret().slice(0, 16), at: Date.now(), path: draftPath(), F: d.F, els: d.els });
+    return draftResume();
+  }
   function minePush() {
     var d = MINE.data, secret = MINE.secret;
     if (!d || !secret || MINE.pushBusy) return;
+    if (wantChrome()) { toChrome('#b=' + secret); return; }   // v43: Chrome opens this booking and asks there
     MINE.pushBusy = true; MINE.pushMsg = ''; renderMine();
     askPush().then(function (sub) { return sendPush(secret, d.ref, sub); }).then(function (ok) {
       MINE.pushMsg = ok ? 'pushOk' : 'pushFail';
@@ -3693,7 +3755,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           if (e.data && e.data.type === 'tf-refresh') mineFresh();   // v42: a notification came: the page shows the same
         });
       }
-      if (!mineFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
+      if (!mineFromHash() && !draftFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState !== 'visible') return;
         if (!NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();   // v41: booked meanwhile in the other window
