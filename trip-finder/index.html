@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="x-default" href="https://nikkaradimitris-cloud.github.io/trip-finder/en/">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Δοκιμαστική σελίδα κράτησης ταξί από και προς το αεροδρόμιο της Αθήνας.">
 <style>
 @font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/commissioner-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
@@ -624,6 +625,51 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .field.is-nocountry .cc-chip{border-color:var(--warn);color:var(--ink);box-shadow:0 0 0 2px var(--warn-halo)}
 /* the mobile field keeps its label when it is missing: its example stays hidden until the field is in use (they overlapped) */
 .field.fl.has-cc.has-err > input:not(:focus)::placeholder{color:transparent}
+/* v37 «Η κράτησή μου»: η κράτηση όπως είναι τώρα, και ακύρωση όταν ο οδηγός άργησε */
+.book.is-mine > h2{display:none}
+.book.is-mine #mine{border-top:0;padding-top:0}
+.mine-status{margin:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;font-size:1.05rem}
+.mine-status.is-taken,.mine-status.is-arrived,.mine-status.is-onboard,.mine-status.is-done{border-color:var(--ok)}
+.mine-status.is-cancelled{border-color:var(--full)}
+.btn.btn-stop{border-color:var(--full);color:var(--full)}
+.mine-ask{padding:12px 14px;border:1.5px solid var(--full);border-radius:14px}
+.mine-ask p{margin:0 0 10px;font-weight:700}
+.mine-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.mine-link{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mine-link b{color:var(--ok)}
+.mine-link span{color:var(--muted);font-size:.9rem}
+.mine-item{position:relative}
+.mine-item.has-x .mine-link{padding-right:60px}
+.mine-x{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer}
+.mine-x svg{width:22px;height:22px}
+.mine-x:active{background:var(--line)}
+/* v38: ο οδηγός μισή ώρα πριν (όνομα, πινακίδα, κλήση), οδηγίες για την έξοδο του αεροδρομίου, ακύρωση μέχρι την «Άφιξη» */
+.mine-status.is-assigned{border-color:var(--ok)}
+.mine-driver{display:grid;gap:12px;padding:14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel)}
+.mine-driver-label{margin:0;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mine-driver-row{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.mine-driver-name{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1.1;overflow-wrap:anywhere}
+.plate{display:inline-block;padding:5px 12px;border:2px solid #16181B;border-radius:8px;background:var(--sign);color:#16181B;font-weight:800;font-size:1.2rem;letter-spacing:.08em;white-space:nowrap}
+.mine-call{width:100%}
+.mine-how{margin:0;padding:12px 14px;border:1.5px solid var(--field-line);border-left:4px solid var(--sign);border-radius:14px;background:var(--field)}
+.mine-how h4{margin:0 0 8px;font-size:1rem;font-weight:800}
+.mine-how ol{margin:0;padding-left:20px;display:grid;gap:7px}
+.mine-how li{font-size:.92rem;line-height:1.42}
+#review-driver{margin:0}
+/* v40: η σελίδα σώζεται στο κινητό και στέλνει ειδοποιήσεις (Android: ένα βήμα πριν τον έλεγχο· iPhone: μετά την κράτηση) */
+.book.is-save > h2{display:none}
+.book.is-save #save{border-top:0;padding-top:0}
+.save-why{margin:0;font-size:1rem;line-height:1.45}
+.save-state{margin:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:.92rem;line-height:1.4}
+.save-state.is-ok{border-color:var(--ok);font-weight:700}
+.save-later{align-self:center;background:none;border:0;padding:8px 12px;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer}
+.ios-how{margin:0;padding:12px 14px;border:1.5px solid var(--field-line);border-left:4px solid var(--sign);border-radius:14px;background:var(--field)}
+.ios-how h4{margin:0 0 8px;font-size:1rem;font-weight:800}
+.ios-how ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.ios-how li{font-size:.92rem;line-height:1.42}
+.mine-push{display:grid;gap:8px}
+.mine-push .hint{margin:0}
+#confirm-push{margin:0}
 </style>
 </head>
 <body>
@@ -641,7 +687,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v36</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v42</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -702,7 +748,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <summary><h2 id="how-title" data-i18n="howTitle">Πώς γίνεται</h2></summary>
           <ol class="steps">
             <li><h3 data-i18n="h1t">Κλείνετε online</h3><p data-i18n="h1d">Τουλάχιστον 30 λεπτά πριν από την παραλαβή.</p></li>
-            <li><h3 data-i18n="h2t">Σας επιβεβαιώνουμε</h3><p data-i18n="h2d">Με το όνομα και το κινητό του οδηγού σας.</p></li>
+            <li><h3 data-i18n="h2t">Αναλαμβάνει οδηγός</h3><p data-i18n="h2d">Το βλέπετε στο «Η κράτησή μου». Μισή ώρα πριν από το ραντεβού, εκεί θα βρείτε το όνομα του οδηγού, την πινακίδα του αυτοκινήτου και κουμπί για να τον καλέσετε.</p></li>
             <li><h3 data-i18n="h3t">Ξεκινάμε</h3><p data-i18n="h3d">Ο οδηγός είναι εκεί την ώρα που κλείσατε.</p></li>
           </ol>
           </details>
@@ -711,6 +757,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
       <section class="card book" id="book-card" aria-labelledby="book-title">
         <h2 id="book-title" data-i18n="bookTitle">Κλείστε το ταξί σας</h2>
+        <div class="mine-bar" id="mine-bar" hidden></div>
 
         <form id="booking-form" novalidate>
           <ol class="wiz-nav" aria-label="Βήματα κράτησης">
@@ -822,6 +869,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                   </div>
                 </div>
               </div>
+              <div class="fl-warn" id="bags-warn" aria-live="polite" hidden></div>
               <div class="field" id="f-pay" hidden>
                 <div class="pay-head"><span class="stepper-label" data-i18n="payTitle">Τρόπος πληρωμής</span><span class="stepper-hint" data-i18n="payHint">Πληρώνετε στο ταξί, κατά την αποβίβαση.</span></div>
                 <div class="seg2">
@@ -882,6 +930,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             </details>
             <p class="hint" id="price-note"></p>
           </div>
+          <p class="hint" id="review-driver" data-i18n="revDriver" hidden>Το όνομα του οδηγού και την πινακίδα του αυτοκινήτου θα τα δείτε στο «Η κράτησή μου», μισή ώρα πριν από το ραντεβού.</p>
           <p class="err" id="review-error" role="alert" hidden></p>
           <p class="why" id="review-why" hidden></p>
           <div class="actions review-actions">
@@ -890,14 +939,63 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           </div>
         </div>
 
+        <div class="confirm" id="save" tabindex="-1" hidden>
+          <h3 data-i18n="saveTitle">Αποθηκεύστε τη σελίδα στο κινητό</h3>
+          <p class="save-why" data-i18n="saveWhy">Για να λαμβάνετε ειδοποιήσεις, να βρείτε τον οδηγό σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένει ο οδηγός.</p>
+          <p class="save-state" id="save-state" aria-live="polite" hidden></p>
+          <button type="button" class="btn btn-sign cta-wide" id="save-go" data-i18n="saveNext">Συνέχεια</button>
+          <button type="button" class="save-later" id="save-later" data-i18n="saveLater" hidden>Όχι τώρα</button>
+        </div>
+
         <div class="confirm" id="confirm" tabindex="-1" hidden>
           <p class="confirm-ref" id="confirm-ref"></p>
           <h3 data-i18n="confTitle">Η κράτηση καταχωρήθηκε</h3>
           <dl class="facts" id="confirm-facts"></dl>
+          <p class="hint" id="confirm-push" hidden></p>
+          <section class="ios-how" id="confirm-ios" hidden></section>
           <p class="samplenote" id="confirm-note" data-i18n="confSample">Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.</p>
           <div class="actions">
+            <button type="button" class="btn btn-primary" id="confirm-mine" data-i18n="mineTitle" hidden>Η κράτησή μου</button>
             <a class="btn btn-primary" id="confirm-drivers" href="#drivers" data-i18n="confDrivers">Δείτε τον Πίνακα οδηγών</a>
             <button type="button" class="btn" id="new-booking" data-i18n="confNew">Νέα κράτηση</button>
+          </div>
+        </div>
+
+        <div class="confirm" id="mine" tabindex="-1" hidden>
+          <p class="confirm-ref" id="mine-ref"></p>
+          <h3 data-i18n="mineTitle">Η κράτησή μου</h3>
+          <p class="mine-status" id="mine-status" aria-live="polite"></p>
+          <div class="mine-driver" id="mine-driver" hidden>
+            <p class="mine-driver-label" data-i18n="mineDriver">Ο οδηγός σας</p>
+            <div class="mine-driver-row">
+              <p class="mine-driver-name" id="mine-driver-name"></p>
+              <span class="plate" id="mine-driver-plate"></span>
+            </div>
+            <a class="btn btn-sign mine-call" id="mine-call" href="#" data-i18n="mineCall">Κλήση οδηγού</a>
+          </div>
+          <p class="hint" id="mine-reveal" hidden></p>
+          <section class="mine-how" id="mine-how" aria-labelledby="mine-how-title" hidden>
+            <h4 id="mine-how-title" data-i18n="howLandTitle">Όταν προσγειωθείτε</h4>
+            <ol id="mine-how-list"></ol>
+          </section>
+          <div class="mine-push" id="mine-push" hidden>
+            <button type="button" class="btn" id="mine-push-go" data-i18n="pushOn">Ενεργοποίηση ειδοποιήσεων</button>
+            <p class="hint" id="mine-push-note" aria-live="polite" hidden></p>
+          </div>
+          <section class="ios-how" id="mine-ios" hidden></section>
+          <dl class="facts" id="mine-facts"></dl>
+          <p class="hint" id="mine-when" hidden></p>
+          <p class="err" id="mine-error" role="alert" hidden></p>
+          <button type="button" class="btn btn-stop" id="mine-cancel" data-i18n="mineCancel" hidden>Ακύρωση κράτησης</button>
+          <div class="mine-ask" id="mine-ask" hidden>
+            <p data-i18n="mineAsk">Να ακυρωθεί η κράτηση;</p>
+            <div class="actions">
+              <button type="button" class="btn btn-stop" id="mine-yes">Ναι, ακύρωση</button>
+              <button type="button" class="btn" id="mine-no" data-i18n="mineNo">Όχι</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="mine-new" data-i18n="confNew">Νέα κράτηση</button>
           </div>
         </div>
       </section>
@@ -1402,6 +1500,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
       flAthens: 'Αθήνα', flLands: 'φτάνει', flPass: 'Έλεγχος διαβατηρίων', flSuggest: 'Προτείνουμε {time}', flTag: 'προτείνεται',
       flBags: 'Υπολογίζουμε 25 λεπτά μετά την προσγείωση, για τις βαλίτσες.', flBagsPass: 'Υπολογίζουμε 45 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων και τις βαλίτσες.',
+      flHand: 'Υπολογίζουμε 15 λεπτά μετά την προσγείωση: έχετε μόνο χειραποσκευή.', flHandPass: 'Υπολογίζουμε 35 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων: έχετε μόνο χειραποσκευή.',
+      handT: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', hand: 'Χωρίς βαλίτσες βγαίνετε περίπου 15 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
+      handPass: 'Χωρίς βαλίτσες, μετά τον έλεγχο διαβατηρίων, βγαίνετε περίπου 35 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
       flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
       flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
       flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
@@ -1434,6 +1535,56 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confTitle: 'Η κράτηση καταχωρήθηκε',
       confSample: 'Αυτό είναι δείγμα: δεν στάλθηκε τίποτα σε κανέναν. Η κράτηση φαίνεται τώρα στον Πίνακα οδηγών.',
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
+      mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…', mineDrop: 'Αφαίρεση από τη λίστα',
+      mineNew: 'Η κράτησή σας καταχωρήθηκε. Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
+      // v38: τα λόγια του ιδιοκτήτη (1/12 13:34)· μένει ίδιο κι αν η κράτηση περάσει σε άλλον οδηγό
+      mineTaken: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Θα σας ενημερώσουμε για το όνομά του και την πινακίδα του αυτοκινήτου μισή ώρα πριν από το ραντεβού.',
+      mineAssigned: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό.',
+      mineSoon: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Τα στοιχεία του θα εμφανιστούν εδώ σε λίγο.',
+      mineReveal: 'Τα στοιχεία του οδηγού θα εμφανιστούν εδώ στις {time}.',
+      mineDriver: 'Ο οδηγός σας', minePlate: 'Πινακίδα', mineCall: 'Κλήση οδηγού',
+      mineArrivedFrom: 'Ο οδηγός σας έφτασε στο αεροδρόμιο.', mineArrivedTo: 'Ο οδηγός σας έφτασε στο σημείο παραλαβής.',
+      mineOnboard: 'Επιβιβαστήκατε. Καλό ταξίδι!', mineDone: 'Η διαδρομή ολοκληρώθηκε.',
+      mineCancelled: 'Η κράτηση ακυρώθηκε.', mineCancelledYou: 'Ακυρώσατε την κράτηση.',
+      // v39: τα λόγια του ιδιοκτήτη (1/12 14:20)· με τη Viva προστίθεται η επιστροφή του ποσού
+      mineNoDriver: 'Λυπούμαστε, δεν βρήκαμε οδηγό για τη διαδρομή σας. Η κράτηση ακυρώθηκε· κανονίστε άλλη μετακίνηση.',
+      mineWhenFrom: 'Μπορείτε να ακυρώσετε από εδώ όποτε θέλετε, μέχρι να φτάσει ο οδηγός στο αεροδρόμιο.',
+      mineWhenTo: 'Μπορείτε να ακυρώσετε από εδώ όποτε θέλετε, μέχρι να φτάσει ο οδηγός στο σημείο παραλαβής.',
+      mineCancel: 'Ακύρωση κράτησης', mineAsk: 'Να ακυρωθεί η κράτηση;', mineYes: 'Ναι, ακύρωση', mineNo: 'Όχι', mineCancelling: 'Ακύρωση…',
+      mineNone: 'Δεν βρέθηκε η κράτηση.', mineNet: 'Δεν υπάρχει σύνδεση. Ξαναδοκιμάζουμε σε λίγο.',
+      mineCancelNet: 'Η ακύρωση δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά.',
+      mineArrivedNow: 'Ο οδηγός μόλις έφτασε. Η κράτηση δεν ακυρώθηκε.',
+      // v38: οδηγίες για παραλαβή από το αεροδρόμιο (aia.gr: εκτός Σένγκεν βγαίνουν ανάμεσα στις Εξόδους 1–2, Σένγκεν ανάμεσα στις 4–5)
+      howLandTitle: 'Όταν προσγειωθείτε',
+      howNet: 'Ανοίξτε τα δεδομένα του κινητού σας ή συνδεθείτε στο δωρεάν Wi-Fi του αεροδρομίου, «ATH Free Wi-Fi».',
+      howOpen: 'Ανοίξτε ξανά αυτή τη σελίδα από το ίδιο κινητό και πατήστε «Η κράτησή μου». Εκεί θα δείτε τον οδηγό σας.',
+      howExitA: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 1 και 2. Βγείτε από την Έξοδο 1 (Exit 1) και περάστε απέναντι τον πρώτο δρόμο: ο οδηγός θα σας περιμένει στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howExitB: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 4 και 5. Βγείτε από την Έξοδο 5 (Exit 5) και περάστε απέναντι τον πρώτο δρόμο: ο οδηγός θα σας περιμένει στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howExit: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων. Αν η πτήση σας έρχεται από χώρα εκτός Σένγκεν, βγείτε από την Έξοδο 1 (Exit 1)· αλλιώς από την Έξοδο 5 (Exit 5). Περάστε απέναντι τον πρώτο δρόμο: ο οδηγός θα σας περιμένει στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howMeetA: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 1 και 2. Θα σας συνοδεύσει ως το αυτοκίνητο.',
+      howMeetB: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 4 και 5. Θα σας συνοδεύσει ως το αυτοκίνητο.',
+      howMeet: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνουν οι επιβάτες της πτήσης σας. Θα σας συνοδεύσει ως το αυτοκίνητο.',
+      howLate: 'Αν αργήσει η πτήση σας, ο οδηγός ενημερώνεται και σας περιμένει.',
+      revDriver: 'Το όνομα του οδηγού και την πινακίδα του αυτοκινήτου θα τα δείτε στο «Η κράτησή μου», μισή ώρα πριν από το ραντεβού.',
+      // v40: αποθήκευση στο κινητό και ειδοποιήσεις (τα λόγια του ιδιοκτήτη, 1/12 13:23)
+      saveTitle: 'Αποθηκεύστε τη σελίδα στο κινητό',
+      saveWhy: 'Για να λαμβάνετε ειδοποιήσεις, να βρείτε τον οδηγό σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένει ο οδηγός.',
+      saveInstall: 'Αποθήκευση στο κινητό', savePush: 'Ενεργοποίηση ειδοποιήσεων', saveNext: 'Συνέχεια', saveLater: 'Όχι τώρα',
+      saveSaved: 'Η σελίδα σώθηκε στο κινητό. Τώρα ενεργοποιήστε τις ειδοποιήσεις.',
+      saveDone: 'Οι ειδοποιήσεις είναι ενεργές.',
+      saveMenu: 'Για να βρίσκετε τη σελίδα εύκολα, σώστε την και από το μενού του browser: «Προσθήκη στην αρχική οθόνη».',
+      saveIos: 'Στο iPhone η σελίδα σώζεται αμέσως μετά την καταχώρηση: θα σας δείξουμε πώς.',
+      saveInApp: 'Για να σώσετε τη σελίδα, ανοίξτε την στο Chrome ή στο Safari.',
+      saveDenied: 'Οι ειδοποιήσεις είναι κλειστές για αυτή τη σελίδα. Μπορείτε να τις ανοίξετε από τις ρυθμίσεις του browser.',
+      saveNoPush: 'Αυτός ο browser δεν δέχεται ειδοποιήσεις.',
+      pushOn: 'Ενεργοποίηση ειδοποιήσεων',
+      pushOk: 'Θα λαμβάνετε ειδοποιήσεις για αυτή την κράτηση σε αυτό το κινητό.',
+      pushFail: 'Οι ειδοποιήσεις δεν ενεργοποιήθηκαν. Δοκιμάστε ξανά.',
+      pushLater: 'Οι ειδοποιήσεις δεν ενεργοποιήθηκαν. Μπορείτε να τις ανοίξετε αργότερα από το «Η κράτησή μου».',
+      iosTitle: 'Σώστε τη σελίδα στο iPhone',
+      ios1: 'Πατήστε «Κοινοποίηση» στο Safari (το τετράγωνο με το βέλος προς τα πάνω).',
+      ios2: 'Διαλέξτε «Προσθήκη στην οθόνη Αφετηρίας» και πατήστε «Προσθήκη».',
+      ios3: 'Ανοίξτε τη σελίδα από το νέο εικονίδιο και πατήστε «Ενεργοποίηση ειδοποιήσεων».',
       fPickup: 'Παραλαβή', fDrop: 'Προορισμός', fWhen: 'Πότε', tzNote: '(ώρα Ελλάδας)', fPhone: 'Κινητό', fEmail: 'Email', fNote: 'Σημείωση για τον οδηγό', fFlight: 'Πτήση', fPassenger: 'Επιβάτης', fPax: 'Άτομα', fBags: 'Αποσκευές', fPrice: 'Τιμή',
       airport: 'Αεροδρόμιο', flatWord: 'σταθερή τιμή', estWord: 'εκτίμηση',
       onboardTitle: 'Παροχές',
@@ -1449,7 +1600,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tAirport: 'Τέλος αεροδρομίου', tLuggage: 'Βαλίτσα, η καθεμία', tPrebook: 'Προμίσθωση, σε ποσό κάτω από {x}',
       howTitle: 'Πώς γίνεται',
       h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {lead} πριν από την παραλαβή.',
-      h2t: 'Σας επιβεβαιώνουμε', h2d: 'Με το όνομα και το κινητό του οδηγού σας.',
+      h2t: 'Αναλαμβάνει οδηγός', h2d: 'Το βλέπετε στο «Η κράτησή μου». Μισή ώρα πριν από το ραντεβού, εκεί θα βρείτε το όνομα του οδηγού, την πινακίδα του αυτοκινήτου και κουμπί για να τον καλέσετε.',
       h3t: 'Ξεκινάμε', h3d: 'Ο οδηγός είναι εκεί την ώρα που κλείσατε.',
       footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.'
     },
@@ -1494,6 +1645,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       flLooking: 'Looking up the flight…', flFrom: 'from {city}', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
       flAthens: 'Athens', flLands: 'lands', flPass: 'Passport control', flSuggest: 'We suggest {time}', flTag: 'suggested',
       flBags: 'We allow 25 minutes after landing for your luggage.', flBagsPass: 'We allow 45 minutes after landing for passport control and your luggage.',
+      flHand: 'We allow 15 minutes after landing: you have cabin bags only.', flHandPass: 'We allow 35 minutes after landing, for passport control: you have cabin bags only.',
+      handT: 'Cabin bags only: you are out sooner', hand: 'With no luggage to collect you are out about 15 minutes after landing. We suggest {time}.',
+      handPass: 'With no luggage to collect, after passport control, you are out about 35 minutes after landing. We suggest {time}.',
       flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
       flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
       flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
@@ -1526,6 +1680,52 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confTitle: 'Booking recorded',
       confSample: 'This is a sample: nothing was sent to anyone. The booking now shows on the Drivers board.',
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
+      mineTitle: 'My booking', mineLoading: 'Loading…', mineDrop: 'Remove from the list',
+      mineNew: 'Your booking is registered. As soon as a driver takes it, you will see it here.',
+      mineTaken: "Your ride has been assigned to a driver. We will let you know the driver's name and the car's plate half an hour before your pick-up.",
+      mineAssigned: 'Your ride has been assigned to a driver.',
+      mineSoon: "Your ride has been assigned to a driver. The driver's details will appear here shortly.",
+      mineReveal: "The driver's details will appear here at {time}.",
+      mineDriver: 'Your driver', minePlate: 'Plate', mineCall: 'Call the driver',
+      mineArrivedFrom: 'Your driver is at the airport.', mineArrivedTo: 'Your driver is at the pick-up point.',
+      mineOnboard: 'On board. Have a good trip!', mineDone: 'The trip is complete.',
+      mineCancelled: 'This booking was cancelled.', mineCancelledYou: 'You cancelled this booking.',
+      mineNoDriver: 'We are sorry, we could not find a driver for your ride. The booking has been cancelled; please make other arrangements.',
+      mineWhenFrom: 'You can cancel here at any time until your driver reaches the airport.',
+      mineWhenTo: 'You can cancel here at any time until your driver reaches the pick-up point.',
+      howLandTitle: 'When you land',
+      howNet: "Turn on your mobile data, or connect to the airport's free Wi-Fi, «ATH Free Wi-Fi».",
+      howOpen: 'Open this page again on the same phone and tap «My booking». Your driver will be shown there.',
+      howExitA: 'With your luggage, you come out into the arrivals hall between Exits 1 and 2. Leave through Exit 1 and cross the first road: your driver will wait for you on the traffic island, at the kerb of the second road.',
+      howExitB: 'With your luggage, you come out into the arrivals hall between Exits 4 and 5. Leave through Exit 5 and cross the first road: your driver will wait for you on the traffic island, at the kerb of the second road.',
+      howExit: 'With your luggage, you come out into the arrivals hall. If your flight comes from a country outside Schengen, leave through Exit 1; otherwise through Exit 5. Cross the first road: your driver will wait for you on the traffic island, at the kerb of the second road.',
+      howMeetA: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 1 and 2. They will walk you to the car.',
+      howMeetB: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 4 and 5. They will walk you to the car.',
+      howMeet: 'Your driver will wait for you inside the arrivals hall, where passengers from your flight come out. They will walk you to the car.',
+      howLate: 'If your flight is late, your driver is told and waits for you.',
+      revDriver: "You will see the driver's name and the car's plate in «My booking», half an hour before your pick-up.",
+      saveTitle: 'Save this page on your phone',
+      saveWhy: 'To get notifications, find your driver, follow your booking and be guided to the exit where your driver waits for you.',
+      saveInstall: 'Save on my phone', savePush: 'Turn on notifications', saveNext: 'Continue', saveLater: 'Not now',
+      saveSaved: 'The page is saved on your phone. Now turn on notifications.',
+      saveDone: 'Notifications are on.',
+      saveMenu: 'To find the page easily, also save it from your browser menu: «Add to Home screen».',
+      saveIos: 'On iPhone you save the page right after booking: we will show you how.',
+      saveInApp: 'To save this page, open it in Chrome or Safari.',
+      saveDenied: 'Notifications are blocked for this page. You can allow them in your browser settings.',
+      saveNoPush: 'This browser cannot receive notifications.',
+      pushOn: 'Turn on notifications',
+      pushOk: 'You will get notifications for this booking on this phone.',
+      pushFail: 'Notifications were not turned on. Please try again.',
+      pushLater: 'Notifications were not turned on. You can turn them on later from «My booking».',
+      iosTitle: 'Save this page on your iPhone',
+      ios1: 'In Safari, tap «Share» (the square with the arrow pointing up).',
+      ios2: 'Choose «Add to Home Screen» and tap «Add».',
+      ios3: 'Open the page from the new icon and tap «Turn on notifications».',
+      mineCancel: 'Cancel booking', mineAsk: 'Cancel this booking?', mineYes: 'Yes, cancel', mineNo: 'No', mineCancelling: 'Cancelling…',
+      mineNone: 'Booking not found.', mineNet: 'No connection. Trying again shortly.',
+      mineCancelNet: 'The cancellation was not sent. Check your connection and press again.',
+      mineArrivedNow: 'Your driver has just arrived. The booking was not cancelled.',
       fPickup: 'Pick-up', fDrop: 'Drop-off', fWhen: 'When', tzNote: '(Greek time)', fPhone: 'Mobile', fEmail: 'Email', fNote: 'Note for the driver', fFlight: 'Flight', fPassenger: 'Passenger', fPax: 'People', fBags: 'Luggage', fPrice: 'Price',
       airport: 'Airport', flatWord: 'flat fare', estWord: 'estimate',
       onboardTitle: 'Amenities',
@@ -1541,17 +1741,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tAirport: 'Airport fee', tLuggage: 'Per suitcase', tPrebook: 'Pre-booking fee, on amounts under {x}',
       howTitle: 'How it works',
       h1t: 'Book online', h1d: 'At least {lead} before pick-up.',
-      h2t: 'We confirm', h2d: "With your driver's name and mobile number.",
+      h2t: 'A driver takes it', h2d: "You see it in «My booking». Half an hour before your pick-up, you will find there the driver's name, the car's plate and a button to call the driver.",
       h3t: 'We go', h3d: 'Your driver is there at the time you booked.',
       footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances and streets: © OpenStreetMap.'
     }
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '36' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '42', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
+  var MINE = { secret: '', data: null, err: '', msg: '', ask: false, busy: false, timer: 0, gen: 0, pushBusy: false, pushMsg: '' };   // «Η κράτησή μου» on screen
+  var PUSH_AUTO = {};   // v41: bookings whose notifications were turned on by themselves (once each)
+  var SECRET_RE = /^[0-9a-f]{48}$/;
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
   var PH = window.libphonenumber || null;        // the numbering rules of every country
@@ -1846,7 +2049,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     el.className = cls; el.innerHTML = h; el.hidden = !h;
   }
-  function flightGap() { return FL.data && FL.data.passport ? 45 : 25; }
+  // v42 (owner, 1/12/2026): «Μεγάλες αποσκευές» 0 (said at step 5): no luggage belt, out sooner.
+  function handOnly() { return F.dir === 'from' && !!F.visited[5] && F.bagsL === 0; }
+  function flightGap() { return FL.data && FL.data.passport ? (handOnly() ? 35 : 45) : (handOnly() ? 15 : 25); }
+  // At step 5: the time chosen was for luggage: an earlier one, if the passenger wants it.
+  function renderBagsWarn() {
+    renderFlightTime();   // the time step says the same (suggestion and reason) when the passenger goes back to it
+    var p = handOnly() ? flightPlanNow() : null, h = '';
+    if (p && p.kind === 'match' && F.time && F.time > p.time && slotOpen(F.date, p.time)) {
+      h = '<b>' + esc(t('handT')) + '</b><p>' + esc(t(FL.data.passport ? 'handPass' : 'hand').replace('{time}', p.time)) + '</p>' +
+        changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) + '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
+    }
+    $('bags-warn').innerHTML = h; $('bags-warn').hidden = !h;
+  }
   // The suggested pick-up of the flight on that day ('' if none): it is offered even if it is not a half hour (v35).
   function flightSuggestion(iso) {
     if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
@@ -1875,7 +2090,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '';
     if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
     if (p) {
-      var why = t(d.passport ? 'flBagsPass' : 'flBags');
+      var why = t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
       card = '<div class="fl-row">' + ICON_LAND + '<div class="fl-t"><b>' + esc(d.code + (d.airline ? ' · ' + d.airline : '')) + '</b><small>' +
         esc(cityName(d) + ' → ' + t('flAthens')) + '</small>' + (d.passport ? '<span class="fl-pass">' + esc(t('flPass')) + '</span>' : '') + '</div>' +
         (p.kind === 'none' ? '' : '<div class="fl-land">' + esc(p.land) + '<small>' + esc(p.landDate === F.date ? t('flLands') : fmtDate(p.landDate, S.lang)) + '</small></div>') + '</div>';
@@ -2023,6 +2238,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       $(k + '-dec').disabled = F[k] <= STEP[k].min;
       $(k + '-inc').disabled = F[k] >= STEP[k].max || (PEOPLE.indexOf(k) !== -1 && peopleFull());
     });
+    renderBagsWarn();
   }
 
   function tick(el) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
@@ -2098,11 +2314,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!lastBooking) return;
     $('confirm-ref').textContent = t('ref') + ' ' + lastBooking.id;
     $('confirm-facts').innerHTML = bookingFacts(lastBooking, S.lang, false);
+    var ios = !!BACKEND && isIOS() && !standalone(), pushed = !!BACKEND && !!pushedRefs()[lastBooking.id];
+    $('confirm-ios').innerHTML = ios ? iosHowHtml() : ''; $('confirm-ios').hidden = !ios;
+    $('confirm-push').textContent = pushed ? t('pushOk') : ''; $('confirm-push').hidden = !pushed;
   }
 
   function renderCustomer() {
     renderDirMode(); renderFlightMode(); renderFlightInfo(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
-    renderReview(); renderConfirm();
+    renderReview(); renderConfirm(); renderMine(); renderMineBar(); renderSave();
     renderSteps();
     liveValidate();
   }
@@ -2397,6 +2616,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     F.step = n;
     F.visited[n] = true;
     renderSteps();
+    renderBagsWarn();
     if (align) settleSoon(true);
   }
 
@@ -2580,9 +2800,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (isText(a)) a.blur();
     setTyping(false);
     $('book-card').classList.toggle('is-review', which === 'review');
+    $('book-card').classList.toggle('is-mine', which === 'mine');
+    $('book-card').classList.toggle('is-save', which === 'save');
     $('booking-form').hidden = which !== 'form';
     $('review').hidden = which !== 'review';
+    $('save').hidden = which !== 'save';
     $('confirm').hidden = which !== 'confirm';
+    $('mine').hidden = which !== 'mine';
+    if (which !== 'mine') { clearTimeout(MINE.timer); MINE.secret = ''; MINE.gen++; }   // stops asking the server
+    renderMineBar();
   }
 
   function flashField(first) {
@@ -2617,6 +2843,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (res.values.phoneState === 'check') F.phoneWarned = res.values.phone;   // warned once: a second press accepts the number
     if (!res.ok) { go(stepOf(res.first)); focusFirstError(res.first); return; }
     pending = res.values;
+    draftSave();   // v41: the page saved on the phone goes on from here
+    // v40: before the check screen, once: save the page on the phone and turn on notifications (owner, 1/12/2026)
+    if (saveWanted()) { showSave(); return; }
+    toReview();
+  }
+  function toReview() {
+    if (!pending) return;
     F.secret = newSecret();   // one per visit to the check screen: pressing «Επιβεβαίωση» twice never makes two bookings
     $('review-error').hidden = true; hideWhy();
     // While the passenger reads the check screen the page talks to the server once more: the clock and the closed
@@ -2696,14 +2929,420 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     e.textContent = t(key); e.hidden = false;
     settleSoon(true);
   }
-  // Kept on this device so the passenger can find the booking again later.
-  function rememberMine(b, ref) {
+  // Kept on this device so the passenger can find the booking again later («Η κράτησή μου»).
+  function mineList() {
+    var list = [];
+    try { list = JSON.parse(window.localStorage.getItem(MINE_KEY) || '[]'); } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    readMineCookie().forEach(function (c) { if (!list.some(function (x) { return x && x.secret === c.secret; })) list.push(c); });
+    return list.filter(function (x) { return x && SECRET_RE.test(x.secret || ''); });
+  }
+  function dropMine(secret) {
+    var list = mineList().filter(function (x) { return x.secret !== secret; });
+    try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* gone from the screen anyway */ }
+    writeMineCookie(list.slice(-4));
+  }
+  function keepMine(item) {
+    var list = mineList().filter(function (x) { return x.secret !== item.secret; });
+    list.push(item);
+    try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* the booking is on the server either way */ }
+    writeMineCookie(list.slice(-4));
+  }
+  // v40: iOS gives the page saved on the Home Screen a storage of its own; only cookies are copied to it (iOS 17.2+).
+  var MINE_COOKIE = 'tf_mine';
+  function cookiePath() { return window.location.pathname.replace(/index\.html$/, '').replace(/en\/$/, '') || '/'; }
+  function readMineCookie() {
     try {
-      var list = JSON.parse(window.localStorage.getItem(MINE_KEY) || '[]');
-      if (!Array.isArray(list)) list = [];
-      list.push({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir });
-      window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10)));
-    } catch (e) { /* the booking is on the server either way */ }
+      var m = new RegExp('(?:^|; )' + MINE_COOKIE + '=([^;]*)').exec(document.cookie || '');
+      var v = m ? JSON.parse(decodeURIComponent(m[1])) : [];
+      return Array.isArray(v) ? v.filter(function (x) { return x && SECRET_RE.test(x.secret || ''); }) : [];
+    } catch (e) { return []; }
+  }
+  function writeMineCookie(list) {
+    try {
+      document.cookie = MINE_COOKIE + '=' + encodeURIComponent(JSON.stringify(list)) + '; Max-Age=' + (6 * 86400) + '; Path=' + cookiePath()
+        + '; SameSite=Lax' + (window.location.protocol === 'https:' ? '; Secure' : '');
+    } catch (e) { /* no cookies here (e.g. a file opened from the disk) */ }
+  }
+  function rememberMine(b, ref) { keepMine({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir }); }
+
+  /* ---------- «Η κράτησή μου»: the booking as it stands now, the driver half an hour before, cancelling until «Άφιξη» ---------- */
+  // The server finds the booking by the secret this device made when it was booked. It also decides (v38, owner 1/12):
+  //  · «assigned» stays true once any driver took it, even if he passed it on: who hands it to whom is never shown;
+  //  · the driver's first name, plate and phone (drv) come only from half an hour before the pick-up (reveal_at; if the
+  //    flight is late, half an hour before the passenger comes out), of whoever has the booking then;
+  //  · the passenger may cancel at any time until the driver presses «Άφιξη».
+  function mineBooking(d) {
+    var kids = +d.children || 0;
+    return { dir: d.dir, date: String(d.date || ''), time: d.time || '', flight: d.flight || '', name: d.name || '', meet: !!d.meet,
+      pax: Math.max(1, (+d.pax || 1) - kids), kids: kids, bagsL: +d.bags_large || 0, bagsS: +d.bags_small || 0, pay: d.pay || '',
+      area: d.area_id || '', areaText: d.area || '', street: d.street || '', number: d.number || '', notes: d.note || '' };
+  }
+  function clockAt(ms) {
+    try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)); }
+    catch (e) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  }
+  function athensIsoAt(ms) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
+    catch (e) { return ''; }
+  }
+  // v38: on the English page the driver's name in Latin letters (ELOT 743, simplified): «Δημήτρης» → «Dimitris».
+  function latinName(s) {
+    var map = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 'th', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n',
+      'ξ': 'x', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'y', 'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o' };
+    var hard = 'θκξπστφχψ';
+    return String(s || '').split(/(\s+|-)/).map(function (w) {
+      var low = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), out = '', i = 0, c, n;
+      if (!/[α-ω]/.test(low)) return w;
+      while (i < low.length) {
+        c = low.charAt(i); n = low.charAt(i + 1);
+        if (c === 'ο' && n === 'υ') { out += 'ou'; i += 2; continue; }
+        if ((c === 'α' || c === 'ε') && n === 'υ') { out += map[c] + (!low.charAt(i + 2) || hard.indexOf(low.charAt(i + 2)) >= 0 ? 'f' : 'v'); i += 2; continue; }
+        if (c === 'μ' && n === 'π') { out += i === 0 ? 'b' : 'mp'; i += 2; continue; }
+        if (c === 'ν' && n === 'τ') { out += i === 0 ? 'd' : 'nt'; i += 2; continue; }
+        if (c === 'γ' && n === 'κ') { out += i === 0 ? 'g' : 'gk'; i += 2; continue; }
+        if (c === 'γ' && (n === 'γ' || n === 'ξ' || n === 'χ')) { out += 'n'; i += 1; continue; }
+        out += map.hasOwnProperty(c) ? map[c] : c; i += 1;
+      }
+      return out.charAt(0).toUpperCase() + out.slice(1);
+    }).join('');
+  }
+  function mineArrived(d) { return !!d && (d.status === 'arrived' || !!d.arrived); }
+  function mineOpen(d) { return !!d && (d.status === 'new' || d.status === 'taken') && !d.arrived; }
+  function mineCan(d) { return mineOpen(d) && d.can_cancel === true; }
+  function mineOver(d) { return !!d && (d.status === 'cancelled' || d.status === 'onboard' || d.status === 'done'); }
+  function mineDriver(d) { return d && d.drv && (d.status === 'taken' || d.status === 'arrived') && (d.drv.name || d.drv.plate) ? d.drv : null; }
+  function mineRevealed(d) { return +d.reveal_at > 0 && Date.now() + SKEW >= +d.reveal_at; }
+  function mineStatusKey(d) {
+    if (d.status === 'cancelled') return d.cancel_reason === 'no_driver' ? 'mineNoDriver' : (d.cancelled_by === 'passenger' ? 'mineCancelledYou' : 'mineCancelled');
+    if (d.status === 'onboard') return 'mineOnboard';
+    if (d.status === 'done') return 'mineDone';
+    if (mineArrived(d)) return d.dir === 'from' ? 'mineArrivedFrom' : 'mineArrivedTo';
+    if (!d.assigned && !d.driver) return 'mineNew';
+    if (mineDriver(d)) return 'mineAssigned';   // the card under it says who
+    return mineRevealed(d) ? 'mineSoon' : 'mineTaken';
+  }
+  // Pick-ups at the airport: what to do after landing, and where the driver waits (Exit 1; inside if «Παραλαβή μέσα»).
+  function mineHowKeys(d) {
+    var area = d.passport === true ? 'A' : (d.passport === false ? 'B' : '');
+    return ['howNet', 'howOpen', (d.meet ? 'howMeet' : 'howExit') + area, 'howLate'];
+  }
+
+  function renderMine() {
+    if (!$('mine')) return;
+    var d = MINE.data, can = mineCan(d), st = $('mine-status'), when = $('mine-when'), e = $('mine-error'), key = MINE.msg || MINE.err;
+    var drv = mineDriver(d), how = !!d && d.dir === 'from' && !mineOver(d), reveal = '';
+    $('mine-ref').textContent = d ? t('ref') + ' ' + d.ref : '';
+    $('mine-facts').innerHTML = d ? bookingFacts(mineBooking(d), S.lang, false, false) : '';
+    st.textContent = d ? t(mineStatusKey(d)) : (MINE.err ? '' : t('mineLoading'));
+    st.className = 'mine-status' + (d ? ' is-' + (d.status === 'new' && (d.assigned || d.driver) ? 'assigned' : d.status) : '');
+    st.hidden = !st.textContent;
+    $('mine-driver').hidden = !drv;
+    if (drv) {
+      $('mine-driver-name').textContent = S.lang === 'en' ? latinName(drv.name) : (drv.name || '');
+      $('mine-driver-plate').textContent = drv.plate || '';
+      $('mine-driver-plate').hidden = !drv.plate;
+      $('mine-driver-plate').setAttribute('aria-label', t('minePlate') + ' ' + (drv.plate || ''));
+      $('mine-call').hidden = !drv.phone;
+      $('mine-call').setAttribute('href', drv.phone ? 'tel:' + drv.phone : '#');
+    }
+    // the exact time the driver's details appear, on the day itself (the sentence above already says «half an hour before»)
+    if (d && mineOpen(d) && (d.assigned || d.driver) && !drv && !mineRevealed(d) && athensIsoAt(+d.reveal_at) === todayIso(athensNowMs())) {
+      reveal = t('mineReveal').replace('{time}', clockAt(+d.reveal_at));
+    }
+    $('mine-reveal').textContent = reveal; $('mine-reveal').hidden = !reveal;
+    $('mine-how').hidden = !how;
+    $('mine-how-list').innerHTML = how ? mineHowKeys(d).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
+    // v40: notifications for this booking on this phone (on iPhone only from the page saved on the Home Screen)
+    var canPush = !!d && !mineOver(d) && pushCan() && (!isIOS() || standalone()) && !pushedRefs()[d.ref];
+    var iosHow = !!d && !mineOver(d) && !!BACKEND && isIOS() && !standalone();
+    if (canPush && Notification.permission === 'granted' && !MINE.pushBusy && !PUSH_AUTO[d.ref]) {   // v41: allowed once: no tap needed
+      PUSH_AUTO[d.ref] = true; setTimeout(minePush, 0);
+    }
+    $('mine-push-go').hidden = !canPush;
+    $('mine-push-go').disabled = !!MINE.pushBusy;
+    $('mine-push-note').textContent = MINE.pushMsg ? t(MINE.pushMsg) : '';
+    $('mine-push-note').hidden = !MINE.pushMsg;
+    $('mine-push').hidden = !canPush && !MINE.pushMsg;
+    $('mine-ios').innerHTML = iosHow ? iosHowHtml() : ''; $('mine-ios').hidden = !iosHow;
+    when.textContent = can ? t(d.dir === 'from' ? 'mineWhenFrom' : 'mineWhenTo') : '';
+    when.hidden = !when.textContent;
+    $('mine-cancel').hidden = !can || MINE.ask;
+    $('mine-ask').hidden = !can || !MINE.ask;
+    $('mine-yes').textContent = t(MINE.busy ? 'mineCancelling' : 'mineYes');
+    $('mine-yes').disabled = MINE.busy; $('mine-no').disabled = MINE.busy;
+    e.textContent = key ? t(key) : ''; e.hidden = !key;
+  }
+
+  // Asks again every 30 seconds while the page is open, and just after the driver's details are due.
+  function mineTick() {
+    clearTimeout(MINE.timer);
+    var d = MINE.data;
+    if (!MINE.secret || $('mine').hidden || MINE.err === 'mineNone' || mineOver(d)) return;
+    var wait = 30000, left = d && mineOpen(d) && !mineDriver(d) ? +d.reveal_at - (Date.now() + SKEW) : 0;
+    if (left > 0 && left < wait) wait = left + 1500;
+    MINE.timer = setTimeout(loadMine, wait);
+  }
+  function mineFresh() { if (BACKEND && MINE.secret && !$('mine').hidden && !MINE.busy) loadMine(); }
+  function loadMine() {
+    var secret = MINE.secret, gen = ++MINE.gen;
+    clearTimeout(MINE.timer);
+    if (!secret) return;
+    api('tf_my_booking', { p_secret: secret }, 12000).then(function (d) {
+      if (gen !== MINE.gen) return;
+      if (d && d.ok) {
+        MINE.data = d; MINE.err = '';
+        if (typeof d.now === 'number') SKEW = d.now - Date.now();
+        if (!mineOpen(d)) MINE.ask = false;
+        if (mineOver(d)) MINE.msg = '';
+        keepMine({ ref: d.ref, secret: secret, date: String(d.date), time: d.time, dir: d.dir });
+      } else { MINE.data = null; MINE.err = 'mineNone'; }
+      renderMine(); mineTick();
+    }, function () {
+      if (gen !== MINE.gen) return;
+      MINE.err = 'mineNet'; renderMine(); mineTick();
+    });
+  }
+  function openMine(secret, scroll) {
+    if (!BACKEND || !SECRET_RE.test(secret || '')) return false;
+    MINE.secret = secret; MINE.data = null; MINE.err = ''; MINE.msg = ''; MINE.ask = false; MINE.busy = false; MINE.pushMsg = '';
+    showPanel('mine'); renderMine(); loadMine();
+    if (scroll) $('book-card').scrollIntoView({ block: 'start' });
+    settleSoon(true);
+    $('mine').focus({ preventScroll: true });
+    return true;
+  }
+  function cancelMine() {
+    if (MINE.busy || !MINE.secret) return;
+    var secret = MINE.secret;
+    MINE.busy = true; MINE.msg = ''; renderMine();
+    api('tf_cancel_my_booking', { p_secret: secret }, 15000).then(function (r) {
+      MINE.busy = false;
+      if (r && r.ok) MINE.ask = false;
+      else MINE.msg = r && r.error === 'arrived' ? 'mineArrivedNow' : 'mineNone';
+      if (secret === MINE.secret) loadMine(); else renderMine();
+    }, function () {
+      MINE.busy = false; MINE.msg = 'mineCancelNet'; renderMine();
+      if (secret === MINE.secret) loadMine();   // the cancellation may have gone through: the server says how it stands
+    });
+  }
+  // A link to the booking (#b=<secret>): open it, keep it on this device and take the secret out of the address bar.
+  function openByRef(ref) {
+    var x = mineList().filter(function (y) { return y.ref === ref; })[0];
+    return x ? openMine(x.secret, true) : false;
+  }
+  function mineFromHash() {
+    var r = /^#ref=(TF-[0-9]{1,6})$/.exec(decodeURIComponent(window.location.hash || ''));
+    if (r && BACKEND) {
+      try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) { /* stays */ }
+      return openByRef(r[1]);
+    }
+    var m = /^#b=([0-9a-f]{48})$/.exec(window.location.hash || '');
+    if (!m || !BACKEND) return false;
+    try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) { /* it stays in the address bar */ }
+    return openMine(m[1], true);
+  }
+  // Above the form: the bookings made on this device that are not long past (up to 6 hours after the pick-up time).
+  function renderMineBar() {
+    var bar = $('mine-bar'), list = [], since;
+    if (!bar) return;
+    if (BACKEND && !$('booking-form').hidden) {
+      since = athensNowMs() - 6 * 3600000;
+      list = mineList().filter(function (x) { return x.ref && ISO_RE.test(x.date || '') && TIME_RE.test(x.time || '') && wallMs(x.date, x.time) >= since; })
+        .sort(function (a, b) { return wallMs(a.date, a.time) - wallMs(b.date, b.time); }).slice(0, 3);
+    }
+    var now = athensNowMs();
+    bar.innerHTML = list.map(function (x) {
+      // v42 (owner, 1/12/2026): an old booking (its time has passed) has an ✕: it leaves this phone's list, nothing else.
+      // A booking still to come has none, so that nobody loses it by mistake (it lives only on this phone).
+      var old = wallMs(x.date, x.time) < now;
+      return '<div class="mine-item' + (old ? ' has-x' : '') + '"><button type="button" class="mine-link" data-secret="' + esc(x.secret) + '"><b>' +
+        esc(t('mineTitle')) + '</b><span>' + esc(x.ref + ' · ' + fmtDate(x.date, S.lang) + ' · ' + x.time) + '</span></button>' +
+        (old ? '<button type="button" class="mine-x" data-drop="' + esc(x.secret) + '" aria-label="' + esc(t('mineDrop')) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
+        '</div>';
+    }).join('');
+    bar.hidden = !list.length;
+  }
+
+  /* ---------- v40: the page on the phone, and notifications (web push) ---------- */
+  // Android (Chrome): one tap saves the page on the phone, one tap turns on notifications, before the check screen.
+  // iPhone: Apple allows both only from the page saved on the Home Screen, so the steps are shown after the booking
+  // (the booking reaches the saved page in a cookie). The server sends «assigned», the driver half an hour before,
+  // «arrived» and «no driver» (Edge Function tf-push), free, with our own keys (BACKEND.vapid is the public one).
+  var PUSH_KEY = 'tripfinder-push';
+  var SAVE_LATER = 'tripfinder-save-later';   // «Όχι τώρα» once: not asked again during this visit
+  var SAVE = { prompt: null, installed: false, skipped: savedLater(), sub: null, busy: false, msg: '' };
+  function savedLater() { try { return window.sessionStorage.getItem(SAVE_LATER) === '1'; } catch (e) { return false; } }
+  function standalone() { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  function isIOS() { var u = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
+  function inAppBrowser() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|Snapchat/i.test(navigator.userAgent || ''); }
+  function pushCan() { return !!(BACKEND && BACKEND.vapid && window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); }
+  function pushedRefs() { try { return JSON.parse(window.localStorage.getItem(PUSH_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function markPushed(ref) { try { var m = pushedRefs(); m[ref] = Date.now(); window.localStorage.setItem(PUSH_KEY, JSON.stringify(m)); } catch (e) { /* the button shows again */ } }
+  function swUrl() { return PAGE && PAGE.lang === 'en' ? '../sw.js' : 'sw.js'; }
+  function keyBytes(k) {
+    var b = k.replace(/-/g, '+').replace(/_/g, '/'), bin, out, i;
+    b += '==='.slice((b.length + 3) % 4);
+    bin = window.atob(b); out = new Uint8Array(bin.length);
+    for (i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function pushSubscribe() {
+    return navigator.serviceWorker.register(swUrl()).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(BACKEND.vapid) });
+      });
+    }).then(function (sub) { return JSON.parse(JSON.stringify(sub)); });
+  }
+  // From a tap: the browser asks once, then this phone gets its own address for notifications.
+  function askPush() {
+    if (!pushCan()) return Promise.reject(new Error('unsupported'));
+    var asked = Notification.permission === 'granted' ? 'granted' : Notification.requestPermission();
+    return Promise.resolve(asked).then(function (r) {
+      if (r !== 'granted') throw new Error(r || 'denied');
+      return pushSubscribe();
+    });
+  }
+  // v41 (owner, 1/12/2026): notifications allowed once on this phone are on for every booking made on it, like an app.
+  function pushNow() { return pushCan() && Notification.permission === 'granted'; }
+  function pushFor(secret, ref) {
+    var p = SAVE.sub ? Promise.resolve(SAVE.sub) : (pushNow() ? pushSubscribe().then(function (sub) { SAVE.sub = sub; return sub; }) : null);
+    if (p) p.then(function (sub) { return sendPush(secret, ref, sub); }).then(renderConfirm, function () { /* «Η κράτησή μου» offers the button */ });
+  }
+  function sendPush(secret, ref, sub) {
+    return api('tf_push_subscribe', { p_secret: secret, p_sub: sub, p_lang: S.lang }, 12000).then(function (r) {
+      if (r && r.ok) markPushed(ref);
+      return !!(r && r.ok);
+    }, function () { return false; });
+  }
+  function iosHowHtml() {
+    return '<h4>' + esc(t('iosTitle')) + '</h4><ol>' + ['ios1', 'ios2', 'ios3'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ol>';
+  }
+
+  function saveWanted() {
+    if (!BACKEND || !phoneLike() || SAVE.skipped || SAVE.sub) return false;
+    return !(standalone() && pushCan() && Notification.permission === 'granted');
+  }
+  function saveMode() {
+    if (SAVE.sub) return 'done';
+    if (inAppBrowser()) return 'inapp';
+    if (isIOS() && !standalone()) return 'ios';
+    if (!pushCan()) return 'nopush';
+    if (Notification.permission === 'denied') return 'denied';
+    if (SAVE.prompt && !SAVE.installed && !standalone()) return 'install';
+    if (Notification.permission === 'granted') return 'done';   // v41: allowed once: on for this booking too
+    return SAVE.failed ? 'failed' : 'push';   // v42: not turned on: the booking goes on, no second ask here
+  }
+  function renderSave() {
+    if (!$('save')) return;
+    var m = saveMode(), st = $('save-state');
+    var key = { inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone', failed: 'pushLater' }[m]
+      || SAVE.msg || ((SAVE.installed || standalone()) && m === 'push' ? 'saveSaved' : '');
+    st.textContent = key ? t(key) + (m === 'done' && !SAVE.installed && !standalone() ? ' ' + t('saveMenu') : '') : ''; st.hidden = !key;
+    st.classList.toggle('is-ok', m === 'done');
+    $('save-go').textContent = t(m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
+    $('save-go').disabled = SAVE.busy;
+    $('save-later').hidden = true;   // v42 (owner, 1/12/2026): no «Όχι τώρα»
+  }
+  function showSave() {
+    SAVE.msg = '';
+    showPanel('save'); renderSave(); settleSoon(true);
+    $('save').focus({ preventScroll: true });
+  }
+  function saveGo() {
+    var m = saveMode(), p;
+    if (SAVE.busy) return;
+    if (m === 'install') {
+      p = SAVE.prompt; SAVE.prompt = null; SAVE.busy = true; renderSave();
+      Promise.resolve(p.prompt()).then(function () { return p.userChoice; }).then(function (c) {
+        if (c && c.outcome === 'accepted') SAVE.installed = true;
+      }, function () { /* closed without saving */ }).then(function () { SAVE.busy = false; renderSave(); });
+      return;
+    }
+    if (m === 'push') {
+      SAVE.busy = true; SAVE.msg = ''; renderSave();
+      askPush().then(function (sub) { SAVE.sub = sub; }, function () {
+        SAVE.failed = true;   // refused or closed without an answer: «Συνέχεια», and «Η κράτησή μου» offers it again
+      }).then(function () { SAVE.busy = false; renderSave(); });
+      return;
+    }
+    toReview();
+  }
+  // v41 (owner, 1/12/2026): on Android «Αποθήκευση στο κινητό» opened the saved page on its first screen and the
+  // booking stayed behind in the browser. The browser and the saved page share this phone's storage: the booking
+  // half done is kept there (what the passenger typed, for an hour at most) and the saved page goes on from it.
+  var DRAFT_KEY = 'tripfinder-draft', DRAFT_MS = 3600000, DRAFT = { id: '' };
+  function draftPath() { return window.location.pathname.replace(/index\.html$/, ''); }
+  function draftRead() {
+    var d = null;
+    try { d = JSON.parse(window.localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+    if (d && typeof d === 'object' && Date.now() - (+d.at || 0) < DRAFT_MS) return d;
+    if (d) { try { window.localStorage.removeItem(DRAFT_KEY); } catch (e) { /* stays until the next look */ } }
+    return null;
+  }
+  function draftWrite(d) { try { window.localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* the browser keeps the booking either way */ } }
+  function draftDrop() { DRAFT.id = ''; try { window.localStorage.removeItem(DRAFT_KEY); } catch (e) { /* nothing kept */ } }
+  function draftSave() {
+    if (!BACKEND) return;
+    var els = {}, list = $('booking-form').elements, i, el;
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      if (!el.id || el.type === 'button' || el.type === 'submit') continue;
+      els[el.id] = el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
+    }
+    if (!DRAFT.id) DRAFT.id = newSecret().slice(0, 16);
+    draftWrite({ id: DRAFT.id, at: Date.now(), path: draftPath(), F: F, els: els });
+  }
+  // Booked: only the reference stays, so the other window shows this booking instead of making a second one.
+  function draftDone(ref) {
+    var d = DRAFT.id ? draftRead() : null;
+    if (d && d.id === DRAFT.id) draftWrite({ id: d.id, at: Date.now(), path: d.path, done: true, ref: ref });
+  }
+  function draftBooked() {
+    var d = DRAFT.id ? draftRead() : null;
+    if (!d || d.id !== DRAFT.id || !d.done || !d.ref) return false;
+    DRAFT.id = ''; pending = null;
+    if (!openByRef(d.ref)) newBooking();
+    return true;
+  }
+  // The saved page opens and the browser has a booking half done on this very page: it goes on from «Αποθηκεύστε».
+  function draftResume() {
+    var d = draftRead(), k, el, p;
+    if (!d || d.done || d.path !== draftPath() || !d.F || typeof d.F !== 'object' || !d.els || typeof d.els !== 'object') return false;
+    F = blankForm();
+    for (k in d.F) if (Object.prototype.hasOwnProperty.call(d.F, k)) F[k] = d.F[k];
+    for (k in d.els) {
+      el = $(k);
+      if (!el || !$('booking-form').contains(el)) continue;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d.els[k]; else el.value = String(d.els[k] == null ? '' : d.els[k]);
+    }
+    if (ISO_RE.test(F.date || '')) { p = parts(F.date); CAL.customer = { y: p.y, m: p.m }; }
+    DRAFT.id = d.id;
+    renderCustomer();
+    if (F.dir === 'from' && $('flight').value) lookFlight(true);
+    tried = { 1: true, 2: true, 3: true, 4: true, 5: true };
+    var res = validate();
+    if (!res.ok) { showPanel('form'); go(stepOf(res.first)); focusFirstError(res.first); return true; }
+    pending = res.values;
+    if (saveWanted()) showSave(); else toReview();
+    return true;
+  }
+  function minePush() {
+    var d = MINE.data, secret = MINE.secret;
+    if (!d || !secret || MINE.pushBusy) return;
+    MINE.pushBusy = true; MINE.pushMsg = ''; renderMine();
+    askPush().then(function (sub) { return sendPush(secret, d.ref, sub); }).then(function (ok) {
+      MINE.pushMsg = ok ? 'pushOk' : 'pushFail';
+    }, function () {
+      MINE.pushMsg = 'Notification' in window && Notification.permission === 'denied' ? 'saveDenied' : 'pushFail';
+    }).then(function () { MINE.pushBusy = false; if (secret === MINE.secret) renderMine(); });
+  }
+  // The page saved on the phone opens straight on the coming booking.
+  function mineUpcoming() {
+    var since = athensNowMs() - 6 * 3600000;
+    return mineList().filter(function (x) { return x.ref && ISO_RE.test(x.date || '') && TIME_RE.test(x.time || '') && wallMs(x.date, x.time) >= since; })
+      .sort(function (a, b) { return wallMs(a.date, a.time) - wallMs(b.date, b.time); });
   }
 
   // A phone on the move loses its connection for a moment all the time. The booking is sent up to three times before
@@ -2749,8 +3388,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       api('tf_create_booking', body, SEND_PLAN[i].ms).then(function (r) {
         NET.sending = false; NET.attempt = 0; renderSending();
         if (r && r.ok && r.ref) {
-          b.id = r.ref; b.driver = 0; b.sample = false;
-          rememberMine(b, r.ref);
+          b.id = r.ref; b.driver = 0; b.sample = false; b.secret = F.secret;
+          rememberMine(b, r.ref); draftDone(r.ref);
+          pushFor(b.secret, r.ref);
           lastBooking = b; pending = null; tried = {}; F.secret = '';
           showPanel('confirm'); renderConfirm(); settleSoon(true);
           $('confirm').focus({ preventScroll: true });
@@ -2804,6 +3444,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // Step 2 of 2: only now is the booking recorded.
   function confirmBooking() {
     if (!pending || NET.sending) return;
+    if (draftBooked()) return;   // v41: already booked from the other window (browser / page saved on the phone)
     var res = validate();   // the time limit may have passed while the passenger was checking
     if (!res.ok) { pending = null; showPanel('form'); go(stepOf(res.first)); focusFirstError(res.first); return; }
     var b = res.values;
@@ -2822,7 +3463,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function newBooking() {
-    lastBooking = null; pending = null;
+    lastBooking = null; pending = null; draftDrop();
     $('booking-form').reset();
     F = blankForm(); tried = {};
     showPanel('form');
@@ -2868,7 +3509,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function bind() {
     if (bound) return;
     bound = true;
-    window.addEventListener('hashchange', function () { setView(viewFromHash()); window.scrollTo(0, 0); });
+    window.addEventListener('hashchange', function () { if (mineFromHash()) return; setView(viewFromHash()); window.scrollTo(0, 0); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && MINE.secret && !$('mine').hidden) loadMine(); });
     // On the public pages each language has its own address: switch here, without reloading, and show that address.
     function pickLang(lang, ev) {
       if (PAGE && ev) {
@@ -2902,6 +3544,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('fl-warn').addEventListener('click', function (ev) {
       var b = ev.target.closest('.fl-go');
       if (b) setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time'));
+    });
+    $('bags-warn').addEventListener('click', function (ev) {   // v42: only cabin bags, the earlier time
+      var b = ev.target.closest('.fl-go');
+      if (b) { setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time')); renderBagsWarn(); }
     });
     // Digits typed into the name are dropped straight away
     $('name').addEventListener('input', function () {
@@ -2984,6 +3630,23 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     window.addEventListener('resize', onViewport);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewport);
     $('new-booking').addEventListener('click', newBooking);
+    $('mine-new').addEventListener('click', newBooking);
+    $('confirm-mine').addEventListener('click', function () { if (lastBooking && lastBooking.secret) openMine(lastBooking.secret); });
+    $('mine-bar').addEventListener('click', function (ev) {
+      var x = ev.target.closest('[data-drop]'), b = ev.target.closest('[data-secret]');
+      if (x) { dropMine(x.getAttribute('data-drop')); renderMineBar(); return; }
+      if (b) openMine(b.getAttribute('data-secret'));
+    });
+    $('mine-cancel').addEventListener('click', function () { MINE.ask = true; MINE.msg = ''; renderMine(); });
+    $('mine-no').addEventListener('click', function () { MINE.ask = false; MINE.msg = ''; renderMine(); });
+    $('mine-yes').addEventListener('click', cancelMine);
+    $('save-go').addEventListener('click', saveGo);
+    $('save-later').addEventListener('click', function () {
+      SAVE.skipped = true;
+      try { window.sessionStorage.setItem(SAVE_LATER, '1'); } catch (e) { /* asked again next time */ }
+      toReview();
+    });
+    $('mine-push-go').addEventListener('click', minePush);
     ($('view-drivers') || document.createElement('div')).addEventListener('click', function (ev) {
       var me = ev.target.closest('[data-me]'), act = ev.target.closest('[data-act]');
       if (me) { S.me = +me.getAttribute('data-me'); save(); renderDrivers(); return; }
@@ -3013,11 +3676,30 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (BACKEND) {   // the real page: closed days and bookings live on the server, not on this device
       document.documentElement.classList.add('is-site');
       $('test-note').hidden = false;
+      $('confirm-mine').hidden = false;
+      $('review-driver').hidden = false;   // v38: the passenger learns before booking when the driver's name and plate come
       S.fullDays = []; S.bookings = [];
     }
     renderAll();
     setView(viewFromHash());
-    if (BACKEND) loadCalendar();
+    if (BACKEND) {
+      loadCalendar();
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); SAVE.prompt = e; renderSave(); });
+      window.addEventListener('appinstalled', function () { SAVE.installed = true; SAVE.prompt = null; renderSave(); });
+      if (pushCan()) {
+        navigator.serviceWorker.register(swUrl()).catch(function () { /* notifications stay off */ });
+        navigator.serviceWorker.addEventListener('message', function (e) {
+          if (e.data && e.data.type === 'tf-open' && e.data.ref) openByRef(e.data.ref);
+          if (e.data && e.data.type === 'tf-refresh') mineFresh();   // v42: a notification came: the page shows the same
+        });
+      }
+      if (!mineFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') return;
+        if (!NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();   // v41: booked meanwhile in the other window
+        mineFresh();   // v42: what changed while the passenger was elsewhere (e.g. a driver took it)
+      });
+    }
   }
 
   // Keep a viewer's place when the page is republished.
