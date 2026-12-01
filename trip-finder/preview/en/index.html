@@ -637,6 +637,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .mine-link{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .mine-link b{color:var(--ok)}
 .mine-link span{color:var(--muted);font-size:.9rem}
+.mine-item{position:relative}
+.mine-item.has-x .mine-link{padding-right:60px}
+.mine-x{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer}
+.mine-x svg{width:22px;height:22px}
+.mine-x:active{background:var(--line)}
 /* v38: ο οδηγός μισή ώρα πριν (όνομα, πινακίδα, κλήση), οδηγίες για την έξοδο του αεροδρομίου, ακύρωση μέχρι την «Άφιξη» */
 .mine-status.is-assigned{border-color:var(--ok)}
 .mine-driver{display:grid;gap:12px;padding:14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel)}
@@ -1529,7 +1534,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confTitle: 'Η κράτηση καταχωρήθηκε',
       confSample: 'Αυτό είναι δείγμα: δεν στάλθηκε τίποτα σε κανέναν. Η κράτηση φαίνεται τώρα στον Πίνακα οδηγών.',
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
-      mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…',
+      mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…', mineDrop: 'Αφαίρεση από τη λίστα',
       mineNew: 'Η κράτησή σας καταχωρήθηκε. Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
       // v38: τα λόγια του ιδιοκτήτη (1/12 13:34)· μένει ίδιο κι αν η κράτηση περάσει σε άλλον οδηγό
       mineTaken: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Θα σας ενημερώσουμε για το όνομά του και την πινακίδα του αυτοκινήτου μισή ώρα πριν από το ραντεβού.',
@@ -1674,7 +1679,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confTitle: 'Booking recorded',
       confSample: 'This is a sample: nothing was sent to anyone. The booking now shows on the Drivers board.',
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
-      mineTitle: 'My booking', mineLoading: 'Loading…',
+      mineTitle: 'My booking', mineLoading: 'Loading…', mineDrop: 'Remove from the list',
       mineNew: 'Your booking is registered. As soon as a driver takes it, you will see it here.',
       mineTaken: "Your ride has been assigned to a driver. We will let you know the driver's name and the car's plate half an hour before your pick-up.",
       mineAssigned: 'Your ride has been assigned to a driver.',
@@ -2931,6 +2936,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     readMineCookie().forEach(function (c) { if (!list.some(function (x) { return x && x.secret === c.secret; })) list.push(c); });
     return list.filter(function (x) { return x && SECRET_RE.test(x.secret || ''); });
   }
+  function dropMine(secret) {
+    var list = mineList().filter(function (x) { return x.secret !== secret; });
+    try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* gone from the screen anyway */ }
+    writeMineCookie(list.slice(-4));
+  }
   function keepMine(item) {
     var list = mineList().filter(function (x) { return x.secret !== item.secret; });
     list.push(item);
@@ -3140,9 +3150,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       list = mineList().filter(function (x) { return x.ref && ISO_RE.test(x.date || '') && TIME_RE.test(x.time || '') && wallMs(x.date, x.time) >= since; })
         .sort(function (a, b) { return wallMs(a.date, a.time) - wallMs(b.date, b.time); }).slice(0, 3);
     }
+    var now = athensNowMs();
     bar.innerHTML = list.map(function (x) {
-      return '<button type="button" class="mine-link" data-secret="' + esc(x.secret) + '"><b>' + esc(t('mineTitle')) + '</b><span>' +
-        esc(x.ref + ' · ' + fmtDate(x.date, S.lang) + ' · ' + x.time) + '</span></button>';
+      // v42 (owner, 1/12/2026): an old booking (its time has passed) has an ✕: it leaves this phone's list, nothing else.
+      // A booking still to come has none, so that nobody loses it by mistake (it lives only on this phone).
+      var old = wallMs(x.date, x.time) < now;
+      return '<div class="mine-item' + (old ? ' has-x' : '') + '"><button type="button" class="mine-link" data-secret="' + esc(x.secret) + '"><b>' +
+        esc(t('mineTitle')) + '</b><span>' + esc(x.ref + ' · ' + fmtDate(x.date, S.lang) + ' · ' + x.time) + '</span></button>' +
+        (old ? '<button type="button" class="mine-x" data-drop="' + esc(x.secret) + '" aria-label="' + esc(t('mineDrop')) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
+        '</div>';
     }).join('');
     bar.hidden = !list.length;
   }
@@ -3614,7 +3631,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('new-booking').addEventListener('click', newBooking);
     $('mine-new').addEventListener('click', newBooking);
     $('confirm-mine').addEventListener('click', function () { if (lastBooking && lastBooking.secret) openMine(lastBooking.secret); });
-    $('mine-bar').addEventListener('click', function (ev) { var b = ev.target.closest('[data-secret]'); if (b) openMine(b.getAttribute('data-secret')); });
+    $('mine-bar').addEventListener('click', function (ev) {
+      var x = ev.target.closest('[data-drop]'), b = ev.target.closest('[data-secret]');
+      if (x) { dropMine(x.getAttribute('data-drop')); renderMineBar(); return; }
+      if (b) openMine(b.getAttribute('data-secret'));
+    });
     $('mine-cancel').addEventListener('click', function () { MINE.ask = true; MINE.msg = ''; renderMine(); });
     $('mine-no').addEventListener('click', function () { MINE.ask = false; MINE.msg = ''; renderMine(); });
     $('mine-yes').addEventListener('click', cancelMine);
