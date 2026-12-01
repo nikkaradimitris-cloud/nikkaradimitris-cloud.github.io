@@ -637,6 +637,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .mine-link{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .mine-link b{color:var(--ok)}
 .mine-link span{color:var(--muted);font-size:.9rem}
+/* v38: ο οδηγός μισή ώρα πριν (όνομα, πινακίδα, κλήση), οδηγίες για την έξοδο του αεροδρομίου, ακύρωση μέχρι την «Άφιξη» */
+.mine-status.is-assigned{border-color:var(--ok)}
+.mine-driver{display:grid;gap:12px;padding:14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel)}
+.mine-driver-label{margin:0;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.mine-driver-row{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.mine-driver-name{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1.1;overflow-wrap:anywhere}
+.plate{display:inline-block;padding:5px 12px;border:2px solid #16181B;border-radius:8px;background:var(--sign);color:#16181B;font-weight:800;font-size:1.2rem;letter-spacing:.08em;white-space:nowrap}
+.mine-call{width:100%}
+.mine-how{margin:0;padding:12px 14px;border:1.5px solid var(--field-line);border-left:4px solid var(--sign);border-radius:14px;background:var(--field)}
+.mine-how h4{margin:0 0 8px;font-size:1rem;font-weight:800}
+.mine-how ol{margin:0;padding-left:20px;display:grid;gap:7px}
+.mine-how li{font-size:.92rem;line-height:1.42}
+#review-driver{margin:0}
 </style>
 </head>
 <body>
@@ -654,7 +667,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v37</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v38</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -715,7 +728,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <summary><h2 id="how-title" data-i18n="howTitle">Πώς γίνεται</h2></summary>
           <ol class="steps">
             <li><h3 data-i18n="h1t">Κλείνετε online</h3><p data-i18n="h1d">Τουλάχιστον 30 λεπτά πριν από την παραλαβή.</p></li>
-            <li><h3 data-i18n="h2t">Σας επιβεβαιώνουμε</h3><p data-i18n="h2d">Με το όνομα και το κινητό του οδηγού σας.</p></li>
+            <li><h3 data-i18n="h2t">Αναλαμβάνει οδηγός</h3><p data-i18n="h2d">Το βλέπετε στο «Η κράτησή μου». Μισή ώρα πριν από το ραντεβού, εκεί θα βρείτε το όνομα του οδηγού, την πινακίδα του αυτοκινήτου και κουμπί για να τον καλέσετε.</p></li>
             <li><h3 data-i18n="h3t">Ξεκινάμε</h3><p data-i18n="h3d">Ο οδηγός είναι εκεί την ώρα που κλείσατε.</p></li>
           </ol>
           </details>
@@ -896,6 +909,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             </details>
             <p class="hint" id="price-note"></p>
           </div>
+          <p class="hint" id="review-driver" data-i18n="revDriver" hidden>Το όνομα του οδηγού και την πινακίδα του αυτοκινήτου θα τα δείτε στο «Η κράτησή μου», μισή ώρα πριν από το ραντεβού.</p>
           <p class="err" id="review-error" role="alert" hidden></p>
           <p class="why" id="review-why" hidden></p>
           <div class="actions review-actions">
@@ -920,6 +934,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <p class="confirm-ref" id="mine-ref"></p>
           <h3 data-i18n="mineTitle">Η κράτησή μου</h3>
           <p class="mine-status" id="mine-status" aria-live="polite"></p>
+          <div class="mine-driver" id="mine-driver" hidden>
+            <p class="mine-driver-label" data-i18n="mineDriver">Ο οδηγός σας</p>
+            <div class="mine-driver-row">
+              <p class="mine-driver-name" id="mine-driver-name"></p>
+              <span class="plate" id="mine-driver-plate"></span>
+            </div>
+            <a class="btn btn-sign mine-call" id="mine-call" href="#" data-i18n="mineCall">Κλήση οδηγού</a>
+          </div>
+          <p class="hint" id="mine-reveal" hidden></p>
+          <section class="mine-how" id="mine-how" aria-labelledby="mine-how-title" hidden>
+            <h4 id="mine-how-title" data-i18n="howLandTitle">Όταν προσγειωθείτε</h4>
+            <ol id="mine-how-list"></ol>
+          </section>
           <dl class="facts" id="mine-facts"></dl>
           <p class="hint" id="mine-when" hidden></p>
           <p class="err" id="mine-error" role="alert" hidden></p>
@@ -1470,14 +1497,34 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confSample: 'Αυτό είναι δείγμα: δεν στάλθηκε τίποτα σε κανέναν. Η κράτηση φαίνεται τώρα στον Πίνακα οδηγών.',
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
       mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…',
-      mineNew: 'Καταχωρήθηκε. Δεν την έχει αναλάβει ακόμα οδηγός.', mineTaken: 'Την ανέλαβε οδηγός.', mineArrived: 'Ο οδηγός έφτασε.',
+      mineNew: 'Η κράτησή σας καταχωρήθηκε. Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
+      // v38: τα λόγια του ιδιοκτήτη (1/12 13:34)· μένει ίδιο κι αν η κράτηση περάσει σε άλλον οδηγό
+      mineTaken: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Θα σας ενημερώσουμε για το όνομά του και την πινακίδα του αυτοκινήτου μισή ώρα πριν από το ραντεβού.',
+      mineAssigned: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό.',
+      mineSoon: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Τα στοιχεία του θα εμφανιστούν εδώ σε λίγο.',
+      mineReveal: 'Τα στοιχεία του οδηγού θα εμφανιστούν εδώ στις {time}.',
+      mineDriver: 'Ο οδηγός σας', minePlate: 'Πινακίδα', mineCall: 'Κλήση οδηγού',
+      mineArrivedFrom: 'Ο οδηγός σας έφτασε στο αεροδρόμιο.', mineArrivedTo: 'Ο οδηγός σας έφτασε στο σημείο παραλαβής.',
       mineOnboard: 'Επιβιβαστήκατε. Καλό ταξίδι!', mineDone: 'Η διαδρομή ολοκληρώθηκε.',
       mineCancelled: 'Η κράτηση ακυρώθηκε.', mineCancelledYou: 'Ακυρώσατε την κράτηση.',
-      mineWhen: 'Αν ο οδηγός δεν έχει φτάσει ως τις {time}, θα μπορείτε να ακυρώσετε εδώ.',
+      mineWhenFrom: 'Μπορείτε να ακυρώσετε από εδώ όποτε θέλετε, μέχρι να φτάσει ο οδηγός στο αεροδρόμιο.',
+      mineWhenTo: 'Μπορείτε να ακυρώσετε από εδώ όποτε θέλετε, μέχρι να φτάσει ο οδηγός στο σημείο παραλαβής.',
       mineCancel: 'Ακύρωση κράτησης', mineAsk: 'Να ακυρωθεί η κράτηση;', mineYes: 'Ναι, ακύρωση', mineNo: 'Όχι', mineCancelling: 'Ακύρωση…',
       mineNone: 'Δεν βρέθηκε η κράτηση.', mineNet: 'Δεν υπάρχει σύνδεση. Ξαναδοκιμάζουμε σε λίγο.',
       mineCancelNet: 'Η ακύρωση δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά.',
-      mineArrivedNow: 'Ο οδηγός μόλις έφτασε. Η κράτηση δεν ακυρώθηκε.', mineEarly: 'Δεν μπορείτε να ακυρώσετε ακόμα.',
+      mineArrivedNow: 'Ο οδηγός μόλις έφτασε. Η κράτηση δεν ακυρώθηκε.',
+      // v38: οδηγίες για παραλαβή από το αεροδρόμιο (aia.gr: εκτός Σένγκεν βγαίνουν ανάμεσα στις Εξόδους 1–2, Σένγκεν ανάμεσα στις 4–5)
+      howLandTitle: 'Όταν προσγειωθείτε',
+      howNet: 'Ανοίξτε τα δεδομένα του κινητού σας ή συνδεθείτε στο δωρεάν Wi-Fi του αεροδρομίου, «ATH Free Wi-Fi».',
+      howOpen: 'Ανοίξτε ξανά αυτή τη σελίδα από το ίδιο κινητό και πατήστε «Η κράτησή μου». Εκεί θα δείτε τον οδηγό σας.',
+      howExitA: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 1 και 2. Βγείτε από την Έξοδο 1 (Exit 1): ο οδηγός θα σας περιμένει απέξω.',
+      howExitB: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 4 και 5. Περπατήστε μέσα στην αίθουσα, περνώντας τις Εξόδους 3 και 2, ως την Έξοδο 1 (Exit 1) και βγείτε από εκεί: ο οδηγός θα σας περιμένει απέξω.',
+      howExit: 'Με τις αποσκευές σας πηγαίνετε στην Έξοδο 1 (Exit 1) της αίθουσας αφίξεων και βγείτε από εκεί: ο οδηγός θα σας περιμένει απέξω.',
+      howMeetA: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 1 και 2. Θα σας συνοδεύσει ως το αυτοκίνητο.',
+      howMeetB: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 4 και 5. Θα σας συνοδεύσει ως το αυτοκίνητο.',
+      howMeet: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνουν οι επιβάτες της πτήσης σας. Θα σας συνοδεύσει ως το αυτοκίνητο.',
+      howLate: 'Αν αργήσει η πτήση σας, ο οδηγός ενημερώνεται και σας περιμένει.',
+      revDriver: 'Το όνομα του οδηγού και την πινακίδα του αυτοκινήτου θα τα δείτε στο «Η κράτησή μου», μισή ώρα πριν από το ραντεβού.',
       fPickup: 'Παραλαβή', fDrop: 'Προορισμός', fWhen: 'Πότε', tzNote: '(ώρα Ελλάδας)', fPhone: 'Κινητό', fEmail: 'Email', fNote: 'Σημείωση για τον οδηγό', fFlight: 'Πτήση', fPassenger: 'Επιβάτης', fPax: 'Άτομα', fBags: 'Αποσκευές', fPrice: 'Τιμή',
       airport: 'Αεροδρόμιο', flatWord: 'σταθερή τιμή', estWord: 'εκτίμηση',
       onboardTitle: 'Παροχές',
@@ -1493,7 +1540,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tAirport: 'Τέλος αεροδρομίου', tLuggage: 'Βαλίτσα, η καθεμία', tPrebook: 'Προμίσθωση, σε ποσό κάτω από {x}',
       howTitle: 'Πώς γίνεται',
       h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {lead} πριν από την παραλαβή.',
-      h2t: 'Σας επιβεβαιώνουμε', h2d: 'Με το όνομα και το κινητό του οδηγού σας.',
+      h2t: 'Αναλαμβάνει οδηγός', h2d: 'Το βλέπετε στο «Η κράτησή μου». Μισή ώρα πριν από το ραντεβού, εκεί θα βρείτε το όνομα του οδηγού, την πινακίδα του αυτοκινήτου και κουμπί για να τον καλέσετε.',
       h3t: 'Ξεκινάμε', h3d: 'Ο οδηγός είναι εκεί την ώρα που κλείσατε.',
       footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.'
     },
@@ -1571,14 +1618,32 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confSample: 'This is a sample: nothing was sent to anyone. The booking now shows on the Drivers board.',
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
       mineTitle: 'My booking', mineLoading: 'Loading…',
-      mineNew: 'Booked. No driver has taken it yet.', mineTaken: 'A driver has taken it.', mineArrived: 'Your driver is here.',
+      mineNew: 'Your booking is registered. As soon as a driver takes it, you will see it here.',
+      mineTaken: "Your ride has been assigned to a driver. We will let you know the driver's name and the car's plate half an hour before your pick-up.",
+      mineAssigned: 'Your ride has been assigned to a driver.',
+      mineSoon: "Your ride has been assigned to a driver. The driver's details will appear here shortly.",
+      mineReveal: "The driver's details will appear here at {time}.",
+      mineDriver: 'Your driver', minePlate: 'Plate', mineCall: 'Call the driver',
+      mineArrivedFrom: 'Your driver is at the airport.', mineArrivedTo: 'Your driver is at the pick-up point.',
       mineOnboard: 'On board. Have a good trip!', mineDone: 'The trip is complete.',
       mineCancelled: 'This booking was cancelled.', mineCancelledYou: 'You cancelled this booking.',
-      mineWhen: 'If your driver is not here by {time}, you can cancel here.',
+      mineWhenFrom: 'You can cancel here at any time until your driver reaches the airport.',
+      mineWhenTo: 'You can cancel here at any time until your driver reaches the pick-up point.',
+      howLandTitle: 'When you land',
+      howNet: "Turn on your mobile data, or connect to the airport's free Wi-Fi, «ATH Free Wi-Fi».",
+      howOpen: 'Open this page again on the same phone and tap «My booking». Your driver will be shown there.',
+      howExitA: 'With your luggage, you come out into the arrivals hall between Exits 1 and 2. Leave through Exit 1: your driver will be waiting right outside.',
+      howExitB: 'With your luggage, you come out into the arrivals hall between Exits 4 and 5. Walk through the hall, past Exits 3 and 2, to Exit 1 and leave there: your driver will be waiting right outside.',
+      howExit: 'With your luggage, go to Exit 1 of the arrivals hall and leave there: your driver will be waiting right outside.',
+      howMeetA: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 1 and 2. They will walk you to the car.',
+      howMeetB: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 4 and 5. They will walk you to the car.',
+      howMeet: 'Your driver will wait for you inside the arrivals hall, where passengers from your flight come out. They will walk you to the car.',
+      howLate: 'If your flight is late, your driver is told and waits for you.',
+      revDriver: "You will see the driver's name and the car's plate in «My booking», half an hour before your pick-up.",
       mineCancel: 'Cancel booking', mineAsk: 'Cancel this booking?', mineYes: 'Yes, cancel', mineNo: 'No', mineCancelling: 'Cancelling…',
       mineNone: 'Booking not found.', mineNet: 'No connection. Trying again shortly.',
       mineCancelNet: 'The cancellation was not sent. Check your connection and press again.',
-      mineArrivedNow: 'Your driver has just arrived. The booking was not cancelled.', mineEarly: 'You cannot cancel yet.',
+      mineArrivedNow: 'Your driver has just arrived. The booking was not cancelled.',
       fPickup: 'Pick-up', fDrop: 'Drop-off', fWhen: 'When', tzNote: '(Greek time)', fPhone: 'Mobile', fEmail: 'Email', fNote: 'Note for the driver', fFlight: 'Flight', fPassenger: 'Passenger', fPax: 'People', fBags: 'Luggage', fPrice: 'Price',
       airport: 'Airport', flatWord: 'flat fare', estWord: 'estimate',
       onboardTitle: 'Amenities',
@@ -1594,14 +1659,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tAirport: 'Airport fee', tLuggage: 'Per suitcase', tPrebook: 'Pre-booking fee, on amounts under {x}',
       howTitle: 'How it works',
       h1t: 'Book online', h1d: 'At least {lead} before pick-up.',
-      h2t: 'We confirm', h2d: "With your driver's name and mobile number.",
+      h2t: 'A driver takes it', h2d: "You see it in «My booking». Half an hour before your pick-up, you will find there the driver's name, the car's plate and a button to call the driver.",
       h3t: 'We go', h3d: 'Your driver is there at the time you booked.',
       footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances and streets: © OpenStreetMap.'
     }
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '37' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '38' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2771,9 +2836,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function rememberMine(b, ref) { keepMine({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir }); }
 
-  /* ---------- «Η κράτησή μου»: the booking as it stands now; the passenger cancels it if the driver is late ---------- */
-  // The server finds the booking by the secret this device made when it was booked, and decides when cancelling is allowed:
-  // the driver has not pressed «Άφιξη» 15 minutes after the pick-up time (if the flight is late, after the time the passenger comes out).
+  /* ---------- «Η κράτησή μου»: the booking as it stands now, the driver half an hour before, cancelling until «Άφιξη» ---------- */
+  // The server finds the booking by the secret this device made when it was booked. It also decides (v38, owner 1/12):
+  //  · «assigned» stays true once any driver took it, even if he passed it on: who hands it to whom is never shown;
+  //  · the driver's first name, plate and phone (drv) come only from half an hour before the pick-up (reveal_at; if the
+  //    flight is late, half an hour before the passenger comes out), of whoever has the booking then;
+  //  · the passenger may cancel at any time until the driver presses «Άφιξη».
   function mineBooking(d) {
     var kids = +d.children || 0;
     return { dir: d.dir, date: String(d.date || ''), time: d.time || '', flight: d.flight || '', name: d.name || '', meet: !!d.meet,
@@ -2784,23 +2852,78 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)); }
     catch (e) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   }
+  function athensIsoAt(ms) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
+    catch (e) { return ''; }
+  }
+  // v38: on the English page the driver's name in Latin letters (ELOT 743, simplified): «Δημήτρης» → «Dimitris».
+  function latinName(s) {
+    var map = { 'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 'th', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n',
+      'ξ': 'x', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'y', 'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o' };
+    var hard = 'θκξπστφχψ';
+    return String(s || '').split(/(\s+|-)/).map(function (w) {
+      var low = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), out = '', i = 0, c, n;
+      if (!/[α-ω]/.test(low)) return w;
+      while (i < low.length) {
+        c = low.charAt(i); n = low.charAt(i + 1);
+        if (c === 'ο' && n === 'υ') { out += 'ou'; i += 2; continue; }
+        if ((c === 'α' || c === 'ε') && n === 'υ') { out += map[c] + (!low.charAt(i + 2) || hard.indexOf(low.charAt(i + 2)) >= 0 ? 'f' : 'v'); i += 2; continue; }
+        if (c === 'μ' && n === 'π') { out += i === 0 ? 'b' : 'mp'; i += 2; continue; }
+        if (c === 'ν' && n === 'τ') { out += i === 0 ? 'd' : 'nt'; i += 2; continue; }
+        if (c === 'γ' && n === 'κ') { out += i === 0 ? 'g' : 'gk'; i += 2; continue; }
+        if (c === 'γ' && (n === 'γ' || n === 'ξ' || n === 'χ')) { out += 'n'; i += 1; continue; }
+        out += map.hasOwnProperty(c) ? map[c] : c; i += 1;
+      }
+      return out.charAt(0).toUpperCase() + out.slice(1);
+    }).join('');
+  }
+  function mineArrived(d) { return !!d && (d.status === 'arrived' || !!d.arrived); }
   function mineOpen(d) { return !!d && (d.status === 'new' || d.status === 'taken') && !d.arrived; }
-  function mineCan(d) { return mineOpen(d) && (d.can_cancel === true || (+d.cancel_from > 0 && Date.now() + SKEW >= +d.cancel_from)); }
+  function mineCan(d) { return mineOpen(d) && d.can_cancel === true; }
   function mineOver(d) { return !!d && (d.status === 'cancelled' || d.status === 'onboard' || d.status === 'done'); }
+  function mineDriver(d) { return d && d.drv && (d.status === 'taken' || d.status === 'arrived') && (d.drv.name || d.drv.plate) ? d.drv : null; }
+  function mineRevealed(d) { return +d.reveal_at > 0 && Date.now() + SKEW >= +d.reveal_at; }
   function mineStatusKey(d) {
     if (d.status === 'cancelled') return d.cancelled_by === 'passenger' ? 'mineCancelledYou' : 'mineCancelled';
-    return { taken: 'mineTaken', arrived: 'mineArrived', onboard: 'mineOnboard', done: 'mineDone' }[d.status] || 'mineNew';
+    if (d.status === 'onboard') return 'mineOnboard';
+    if (d.status === 'done') return 'mineDone';
+    if (mineArrived(d)) return d.dir === 'from' ? 'mineArrivedFrom' : 'mineArrivedTo';
+    if (!d.assigned && !d.driver) return 'mineNew';
+    if (mineDriver(d)) return 'mineAssigned';   // the card under it says who
+    return mineRevealed(d) ? 'mineSoon' : 'mineTaken';
+  }
+  // Pick-ups at the airport: what to do after landing, and where the driver waits (Exit 1; inside if «Παραλαβή μέσα»).
+  function mineHowKeys(d) {
+    var area = d.passport === true ? 'A' : (d.passport === false ? 'B' : '');
+    return ['howNet', 'howOpen', (d.meet ? 'howMeet' : 'howExit') + area, 'howLate'];
   }
 
   function renderMine() {
     if (!$('mine')) return;
     var d = MINE.data, can = mineCan(d), st = $('mine-status'), when = $('mine-when'), e = $('mine-error'), key = MINE.msg || MINE.err;
+    var drv = mineDriver(d), how = !!d && d.dir === 'from' && !mineOver(d), reveal = '';
     $('mine-ref').textContent = d ? t('ref') + ' ' + d.ref : '';
     $('mine-facts').innerHTML = d ? bookingFacts(mineBooking(d), S.lang, false, false) : '';
     st.textContent = d ? t(mineStatusKey(d)) : (MINE.err ? '' : t('mineLoading'));
-    st.className = 'mine-status' + (d ? ' is-' + d.status : '');
+    st.className = 'mine-status' + (d ? ' is-' + (d.status === 'new' && (d.assigned || d.driver) ? 'assigned' : d.status) : '');
     st.hidden = !st.textContent;
-    when.textContent = mineOpen(d) && !can ? t('mineWhen').replace('{time}', clockAt(+d.cancel_from)) : '';
+    $('mine-driver').hidden = !drv;
+    if (drv) {
+      $('mine-driver-name').textContent = S.lang === 'en' ? latinName(drv.name) : (drv.name || '');
+      $('mine-driver-plate').textContent = drv.plate || '';
+      $('mine-driver-plate').hidden = !drv.plate;
+      $('mine-driver-plate').setAttribute('aria-label', t('minePlate') + ' ' + (drv.plate || ''));
+      $('mine-call').hidden = !drv.phone;
+      $('mine-call').setAttribute('href', drv.phone ? 'tel:' + drv.phone : '#');
+    }
+    // the exact time the driver's details appear, on the day itself (the sentence above already says «half an hour before»)
+    if (d && mineOpen(d) && (d.assigned || d.driver) && !drv && !mineRevealed(d) && athensIsoAt(+d.reveal_at) === todayIso(athensNowMs())) {
+      reveal = t('mineReveal').replace('{time}', clockAt(+d.reveal_at));
+    }
+    $('mine-reveal').textContent = reveal; $('mine-reveal').hidden = !reveal;
+    $('mine-how').hidden = !how;
+    $('mine-how-list').innerHTML = how ? mineHowKeys(d).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
+    when.textContent = can ? t(d.dir === 'from' ? 'mineWhenFrom' : 'mineWhenTo') : '';
     when.hidden = !when.textContent;
     $('mine-cancel').hidden = !can || MINE.ask;
     $('mine-ask').hidden = !can || !MINE.ask;
@@ -2809,12 +2932,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     e.textContent = key ? t(key) : ''; e.hidden = !key;
   }
 
-  // Asks again every 30 seconds while the page is open, and just after the moment cancelling becomes possible.
+  // Asks again every 30 seconds while the page is open, and just after the driver's details are due.
   function mineTick() {
     clearTimeout(MINE.timer);
     var d = MINE.data;
     if (!MINE.secret || $('mine').hidden || MINE.err === 'mineNone' || mineOver(d)) return;
-    var wait = 30000, left = mineOpen(d) && !mineCan(d) ? +d.cancel_from - (Date.now() + SKEW) : 0;
+    var wait = 30000, left = d && mineOpen(d) && !mineDriver(d) ? +d.reveal_at - (Date.now() + SKEW) : 0;
     if (left > 0 && left < wait) wait = left + 1500;
     MINE.timer = setTimeout(loadMine, wait);
   }
@@ -2853,7 +2976,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     api('tf_cancel_my_booking', { p_secret: secret }, 15000).then(function (r) {
       MINE.busy = false;
       if (r && r.ok) MINE.ask = false;
-      else MINE.msg = r && r.error === 'arrived' ? 'mineArrivedNow' : (r && r.error === 'early' ? 'mineEarly' : 'mineNone');
+      else MINE.msg = r && r.error === 'arrived' ? 'mineArrivedNow' : 'mineNone';
       if (secret === MINE.secret) loadMine(); else renderMine();
     }, function () {
       MINE.busy = false; MINE.msg = 'mineCancelNet'; renderMine();
@@ -3198,6 +3321,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       document.documentElement.classList.add('is-site');
       $('test-note').hidden = false;
       $('confirm-mine').hidden = false;
+      $('review-driver').hidden = false;   // v38: the passenger learns before booking when the driver's name and plate come
       S.fullDays = []; S.bookings = [];
     }
     renderAll();
