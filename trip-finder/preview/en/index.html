@@ -681,7 +681,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v40</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v41</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1733,11 +1733,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '40', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '41', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
   var MINE = { secret: '', data: null, err: '', msg: '', ask: false, busy: false, timer: 0, gen: 0, pushBusy: false, pushMsg: '' };   // «Η κράτησή μου» on screen
+  var PUSH_AUTO = {};   // v41: bookings whose notifications were turned on by themselves (once each)
   var SECRET_RE = /^[0-9a-f]{48}$/;
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
@@ -2813,6 +2814,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (res.values.phoneState === 'check') F.phoneWarned = res.values.phone;   // warned once: a second press accepts the number
     if (!res.ok) { go(stepOf(res.first)); focusFirstError(res.first); return; }
     pending = res.values;
+    draftSave();   // v41: the page saved on the phone goes on from here
     // v40: before the check screen, once: save the page on the phone and turn on notifications (owner, 1/12/2026)
     if (saveWanted()) { showSave(); return; }
     toReview();
@@ -3020,6 +3022,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     // v40: notifications for this booking on this phone (on iPhone only from the page saved on the Home Screen)
     var canPush = !!d && !mineOver(d) && pushCan() && (!isIOS() || standalone()) && !pushedRefs()[d.ref];
     var iosHow = !!d && !mineOver(d) && !!BACKEND && isIOS() && !standalone();
+    if (canPush && Notification.permission === 'granted' && !MINE.pushBusy && !PUSH_AUTO[d.ref]) {   // v41: allowed once: no tap needed
+      PUSH_AUTO[d.ref] = true; setTimeout(minePush, 0);
+    }
     $('mine-push-go').hidden = !canPush;
     $('mine-push-go').disabled = !!MINE.pushBusy;
     $('mine-push-note').textContent = MINE.pushMsg ? t(MINE.pushMsg) : '';
@@ -3157,6 +3162,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       return pushSubscribe();
     });
   }
+  // v41 (owner, 1/12/2026): notifications allowed once on this phone are on for every booking made on it, like an app.
+  function pushNow() { return pushCan() && Notification.permission === 'granted'; }
+  function pushFor(secret, ref) {
+    var p = SAVE.sub ? Promise.resolve(SAVE.sub) : (pushNow() ? pushSubscribe().then(function (sub) { SAVE.sub = sub; return sub; }) : null);
+    if (p) p.then(function (sub) { return sendPush(secret, ref, sub); }).then(renderConfirm, function () { /* «Η κράτησή μου» offers the button */ });
+  }
   function sendPush(secret, ref, sub) {
     return api('tf_push_subscribe', { p_secret: secret, p_sub: sub, p_lang: S.lang }, 12000).then(function (r) {
       if (r && r.ok) markPushed(ref);
@@ -3178,13 +3189,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!pushCan()) return 'nopush';
     if (Notification.permission === 'denied') return 'denied';
     if (SAVE.prompt && !SAVE.installed && !standalone()) return 'install';
-    return 'push';
+    return Notification.permission === 'granted' ? 'done' : 'push';   // v41: allowed once: on for this booking too
   }
   function renderSave() {
     if (!$('save')) return;
     var m = saveMode(), st = $('save-state');
     var key = { inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone' }[m]
-      || SAVE.msg || (SAVE.installed && m === 'push' ? 'saveSaved' : '');
+      || SAVE.msg || ((SAVE.installed || standalone()) && m === 'push' ? 'saveSaved' : '');
     st.textContent = key ? t(key) + (m === 'done' && !SAVE.installed && !standalone() ? ' ' + t('saveMenu') : '') : ''; st.hidden = !key;
     st.classList.toggle('is-ok', m === 'done');
     $('save-go').textContent = t(m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
@@ -3214,6 +3225,65 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       return;
     }
     toReview();
+  }
+  // v41 (owner, 1/12/2026): on Android «Αποθήκευση στο κινητό» opened the saved page on its first screen and the
+  // booking stayed behind in the browser. The browser and the saved page share this phone's storage: the booking
+  // half done is kept there (what the passenger typed, for an hour at most) and the saved page goes on from it.
+  var DRAFT_KEY = 'tripfinder-draft', DRAFT_MS = 3600000, DRAFT = { id: '' };
+  function draftPath() { return window.location.pathname.replace(/index\.html$/, ''); }
+  function draftRead() {
+    var d = null;
+    try { d = JSON.parse(window.localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+    if (d && typeof d === 'object' && Date.now() - (+d.at || 0) < DRAFT_MS) return d;
+    if (d) { try { window.localStorage.removeItem(DRAFT_KEY); } catch (e) { /* stays until the next look */ } }
+    return null;
+  }
+  function draftWrite(d) { try { window.localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* the browser keeps the booking either way */ } }
+  function draftDrop() { DRAFT.id = ''; try { window.localStorage.removeItem(DRAFT_KEY); } catch (e) { /* nothing kept */ } }
+  function draftSave() {
+    if (!BACKEND) return;
+    var els = {}, list = $('booking-form').elements, i, el;
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      if (!el.id || el.type === 'button' || el.type === 'submit') continue;
+      els[el.id] = el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
+    }
+    if (!DRAFT.id) DRAFT.id = newSecret().slice(0, 16);
+    draftWrite({ id: DRAFT.id, at: Date.now(), path: draftPath(), F: F, els: els });
+  }
+  // Booked: only the reference stays, so the other window shows this booking instead of making a second one.
+  function draftDone(ref) {
+    var d = DRAFT.id ? draftRead() : null;
+    if (d && d.id === DRAFT.id) draftWrite({ id: d.id, at: Date.now(), path: d.path, done: true, ref: ref });
+  }
+  function draftBooked() {
+    var d = DRAFT.id ? draftRead() : null;
+    if (!d || d.id !== DRAFT.id || !d.done || !d.ref) return false;
+    DRAFT.id = ''; pending = null;
+    if (!openByRef(d.ref)) newBooking();
+    return true;
+  }
+  // The saved page opens and the browser has a booking half done on this very page: it goes on from «Αποθηκεύστε».
+  function draftResume() {
+    var d = draftRead(), k, el, p;
+    if (!d || d.done || d.path !== draftPath() || !d.F || typeof d.F !== 'object' || !d.els || typeof d.els !== 'object') return false;
+    F = blankForm();
+    for (k in d.F) if (Object.prototype.hasOwnProperty.call(d.F, k)) F[k] = d.F[k];
+    for (k in d.els) {
+      el = $(k);
+      if (!el || !$('booking-form').contains(el)) continue;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d.els[k]; else el.value = String(d.els[k] == null ? '' : d.els[k]);
+    }
+    if (ISO_RE.test(F.date || '')) { p = parts(F.date); CAL.customer = { y: p.y, m: p.m }; }
+    DRAFT.id = d.id;
+    renderCustomer();
+    if (F.dir === 'from' && $('flight').value) lookFlight(true);
+    tried = { 1: true, 2: true, 3: true, 4: true, 5: true };
+    var res = validate();
+    if (!res.ok) { showPanel('form'); go(stepOf(res.first)); focusFirstError(res.first); return true; }
+    pending = res.values;
+    if (saveWanted()) showSave(); else toReview();
+    return true;
   }
   function minePush() {
     var d = MINE.data, secret = MINE.secret;
@@ -3276,8 +3346,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         NET.sending = false; NET.attempt = 0; renderSending();
         if (r && r.ok && r.ref) {
           b.id = r.ref; b.driver = 0; b.sample = false; b.secret = F.secret;
-          rememberMine(b, r.ref);
-          if (SAVE.sub) sendPush(b.secret, r.ref, SAVE.sub).then(renderConfirm);
+          rememberMine(b, r.ref); draftDone(r.ref);
+          pushFor(b.secret, r.ref);
           lastBooking = b; pending = null; tried = {}; F.secret = '';
           showPanel('confirm'); renderConfirm(); settleSoon(true);
           $('confirm').focus({ preventScroll: true });
@@ -3331,6 +3401,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // Step 2 of 2: only now is the booking recorded.
   function confirmBooking() {
     if (!pending || NET.sending) return;
+    if (draftBooked()) return;   // v41: already booked from the other window (browser / page saved on the phone)
     var res = validate();   // the time limit may have passed while the passenger was checking
     if (!res.ok) { pending = null; showPanel('form'); go(stepOf(res.first)); focusFirstError(res.first); return; }
     var b = res.values;
@@ -3349,7 +3420,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function newBooking() {
-    lastBooking = null; pending = null;
+    lastBooking = null; pending = null; draftDrop();
     $('booking-form').reset();
     F = blankForm(); tried = {};
     showPanel('form');
@@ -3568,7 +3639,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         navigator.serviceWorker.register(swUrl()).catch(function () { /* notifications stay off */ });
         navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'tf-open' && e.data.ref) openByRef(e.data.ref); });
       }
-      if (!mineFromHash() && standalone()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
+      if (!mineFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
+      document.addEventListener('visibilitychange', function () {   // v41: booked meanwhile in the other window
+        if (document.visibilityState === 'visible' && !NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();
+      });
     }
   }
 
