@@ -624,6 +624,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .field.is-nocountry .cc-chip{border-color:var(--warn);color:var(--ink);box-shadow:0 0 0 2px var(--warn-halo)}
 /* the mobile field keeps its label when it is missing: its example stays hidden until the field is in use (they overlapped) */
 .field.fl.has-cc.has-err > input:not(:focus)::placeholder{color:transparent}
+/* v37 «Η κράτησή μου»: η κράτηση όπως είναι τώρα, και ακύρωση όταν ο οδηγός άργησε */
+.book.is-mine > h2{display:none}
+.book.is-mine #mine{border-top:0;padding-top:0}
+.mine-status{margin:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;font-size:1.05rem}
+.mine-status.is-taken,.mine-status.is-arrived,.mine-status.is-onboard,.mine-status.is-done{border-color:var(--ok)}
+.mine-status.is-cancelled{border-color:var(--full)}
+.btn.btn-stop{border-color:var(--full);color:var(--full)}
+.mine-ask{padding:12px 14px;border:1.5px solid var(--full);border-radius:14px}
+.mine-ask p{margin:0 0 10px;font-weight:700}
+.mine-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.mine-link{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mine-link b{color:var(--ok)}
+.mine-link span{color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -641,7 +654,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v36</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v37</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -711,6 +724,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
       <section class="card book" id="book-card" aria-labelledby="book-title">
         <h2 id="book-title" data-i18n="bookTitle">Κλείστε το ταξί σας</h2>
+        <div class="mine-bar" id="mine-bar" hidden></div>
 
         <form id="booking-form" novalidate>
           <ol class="wiz-nav" aria-label="Βήματα κράτησης">
@@ -896,8 +910,29 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <dl class="facts" id="confirm-facts"></dl>
           <p class="samplenote" id="confirm-note" data-i18n="confSample">Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.</p>
           <div class="actions">
+            <button type="button" class="btn btn-primary" id="confirm-mine" data-i18n="mineTitle" hidden>Η κράτησή μου</button>
             <a class="btn btn-primary" id="confirm-drivers" href="#drivers" data-i18n="confDrivers">Δείτε τον Πίνακα οδηγών</a>
             <button type="button" class="btn" id="new-booking" data-i18n="confNew">Νέα κράτηση</button>
+          </div>
+        </div>
+
+        <div class="confirm" id="mine" tabindex="-1" hidden>
+          <p class="confirm-ref" id="mine-ref"></p>
+          <h3 data-i18n="mineTitle">Η κράτησή μου</h3>
+          <p class="mine-status" id="mine-status" aria-live="polite"></p>
+          <dl class="facts" id="mine-facts"></dl>
+          <p class="hint" id="mine-when" hidden></p>
+          <p class="err" id="mine-error" role="alert" hidden></p>
+          <button type="button" class="btn btn-stop" id="mine-cancel" data-i18n="mineCancel" hidden>Ακύρωση κράτησης</button>
+          <div class="mine-ask" id="mine-ask" hidden>
+            <p data-i18n="mineAsk">Να ακυρωθεί η κράτηση;</p>
+            <div class="actions">
+              <button type="button" class="btn btn-stop" id="mine-yes">Ναι, ακύρωση</button>
+              <button type="button" class="btn" id="mine-no" data-i18n="mineNo">Όχι</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="mine-new" data-i18n="confNew">Νέα κράτηση</button>
           </div>
         </div>
       </section>
@@ -1434,6 +1469,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confTitle: 'Η κράτηση καταχωρήθηκε',
       confSample: 'Αυτό είναι δείγμα: δεν στάλθηκε τίποτα σε κανέναν. Η κράτηση φαίνεται τώρα στον Πίνακα οδηγών.',
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
+      mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…',
+      mineNew: 'Καταχωρήθηκε. Δεν την έχει αναλάβει ακόμα οδηγός.', mineTaken: 'Την ανέλαβε οδηγός.', mineArrived: 'Ο οδηγός έφτασε.',
+      mineOnboard: 'Επιβιβαστήκατε. Καλό ταξίδι!', mineDone: 'Η διαδρομή ολοκληρώθηκε.',
+      mineCancelled: 'Η κράτηση ακυρώθηκε.', mineCancelledYou: 'Ακυρώσατε την κράτηση.',
+      mineWhen: 'Αν ο οδηγός δεν έχει φτάσει ως τις {time}, θα μπορείτε να ακυρώσετε εδώ.',
+      mineCancel: 'Ακύρωση κράτησης', mineAsk: 'Να ακυρωθεί η κράτηση;', mineYes: 'Ναι, ακύρωση', mineNo: 'Όχι', mineCancelling: 'Ακύρωση…',
+      mineNone: 'Δεν βρέθηκε η κράτηση.', mineNet: 'Δεν υπάρχει σύνδεση. Ξαναδοκιμάζουμε σε λίγο.',
+      mineCancelNet: 'Η ακύρωση δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά.',
+      mineArrivedNow: 'Ο οδηγός μόλις έφτασε. Η κράτηση δεν ακυρώθηκε.', mineEarly: 'Δεν μπορείτε να ακυρώσετε ακόμα.',
       fPickup: 'Παραλαβή', fDrop: 'Προορισμός', fWhen: 'Πότε', tzNote: '(ώρα Ελλάδας)', fPhone: 'Κινητό', fEmail: 'Email', fNote: 'Σημείωση για τον οδηγό', fFlight: 'Πτήση', fPassenger: 'Επιβάτης', fPax: 'Άτομα', fBags: 'Αποσκευές', fPrice: 'Τιμή',
       airport: 'Αεροδρόμιο', flatWord: 'σταθερή τιμή', estWord: 'εκτίμηση',
       onboardTitle: 'Παροχές',
@@ -1526,6 +1570,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confTitle: 'Booking recorded',
       confSample: 'This is a sample: nothing was sent to anyone. The booking now shows on the Drivers board.',
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
+      mineTitle: 'My booking', mineLoading: 'Loading…',
+      mineNew: 'Booked. No driver has taken it yet.', mineTaken: 'A driver has taken it.', mineArrived: 'Your driver is here.',
+      mineOnboard: 'On board. Have a good trip!', mineDone: 'The trip is complete.',
+      mineCancelled: 'This booking was cancelled.', mineCancelledYou: 'You cancelled this booking.',
+      mineWhen: 'If your driver is not here by {time}, you can cancel here.',
+      mineCancel: 'Cancel booking', mineAsk: 'Cancel this booking?', mineYes: 'Yes, cancel', mineNo: 'No', mineCancelling: 'Cancelling…',
+      mineNone: 'Booking not found.', mineNet: 'No connection. Trying again shortly.',
+      mineCancelNet: 'The cancellation was not sent. Check your connection and press again.',
+      mineArrivedNow: 'Your driver has just arrived. The booking was not cancelled.', mineEarly: 'You cannot cancel yet.',
       fPickup: 'Pick-up', fDrop: 'Drop-off', fWhen: 'When', tzNote: '(Greek time)', fPhone: 'Mobile', fEmail: 'Email', fNote: 'Note for the driver', fFlight: 'Flight', fPassenger: 'Passenger', fPax: 'People', fBags: 'Luggage', fPrice: 'Price',
       airport: 'Airport', flatWord: 'flat fare', estWord: 'estimate',
       onboardTitle: 'Amenities',
@@ -1548,10 +1601,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '36' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '37' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
+  var MINE = { secret: '', data: null, err: '', msg: '', ask: false, busy: false, timer: 0, gen: 0 };   // «Η κράτησή μου» on screen
+  var SECRET_RE = /^[0-9a-f]{48}$/;
   var SKEW = 0;                                  // the server's clock minus this device's clock, in ms
   var NET = { sending: false, calendarAt: 0, attempt: 0 };
   var PH = window.libphonenumber || null;        // the numbering rules of every country
@@ -2102,7 +2157,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   function renderCustomer() {
     renderDirMode(); renderFlightMode(); renderFlightInfo(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
-    renderReview(); renderConfirm();
+    renderReview(); renderConfirm(); renderMine(); renderMineBar();
     renderSteps();
     liveValidate();
   }
@@ -2580,9 +2635,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (isText(a)) a.blur();
     setTyping(false);
     $('book-card').classList.toggle('is-review', which === 'review');
+    $('book-card').classList.toggle('is-mine', which === 'mine');
     $('booking-form').hidden = which !== 'form';
     $('review').hidden = which !== 'review';
     $('confirm').hidden = which !== 'confirm';
+    $('mine').hidden = which !== 'mine';
+    if (which !== 'mine') { clearTimeout(MINE.timer); MINE.secret = ''; MINE.gen++; }   // stops asking the server
+    renderMineBar();
   }
 
   function flashField(first) {
@@ -2696,14 +2755,132 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     e.textContent = t(key); e.hidden = false;
     settleSoon(true);
   }
-  // Kept on this device so the passenger can find the booking again later.
-  function rememberMine(b, ref) {
+  // Kept on this device so the passenger can find the booking again later («Η κράτησή μου»).
+  function mineList() {
     try {
       var list = JSON.parse(window.localStorage.getItem(MINE_KEY) || '[]');
-      if (!Array.isArray(list)) list = [];
-      list.push({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir });
+      return Array.isArray(list) ? list.filter(function (x) { return x && SECRET_RE.test(x.secret || ''); }) : [];
+    } catch (e) { return []; }
+  }
+  function keepMine(item) {
+    try {
+      var list = mineList().filter(function (x) { return x.secret !== item.secret; });
+      list.push(item);
       window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10)));
     } catch (e) { /* the booking is on the server either way */ }
+  }
+  function rememberMine(b, ref) { keepMine({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir }); }
+
+  /* ---------- «Η κράτησή μου»: the booking as it stands now; the passenger cancels it if the driver is late ---------- */
+  // The server finds the booking by the secret this device made when it was booked, and decides when cancelling is allowed:
+  // the driver has not pressed «Άφιξη» 15 minutes after the pick-up time (if the flight is late, after the time the passenger comes out).
+  function mineBooking(d) {
+    var kids = +d.children || 0;
+    return { dir: d.dir, date: String(d.date || ''), time: d.time || '', flight: d.flight || '', name: d.name || '', meet: !!d.meet,
+      pax: Math.max(1, (+d.pax || 1) - kids), kids: kids, bagsL: +d.bags_large || 0, bagsS: +d.bags_small || 0, pay: d.pay || '',
+      area: d.area_id || '', areaText: d.area || '', street: d.street || '', number: d.number || '', notes: d.note || '' };
+  }
+  function clockAt(ms) {
+    try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)); }
+    catch (e) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  }
+  function mineOpen(d) { return !!d && (d.status === 'new' || d.status === 'taken') && !d.arrived; }
+  function mineCan(d) { return mineOpen(d) && (d.can_cancel === true || (+d.cancel_from > 0 && Date.now() + SKEW >= +d.cancel_from)); }
+  function mineOver(d) { return !!d && (d.status === 'cancelled' || d.status === 'onboard' || d.status === 'done'); }
+  function mineStatusKey(d) {
+    if (d.status === 'cancelled') return d.cancelled_by === 'passenger' ? 'mineCancelledYou' : 'mineCancelled';
+    return { taken: 'mineTaken', arrived: 'mineArrived', onboard: 'mineOnboard', done: 'mineDone' }[d.status] || 'mineNew';
+  }
+
+  function renderMine() {
+    if (!$('mine')) return;
+    var d = MINE.data, can = mineCan(d), st = $('mine-status'), when = $('mine-when'), e = $('mine-error'), key = MINE.msg || MINE.err;
+    $('mine-ref').textContent = d ? t('ref') + ' ' + d.ref : '';
+    $('mine-facts').innerHTML = d ? bookingFacts(mineBooking(d), S.lang, false, false) : '';
+    st.textContent = d ? t(mineStatusKey(d)) : (MINE.err ? '' : t('mineLoading'));
+    st.className = 'mine-status' + (d ? ' is-' + d.status : '');
+    st.hidden = !st.textContent;
+    when.textContent = mineOpen(d) && !can ? t('mineWhen').replace('{time}', clockAt(+d.cancel_from)) : '';
+    when.hidden = !when.textContent;
+    $('mine-cancel').hidden = !can || MINE.ask;
+    $('mine-ask').hidden = !can || !MINE.ask;
+    $('mine-yes').textContent = t(MINE.busy ? 'mineCancelling' : 'mineYes');
+    $('mine-yes').disabled = MINE.busy; $('mine-no').disabled = MINE.busy;
+    e.textContent = key ? t(key) : ''; e.hidden = !key;
+  }
+
+  // Asks again every 30 seconds while the page is open, and just after the moment cancelling becomes possible.
+  function mineTick() {
+    clearTimeout(MINE.timer);
+    var d = MINE.data;
+    if (!MINE.secret || $('mine').hidden || MINE.err === 'mineNone' || mineOver(d)) return;
+    var wait = 30000, left = mineOpen(d) && !mineCan(d) ? +d.cancel_from - (Date.now() + SKEW) : 0;
+    if (left > 0 && left < wait) wait = left + 1500;
+    MINE.timer = setTimeout(loadMine, wait);
+  }
+  function loadMine() {
+    var secret = MINE.secret, gen = ++MINE.gen;
+    clearTimeout(MINE.timer);
+    if (!secret) return;
+    api('tf_my_booking', { p_secret: secret }, 12000).then(function (d) {
+      if (gen !== MINE.gen) return;
+      if (d && d.ok) {
+        MINE.data = d; MINE.err = '';
+        if (typeof d.now === 'number') SKEW = d.now - Date.now();
+        if (!mineOpen(d)) MINE.ask = false;
+        if (mineOver(d)) MINE.msg = '';
+        keepMine({ ref: d.ref, secret: secret, date: String(d.date), time: d.time, dir: d.dir });
+      } else { MINE.data = null; MINE.err = 'mineNone'; }
+      renderMine(); mineTick();
+    }, function () {
+      if (gen !== MINE.gen) return;
+      MINE.err = 'mineNet'; renderMine(); mineTick();
+    });
+  }
+  function openMine(secret, scroll) {
+    if (!BACKEND || !SECRET_RE.test(secret || '')) return false;
+    MINE.secret = secret; MINE.data = null; MINE.err = ''; MINE.msg = ''; MINE.ask = false; MINE.busy = false;
+    showPanel('mine'); renderMine(); loadMine();
+    if (scroll) $('book-card').scrollIntoView({ block: 'start' });
+    settleSoon(true);
+    $('mine').focus({ preventScroll: true });
+    return true;
+  }
+  function cancelMine() {
+    if (MINE.busy || !MINE.secret) return;
+    var secret = MINE.secret;
+    MINE.busy = true; MINE.msg = ''; renderMine();
+    api('tf_cancel_my_booking', { p_secret: secret }, 15000).then(function (r) {
+      MINE.busy = false;
+      if (r && r.ok) MINE.ask = false;
+      else MINE.msg = r && r.error === 'arrived' ? 'mineArrivedNow' : (r && r.error === 'early' ? 'mineEarly' : 'mineNone');
+      if (secret === MINE.secret) loadMine(); else renderMine();
+    }, function () {
+      MINE.busy = false; MINE.msg = 'mineCancelNet'; renderMine();
+      if (secret === MINE.secret) loadMine();   // the cancellation may have gone through: the server says how it stands
+    });
+  }
+  // A link to the booking (#b=<secret>): open it, keep it on this device and take the secret out of the address bar.
+  function mineFromHash() {
+    var m = /^#b=([0-9a-f]{48})$/.exec(window.location.hash || '');
+    if (!m || !BACKEND) return false;
+    try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) { /* it stays in the address bar */ }
+    return openMine(m[1], true);
+  }
+  // Above the form: the bookings made on this device that are not long past (up to 6 hours after the pick-up time).
+  function renderMineBar() {
+    var bar = $('mine-bar'), list = [], since;
+    if (!bar) return;
+    if (BACKEND && !$('booking-form').hidden) {
+      since = athensNowMs() - 6 * 3600000;
+      list = mineList().filter(function (x) { return x.ref && ISO_RE.test(x.date || '') && TIME_RE.test(x.time || '') && wallMs(x.date, x.time) >= since; })
+        .sort(function (a, b) { return wallMs(a.date, a.time) - wallMs(b.date, b.time); }).slice(0, 3);
+    }
+    bar.innerHTML = list.map(function (x) {
+      return '<button type="button" class="mine-link" data-secret="' + esc(x.secret) + '"><b>' + esc(t('mineTitle')) + '</b><span>' +
+        esc(x.ref + ' · ' + fmtDate(x.date, S.lang) + ' · ' + x.time) + '</span></button>';
+    }).join('');
+    bar.hidden = !list.length;
   }
 
   // A phone on the move loses its connection for a moment all the time. The booking is sent up to three times before
@@ -2749,7 +2926,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       api('tf_create_booking', body, SEND_PLAN[i].ms).then(function (r) {
         NET.sending = false; NET.attempt = 0; renderSending();
         if (r && r.ok && r.ref) {
-          b.id = r.ref; b.driver = 0; b.sample = false;
+          b.id = r.ref; b.driver = 0; b.sample = false; b.secret = F.secret;
           rememberMine(b, r.ref);
           lastBooking = b; pending = null; tried = {}; F.secret = '';
           showPanel('confirm'); renderConfirm(); settleSoon(true);
@@ -2868,7 +3045,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function bind() {
     if (bound) return;
     bound = true;
-    window.addEventListener('hashchange', function () { setView(viewFromHash()); window.scrollTo(0, 0); });
+    window.addEventListener('hashchange', function () { if (mineFromHash()) return; setView(viewFromHash()); window.scrollTo(0, 0); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && MINE.secret && !$('mine').hidden) loadMine(); });
     // On the public pages each language has its own address: switch here, without reloading, and show that address.
     function pickLang(lang, ev) {
       if (PAGE && ev) {
@@ -2984,6 +3162,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     window.addEventListener('resize', onViewport);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewport);
     $('new-booking').addEventListener('click', newBooking);
+    $('mine-new').addEventListener('click', newBooking);
+    $('confirm-mine').addEventListener('click', function () { if (lastBooking && lastBooking.secret) openMine(lastBooking.secret); });
+    $('mine-bar').addEventListener('click', function (ev) { var b = ev.target.closest('[data-secret]'); if (b) openMine(b.getAttribute('data-secret')); });
+    $('mine-cancel').addEventListener('click', function () { MINE.ask = true; MINE.msg = ''; renderMine(); });
+    $('mine-no').addEventListener('click', function () { MINE.ask = false; MINE.msg = ''; renderMine(); });
+    $('mine-yes').addEventListener('click', cancelMine);
     ($('view-drivers') || document.createElement('div')).addEventListener('click', function (ev) {
       var me = ev.target.closest('[data-me]'), act = ev.target.closest('[data-act]');
       if (me) { S.me = +me.getAttribute('data-me'); save(); renderDrivers(); return; }
@@ -3013,11 +3197,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (BACKEND) {   // the real page: closed days and bookings live on the server, not on this device
       document.documentElement.classList.add('is-site');
       $('test-note').hidden = false;
+      $('confirm-mine').hidden = false;
       S.fullDays = []; S.bookings = [];
     }
     renderAll();
     setView(viewFromHash());
-    if (BACKEND) loadCalendar();
+    if (BACKEND) { loadCalendar(); mineFromHash(); }
   }
 
   // Keep a viewer's place when the page is republished.
