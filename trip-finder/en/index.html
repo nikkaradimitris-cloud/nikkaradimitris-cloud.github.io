@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#111214">
+<meta name="color-scheme" content="dark">
 <title>Trip Finder · Athens airport taxi (test)</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="alternate" hreflang="el" href="https://nikkaradimitris-cloud.github.io/trip-finder/">
@@ -669,6 +671,218 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .mine-push{display:grid;gap:8px}
 .mine-push .hint{margin:0}
 #confirm-push{margin:0}
+
+/* ===== v44 · νέος σχεδιασμός για τον επιβάτη (εικόνα 1/12/2026, «ναι» του ιδιοκτήτη 2/12/2026): πάντα σκούρο, κίτρινο ταξί,
+   οι δύο γραμματοσειρές. Μπαίνει τελευταίο και υπερισχύει· τα μεγέθη των βημάτων μένουν ώστε κάθε βήμα να χωρά στην οθόνη. ===== */
+:root:not(#tf){
+  --ground:#111214;--panel:#1C1E21;--ink:#F2F1EA;--muted:#A6A9B0;--line:#2C2F34;
+  --field:#111214;--field-line:#3A3D43;--edge:#2C2F34;--box-line:#6E737B;--sign-edge:#FFCF00;
+  --focus:#FFCF00;--halo:rgba(255,207,0,.26);--tint:rgba(255,207,0,.10);
+  --meter:#111214;--meter-ink:#F2F1EA;--full:#FF8A80;--ok:#6FD3A6;--soft:#C9CBD0;
+  --warn-bg:rgba(255,207,0,.08);--warn-line:rgba(255,207,0,.45);--warn-ink:#F2F1EA;
+  --err-halo:rgba(255,138,128,.18);--err-pulse:rgba(255,138,128,.48);
+  --lift:0 0 0 1px rgba(255,255,255,.02),0 18px 40px -22px rgba(0,0,0,.9);
+  color-scheme:dark;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lang{background:transparent;box-shadow:inset 0 0 0 1.5px #4A4E55}
+
+/* first screen: the two-tone title, one line, three reasons to trust */
+.hero{gap:16px}
+.eyebrow{display:block;align-self:auto;background:none;border:0;box-shadow:none;padding:0;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{display:none}
+#hero-title{font-size:clamp(2.6rem,12.8vw,3.4rem);line-height:.94;margin-top:-6px}
+#hero-title .hl{display:block;color:var(--sign)}
+.lead{font-size:.95rem;color:var(--soft);margin-top:-6px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tr{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--edge)}
+.tr svg{flex:none;color:var(--sign)}
+.tr span{font-size:.8125rem;font-weight:600;line-height:1.3}
+
+/* the booking card: «Πίσω», the name of the step, «Βήμα n από 8» and a bar of eight segments */
+.card.book{border-radius:20px;padding:16px}
+.wz-head{display:flex;align-items:center;gap:10px;min-height:44px}
+.wz-back{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;min-height:0;border:0;border-radius:50%;background:var(--ground);color:var(--ink)}
+.wz-back[hidden]{display:none}
+.wz-back:focus-visible{outline:none;box-shadow:0 0 0 3px var(--halo)}
+.wz-title{flex:1;min-width:0;font-size:1.65rem;line-height:1;padding-top:3px;letter-spacing:.02em}
+.wz-count{flex:none;margin-left:auto;font-size:.8125rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.wz-bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 14px}
+.wz-bar span{height:4px;border-radius:2px;background:#33363C;transition:background-color .2s ease}
+.wz-bar span.is-on{background:var(--sign)}
+
+/* the two big choices (from / to the airport, cash / card): the pictogram above the words, all yellow when chosen */
+.seg2 label{flex-direction:column;justify-content:center;gap:4px;text-align:center;min-height:64px;border-radius:14px;border:1.5px solid var(--field-line);background:transparent;font-size:.875rem}
+.seg2 .pict{width:auto;height:auto;border-radius:0;background:transparent;color:currentColor}
+.seg2 .pict svg{width:24px;height:24px}
+.seg2 input:checked + label{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);box-shadow:none}
+.seg2 input:checked + label .pict{background:transparent;color:var(--sign-ink)}
+
+/* the flight card: status, landing, the suggested pick-up in yellow, why and where we wait */
+.fc{border-radius:14px;background:var(--ground);border:1px solid var(--edge);padding:14px;display:flex;flex-direction:column;gap:10px}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fc-top b{font-weight:700;font-size:1rem}
+.fc-st{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.fc-st.is-ok{background:rgba(111,211,166,.16);color:#8FE3BD}
+.fc-st.is-warn{background:rgba(255,207,0,.14);color:var(--sign)}
+.fc-st.is-bad{background:rgba(255,138,128,.16);color:var(--full)}
+.fc-st.is-muted{background:#2A2D33;color:var(--muted)}
+.fc-route{margin:-6px 0 0;font-size:.875rem;color:var(--soft)}
+.fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc-grid small{display:block;font-size:.75rem;font-weight:600;color:var(--muted)}
+.fc-grid strong{display:block;margin-top:2px;font-family:var(--font-display);font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.fc-grid .fc-sug{color:var(--sign)}
+.fc-why{margin:0;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.fl-note{color:var(--ok)}
+
+/* how we contact the passenger: three cards, one chosen; under it what to keep in mind */
+#pane-7{gap:12px}
+.ct-q{margin:0;font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.7rem,8.4vw,2.2rem);line-height:.95;letter-spacing:.01em;text-wrap:balance}
+.ct-phone{margin:6px 0 0;font-size:.875rem;color:var(--muted)}
+.ct-opts{position:relative;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ct-opts input{position:absolute;opacity:0;pointer-events:none}
+.ct-opt{display:flex;align-items:center;gap:12px;min-height:72px;margin:0;padding:12px 14px;border-radius:16px;border:2px solid var(--edge);background:var(--ground);color:var(--ink);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.ct-ic{flex:none;width:44px;height:44px;border-radius:50%;background:#2A2D33;display:grid;place-items:center}
+.ct-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ct-t b{font-weight:700;font-size:1.0625rem}
+.ct-t small{font-size:.8125rem;color:var(--muted)}
+.ct-mark{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #4A4E55;display:grid;place-items:center;color:transparent}
+.ct-opts input:checked + .ct-opt{border-color:var(--sign);background:rgba(255,207,0,.08)}
+.ct-opts input:checked + .ct-opt .ct-mark{background:var(--sign);border-color:var(--sign);color:var(--sign-ink)}
+.ct-opts input:focus-visible + .ct-opt{box-shadow:0 0 0 4px var(--halo)}
+.ct-opt:active{transform:scale(.99)}
+.has-err .ct-opt{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-halo)}
+.is-flash .ct-opt{animation:tf-pulse 1s ease-in-out 2}
+.ct-note{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:16px;background:var(--ground);border:1px solid var(--edge);font-size:.9375rem;font-weight:500;line-height:1.45}
+.ct-note svg{flex:none;margin-top:1px}
+.ct-note.is-warn{background:rgba(255,207,0,.08);border-color:rgba(255,207,0,.45)}
+.ct-note.is-warn svg{color:var(--sign)}
+#contact-err{display:flex;gap:6px;align-items:flex-start}
+#contact-err::before{content:'!';flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--sign);color:var(--sign-ink);font-size:.75rem;font-weight:800;line-height:1}
+
+/* the check screen */
+#review{gap:10px}
+.rv-head{margin-bottom:2px}
+.rv-card{background:var(--ground);border:1px solid var(--edge);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.rv-when{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rv-when b{font-family:var(--font-display);font-weight:800;font-size:1.85rem;line-height:1;text-transform:uppercase}
+.rv-when small{font-size:.8125rem;color:var(--muted)}
+.rv-route{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:12px;row-gap:10px;align-items:start}
+.rv-dot{width:12px;height:12px;margin-top:4px;border-radius:50%}
+.rv-dot.is-a{border:3px solid var(--sign)}
+.rv-dot.is-b{background:var(--ink)}
+.rv-route > div{display:flex;flex-direction:column;min-width:0}
+.rv-k{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rv-v{font-weight:600;overflow-wrap:anywhere}
+.rv-s{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.rv-who{display:flex;flex-direction:column;gap:2px;font-size:.875rem;color:var(--soft);overflow-wrap:anywhere}
+.rv-who b{font-size:1rem;color:var(--ink)}
+#review .rv-price{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:var(--panel);border:0}
+#review .meter-read{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.nw{white-space:nowrap}
+#review .meter-label{color:var(--ink);font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:600}
+#review .meter-sub{font-size:.75rem;color:var(--muted);opacity:1}
+#review .meter-price{flex:none;grid-row:auto;font-size:2.4rem;color:var(--sign)}
+.rv-ok{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.875rem}
+.rv-ok li{display:flex;gap:10px;align-items:flex-start}
+.rv-ok svg{flex:none;color:var(--ok);margin-top:1px}
+.rv-bell{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:16px;background:var(--ground);border:1px solid var(--edge);font-size:.875rem;line-height:1.45}
+.rv-bell svg{flex:none;color:var(--sign);margin-top:1px}
+#review .cta-wide{margin-top:4px}
+.rv-pay{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:.8125rem;color:var(--muted);text-align:center}
+.rv-pay svg{flex:none}
+
+/* «Η κράτησή μου»: the yellow banner, the map, the taxi, where to find it */
+#mine{gap:12px}
+.mn-ban{display:flex;flex-direction:column;gap:6px;padding:14px 18px 16px;border-radius:18px;background:var(--sign);color:var(--sign-ink)}
+.mn-ban.is-over,.mn-ban.is-wait{background:var(--ground);color:var(--ink);border:1px solid var(--edge)}
+.mn-ban.is-stop{background:var(--ground);color:var(--ink);border:1.5px solid var(--full)}
+.mn-ref{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.05rem;line-height:1.1;letter-spacing:.08em;text-transform:uppercase}
+.mn-head{margin:0;font-size:clamp(2rem,9.6vw,2.4rem);line-height:.92}
+.mn-sub{margin:0;font-size:.9375rem;font-weight:600;line-height:1.35}
+.mn-pay{align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:#16181B;color:#F2F1EA;font-size:.875rem;font-weight:700}
+.mn-pay[hidden]{display:none}
+.mn-pay svg{flex:none;color:var(--sign)}
+.mn-pay.is-paid svg{color:var(--ok)}
+.mn-map{position:relative;height:220px;border-radius:18px;overflow:hidden;background:#15171A;border:1px solid var(--edge)}
+.mn-map[hidden]{display:none}
+.mn-map-in,.mn-map-in.maplibregl-map{position:absolute;inset:0;width:100%;height:100%}
+.mk-taxi span{display:block;padding:5px 9px 3px;border-radius:6px;background:var(--sign);color:var(--sign-ink);font-family:var(--font-display);font-weight:800;font-size:1rem;line-height:1;letter-spacing:.1em;box-shadow:0 0 0 4px rgba(255,207,0,.22)}
+.mk-you{display:flex;flex-direction:column;align-items:center}
+.mk-you span{padding:3px 9px;border-radius:999px;background:var(--ink);color:#16181B;font-size:.75rem;font-weight:700;white-space:nowrap}
+.mk-you::after{content:'';width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--sign);border:3px solid #111214;box-shadow:0 0 0 6px rgba(255,207,0,.22)}
+.mn-drv{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--ground);border:1px solid var(--edge)}
+.mn-drv[hidden]{display:none}
+.mn-av{flex:none;width:52px;height:52px;display:grid;place-items:center;padding-top:3px;border-radius:50%;background:var(--ink);color:#16181B;font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1}
+.mn-dt{flex:1;min-width:0}
+.mn-dt .mine-driver-name{margin:0;font-family:var(--font-body);font-weight:700;font-size:1.125rem;line-height:1.25}
+.mn-plate{margin:0;font-size:.875rem;color:var(--muted)}
+.mn-call{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--sign);color:var(--sign-ink)}
+.mn-call[hidden]{display:none}
+/* v46 · the digital voucher (owner 2/12/2026): light like paper, every value at the size of the name */
+.vc{background:#F2F1EA;color:#16181B;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vc[hidden]{display:none}
+.vc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px;border-bottom:2px dashed #C3C0B4}
+.vc-title{display:flex;flex-direction:column;gap:3px}
+.vc-title h3{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.875rem;line-height:.95;letter-spacing:.02em;color:#16181B}
+.vc-title span{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:#55585F}
+.vc-taxi{font-family:var(--font-display);font-weight:800;font-size:1.375rem;line-height:1;letter-spacing:.1em;background:var(--sign);color:#16181B;padding:5px 10px 3px;border-radius:7px 7px 3px 3px;border:2px solid #16181B}
+.vc-grid{margin:0;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.vc-f{display:flex;flex-direction:column;gap:1px;min-width:0}
+.vc-f[hidden]{display:none}
+.vc-f dt{font-size:.6875rem;font-weight:700;letter-spacing:.08em;color:#55585F}
+.vc-f dd{margin:0;font-size:1.375rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;color:#16181B}
+.vc-f dd small{display:block;font-size:.9375rem;font-weight:600;color:#3B3E45}
+.vc-f dd.vc-wait{font-size:1.125rem;font-weight:600;color:#3B3E45}
+.vc-via{display:flex;align-items:center;gap:10px}
+.vc-tick{flex:none;width:26px;height:26px;box-sizing:border-box;border:2.5px solid #16181B;border-radius:6px;background:#16181B;display:grid;place-items:center}
+.vc-via span:last-child{display:flex;flex-direction:column}
+.vc-via small{font-size:.8125rem;font-weight:400;color:#55585F}
+.vc-ride{margin:0;background:#E3E0D5;padding:11px 16px 13px;display:flex;flex-direction:column;gap:1px}
+.vc-ride span{font-size:.6875rem;font-weight:700;letter-spacing:.08em;color:#55585F}
+.vc-ride b{font-size:.9375rem;font-weight:700;overflow-wrap:anywhere;color:#16181B}
+.mn-call:focus-visible{outline:none;box-shadow:0 0 0 4px var(--halo)}
+.mine-how{background:var(--ground);border:1px solid var(--edge);border-radius:18px}
+.mine-how h4{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mn-facts{border:1px solid var(--edge);border-radius:16px;background:var(--ground);padding:0 14px}
+.mn-facts[hidden]{display:none}
+.mn-facts summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;cursor:pointer;list-style:none}
+.mn-facts summary::-webkit-details-marker{display:none}
+.mn-facts summary::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 4px 5px 0}
+.mn-facts[open] summary::after{transform:rotate(-135deg);margin:5px 4px 0 0}
+.mn-facts .facts{padding:0 0 14px}
+.mn-home{width:100%}
+
+/* the keyboard (typing mode) and small screens */
+.book.is-typing .wz-head{min-height:34px}
+.book.is-typing .wz-back{width:34px;height:34px}
+.book.is-typing .wz-title{font-size:1.25rem}
+.book.is-typing .wz-bar{margin:4px 0 6px}
+.book.is-tight .wz-head,.book.is-tight .wz-bar{display:none}
+@media (max-height:700px){
+  .wz-bar{margin:6px 0 10px}
+  .wz-title{font-size:1.45rem}
+  .ct-opt{min-height:62px;padding:8px 12px}
+  .ct-ic{width:38px;height:38px}
+  .ct-opts{margin-top:8px;gap:8px}
+  .ct-note{padding:9px 12px;font-size:.875rem}
+  #review{gap:7px}
+  .rv-head{margin-bottom:0}
+  .rv-card{padding:10px 12px;gap:8px;border-radius:16px}
+  .rv-when b{font-size:1.5rem}
+  .rv-route{row-gap:6px}
+  .rv-k{font-size:.6875rem}
+  .rv-v{font-size:.9375rem}
+  .rv-s,.rv-who{font-size:.8125rem}
+  .rv-who b{font-size:.9375rem}
+  #review .rv-price{padding:8px 12px}
+  #review .meter-sub{display:none}
+  #review .meter-price{font-size:1.9rem}
+  .rv-ok{gap:4px;font-size:.8125rem}
+  .rv-bell{padding:8px 12px;gap:10px;font-size:.8125rem}
+  #review .cta-wide{min-height:48px;margin-top:2px}
+  .tr{padding:10px 8px}
+}
 </style>
 </head>
 <body>
@@ -686,16 +900,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v42</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v46</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
   <main id="view-customer">
     <div class="split">
       <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow" data-i18n="eyebrow">Athens International Airport · ATH</p>
-        <h1 id="hero-title" data-i18n="h1">Athens airport taxi at the official fare</h1>
-        <p class="lead" data-i18n="lead">To and from Athens Airport. Book online and know the price before you set off. A regular metered taxi, not a VIP service.</p>
+        <p class="eyebrow" data-i18n="eyebrow">Athens International Airport</p>
+        <h1 id="hero-title"><span data-i18n="h1a">Taxi to and from</span> <span class="hl" data-i18n="h1b">the airport</span></h1>
+        <p class="lead" data-i18n="lead">We track your flight.</p>
+        <div class="trust">
+          <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-i18n="tr1">Official yellow taxi</span></div>
+          <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span data-i18n="tr2">One price, known in advance</span></div>
+          <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span data-i18n="tr3">Free cancellation up to 2 hours before</span></div>
+        </div>
         <a class="btn btn-sign go-book" href="#book-card" data-i18n="goBook">Book a taxi</a>
         <div class="faresign">
           <div class="faresign-head"><span data-i18n="signRoute">Airport ↔ Athens city centre</span><span data-i18n="signFlat">Flat fare</span></div>
@@ -747,7 +966,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <summary><h2 id="how-title" data-i18n="howTitle">How it works</h2></summary>
           <ol class="steps">
             <li><h3 data-i18n="h1t">Book online</h3><p data-i18n="h1d">At least 30 minutes before pick-up.</p></li>
-            <li><h3 data-i18n="h2t">A driver takes it</h3><p data-i18n="h2d">You see it in «My booking». Half an hour before your pick-up, you will find there the driver's name, the car's plate and a button to call the driver.</p></li>
+            <li><h3 data-i18n="h2t">A driver takes it</h3><p data-i18n="h2d">You see it in «My booking». At the final stage, you will find there the driver's name, the car's plate, the map and a button to call.</p></li>
             <li><h3 data-i18n="h3t">We go</h3><p data-i18n="h3d">Your driver is there at the time you booked.</p></li>
           </ol>
           </details>
@@ -755,19 +974,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       </section>
 
       <section class="card book" id="book-card" aria-labelledby="book-title">
-        <h2 id="book-title" data-i18n="bookTitle">Book your taxi</h2>
+        <h2 id="book-title" class="sr-only" data-i18n="bookTitle">Book your taxi</h2>
         <div class="mine-bar" id="mine-bar" hidden></div>
 
         <form id="booking-form" novalidate>
-          <ol class="wiz-nav" aria-label="Βήματα κράτησης">
-            <li><button type="button" class="sn" id="sn-1" data-go="1"><span class="sn-n" id="sn-n-1">1</span><span class="sn-l" data-i18n="n1">Ride</span></button></li>
-            <li><button type="button" class="sn" id="sn-2" data-go="2"><span class="sn-n" id="sn-n-2">2</span><span class="sn-l" data-i18n="n2">Day</span></button></li>
-            <li><button type="button" class="sn" id="sn-3" data-go="3"><span class="sn-n" id="sn-n-3">3</span><span class="sn-l" data-i18n="n3">Time</span></button></li>
-            <li><button type="button" class="sn" id="sn-4" data-go="4"><span class="sn-n" id="sn-n-4">4</span><span class="sn-l" data-i18n="n4">People</span></button></li>
-            <li><button type="button" class="sn" id="sn-5" data-go="5"><span class="sn-n" id="sn-n-5">5</span><span class="sn-l" data-i18n="n5">Bags</span></button></li>
-            <li><button type="button" class="sn" id="sn-6" data-go="6"><span class="sn-n" id="sn-n-6">6</span><span class="sn-l" data-i18n="n6">Details</span></button></li>
-          </ol>
-          <div class="wpane" id="pane-3" role="group" aria-labelledby="sn-1">
+          <div class="wz-head">
+            <button type="button" class="wz-back" id="wz-back" data-i18n-aria="back" aria-label="Back" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3 class="wz-title" id="wz-title" data-i18n="n1">Ride</h3>
+            <span class="wz-count" id="wz-count"></span>
+          </div>
+          <div class="wz-bar" id="wz-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="wpane" id="pane-3" role="group" aria-labelledby="wz-title">
               <div class="field" id="f-dir">
                 <div class="seg2">
                   <input type="radio" name="dir" id="dir-from" value="from"><label for="dir-from"><span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg></span><span data-i18n="dirFrom">From the airport</span></label>
@@ -811,14 +1028,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 </div>
               </div>
           </div>
-          <div class="wpane" id="pane-1" role="group" aria-labelledby="sn-2" hidden>
+          <div class="wpane" id="pane-1" role="group" aria-labelledby="wz-title" hidden>
               <div class="field" id="f-date">
                 <div class="cal" id="cal" data-mode="customer"></div>
                 <p class="date-out" id="date-out" aria-live="polite" hidden></p>
                 <p class="err" id="date-err" hidden></p>
               </div>
           </div>
-          <div class="wpane" id="pane-2" role="group" aria-labelledby="sn-3" hidden>
+          <div class="wpane" id="pane-2" role="group" aria-labelledby="wz-title" hidden>
               <div class="fl-card" id="fl-card" aria-live="polite" hidden></div>
               <div class="field" id="f-time">
                 <label for="time-btn" data-i18n="time">Pick-up time (Greek time)</label>
@@ -829,7 +1046,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
               </div>
               <div class="fl-warn" id="fl-warn" aria-live="polite" hidden></div>
           </div>
-          <div class="wpane" id="pane-4" role="group" aria-labelledby="sn-4" hidden>
+          <div class="wpane" id="pane-4" role="group" aria-labelledby="wz-title" hidden>
               <div>
                 <div class="stepper">
                   <div><span class="stepper-label" data-i18n="pax">Adults</span><span class="stepper-hint" data-i18n="paxHint">12 and over</span></div>
@@ -849,7 +1066,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 </div>
               </div>
           </div>
-          <div class="wpane" id="pane-5" role="group" aria-labelledby="sn-5" hidden>
+          <div class="wpane" id="pane-5" role="group" aria-labelledby="wz-title" hidden>
               <div>
                 <div class="stepper">
                   <div><span class="stepper-label" data-i18n="bagsL">Large bags</span><span class="stepper-hint" data-i18n="bagsLHint">Suitcases</span></div>
@@ -878,7 +1095,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <p class="err" id="pay-err" hidden></p>
               </div>
           </div>
-          <div class="wpane" id="pane-6" role="group" aria-labelledby="sn-6" hidden>
+          <div class="wpane" id="pane-6" role="group" aria-labelledby="wz-title" hidden>
               <div class="field fl" id="f-name">
                 <input type="text" id="name" autocomplete="name" placeholder=" " autocapitalize="words" enterkeyhint="next">
                 <label for="name" id="name-label">Όνομα επιβάτη</label>
@@ -906,20 +1123,40 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <p class="err" id="who-err" hidden></p>
               </div>
           </div>
+          <div class="wpane" id="pane-7" role="group" aria-labelledby="wz-title" hidden>
+            <div class="field" id="f-contact">
+              <p class="ct-q" id="ct-q" data-i18n="ctTitle">How should we contact you?</p>
+              <p class="ct-phone" id="ct-phone"></p>
+              <div class="ct-opts" role="radiogroup" aria-labelledby="ct-q">
+              <input type="radio" name="contact" id="ct-viber" value="viber"><label for="ct-viber" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="ct-t"><b>Viber</b><small data-i18n="ctNetSub">Message and call over the internet</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+              <input type="radio" name="contact" id="ct-whatsapp" value="whatsapp"><label for="ct-whatsapp" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="ct-t"><b>WhatsApp</b><small data-i18n="ctNetSub">Message and call over the internet</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+              <input type="radio" name="contact" id="ct-call" value="call"><label for="ct-call" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/></svg></span><span class="ct-t"><b data-i18n="ctCall">Normal call</b><small data-i18n="ctCallSub">We call your mobile</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+              </div>
+              <p class="err" id="contact-err" hidden></p>
+            </div>
+            <p class="ct-note is-warn" id="ct-call-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="ctRoaming">Make sure roaming is on and calls are not barred; otherwise we will not be able to call you.</span></p>
+            <p class="ct-note" id="ct-net-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span id="ct-net-text"></span></p>
+          </div>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <button type="submit" class="btn btn-sign cta-wide" id="submit" data-i18n="submit">Continue</button>
         </form>
 
         <div class="confirm" id="review" tabindex="-1" hidden>
-          <h3 data-i18n="revTitle">Check your booking</h3>
-          <dl class="facts facts-tight" id="review-facts"></dl>
-          <p class="fl-warn rev-warn" id="review-flight" hidden></p>
-          <p class="rule" id="review-rule" hidden></p>
-          <div class="meter">
-            <div class="meter-read" aria-live="polite">
-              <span class="meter-label" id="meter-label"></span>
+          <div class="wz-head rv-head">
+            <button type="button" class="wz-back" id="review-edit" data-i18n-aria="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3 class="wz-title" data-i18n="revTitle">Check your booking</h3>
+            <span class="wz-count" id="rv-count"></span>
+          </div>
+          <div class="rv-card">
+            <p class="rv-when" id="rv-when"></p>
+            <div class="rv-route" id="rv-route"></div>
+            <div class="rv-who" id="rv-who"></div>
+            <div class="meter rv-price">
+              <div class="meter-read" aria-live="polite">
+                <span class="meter-label" id="meter-label"></span>
+                <span class="meter-sub" id="meter-sub"></span>
+              </div>
               <span class="meter-price" id="meter-price">—</span>
-              <span class="meter-sub" id="meter-sub"></span>
             </div>
           </div>
           <div class="price-extra" hidden>
@@ -929,21 +1166,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             </details>
             <p class="hint" id="price-note"></p>
           </div>
-          <p class="hint" id="review-driver" data-i18n="revDriver" hidden>You will see the driver's name and the car's plate in «My booking», half an hour before your pick-up.</p>
+          <p class="fl-warn rev-warn" id="review-flight" hidden></p>
+          <p class="rule" id="review-rule" hidden></p>
+          <ul class="rv-ok" id="rv-ok"></ul>
+          <p class="rv-bell" id="review-driver" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="rv-bell-text"></span></p>
           <p class="err" id="review-error" role="alert" hidden></p>
           <p class="why" id="review-why" hidden></p>
-          <div class="actions review-actions">
-            <button type="button" class="btn btn-sign" id="review-confirm" data-i18n="revConfirm">Confirm booking</button>
-            <button type="button" class="btn" id="review-edit" data-i18n="revEdit">Edit</button>
-          </div>
+          <button type="button" class="btn btn-sign cta-wide" id="review-confirm" data-i18n="revConfirm">Complete booking</button>
+          <p class="rv-pay" id="rv-pay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span id="rv-pay-text"></span></p>
         </div>
-
         <div class="confirm" id="save" tabindex="-1" hidden>
           <h3 data-i18n="saveTitle">Save this page on your phone</h3>
           <p class="save-why" data-i18n="saveWhy">To get notifications, find your driver, follow your booking and be guided to the exit where your driver waits for you.</p>
           <p class="save-state" id="save-state" aria-live="polite" hidden></p>
           <button type="button" class="btn btn-sign cta-wide" id="save-go" data-i18n="saveNext">Continue</button>
-          <button type="button" class="save-later" id="save-later" data-i18n="saveLater" hidden>Not now</button>
+          <button type="button" class="save-later" id="save-later" data-i18n="saveHere" hidden>Continue here, without notifications</button>
         </div>
 
         <div class="confirm" id="confirm" tabindex="-1" hidden>
@@ -961,18 +1198,36 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         </div>
 
         <div class="confirm" id="mine" tabindex="-1" hidden>
-          <p class="confirm-ref" id="mine-ref"></p>
-          <h3 data-i18n="mineTitle">My booking</h3>
-          <p class="mine-status" id="mine-status" aria-live="polite"></p>
-          <div class="mine-driver" id="mine-driver" hidden>
-            <p class="mine-driver-label" data-i18n="mineDriver">Your driver</p>
-            <div class="mine-driver-row">
-              <p class="mine-driver-name" id="mine-driver-name"></p>
-              <span class="plate" id="mine-driver-plate"></span>
+          <!-- v46: the digital voucher, open at the top (owner 2/12/2026). Labels in Greek and English: for the police and a foreign passenger -->
+          <section class="vc" id="mine-voucher" aria-label="Ψηφιακό voucher · Digital voucher" hidden>
+            <div class="vc-head">
+              <div class="vc-title"><h3>ΨΗΦΙΑΚΟ VOUCHER</h3><span>DIGITAL VOUCHER</span></div>
+              <span class="vc-taxi" aria-hidden="true">TAXI</span>
             </div>
-            <a class="btn btn-sign mine-call" id="mine-call" href="#" data-i18n="mineCall">Call the driver</a>
+            <dl class="vc-grid">
+              <div class="vc-f"><dt>ΣΤΟΙΧΕΙΑ ΜΙΣΘΩΤΗ · HIRER</dt><dd id="vc-hirer"></dd></div>
+              <div class="vc-f"><dt>ΣΗΜΕΙΟ ΠΑΡΑΛΑΒΗΣ · PICK-UP POINT</dt><dd id="vc-pickup"></dd></div>
+              <div class="vc-f" id="vc-flight-row"><dt>ΑΡΙΘΜΟΣ ΠΤΗΣΗΣ · FLIGHT NO.</dt><dd id="vc-flight"></dd></div>
+              <div class="vc-f"><dt>ΗΜΕΡΟΜΗΝΙΑ · DATE</dt><dd id="vc-date"></dd></div>
+              <div class="vc-f"><dt>ΩΡΑ · TIME</dt><dd id="vc-time"></dd></div>
+              <div class="vc-f"><dt>ΑΡΙΘΜΟΣ ΚΥΚΛΟΦΟΡΙΑΣ ΤΑΞΙ · TAXI PLATE</dt><dd id="vc-plate"></dd></div>
+              <div class="vc-f"><dt>ΟΝΟΜΑΤΕΠΩΝΥΜΟ ΟΔΗΓΟΥ · DRIVER</dt><dd id="vc-driver"></dd></div>
+              <div class="vc-f"><dt>ΜΕΣΟ ΚΡΑΤΗΣΗΣ · BOOKED VIA</dt><dd class="vc-via"><span class="vc-tick" role="img" aria-label="Ναι · Yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFCF00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>Εφαρμογή<small>App</small></span></dd></div>
+            </dl>
+            <p class="vc-ride"><span>Η ΔΙΑΔΡΟΜΗ ΣΑΣ · YOUR RIDE</span><b id="vc-ride"></b></p>
+          </section>
+          <div class="mn-ban" id="mine-ban">
+            <p class="mn-ref" id="mine-ref"></p>
+            <h3 class="mn-head" id="mine-head"></h3>
+            <p class="mn-sub" id="mine-sub" aria-live="polite"></p>
+            <span class="mn-pay" id="mine-pay" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span id="mine-pay-text"></span></span>
           </div>
-          <p class="hint" id="mine-reveal" hidden></p>
+          <div class="mn-map" id="mine-map" role="img" hidden><div class="mn-map-in" id="mine-map-in"></div></div>
+          <div class="mn-drv" id="mine-driver" hidden>
+            <span class="mn-av" id="mine-av" aria-hidden="true"></span>
+            <div class="mn-dt"><p class="mine-driver-name" id="mine-driver-name"></p><p class="mn-plate" id="mine-driver-plate"></p></div>
+            <a class="mn-call" id="mine-call" href="#" data-i18n-aria="mineCall" aria-label="Call the driver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/></svg></a>
+          </div>
           <section class="mine-how" id="mine-how" aria-labelledby="mine-how-title" hidden>
             <h4 id="mine-how-title" data-i18n="howLandTitle">When you land</h4>
             <ol id="mine-how-list"></ol>
@@ -982,7 +1237,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             <p class="hint" id="mine-push-note" aria-live="polite" hidden></p>
           </div>
           <section class="ios-how" id="mine-ios" hidden></section>
-          <dl class="facts" id="mine-facts"></dl>
+          <button type="button" class="btn mn-home" id="mine-home" data-i18n="mnHome" hidden>Save on this phone</button>
+          <details class="mn-facts" id="mine-facts-box">
+            <summary data-i18n="mnFacts">Booking details</summary>
+            <dl class="facts" id="mine-facts"></dl>
+          </details>
           <p class="hint" id="mine-when" hidden></p>
           <p class="err" id="mine-error" role="alert" hidden></p>
           <button type="button" class="btn btn-stop" id="mine-cancel" data-i18n="mineCancel" hidden>Cancel booking</button>
@@ -1054,7 +1313,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     nightToHour: 5,
     upper: 0.20,         // το «έως» πάνω από το «από»
     leadMinutes: 30,     // κράτηση το αργότερο τόσα λεπτά πριν (ΔΟΚΙΜΕΣ 30/11: 30· κανονικά 120· v32: 2 ώρες, πριν 5)
-    maxPeople: 4,        // άτομα ανά ταξί, ενήλικες και παιδιά μαζί
+    freeFrom: 120,       // v45: δωρεάν ακύρωση έως τόσα λεπτά πριν την παραλαβή, από το αεροδρόμιο (ιδιοκτήτης 2/12/2026)
+    freeTo: 60,          // v45: … και προς το αεροδρόμιο
+    lateAfter: 15,       // v45: «Το ταξί αργεί»: τόσα λεπτά μετά το ραντεβού χωρίς «Άφιξη»
+    maxPeople: 4,       // άτομα ανά ταξί, ενήλικες και παιδιά μαζί
     daysAhead: 4         // κράτηση το νωρίτερο τόσες μέρες πριν (σήμερα + 4)
   };
 
@@ -1459,6 +1721,42 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   var I18N = {
     el: {
+      // v44 · νέος σχεδιασμός για τον επιβάτη (εικόνα 1/12/2026, «ναι» του ιδιοκτήτη 2/12): πρώτη οθόνη, βήματα, επικοινωνία,
+      // κάρτα πτήσης, έλεγχος με «Ολοκλήρωση», «Η κράτησή μου» με χάρτη. Ουδέτερα (υπάρχουν και γυναίκες οδηγοί).
+      h1a: 'Ταξί από και προς', h1b: 'το αεροδρόμιο',
+      tr1: 'Επίσημο κίτρινο ταξί', tr2: 'Μία τιμή, γνωστή από πριν', tr3: 'Δωρεάν ακύρωση έως 2 ώρες πριν',
+      back: 'Πίσω', stepOf: 'Βήμα {n} από {all}', stepOfShort: '{n} από {all}', n7: 'Επικοινωνία',
+      ctTitle: 'Πώς θέλετε να επικοινωνήσουμε μαζί σας;', ctPhone: 'Στο κινητό σας {phone}',
+      ctNetSub: 'Μήνυμα και κλήση μέσω ίντερνετ', ctCall: 'Κανονική κλήση', ctCallSub: 'Σας καλούμε στο κινητό',
+      ctRoaming: 'Βεβαιωθείτε ότι η περιαγωγή είναι ενεργή και δεν έχετε φραγή κλήσεων· αλλιώς δεν θα μπορούμε να σας καλέσουμε.',
+      ctNetFrom: 'Όταν φτάσετε, ανοίξτε το ίντερνετ: Wi-Fi του αεροδρομίου ή δεδομένα.',
+      ctNetTo: 'Την ώρα της παραλαβής έχετε ανοιχτό το ίντερνετ στο κινητό σας.',
+      errContact: 'Διαλέξτε πώς θα επικοινωνήσουμε μαζί σας.', fContact: 'Επικοινωνία',
+      rvNoBags: 'χωρίς αποσκευές', rvOk1: 'Δωρεάν ακύρωση έως 2 ώρες πριν', rvOk2: 'Σας περιμένουμε 50′ αφού βγείτε από τις αφίξεις, όσο κι αν αργήσει η πτήση',
+      rvOk1To: 'Δωρεάν ακύρωση έως 1 ώρα πριν',
+      // v45: ιδιοκτήτης (2/12): «Μισή ώρα» → «Στο τελικό στάδιο» — πότε φτάνουν τα στοιχεία εξαρτάται από το κινητό του επιβάτη.
+      // Εδώ μόνο η αλλαγή των λέξεων, όχι όλη η φράση του «ανατέθηκε»: με όλη τη φράση ο έλεγχος δεν χωρούσε στην οθόνη (390×726, 360×640).
+      rvBellAsk: 'Στο τελικό στάδιο: όνομα και πινακίδα του ταξί. Πατήστε «Να επιτρέπεται».',
+      rvBellOn: 'Στο τελικό στάδιο θα σας στείλουμε το όνομα και την πινακίδα του ταξί.',
+      rvBellPage: 'Στο τελικό στάδιο θα δείτε εδώ το όνομα και την πινακίδα του ταξί.',
+      rvPayFrom: 'Πληρωμή στο ταξί, κατά την αποβίβαση.', rvPayTo: '{method}, στο ταξί, κατά την αποβίβαση.',
+      rvFlight: 'Πτήση {code} · προσγείωση {land}', rvFlightCode: 'Πτήση {code}', rvExit: 'Έξοδος {n}',
+      fcLand: 'Προσγείωση', fcSug: 'Προτεινόμενη παραλαβή', fcLands: 'Προσγείωση {day}',
+      fcStOk: 'Στην ώρα της', fcStSched: 'Πρόγραμμα', fcStAir: 'Σε πτήση', fcStLanded: 'Προσγειώθηκε',
+      fcStLate: 'Καθυστέρηση', fcStCancel: 'Ακυρώθηκε', fcStDiv: 'Άλλο αεροδρόμιο',
+      fcBags: 'Μετά τις βαλίτσες', fcBagsPass: 'Μετά τις βαλίτσες και τον έλεγχο διαβατηρίων',
+      fcHand: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', fcHandPass: 'Μετά τον έλεγχο διαβατηρίων',
+      fcExit: 'σας περιμένουμε στην Έξοδο {n}', fcInside: 'σας περιμένουμε μέσα, στις αφίξεις',
+      mnHNew: 'Η κράτηση καταχωρήθηκε', mnHAssigned: 'Η διαδρομή ανατέθηκε', mnHComing: 'Το ταξί σας έρχεται',
+      mnHArrived: 'Το ταξί σας έφτασε', mnHOnboard: 'Καλό ταξίδι', mnHDone: 'Η διαδρομή ολοκληρώθηκε', mnHCancelled: 'Η κράτηση ακυρώθηκε',
+      mnSubNew: 'Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
+      mnEta: 'Φτάνει σε {n} λεπτά', mnEta1: 'Φτάνει σε 1 λεπτό', mnEtaNow: 'Φτάνει τώρα', mnAt: 'Ραντεβού {time}', mnExit: 'Έξοδος {n}',
+      mnCar: 'Κίτρινο ταξί', mnPayTaxi: 'Πληρωμή στο ταξί', mnWhere: 'Πού θα βρείτε το ταξί',
+      mnYou: 'Εσείς', mnPickup: 'Παραλαβή', mnFacts: 'Στοιχεία κράτησης',
+      mnMapAria: 'Χάρτης: το ταξί και το σημείο παραλαβής', mnInside: 'Αίθουσα αφίξεων',
+      mnHome: 'Αποθήκευση στο κινητό', mnHomeHint: 'Για να βρίσκετε την κράτηση με ένα πάτημα.',
+      mnPushNo: 'Οι ειδοποιήσεις είναι κλειστές: τα νέα θα τα βλέπετε μόνο όταν ανοίγετε αυτή τη σελίδα. Ανοίγουν από τις ρυθμίσεις του browser. Θα επικοινωνήσουμε μαζί σας όπως διαλέξατε.',
+      mnPaid: 'Διαδρομή πληρωμένη',
       chip: 'Δείγμα', chipTest: 'Δοκιμαστική', testNote: 'Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα.',
       confTest: 'Δοκιμαστική σελίδα: η κράτηση γράφτηκε, αλλά δεν θα εκτελεστεί.', footerTest: 'Trip Finder · δοκιμαστική σελίδα. Αποστάσεις και οδοί: © OpenStreetMap.',
       ccChip: 'Χώρα', ccChoose: 'Διαλέξτε χώρα', ccTop: 'Συχνές', ccAll: 'Όλες οι χώρες', ccAria: 'Χώρα του κινητού',
@@ -1470,23 +1768,23 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errTooMany: 'Έχουν γίνει ήδη αρκετές κρατήσεις με αυτά τα στοιχεία. Δοκιμάστε αργότερα.',
       errBusy: 'Πολλές κρατήσεις αυτή τη στιγμή. Δοκιμάστε σε λίγα λεπτά.',
       tabCustomer: 'Σελίδα πελάτη', tabDrivers: 'Πίνακας οδηγών',
-      eyebrow: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος» · ATH',
+      eyebrow: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»',
       h1: 'Ταξί αεροδρομίου με την επίσημη χρέωση',
-      lead: 'Από και προς το αεροδρόμιο της Αθήνας. Κλείνετε online και ξέρετε την τιμή πριν ξεκινήσετε. Κανονικό ταξί με ταξίμετρο, όχι υπηρεσία VIP.',
+      lead: 'Παρακολουθούμε την πτήση σας.',
       signRoute: 'Αεροδρόμιο ↔ κέντρο Αθήνας', signFlat: 'Σταθερή τιμή',
       signDay: 'Ημέρα · 05:00\u2060–\u206024:00', signNight: 'Νύχτα · 00:00\u2060–\u206005:00',
       signFoot: 'Τιμή ανά ταξί, για διευθύνσεις εντός δακτυλίου.',
       bookTitle: 'Κλείστε το ταξί σας', goBook: 'Κλείστε ταξί',
-      n1: 'Διαδρομή', n2: 'Ημέρα', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Βαλίτσες', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
+      n1: 'Διαδρομή', n2: 'Ημερομηνία', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Αποσκευές', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
       s1: 'Ημέρα και ώρα', s2: 'Διαδρομή', s3: 'Επιβάτες και αποσκευές', s4: 'Τα στοιχεία σας',
       dirFrom: 'Από το αεροδρόμιο', dirTo: 'Προς το αεροδρόμιο',
       areaTo: 'Πού πηγαίνετε;', areaFrom: 'Από πού σας παίρνουμε;', areaNone: 'Διεύθυνση',
       endPickup: 'Παραλαβή', endDrop: 'Προορισμός', endYours: 'γράψτε τη διεύθυνση πιο κάτω',
       apArr: 'Αεροδρόμιο Αθηνών, αφίξεις', apArrIn: 'Αεροδρόμιο Αθηνών, αφίξεις · παραλαβή μέσα από το αεροδρόμιο',
       meetLabel: 'Παραλαβή μέσα από το αεροδρόμιο (+{m})', infoAria: 'Τι σημαίνει;',
-      meetInfo: 'Απολαύστε την άφιξή σας. Σε αυτήν την παροχή, ο οδηγός θα έρθει μέσα στο αεροδρόμιο να σας παραλάβει και να σας οδηγήσει στο όχημα.', bMeet: 'Παραλαβή μέσα από το αεροδρόμιο', tMeet: 'Παραλαβή μέσα από το αεροδρόμιο', apDep: 'Αεροδρόμιο Αθηνών, αναχωρήσεις',
+      meetInfo: 'Απολαύστε την άφιξή σας. Σε αυτήν την παροχή, ερχόμαστε μέσα στο αεροδρόμιο να σας παραλάβουμε και να σας οδηγήσουμε στο όχημα.', bMeet: 'Παραλαβή μέσα από το αεροδρόμιο', tMeet: 'Παραλαβή μέσα από το αεροδρόμιο', apDep: 'Αεροδρόμιο Αθηνών, αναχωρήσεις',
       area: 'Περιοχή', areaPh: 'π.χ. Πλάκα', street: 'Οδός', streetPh: 'π.χ. Ερμού', streetPort: 'Πύλη ή πλοίο', streetPortPh: 'π.χ. Πύλη Ε7',
-      number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση για τον οδηγό (προαιρετικό)',
+      number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση (προαιρετικό)',
       noteKm: 'Σημείωση δείγματος: τα χιλιόμετρα είναι κατά προσέγγιση. Στην κανονική σελίδα θα τα μετράει ο χάρτης από τη διεύθυνση.',
       calPrev: 'Προηγούμενος μήνας', calNext: 'Επόμενος μήνας',
       legOpen: 'Διαθέσιμη', legFull: 'Πλήρες', fullTag: 'Πλήρες', dToday: 'Σήμερα', dTomorrow: 'Αύριο',
@@ -1511,7 +1809,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       bagsL: 'Μεγάλες αποσκευές', bagsLHint: 'Βαλίτσες',
       bagsS: 'Μικρές αποσκευές', bagsSHint: 'Χειραποσκευές',
       less: 'Λιγότερα', more: 'Περισσότερα',
-      name: 'Όνομα επιβάτη', nameHint: 'Ο οδηγός θα διασταυρώσει το όνομα και τον προορισμό πριν επιβιβαστείτε.',
+      name: 'Όνομα επιβάτη', nameHint: 'Πριν επιβιβαστείτε, θα διασταυρώσουμε το όνομα και τον προορισμό.',
       nameFrom: 'Ονοματεπώνυμο επιβάτη', nameFromHint: '', nameFromPh: 'Όπως στο διαβατήριο',
       ruleFrom: '<b>Κανονισμός Αεροδρομίου Αθηνών:</b> το όνομα πρέπει να ισχύει και ο επιβάτης να βρίσκεται στον τόπο επιβίβασης μαζί με τους συνταξιδιώτες του.',
       whoLabel: 'Επιβεβαιώνω',
@@ -1529,46 +1827,57 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errDate: 'Διαλέξτε μια διαθέσιμη ημέρα.', errTime: 'Διαλέξτε ώρα παραλαβής.',
       errFlight: 'Γράψτε τον αριθμό πτήσης, π.χ. A3 601.', errName: 'Γράψτε το όνομα του επιβάτη.', errNameDigits: 'Το όνομα δεν δέχεται αριθμούς.', errNameFull: 'Γράψτε όνομα και επώνυμο του επιβάτη.', errWho: 'Για να συνεχίσετε, τσεκάρετε το «Επιβεβαιώνω».',
       errPhone: 'Γράψτε το κινητό σας.', errEmail: 'Γράψτε ένα σωστό email.',
-      revTitle: 'Ελέγξτε την κράτηση', revLead: 'Δείτε αν η διεύθυνση, η ημέρα και η ώρα είναι σωστές.',
-      revConfirm: 'Επιβεβαίωση κράτησης', revEdit: 'Διόρθωση',
+      revTitle: 'Έλεγχος κράτησης', revLead: 'Δείτε αν η διεύθυνση, η ημέρα και η ώρα είναι σωστές.',
+      revConfirm: 'Ολοκλήρωση', revEdit: 'Διόρθωση',
       confTitle: 'Η κράτηση καταχωρήθηκε',
       confSample: 'Αυτό είναι δείγμα: δεν στάλθηκε τίποτα σε κανέναν. Η κράτηση φαίνεται τώρα στον Πίνακα οδηγών.',
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
       mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…', mineDrop: 'Αφαίρεση από τη λίστα',
       mineNew: 'Η κράτησή σας καταχωρήθηκε. Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
       // v38: τα λόγια του ιδιοκτήτη (1/12 13:34)· μένει ίδιο κι αν η κράτηση περάσει σε άλλον οδηγό
-      mineTaken: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Θα σας ενημερώσουμε για το όνομά του και την πινακίδα του αυτοκινήτου μισή ώρα πριν από το ραντεβού.',
+      // v45: η δεύτερη πρόταση με τα λόγια του ιδιοκτήτη (2/12): «στο τελικό στάδιο», όχι «μισή ώρα»· φεύγει το «θα εμφανιστούν εδώ στις …»
+      mineTaken: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Θα σας ενημερώσουμε για τα στοιχεία του ταξί σας (όνομα και πινακίδα) στο τελικό στάδιο.',
       mineAssigned: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό.',
-      mineSoon: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Τα στοιχεία του θα εμφανιστούν εδώ σε λίγο.',
-      mineReveal: 'Τα στοιχεία του οδηγού θα εμφανιστούν εδώ στις {time}.',
-      mineDriver: 'Ο οδηγός σας', minePlate: 'Πινακίδα', mineCall: 'Κλήση οδηγού',
-      mineArrivedFrom: 'Ο οδηγός σας έφτασε στο αεροδρόμιο.', mineArrivedTo: 'Ο οδηγός σας έφτασε στο σημείο παραλαβής.',
+      mineSoon: 'Η διαδρομή σας έχει ανατεθεί σε οδηγό. Το όνομα και η πινακίδα του ταξί θα εμφανιστούν εδώ σε λίγο.',
+      // v45: τα λόγια του ιδιοκτήτη (2/12): 15′ μετά το ραντεβού χωρίς «Άφιξη»
+      mineLate: 'Το ταξί αργεί. Μπορείτε να ακυρώσετε χωρίς χρέωση.',
+      mineDriver: 'Το ταξί σας', minePlate: 'Πινακίδα', mineCall: 'Κλήση οδηγού',
+      mineArrivedFrom: 'Το ταξί σας έφτασε στο αεροδρόμιο.', mineArrivedTo: 'Το ταξί σας έφτασε στο σημείο παραλαβής.',
       mineOnboard: 'Επιβιβαστήκατε. Καλό ταξίδι!', mineDone: 'Η διαδρομή ολοκληρώθηκε.',
       mineCancelled: 'Η κράτηση ακυρώθηκε.', mineCancelledYou: 'Ακυρώσατε την κράτηση.',
       // v39: τα λόγια του ιδιοκτήτη (1/12 14:20)· με τη Viva προστίθεται η επιστροφή του ποσού
       mineNoDriver: 'Λυπούμαστε, δεν βρήκαμε οδηγό για τη διαδρομή σας. Η κράτηση ακυρώθηκε· κανονίστε άλλη μετακίνηση.',
-      mineWhenFrom: 'Μπορείτε να ακυρώσετε από εδώ όποτε θέλετε, μέχρι να φτάσει ο οδηγός στο αεροδρόμιο.',
-      mineWhenTo: 'Μπορείτε να ακυρώσετε από εδώ όποτε θέλετε, μέχρι να φτάσει ο οδηγός στο σημείο παραλαβής.',
+      // v45: τα λόγια του ιδιοκτήτη (2/12): δωρεάν ακύρωση έως 2 ώρες πριν από το αεροδρόμιο, 1 ώρα πριν προς το αεροδρόμιο·
+      // η κράτηση που έγινε μετά το όριο (μόνο στις δοκιμές) παίρνει μόνο τον γενικό κανόνα
+      mineFreeFrom: 'Δωρεάν ακύρωση έως τις {time} (2 ώρες πριν την παραλαβή).',
+      mineFreeTo: 'Δωρεάν ακύρωση έως τις {time} (1 ώρα πριν την παραλαβή).',
+      mineFreeOver: 'Η δωρεάν ακύρωση έληξε στις {time}.',
+      mineFreeRuleFrom: 'Δωρεάν ακύρωση έως 2 ώρες πριν την παραλαβή.',
+      mineFreeRuleTo: 'Δωρεάν ακύρωση έως 1 ώρα πριν την παραλαβή.',
       mineCancel: 'Ακύρωση κράτησης', mineAsk: 'Να ακυρωθεί η κράτηση;', mineYes: 'Ναι, ακύρωση', mineNo: 'Όχι', mineCancelling: 'Ακύρωση…',
       mineNone: 'Δεν βρέθηκε η κράτηση.', mineNet: 'Δεν υπάρχει σύνδεση. Ξαναδοκιμάζουμε σε λίγο.',
       mineCancelNet: 'Η ακύρωση δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά.',
-      mineArrivedNow: 'Ο οδηγός μόλις έφτασε. Η κράτηση δεν ακυρώθηκε.',
+      mineArrivedNow: 'Το ταξί μόλις έφτασε. Η κράτηση δεν ακυρώθηκε.',
       // v38: οδηγίες για παραλαβή από το αεροδρόμιο (aia.gr: εκτός Σένγκεν βγαίνουν ανάμεσα στις Εξόδους 1–2, Σένγκεν ανάμεσα στις 4–5)
       howLandTitle: 'Όταν προσγειωθείτε',
       howNet: 'Ανοίξτε τα δεδομένα του κινητού σας ή συνδεθείτε στο δωρεάν Wi-Fi του αεροδρομίου, «ATH Free Wi-Fi».',
-      howOpen: 'Ανοίξτε ξανά αυτή τη σελίδα από το ίδιο κινητό και πατήστε «Η κράτησή μου». Εκεί θα δείτε τον οδηγό σας.',
-      howExitA: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 1 και 2. Βγείτε από την Έξοδο 1 (Exit 1) και περάστε απέναντι τον πρώτο δρόμο: ο οδηγός θα σας περιμένει στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
-      howExitB: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 4 και 5. Βγείτε από την Έξοδο 5 (Exit 5) και περάστε απέναντι τον πρώτο δρόμο: ο οδηγός θα σας περιμένει στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
-      howExit: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων. Αν η πτήση σας έρχεται από χώρα εκτός Σένγκεν, βγείτε από την Έξοδο 1 (Exit 1)· αλλιώς από την Έξοδο 5 (Exit 5). Περάστε απέναντι τον πρώτο δρόμο: ο οδηγός θα σας περιμένει στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
-      howMeetA: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 1 και 2. Θα σας συνοδεύσει ως το αυτοκίνητο.',
-      howMeetB: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 4 και 5. Θα σας συνοδεύσει ως το αυτοκίνητο.',
-      howMeet: 'Ο οδηγός σας θα σας περιμένει μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνουν οι επιβάτες της πτήσης σας. Θα σας συνοδεύσει ως το αυτοκίνητο.',
-      howLate: 'Αν αργήσει η πτήση σας, ο οδηγός ενημερώνεται και σας περιμένει.',
-      revDriver: 'Το όνομα του οδηγού και την πινακίδα του αυτοκινήτου θα τα δείτε στο «Η κράτησή μου», μισή ώρα πριν από το ραντεβού.',
+      howOpen: 'Ανοίξτε ξανά αυτή τη σελίδα από το ίδιο κινητό και πατήστε «Η κράτησή μου». Εκεί θα δείτε το ταξί σας.',
+      howExitA: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 1 και 2. Βγείτε από την Έξοδο 1 (Exit 1) και περάστε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howExitB: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 4 και 5. Βγείτε από την Έξοδο 5 (Exit 5) και περάστε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howExit: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων. Αν η πτήση σας έρχεται από χώρα εκτός Σένγκεν, βγείτε από την Έξοδο 1 (Exit 1)· αλλιώς από την Έξοδο 5 (Exit 5). Περάστε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howMeetA: 'Σας περιμένουμε μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 1 και 2. Σας συνοδεύουμε ως το αυτοκίνητο.',
+      howMeetB: 'Σας περιμένουμε μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 4 και 5. Σας συνοδεύουμε ως το αυτοκίνητο.',
+      howMeet: 'Σας περιμένουμε μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνουν οι επιβάτες της πτήσης σας. Σας συνοδεύουμε ως το αυτοκίνητο.',
+      howLate: 'Αν αργήσει η πτήση σας, το μαθαίνουμε και σας περιμένουμε.',
+      revDriver: 'Θα σας ενημερώσουμε για τα στοιχεία του ταξί σας (όνομα και πινακίδα) στο τελικό στάδιο.',
       // v40: αποθήκευση στο κινητό και ειδοποιήσεις (τα λόγια του ιδιοκτήτη, 1/12 13:23)
       saveTitle: 'Αποθηκεύστε τη σελίδα στο κινητό',
-      saveWhy: 'Για να λαμβάνετε ειδοποιήσεις, να βρείτε τον οδηγό σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένει ο οδηγός.',
-      saveInstall: 'Αποθήκευση στο κινητό', savePush: 'Ενεργοποίηση ειδοποιήσεων', saveNext: 'Συνέχεια', saveLater: 'Όχι τώρα',
+      saveWhy: 'Για να λαμβάνετε ειδοποιήσεις, να βρείτε το ταξί σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένουμε.',
+      saveInstall: 'Αποθήκευση στο κινητό', savePush: 'Ενεργοποίηση ειδοποιήσεων', saveNext: 'Συνέχεια', saveHere: 'Συνέχεια εδώ, χωρίς ειδοποιήσεις',
+      chromeGo: 'Άνοιγμα στο Chrome',
+      saveChrome: 'Οι ειδοποιήσεις λειτουργούν μέσω Chrome. Η κράτησή σας θα συνεχίσει εκεί από αυτό το βήμα.',
+      saveChromeBack: 'Αν δεν άνοιξε το Chrome, μπορείτε να συνεχίσετε εδώ, χωρίς ειδοποιήσεις.',
+      mineChrome: 'Οι ειδοποιήσεις λειτουργούν μέσω Chrome.',
       saveSaved: 'Η σελίδα σώθηκε στο κινητό. Τώρα ενεργοποιήστε τις ειδοποιήσεις.',
       saveDone: 'Οι ειδοποιήσεις είναι ενεργές.',
       saveMenu: 'Για να βρίσκετε τη σελίδα εύκολα, σώστε την και από το μενού του browser: «Προσθήκη στην αρχική οθόνη».',
@@ -1584,7 +1893,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       ios1: 'Πατήστε «Κοινοποίηση» στο Safari (το τετράγωνο με το βέλος προς τα πάνω).',
       ios2: 'Διαλέξτε «Προσθήκη στην οθόνη Αφετηρίας» και πατήστε «Προσθήκη».',
       ios3: 'Ανοίξτε τη σελίδα από το νέο εικονίδιο και πατήστε «Ενεργοποίηση ειδοποιήσεων».',
-      fPickup: 'Παραλαβή', fDrop: 'Προορισμός', fWhen: 'Πότε', tzNote: '(ώρα Ελλάδας)', fPhone: 'Κινητό', fEmail: 'Email', fNote: 'Σημείωση για τον οδηγό', fFlight: 'Πτήση', fPassenger: 'Επιβάτης', fPax: 'Άτομα', fBags: 'Αποσκευές', fPrice: 'Τιμή',
+      fPickup: 'Παραλαβή', fDrop: 'Προορισμός', fWhen: 'Πότε', tzNote: '(ώρα Ελλάδας)', fPhone: 'Κινητό', fEmail: 'Email', fNote: 'Σημείωση', fFlight: 'Πτήση', fPassenger: 'Επιβάτης', fPax: 'Άτομα', fBags: 'Αποσκευές', fPrice: 'Τιμή',
       airport: 'Αεροδρόμιο', flatWord: 'σταθερή τιμή', estWord: 'εκτίμηση',
       onboardTitle: 'Παροχές',
       p1: 'Κλιματισμός',
@@ -1599,11 +1908,44 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tAirport: 'Τέλος αεροδρομίου', tLuggage: 'Βαλίτσα, η καθεμία', tPrebook: 'Προμίσθωση, σε ποσό κάτω από {x}',
       howTitle: 'Πώς γίνεται',
       h1t: 'Κλείνετε online', h1d: 'Τουλάχιστον {lead} πριν από την παραλαβή.',
-      h2t: 'Αναλαμβάνει οδηγός', h2d: 'Το βλέπετε στο «Η κράτησή μου». Μισή ώρα πριν από το ραντεβού, εκεί θα βρείτε το όνομα του οδηγού, την πινακίδα του αυτοκινήτου και κουμπί για να τον καλέσετε.',
-      h3t: 'Ξεκινάμε', h3d: 'Ο οδηγός είναι εκεί την ώρα που κλείσατε.',
+      h2t: 'Αναλαμβάνει οδηγός', h2d: 'Το βλέπετε στο «Η κράτησή μου». Στο τελικό στάδιο, εκεί θα βρείτε το όνομα και την πινακίδα του ταξί, τον χάρτη και κουμπί για κλήση.',
+      h3t: 'Ξεκινάμε', h3d: 'Το ταξί είναι εκεί την ώρα που κλείσατε.',
       footer: 'Trip Finder, δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.'
     },
     en: {
+      // v44 · the new look for the passenger
+      h1a: 'Taxi to and from', h1b: 'the airport',
+      tr1: 'Official yellow taxi', tr2: 'One price, known in advance', tr3: 'Free cancellation up to 2 hours before',
+      back: 'Back', stepOf: 'Step {n} of {all}', stepOfShort: '{n} of {all}', n7: 'Contact',
+      ctTitle: 'How should we contact you?', ctPhone: 'On your mobile {phone}',
+      ctNetSub: 'Message and call over the internet', ctCall: 'Normal call', ctCallSub: 'We call your mobile',
+      ctRoaming: 'Make sure roaming is on and calls are not barred; otherwise we will not be able to call you.',
+      ctNetFrom: 'When you land, turn on the internet: the airport Wi-Fi or mobile data.',
+      ctNetTo: 'Keep the internet on your phone at pick-up time.',
+      errContact: 'Choose how we should contact you.', fContact: 'Contact',
+      rvNoBags: 'no luggage', rvOk1: 'Free cancellation up to 2 hours before', rvOk2: 'We wait 50′ after you come out of arrivals, however late the flight',
+      rvOk1To: 'Free cancellation up to 1 hour before',
+      rvBellAsk: 'At the final stage: the name and plate of your taxi. Tap «Allow».',
+      rvBellOn: 'At the final stage we will send you the name and plate of your taxi.',
+      rvBellPage: 'At the final stage you will see the name and plate of your taxi here.',
+      rvPayFrom: 'You pay in the taxi, at drop-off.', rvPayTo: '{method}, in the taxi, at drop-off.',
+      rvFlight: 'Flight {code} · lands {land}', rvFlightCode: 'Flight {code}', rvExit: 'Exit {n}',
+      fcLand: 'Landing', fcSug: 'Suggested pick-up', fcLands: 'Lands {day}',
+      fcStOk: 'On time', fcStSched: 'Schedule', fcStAir: 'In the air', fcStLanded: 'Landed',
+      fcStLate: 'Delayed', fcStCancel: 'Cancelled', fcStDiv: 'Diverted',
+      fcBags: 'After the luggage', fcBagsPass: 'After the luggage and passport control',
+      fcHand: 'Cabin bags only: you come out sooner', fcHandPass: 'After passport control',
+      fcExit: 'we wait for you at Exit {n}', fcInside: 'we wait for you inside, at arrivals',
+      mnHNew: 'Booking received', mnHAssigned: 'Your ride is assigned', mnHComing: 'Your taxi is on its way',
+      mnHArrived: 'Your taxi is here', mnHOnboard: 'Have a good trip', mnHDone: 'Ride completed', mnHCancelled: 'Booking cancelled',
+      mnSubNew: 'As soon as a driver takes it, you will see it here.',
+      mnEta: 'Arrives in {n} minutes', mnEta1: 'Arrives in 1 minute', mnEtaNow: 'Arriving now', mnAt: 'Pick-up {time}', mnExit: 'Exit {n}',
+      mnCar: 'Yellow taxi', mnPayTaxi: 'Pay in the taxi', mnWhere: 'Where to find your taxi',
+      mnYou: 'You', mnPickup: 'Pick-up', mnFacts: 'Booking details',
+      mnMapAria: 'Map: the taxi and the pick-up point', mnInside: 'Arrivals hall',
+      mnHome: 'Save on this phone', mnHomeHint: 'To find your booking with one tap.',
+      mnPushNo: 'Notifications are off: you will see the news only when you open this page. You can turn them on in the browser settings. We will contact you as you chose.',
+      mnPaid: 'Ride paid',
       chip: 'Sample', chipTest: 'Test', testNote: 'Test page. Bookings are not carried out yet.',
       confTest: 'Test page: the booking was recorded, but it will not be carried out.', footerTest: 'Trip Finder · test page. Distances and streets: © OpenStreetMap.',
       ccChip: 'Country', ccChoose: 'Choose country', ccTop: 'Common', ccAll: 'All countries', ccAria: 'Country of the mobile number',
@@ -1615,14 +1957,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errTooMany: 'Several bookings were already made with these details. Please try later.',
       errBusy: 'Too many bookings right now. Please try again in a few minutes.',
       tabCustomer: 'Customer page', tabDrivers: 'Drivers board',
-      eyebrow: 'Athens International Airport · ATH',
+      eyebrow: 'Athens International Airport',
       h1: 'Athens airport taxi at the official fare',
-      lead: 'To and from Athens Airport. Book online and know the price before you set off. A regular metered taxi, not a VIP service.',
+      lead: 'We track your flight.',
       signRoute: 'Airport ↔ Athens city centre', signFlat: 'Flat fare',
       signDay: 'Day · 05:00\u2060–\u206024:00', signNight: 'Night · 00:00\u2060–\u206005:00',
       signFoot: 'Price per taxi, for addresses inside the city-centre ring.',
       bookTitle: 'Book your taxi', goBook: 'Book a taxi',
-      n1: 'Ride', n2: 'Day', n3: 'Time', n4: 'People', n5: 'Bags', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
+      n1: 'Ride', n2: 'Date', n3: 'Time', n4: 'People', n5: 'Luggage', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
       s1: 'Day and time', s2: 'Your ride', s3: 'Passengers and luggage', s4: 'Your details',
       dirFrom: 'From the airport', dirTo: 'To the airport',
       areaTo: 'Where are you going?', areaFrom: 'Where do we pick you up?', areaNone: 'Address',
@@ -1675,23 +2017,26 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errFlight: 'Enter the flight number, e.g. A3 601.', errName: "Enter the passenger's name.", errNameDigits: 'The name cannot contain numbers.', errNameFull: "Enter the passenger's first and last name.", errWho: 'To continue, tick «I confirm».',
       errPhone: 'Enter your mobile number.', errEmail: 'Enter a valid email address.',
       revTitle: 'Check your booking', revLead: 'Check that the address, the day and the time are right.',
-      revConfirm: 'Confirm booking', revEdit: 'Edit',
+      revConfirm: 'Complete booking', revEdit: 'Edit',
       confTitle: 'Booking recorded',
       confSample: 'This is a sample: nothing was sent to anyone. The booking now shows on the Drivers board.',
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
       mineTitle: 'My booking', mineLoading: 'Loading…', mineDrop: 'Remove from the list',
       mineNew: 'Your booking is registered. As soon as a driver takes it, you will see it here.',
-      mineTaken: "Your ride has been assigned to a driver. We will let you know the driver's name and the car's plate half an hour before your pick-up.",
+      mineTaken: "Your ride has been assigned to a driver. We will let you know your taxi's details (name and plate) at the final stage.",
       mineAssigned: 'Your ride has been assigned to a driver.',
       mineSoon: "Your ride has been assigned to a driver. The driver's details will appear here shortly.",
-      mineReveal: "The driver's details will appear here at {time}.",
+      mineLate: 'Your taxi is late. You can cancel free of charge.',
       mineDriver: 'Your driver', minePlate: 'Plate', mineCall: 'Call the driver',
       mineArrivedFrom: 'Your driver is at the airport.', mineArrivedTo: 'Your driver is at the pick-up point.',
       mineOnboard: 'On board. Have a good trip!', mineDone: 'The trip is complete.',
       mineCancelled: 'This booking was cancelled.', mineCancelledYou: 'You cancelled this booking.',
       mineNoDriver: 'We are sorry, we could not find a driver for your ride. The booking has been cancelled; please make other arrangements.',
-      mineWhenFrom: 'You can cancel here at any time until your driver reaches the airport.',
-      mineWhenTo: 'You can cancel here at any time until your driver reaches the pick-up point.',
+      mineFreeFrom: 'Free cancellation until {time} (2 hours before pick-up).',
+      mineFreeTo: 'Free cancellation until {time} (1 hour before pick-up).',
+      mineFreeOver: 'Free cancellation ended at {time}.',
+      mineFreeRuleFrom: 'Free cancellation up to 2 hours before pick-up.',
+      mineFreeRuleTo: 'Free cancellation up to 1 hour before pick-up.',
       howLandTitle: 'When you land',
       howNet: "Turn on your mobile data, or connect to the airport's free Wi-Fi, «ATH Free Wi-Fi».",
       howOpen: 'Open this page again on the same phone and tap «My booking». Your driver will be shown there.',
@@ -1702,10 +2047,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       howMeetB: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 4 and 5. They will walk you to the car.',
       howMeet: 'Your driver will wait for you inside the arrivals hall, where passengers from your flight come out. They will walk you to the car.',
       howLate: 'If your flight is late, your driver is told and waits for you.',
-      revDriver: "You will see the driver's name and the car's plate in «My booking», half an hour before your pick-up.",
+      revDriver: "We will let you know your taxi's details (name and plate) at the final stage.",
       saveTitle: 'Save this page on your phone',
       saveWhy: 'To get notifications, find your driver, follow your booking and be guided to the exit where your driver waits for you.',
-      saveInstall: 'Save on my phone', savePush: 'Turn on notifications', saveNext: 'Continue', saveLater: 'Not now',
+      saveInstall: 'Save on my phone', savePush: 'Turn on notifications', saveNext: 'Continue', saveHere: 'Continue here, without notifications',
+      chromeGo: 'Open in Chrome',
+      saveChrome: 'Notifications work through Chrome. Your booking will continue there from this step.',
+      saveChromeBack: 'If Chrome did not open, you can continue here, without notifications.',
+      mineChrome: 'Notifications work through Chrome.',
       saveSaved: 'The page is saved on your phone. Now turn on notifications.',
       saveDone: 'Notifications are on.',
       saveMenu: 'To find the page easily, also save it from your browser menu: «Add to Home screen».',
@@ -1740,14 +2089,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tAirport: 'Airport fee', tLuggage: 'Per suitcase', tPrebook: 'Pre-booking fee, on amounts under {x}',
       howTitle: 'How it works',
       h1t: 'Book online', h1d: 'At least {lead} before pick-up.',
-      h2t: 'A driver takes it', h2d: "You see it in «My booking». Half an hour before your pick-up, you will find there the driver's name, the car's plate and a button to call the driver.",
+      h2t: 'A driver takes it', h2d: "You see it in «My booking». At the final stage, you will find there the driver's name, the car's plate, the map and a button to call.",
       h3t: 'We go', h3d: 'Your driver is there at the time you booked.',
       footer: 'Trip Finder, sample page. The name, the wording and the distances are placeholders. Distances and streets: © OpenStreetMap.'
     }
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '42', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '46', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -1825,7 +2174,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '' }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -1969,7 +2318,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       return;
     }
     var slots = timeChoices(F.date, athensNowMs());
-    if (slots.indexOf(F.time) === -1) F.time = '';
+    if (slots.indexOf(F.time) === -1) { if (F.time && F.time === FL.auto) FL.filled = ''; F.time = ''; }   // v44: the page's own suggestion follows
     var h = '<option value="">' + esc(t('timeChoose')) + '</option>';
     slots.forEach(function (s) {
       h += '<option value="' + s + '"' + (s === F.time ? ' selected' : '') + '>' + s + (isNight(s) ? ' · ' + esc(t('nightTag')) : '') + '</option>';
@@ -2003,7 +2352,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     DXB: 'Ντουμπάι', DOH: 'Ντόχα', AUH: 'Άμπου Ντάμπι', CAI: 'Κάιρο', AMM: 'Αμμάν', BEY: 'Βηρυτός', RUH: 'Ριάντ', JED: 'Τζέντα',
     JFK: 'Νέα Υόρκη', EWR: 'Νέα Υόρκη', ORD: 'Σικάγο', YYZ: 'Τορόντο', YUL: 'Μόντρεαλ', SIN: 'Σιγκαπούρη'
   };
-  var FL = { code: '', label: '', st: '', data: null, seq: 0, timer: 0, filled: '', sug: '' };
+  var FL = { code: '', label: '', st: '', data: null, seq: 0, timer: 0, filled: '', sug: '', auto: '' };
   var ICON_OK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
   var ICON_LAND = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg>';
 
@@ -2049,17 +2398,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     el.className = cls; el.innerHTML = h; el.hidden = !h;
   }
   // v42 (owner, 1/12/2026): «Μεγάλες αποσκευές» 0 (said at step 5): no luggage belt, out sooner.
-  function handOnly() { return F.dir === 'from' && !!F.visited[5] && F.bagsL === 0; }
+  function handOnly() { return F.dir === 'from' && !!F.visited[LUGGAGE_STEP] && F.bagsL === 0; }
   function flightGap() { return FL.data && FL.data.passport ? (handOnly() ? 35 : 45) : (handOnly() ? 15 : 25); }
-  // At step 5: the time chosen was for luggage: an earlier one, if the passenger wants it.
+  // v44: the luggage is asked before the time, so there is nothing to change later («Αλλαγή σε…» at the luggage is gone).
+  // A change of the luggage still moves a time the page itself suggested (renderTimes → renderFlightTime).
   function renderBagsWarn() {
-    renderFlightTime();   // the time step says the same (suggestion and reason) when the passenger goes back to it
-    var p = handOnly() ? flightPlanNow() : null, h = '';
-    if (p && p.kind === 'match' && F.time && F.time > p.time && slotOpen(F.date, p.time)) {
-      h = '<b>' + esc(t('handT')) + '</b><p>' + esc(t(FL.data.passport ? 'handPass' : 'hand').replace('{time}', p.time)) + '</p>' +
-        changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) + '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
-    }
-    $('bags-warn').innerHTML = h; $('bags-warn').hidden = !h;
+    $('bags-warn').innerHTML = ''; $('bags-warn').hidden = true;
+    if (F.date && F.dir === 'from') renderTimes(); else renderFlightTime();
   }
   // The suggested pick-up of the flight on that day ('' if none): it is offered even if it is not a half hour (v35).
   function flightSuggestion(iso) {
@@ -2084,21 +2429,43 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function changeBtn(iso, time, label) {
     return '<button type="button" class="fl-go" data-fl-day="' + iso + '" data-fl-time="' + time + '">' + esc(label) + '</button>';
   }
+  // v44: the flight card of the design (status, landing, suggested pick-up in yellow, why and where we wait)
+  var FC_ST = { landed: ['fcStLanded', 'ok'], departed: ['fcStAir', 'ok'], delayed: ['fcStLate', 'warn'], cancelled: ['fcStCancel', 'bad'],
+    diverted: ['fcStDiv', 'bad'], scheduled: ['fcStOk', 'ok'], estimated: ['fcStOk', 'ok'] };
+  // Today's flight has a status on its page; for another day the times are those of the timetable.
+  function flightStatus(d, landDate) {
+    if (d && landDate && landDate === todayIso(athensNowMs())) {
+      for (var i = 0; i < d.rows.length; i++) {
+        var r = d.rows[i], ld = r.arr < r.dep ? addDays(r.d, 1) : r.d;
+        if (ld === landDate && FC_ST[r.st]) return FC_ST[r.st];
+      }
+    }
+    return ['fcStSched', 'muted'];
+  }
+  function flightExit(d) { return d && d.passport != null ? (d.passport ? 1 : 5) : 0; }
+  function flightWhy(d) {
+    var k = d.passport ? (handOnly() ? 'fcHandPass' : 'fcBagsPass') : (handOnly() ? 'fcHand' : 'fcBags'), x = flightExit(d);
+    return t(k) + (meetOn() ? ' · ' + t('fcInside') : x ? ' · ' + t('fcExit').replace('{n}', x) : '');
+  }
   // Above the time: the flight and the suggested pick-up. Below it: a warning when the time does not suit the flight.
   function renderFlightTime() {
     var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '';
     if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
     if (p) {
       var why = t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
-      card = '<div class="fl-row">' + ICON_LAND + '<div class="fl-t"><b>' + esc(d.code + (d.airline ? ' · ' + d.airline : '')) + '</b><small>' +
-        esc(cityName(d) + ' → ' + t('flAthens')) + '</small>' + (d.passport ? '<span class="fl-pass">' + esc(t('flPass')) + '</span>' : '') + '</div>' +
-        (p.kind === 'none' ? '' : '<div class="fl-land">' + esc(p.land) + '<small>' + esc(p.landDate === F.date ? t('flLands') : fmtDate(p.landDate, S.lang)) + '</small></div>') + '</div>';
+      var st = p.kind === 'none' ? null : flightStatus(d, p.landDate);
+      card = '<div class="fc"><div class="fc-top"><b>' + esc(d.code) + '</b>' + (st ? '<span class="fc-st is-' + st[1] + '">' + esc(t(st[0])) + '</span>' : '') + '</div>' +
+        '<p class="fc-route">' + esc(cityName(d) + ' → ' + t('flAthens') + (d.airline ? ' · ' + d.airline : '')) + '</p>' +
+        (p.kind === 'none' ? '' :
+          '<div class="fc-grid"><div><small>' + esc(p.landDate === F.date ? t('fcLand') : t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang))) + '</small><strong>' + esc(p.land) + '</strong></div>' +
+          (p.kind === 'match' ? '<div><small>' + esc(t('fcSug')) + '</small><strong class="fc-sug">' + esc(p.time) + '</strong></div>' : '') + '</div>' +
+          (p.kind === 'match' ? '<p class="fc-why">' + esc(flightWhy(d)) + '</p>' : '')) + '</div>';
       if (p.kind === 'match') {
         sug = p.time;
-        card += '<div class="fl-sug"><b>' + esc(t('flSuggest').replace('{time}', p.time)) + '</b><p>' + esc(why) + '</p></div>';
         var key = FL.code + '|' + F.date;
-        if (!F.time && FL.filled !== key && slotOpen(F.date, p.time)) {   // once; the passenger can still change it
-          FL.filled = key; F.time = p.time; $('time').value = p.time; renderTimeButton(); renderMeter(); liveValidate();
+        // filled once per flight and day (the passenger can still change it); a time the page filled follows the suggestion
+        if (slotOpen(F.date, p.time) && ((!F.time && FL.filled !== key) || (F.time && F.time === FL.auto && F.time !== p.time))) {
+          FL.filled = key; FL.auto = p.time; F.time = p.time; $('time').value = p.time; renderTimeButton(); renderMeter(); liveValidate();
         }
         if (F.time && F.time < p.time) {
           warn = '<b>' + esc(t('flEarly').replace('{land}', p.land)) + '</b><p>' + esc(why) + '</p>' +
@@ -2230,6 +2597,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return L[b.pay === 'card' ? 'payCard' : 'payCash'] + ', ' + L.inTaxi;
   }
 
+  // v44 · how we contact the passenger (owner, 1/12/2026 22:41–22:48): Viber, WhatsApp or a normal call, nothing chosen
+  // beforehand. With a call: roaming on and no call barring. With Viber or WhatsApp: the internet on when they arrive.
+  var CONTACTS = ['viber', 'whatsapp', 'call'];
+  function contactName(c, lang) { return c === 'viber' ? 'Viber' : c === 'whatsapp' ? 'WhatsApp' : c === 'call' ? I18N[lang || S.lang].ctCall : ''; }
+  function renderContact() {
+    var c = F.contact, pi = phoneInfo($('phone').value, F.country);
+    CONTACTS.forEach(function (k) { $('ct-' + k).checked = c === k; });
+    $('ct-phone').textContent = pi.intl ? t('ctPhone').replace('{phone}', pi.intl) : '';
+    $('ct-phone').hidden = !pi.intl;
+    $('ct-call-note').hidden = c !== 'call';
+    $('ct-net-note').hidden = c !== 'viber' && c !== 'whatsapp';
+    $('ct-net-text').textContent = t(F.dir === 'to' ? 'ctNetTo' : 'ctNetFrom');
+  }
+
   function peopleFull() { return F.pax + F.kids >= T.maxPeople; }
   function renderSteppers() {
     Object.keys(STEP).forEach(function (k) {
@@ -2298,14 +2679,43 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       (noteOf(b) ? fact(L.fNote, noteOf(b), true) : '');
   }
 
+  // v44 · the check screen of the design: when (big), the two ends, who and how we contact them, the price, what we
+  // promise, the notifications, «Ολοκλήρωση» and how it is paid (in the taxi until the Viva payment exists, owner 2/12/2026).
+  function dayLabel(iso, lang) {
+    var today = todayIso(athensNowMs()), L = I18N[lang || S.lang];
+    return iso === today ? L.dToday : (iso === addDays(today, 1) ? L.dTomorrow : fmtDate(iso, lang || S.lang));
+  }
+  function reviewFlightLine(b) {
+    if (b.dir !== 'from' || !b.flight) return '';
+    var p = flightPlanNow(), out = [p && p.kind !== 'none' && p.land ? t('rvFlight').replace('{code}', b.flight).replace('{land}', p.land) : t('rvFlightCode').replace('{code}', b.flight)];
+    if (!b.meet && FL.st === 'ok' && flightExit(FL.data)) out.push(t('rvExit').replace('{n}', flightExit(FL.data)));
+    return out.join(' · ');
+  }
+  function endHtml(label, main, sub, cls) {
+    return '<span class="rv-dot ' + cls + '" aria-hidden="true"></span><div><span class="rv-k">' + esc(label) + '</span><span class="rv-v">' + esc(main) + '</span>' +
+      (sub ? '<span class="rv-s">' + esc(sub) + '</span>' : '') + '</div>';
+  }
+  var ICON_TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  function bellKey() {
+    if (!pushCan() || (isIOS() && !standalone())) return 'rvBellPage';
+    return Notification.permission === 'granted' ? 'rvBellOn' : (Notification.permission === 'denied' ? 'rvBellPage' : 'rvBellAsk');
+  }
   function renderReview() {
     if (!pending) return;
-    $('review-facts').innerHTML = bookingFacts(pending, S.lang, true, false);
+    var b = pending, lang = S.lang, L = I18N[lang], e = ends(b, lang), fl = reviewFlightLine(b), note = noteOf(b);
     renderMeter();
-    var r = $('review-rule');
-    r.hidden = pending.dir !== 'from';
-    r.innerHTML = pending.dir === 'from' ? t('revRule').replace('{name}', esc(pending.name)) : '';
-    var fw = $('review-flight'), msg = pending.dir === 'from' ? flightReviewText() : '';
+    $('rv-count').textContent = t('stepOfShort').replace('{n}', STEPS + 1).replace('{all}', STEPS + 1);
+    $('rv-when').innerHTML = '<b>' + esc(dayLabel(b.date) + ' · ' + b.time) + '</b><small>' + esc(t('tmGreek')) + '</small>';
+    $('rv-route').innerHTML = endHtml(L.fPickup, e.pickup, b.dir === 'from' ? fl : note, 'is-a') +
+      endHtml(L.fDrop, e.drop, b.dir === 'from' ? note : '', 'is-b');
+    $('rv-who').innerHTML = '<b>' + esc(b.name) + '</b><span>' + esc(fmtPeople(b.pax, b.kids, lang) + ' · ' + (b.bagsL || b.bagsS ? fmtBags(b.bagsL, b.bagsS, lang) : t('rvNoBags'))) + '</span>' +
+      '<span>' + esc(L.fContact + ': ' + contactName(b.contact, lang)) + ' · <span class="nw">' + esc(b.phoneIntl || b.phone) + '</span></span>';
+    // v45: free cancellation up to 2 hours before from the airport, 1 hour to the airport
+    $('rv-ok').innerHTML = (b.dir === 'from' ? ['rvOk1', 'rvOk2'] : ['rvOk1To']).map(function (k) { return '<li>' + ICON_TICK + '<span>' + esc(t(k)) + '</span></li>'; }).join('');
+    $('rv-bell-text').textContent = t(bellKey());
+    $('rv-pay-text').textContent = b.dir === 'to' && b.pay ? t('rvPayTo').replace('{method}', L[b.pay === 'card' ? 'payCard' : 'payCash']) : t('rvPayFrom');
+    $('review-rule').hidden = true;   // accepted with the tick at «Στοιχεία»
+    var fw = $('review-flight'), msg = b.dir === 'from' ? flightReviewText() : '';
     fw.textContent = msg; fw.hidden = !msg;
   }
 
@@ -2320,7 +2730,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   function renderCustomer() {
     renderDirMode(); renderFlightMode(); renderFlightInfo(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
-    renderReview(); renderConfirm(); renderMine(); renderMineBar(); renderSave();
+    renderReview(); renderConfirm(); renderMine(); renderMineBar(); renderSave(); renderContact();
     renderSteps();
     liveValidate();
   }
@@ -2569,16 +2979,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       date: F.date, time: $('time').value,
       flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, kids: F.kids, bagsL: F.bagsL, bagsS: F.bagsS,
       phone: pi.e164 || $('phone').value.trim(), phoneIntl: pi.intl, phoneCountry: pi.country, phoneState: pi.state,
-      email: $('email').value.trim(), notes: $('note').value.trim(), who: F.dir === 'from' && $('who').checked, tick: $('who').checked, meet: meetOn()
+      email: $('email').value.trim(), notes: $('note').value.trim(), who: F.dir === 'from' && $('who').checked, tick: $('who').checked, meet: meetOn(),
+      contact: F.contact || ''
     };
   }
 
   // The booking panel shows one step at a time. The yellow button checks that step and moves on.
-  var STEPS = 6;
-  // v34: the route comes first, so the flight is known before the day and the time (the owner, 30/11/2026).
-  // Step n shows the pane PANE[n]; the panes keep their old numbers (1 day, 2 time, 3 route).
-  var PANE = [0, 3, 1, 2, 4, 5, 6];
-  var STEP_FIELDS = { 1: ['dir', 'flight', 'area', 'street', 'number'], 2: ['date'], 3: ['time'], 4: [], 5: ['pay'], 6: ['name', 'phone', 'email', 'who'] };
+  // v44 (owner, 1/12/2026 23:46): the luggage comes before the time, so the pick-up suggested from the flight is right
+  // from the start; then the details and how we contact the passenger (Viber / WhatsApp / call); the check is step 8.
+  // Step n shows the pane PANE[n]; the panes keep their old numbers (1 day, 2 time, 3 route, 4 people, 5 luggage, 6 details).
+  var STEPS = 7;
+  var PANE = [0, 3, 1, 4, 5, 2, 6, 7];
+  var STEP_NAME = ['', 'n1', 'n2', 'n4', 'n5', 'n3', 'n6', 'n7'];
+  var LUGGAGE_STEP = 4;
+  var STEP_FIELDS = { 1: ['dir', 'flight', 'area', 'street', 'number'], 2: ['date'], 3: [], 4: ['pay'], 5: ['time'], 6: ['name', 'phone', 'email', 'who'], 7: ['contact'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -2593,18 +3007,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return STEP_FIELDS[n].every(function (f) { return !c[f]; });
   }
 
+  // v44: «Βήμα n από 8», the name of the step, a bar of segments and «Πίσω» (design 1/12/2026)
   function renderSteps() {
-    var c = checks(readForm()), reached = 1;
-    for (var k = 1; k <= STEPS; k++) if (F.visited[k]) reached = k;
-    for (var n = 1; n <= STEPS; n++) {
-      var cur = n === F.step, done = !cur && !!F.visited[n] && stepComplete(n, c), b = $('sn-' + n);
-      $('pane-' + PANE[n]).hidden = !cur;
-      b.disabled = n > reached;
-      b.classList.toggle('is-current', cur);
-      b.classList.toggle('is-done', done);
-      if (cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      $('sn-n-' + n).textContent = done ? '✓' : String(n);
-    }
+    var n, bar = $('wz-bar').children;
+    for (n = 1; n <= STEPS; n++) $('pane-' + PANE[n]).hidden = n !== F.step;
+    $('wz-title').textContent = t(STEP_NAME[F.step]);
+    $('wz-count').textContent = t('stepOf').replace('{n}', F.step).replace('{all}', STEPS + 1);
+    $('wz-back').hidden = F.step <= 1;
+    for (n = 0; n < bar.length; n++) bar[n].className = n < F.step ? 'is-on' : '';
+    if (F.step === STEPS) renderContact();
   }
 
   function go(n, align) {
@@ -2761,7 +3172,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     list[at + 1].focus({ preventScroll: true });
   }
 
-  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who'];
+  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who', 'contact'];
 
   function checks(v) {
     var nowMs = athensNowMs(), dateOk = !!v.date && dayStatus(v.date, nowMs) === 'open';
@@ -2774,6 +3185,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       date: dateOk ? null : 'errDate',
       time: dateOk && v.time && timeChoices(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
       flight: v.dir !== 'from' || (/\d/.test(v.flight) && v.flight.replace(/\s/g, '').length >= 3) ? null : 'errFlight',
+      contact: v.contact === 'viber' || v.contact === 'whatsapp' || v.contact === 'call' ? null : 'errContact',
       pay: v.dir !== 'to' || v.pay === 'cash' || v.pay === 'card' ? null : 'errPay',
       name: /\d/.test(v.name) ? 'errNameDigits' : (letters >= 2 ? null : 'errName'),
       who: v.tick ? null : 'errWho',
@@ -2806,12 +3218,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('save').hidden = which !== 'save';
     $('confirm').hidden = which !== 'confirm';
     $('mine').hidden = which !== 'mine';
-    if (which !== 'mine') { clearTimeout(MINE.timer); MINE.secret = ''; MINE.gen++; }   // stops asking the server
+    if (which !== 'mine') { clearTimeout(MINE.timer); MINE.secret = ''; MINE.gen++; mapDrop(); }   // stops asking the server
     renderMineBar();
   }
 
   function flashField(first) {
-    var el = first === 'date' ? $('cal') : $(first === 'dir' ? 'dir-from' : first), box = el && el.closest('.field');
+    var el = first === 'date' ? $('cal') : $(first === 'dir' ? 'dir-from' : (first === 'contact' ? 'ct-viber' : first)), box = el && el.closest('.field');
     if (!box) return;
     box.classList.remove('is-flash');
     void box.offsetWidth;   // starts the blinking again on every press
@@ -2821,7 +3233,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function focusFirstError(first) {
     flashField(first);
-    var target = first === 'date' ? null : $(first === 'dir' ? 'dir-from' : (first === 'time' ? 'time-btn' : first));
+    var target = first === 'date' ? null : $(first === 'dir' ? 'dir-from' : (first === 'time' ? 'time-btn' : (first === 'contact' ? 'ct-viber' : first)));
     if (target) target.focus({ preventScroll: true });
     if (!isText(target) || !phoneLike()) setTyping(false);
     settleSoon(true);
@@ -2837,7 +3249,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       go(F.step + 1, true);
       return;
     }
-    tried = { 1: true, 2: true, 3: true, 4: true, 5: true };
+    tried = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
     var res = validate();
     if (res.values.phoneState === 'check') F.phoneWarned = res.values.phone;   // warned once: a second press accepts the number
     if (!res.ok) { go(stepOf(res.first)); focusFirstError(res.first); return; }
@@ -2908,7 +3320,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var q = quoteFor(b);
     return {
       secret: F.secret, dir: b.dir, date: b.date, time: b.time, flight: b.flight || '', who: !!b.who, meet: !!b.meet,
-      pay: b.dir === 'to' ? (b.pay || '') : '',
+      pay: b.dir === 'to' ? (b.pay || '') : '', contact: b.contact || '',
       area: b.areaText, area_id: b.area || '', street: b.street, number: b.number || '', note: b.notes || '',
       // pax = όλα τα άτομα (ενήλικες + παιδιά)· children = πόσα από αυτά είναι κάτω των 12
       pax: b.pax + (b.kids || 0), children: b.kids || 0, bags_large: b.bagsL, bags_small: b.bagsS,
@@ -2942,7 +3354,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     writeMineCookie(list.slice(-4));
   }
   function keepMine(item) {
-    var list = mineList().filter(function (x) { return x.secret !== item.secret; });
+    var old = null, list = mineList().filter(function (x) { if (x.secret === item.secret) old = x; return x.secret !== item.secret; });
+    if (old && old.made && !item.made) item.made = old.made;   // v45: when this device made it stays with it
     list.push(item);
     try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* the booking is on the server either way */ }
     writeMineCookie(list.slice(-4));
@@ -2963,7 +3376,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         + '; SameSite=Lax' + (window.location.protocol === 'https:' ? '; Secure' : '');
     } catch (e) { /* no cookies here (e.g. a file opened from the disk) */ }
   }
-  function rememberMine(b, ref) { keepMine({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir }); }
+  // v45: `made` = when it was booked, Athens clock (athensNowMs): a booking made after its free-cancellation limit (only
+  // possible in the tests, with bookings up to 30′ before) gets the rule alone, without «έληξε».
+  function rememberMine(b, ref) { keepMine({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir, made: athensNowMs() }); }
 
   /* ---------- «Η κράτησή μου»: the booking as it stands now, the driver half an hour before, cancelling until «Άφιξη» ---------- */
   // The server finds the booking by the secret this device made when it was booked. It also decides (v38, owner 1/12):
@@ -2971,19 +3386,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   //  · the driver's first name, plate and phone (drv) come only from half an hour before the pick-up (reveal_at; if the
   //    flight is late, half an hour before the passenger comes out), of whoever has the booking then;
   //  · the passenger may cancel at any time until the driver presses «Άφιξη».
+  // v45 (owner 2/12/2026): the page says until when cancelling is free — 2 hours before the pick-up from the airport,
+  // 1 hour to the airport — and after that «έληξε»; 15′ after the appointment with no «Άφιξη»: «Το ταξί αργεί…».
+  // No «half an hour» to the passenger: the details come «στο τελικό στάδιο» (when they arrive depends on his phone).
   function mineBooking(d) {
     var kids = +d.children || 0;
     return { dir: d.dir, date: String(d.date || ''), time: d.time || '', flight: d.flight || '', name: d.name || '', meet: !!d.meet,
       pax: Math.max(1, (+d.pax || 1) - kids), kids: kids, bagsL: +d.bags_large || 0, bagsS: +d.bags_small || 0, pay: d.pay || '',
       area: d.area_id || '', areaText: d.area || '', street: d.street || '', number: d.number || '', notes: d.note || '' };
-  }
-  function clockAt(ms) {
-    try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)); }
-    catch (e) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-  }
-  function athensIsoAt(ms) {
-    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
-    catch (e) { return ''; }
   }
   // v38: on the English page the driver's name in Latin letters (ELOT 743, simplified): «Δημήτρης» → «Dimitris».
   function latinName(s) {
@@ -3012,6 +3422,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function mineOver(d) { return !!d && (d.status === 'cancelled' || d.status === 'onboard' || d.status === 'done'); }
   function mineDriver(d) { return d && d.drv && (d.status === 'taken' || d.status === 'arrived') && (d.drv.name || d.drv.plate) ? d.drv : null; }
   function mineRevealed(d) { return +d.reveal_at > 0 && Date.now() + SKEW >= +d.reveal_at; }
+  // v45: the appointment is the server's: half an hour after reveal_at (at the airport, when the passenger comes out,
+  // with the flight's delays). T.lateAfter minutes after it and still no «Άφιξη»: the taxi is late.
+  function mineLate(d) { return mineOpen(d) && +d.reveal_at > 0 && Date.now() + SKEW >= +d.reveal_at + (30 + T.lateAfter) * 60000; }
+  // v45: free cancellation until T.freeFrom / T.freeTo minutes before the booked pick-up (Athens clock throughout).
+  function mineFreeLine(d) {
+    var from = d.dir === 'from', p = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d.date || '')), q = /^(\d{1,2}):(\d{2})/.exec(d.time || '');
+    if (!p || !q) return '';
+    var limit = Date.UTC(+p[1], +p[2] - 1, +p[3], +q[1], +q[2]) - (from ? T.freeFrom : T.freeTo) * 60000, at = new Date(limit);
+    var hm = pad(at.getUTCHours()) + ':' + pad(at.getUTCMinutes());
+    var mine = mineList().filter(function (x) { return x.secret === MINE.secret; })[0];
+    if (mine && +mine.made >= limit) return t(from ? 'mineFreeRuleFrom' : 'mineFreeRuleTo');
+    return athensNowMs() < limit ? t(from ? 'mineFreeFrom' : 'mineFreeTo').replace('{time}', hm) : t('mineFreeOver').replace('{time}', hm);
+  }
   function mineStatusKey(d) {
     if (d.status === 'cancelled') return d.cancel_reason === 'no_driver' ? 'mineNoDriver' : (d.cancelled_by === 'passenger' ? 'mineCancelledYou' : 'mineCancelled');
     if (d.status === 'onboard') return 'mineOnboard';
@@ -3022,49 +3445,188 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return mineRevealed(d) ? 'mineSoon' : 'mineTaken';
   }
   // Pick-ups at the airport: what to do after landing, and where the driver waits (Exit 1; inside if «Παραλαβή μέσα»).
-  function mineHowKeys(d) {
-    var area = d.passport === true ? 'A' : (d.passport === false ? 'B' : '');
-    return ['howNet', 'howOpen', (d.meet ? 'howMeet' : 'howExit') + area, 'howLate'];
+  // v44: in the last half hour (the taxi is shown) only where to find it: «Πού θα βρείτε το ταξί».
+  function mineHowKeys(d, live) {
+    var area = d.passport === true ? 'A' : (d.passport === false ? 'B' : ''), where = (d.meet ? 'howMeet' : 'howExit') + area;
+    return live ? [where] : ['howNet', 'howOpen', where, 'howLate'];
+  }
+
+  // v44 · «Η κράτησή μου» of the design: a yellow banner (the booking, what happens now, how it is paid), the taxi on the map
+  // from the last half hour until boarding, the taxi itself (first name, plate, call), where to find it at the airport.
+  function mineHead(d) {
+    if (d.status === 'cancelled') return 'mnHCancelled';
+    if (d.status === 'onboard') return 'mnHOnboard';
+    if (d.status === 'done') return 'mnHDone';
+    if (mineArrived(d)) return 'mnHArrived';
+    if (mineDriver(d)) return 'mnHComing';
+    return d.assigned || d.driver ? 'mnHAssigned' : 'mnHNew';
+  }
+  function mineExit(d) { return d.dir === 'from' && !d.meet ? (+d.exit || (d.passport === true ? 1 : (d.passport === false ? 5 : 0))) : 0; }
+  function mineEta(d) {
+    var eta = d.pos && d.pos.eta != null ? +d.pos.eta : null;
+    if (eta == null || isNaN(eta)) return '';
+    return eta < 60 ? t('mnEtaNow') : (eta < 90 ? t('mnEta1') : t('mnEta').replace('{n}', Math.round(eta / 60)));
+  }
+  function mineSub(d) {
+    var x = mineExit(d), ex = x ? t('mnExit').replace('{n}', x) : '';
+    if (mineOver(d)) return d.status === 'cancelled' ? t(mineStatusKey(d)) : '';
+    if (mineArrived(d)) return d.dir === 'from' ? (d.meet ? t('mnInside') : ex) : '';
+    if (mineLate(d)) return t('mineLate');   // v45: at the top, where it is seen
+    if (mineDriver(d)) return [mineEta(d) || t('mnAt').replace('{time}', d.time), ex].filter(Boolean).join(' · ');
+    if (!d.assigned && !d.driver) return t('mnSubNew');
+    return t(mineStatusKey(d));
+  }
+  // Until the Viva payment exists the ride is paid in the taxi (owner, 2/12/2026); «Διαδρομή πληρωμένη» only when it is paid.
+  function minePay(d) {
+    var q = d.shown && typeof d.shown === 'object' && d.shown.type !== 'meter' && +d.shown.from > 0 ? d.shown : null;
+    var price = q ? fmtPrice({ type: q.type, from: +q.from, to: +(q.to || q.from) }, S.lang) : '';
+    var what = d.paid ? t('mnPaid') : (d.dir === 'to' && d.pay ? I18N[S.lang][d.pay === 'card' ? 'payCard' : 'payCash'] + ', ' + t('inTaxi') : t('mnPayTaxi'));
+    return price ? what + ' · ' + price : what;
+  }
+
+  /* ---------- v44 · the taxi on the map: free and without any account (MapLibre + OpenFreeMap, as in Taxi Chat) ----------
+     Loaded only when there is a taxi to show (from the last half hour until boarding). The pick-up at the airport is the
+     terminal until the owner sends the pin of the waiting point; elsewhere it is the point the driver's app found. */
+  var MAP = { loading: null, map: null, taxi: null, goal: null, goalKey: '', fitted: false };
+  var AIRPORT_PT = [23.9445, 37.9364];   // lng, lat
+  function mapBase() { return PAGE && PAGE.lang === 'en' ? '../maplibre/' : 'maplibre/'; }
+  function loadMapLib() {
+    if (window.maplibregl) return Promise.resolve(window.maplibregl);
+    if (MAP.loading) return MAP.loading;
+    MAP.loading = new Promise(function (ok, no) {
+      var css = document.createElement('link'), js = document.createElement('script'), left = 2;
+      // the map is made only when both its code and its styles are here (its sizes come from the styles)
+      function one() { if (--left === 0) { if (window.maplibregl) ok(window.maplibregl); else { MAP.loading = null; no(new Error('maplibre')); } } }
+      function fail() { MAP.loading = null; no(new Error('maplibre')); }
+      css.rel = 'stylesheet'; css.href = mapBase() + 'maplibre-gl.css'; css.onload = one; css.onerror = one;
+      js.src = mapBase() + 'maplibre-gl.js'; js.async = true; js.onload = one; js.onerror = fail;
+      document.head.appendChild(css); document.head.appendChild(js);
+    });
+    return MAP.loading;
+  }
+  function mapDrop() {
+    if (MAP.map) { try { MAP.map.remove(); } catch (e) { /* already gone */ } }
+    MAP.map = null; MAP.taxi = null; MAP.goal = null; MAP.goalKey = ''; MAP.fitted = false;
+  }
+  function markerEl(cls, text) {
+    var el = document.createElement('div');
+    el.className = cls;
+    el.innerHTML = '<span>' + esc(text) + '</span>';
+    return el;
+  }
+  function mineMap(d) {
+    var box = $('mine-map'), pos = d && d.pos, show = !!pos && !mineOver(d) && isFinite(+pos.lat) && isFinite(+pos.lng);
+    box.hidden = !show;
+    if (!show) { if (MAP.map) mapDrop(); return; }
+    box.setAttribute('aria-label', t('mnMapAria'));
+    var taxi = [+pos.lng, +pos.lat], x = mineExit(d);
+    var goal = d.dir === 'from' ? AIRPORT_PT : (pos.goal && pos.goal.length === 2 ? [+pos.goal[1], +pos.goal[0]] : null);
+    var goalText = d.dir === 'from' ? [t('mnYou'), d.meet ? t('mnInside') : (x ? t('mnExit').replace('{n}', x) : '')].filter(Boolean).join(' · ') : t('mnPickup');
+    loadMapLib().then(function (ml) {
+      if ($('mine-map').hidden || !MINE.data) return;
+      if (!MAP.map) {
+        MAP.map = new ml.Map({ container: 'mine-map-in', style: 'https://tiles.openfreemap.org/styles/dark', center: taxi, zoom: 13,
+          interactive: false, attributionControl: { compact: true }, fadeDuration: 0 });
+        MAP.taxi = new ml.Marker({ element: markerEl('mk-taxi', 'TAXI') }).setLngLat(taxi).addTo(MAP.map);
+      } else MAP.taxi.setLngLat(taxi);
+      var gk = goal ? goal.join(',') + '|' + goalText : '';
+      if (gk !== MAP.goalKey) {
+        if (MAP.goal) MAP.goal.remove();
+        MAP.goal = goal ? new ml.Marker({ element: markerEl('mk-you', goalText), anchor: 'bottom' }).setLngLat(goal).addTo(MAP.map) : null;
+        MAP.goalKey = gk;
+      }
+      if (goal) {
+        MAP.map.fitBounds([[Math.min(taxi[0], goal[0]), Math.min(taxi[1], goal[1])], [Math.max(taxi[0], goal[0]), Math.max(taxi[1], goal[1])]],
+          { padding: { top: 62, bottom: 36, left: 72, right: 72 }, maxZoom: 16, duration: MAP.fitted ? 700 : 0 });
+      } else MAP.map.easeTo({ center: taxi, zoom: 15, duration: MAP.fitted ? 700 : 0 });
+      MAP.fitted = true;
+    }, function () { $('mine-map').hidden = true; });
+  }
+
+  /* ---------- v46 · the digital voucher (owner 2/12/2026) ----------
+     The same top for the passenger and the driver's app: hirer, pick-up point, flight, date, time, taxi plate, driver's full
+     name, booked via «Εφαρμογή» (ticked; the radio-taxi line went). Values in Greek, for the police; the date in numbers, on
+     a line of its own. Plate and driver only at the last stage (the server gives drv, with full_name, from then). Under it,
+     for the passenger only, the ride in one line. No booking code: it stays on the yellow banner. */
+  var VC_AIA = 'AIA Ελ. Βενιζέλος';
+  function vcPickup(d) {
+    if (d.dir !== 'from') return placeLine(mineBooking(d), 'el');
+    if (d.meet) return VC_AIA + ', αίθουσα αφίξεων';
+    var x = mineExit(d);
+    return x ? VC_AIA + ', Gate ' + x : VC_AIA;
+  }
+  function vcDate(iso) { var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return p ? (+p[3]) + '/' + (+p[2]) + '/' + p[1] : ''; }
+  function vcValue(id, main, small, wait) {
+    var el = $(id);
+    el.className = wait ? 'vc-wait' : '';
+    el.innerHTML = esc(main) + (small && small !== main ? '<small>' + esc(small) + '</small>' : '');
+  }
+  function renderVoucher(d) {
+    var show = !!d && !mineOver(d);
+    $('mine-voucher').hidden = !show;
+    if (!show) return;
+    var drv = mineDriver(d), full = drv ? (drv.full_name || drv.name || '') : '', wait = 'Στο τελικό στάδιο · At the final stage';
+    var place = placeLine(mineBooking(d), S.lang), airport = S.lang === 'en' ? 'AIA El. Venizelos' : VC_AIA;
+    vcValue('vc-hirer', d.name || '');
+    vcValue('vc-pickup', vcPickup(d));
+    $('vc-flight-row').hidden = !(d.dir === 'from' && d.flight);
+    vcValue('vc-flight', d.flight || '');
+    vcValue('vc-date', vcDate(d.date));
+    vcValue('vc-time', d.time || '');
+    if (drv && drv.plate) vcValue('vc-plate', drv.plate); else vcValue('vc-plate', wait, '', true);
+    if (full) vcValue('vc-driver', full, latinName(full)); else vcValue('vc-driver', wait, '', true);
+    $('vc-ride').textContent = d.dir === 'from' ? airport + ' → ' + place : place + ' → ' + airport;
   }
 
   function renderMine() {
     if (!$('mine')) return;
-    var d = MINE.data, can = mineCan(d), st = $('mine-status'), when = $('mine-when'), e = $('mine-error'), key = MINE.msg || MINE.err;
-    var drv = mineDriver(d), how = !!d && d.dir === 'from' && !mineOver(d), reveal = '';
-    $('mine-ref').textContent = d ? t('ref') + ' ' + d.ref : '';
-    $('mine-facts').innerHTML = d ? bookingFacts(mineBooking(d), S.lang, false, false) : '';
-    st.textContent = d ? t(mineStatusKey(d)) : (MINE.err ? '' : t('mineLoading'));
-    st.className = 'mine-status' + (d ? ' is-' + (d.status === 'new' && (d.assigned || d.driver) ? 'assigned' : d.status) : '');
-    st.hidden = !st.textContent;
+    var d = MINE.data, can = mineCan(d), when = $('mine-when'), e = $('mine-error'), key = MINE.msg || MINE.err, lang = S.lang;
+    var drv = mineDriver(d), over = mineOver(d), how = !!d && d.dir === 'from' && !over, pay = '';
+    renderVoucher(d);   // v46
+    $('mine-ban').className = 'mn-ban' + (!d ? ' is-wait' : (d.status === 'cancelled' ? ' is-stop' : (over ? ' is-over' : '')));
+    $('mine-ref').textContent = d ? t('ref') + ' ' + d.ref + ' · ' + dayLabel(String(d.date)) + ' · ' + d.time : '';
+    $('mine-head').textContent = d ? t(mineHead(d)) : (MINE.err ? t('mineTitle') : t('mineLoading'));
+    $('mine-sub').textContent = d ? mineSub(d) : '';
+    $('mine-sub').hidden = !$('mine-sub').textContent;
+    if (d && !over) pay = minePay(d);
+    $('mine-pay-text').textContent = pay; $('mine-pay').hidden = !pay;
+    $('mine-pay').classList.toggle('is-paid', !!(d && d.paid));
+    mineMap(d);
     $('mine-driver').hidden = !drv;
     if (drv) {
-      $('mine-driver-name').textContent = S.lang === 'en' ? latinName(drv.name) : (drv.name || '');
-      $('mine-driver-plate').textContent = drv.plate || '';
-      $('mine-driver-plate').hidden = !drv.plate;
-      $('mine-driver-plate').setAttribute('aria-label', t('minePlate') + ' ' + (drv.plate || ''));
+      var nm = lang === 'en' ? latinName(drv.name) : (drv.name || '');
+      $('mine-av').textContent = (nm || 'T').charAt(0).toUpperCase();
+      $('mine-driver-name').textContent = nm || t('mnCar');
+      $('mine-driver-plate').textContent = [t('mnCar'), drv.plate].filter(Boolean).join(' · ');
       $('mine-call').hidden = !drv.phone;
       $('mine-call').setAttribute('href', drv.phone ? 'tel:' + drv.phone : '#');
     }
-    // the exact time the driver's details appear, on the day itself (the sentence above already says «half an hour before»)
-    if (d && mineOpen(d) && (d.assigned || d.driver) && !drv && !mineRevealed(d) && athensIsoAt(+d.reveal_at) === todayIso(athensNowMs())) {
-      reveal = t('mineReveal').replace('{time}', clockAt(+d.reveal_at));
-    }
-    $('mine-reveal').textContent = reveal; $('mine-reveal').hidden = !reveal;
     $('mine-how').hidden = !how;
-    $('mine-how-list').innerHTML = how ? mineHowKeys(d).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
-    // v40: notifications for this booking on this phone (on iPhone only from the page saved on the Home Screen)
-    var canPush = !!d && !mineOver(d) && pushCan() && (!isIOS() || standalone()) && !pushedRefs()[d.ref];
-    var iosHow = !!d && !mineOver(d) && !!BACKEND && isIOS() && !standalone();
+    $('mine-how-title').textContent = t(drv ? 'mnWhere' : 'howLandTitle');
+    $('mine-how-list').innerHTML = how ? mineHowKeys(d, !!drv).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
+    // notifications for this booking on this phone (on iPhone only from the page saved on the Home Screen)
+    // v43: on Android in another browser the same button opens this booking in Chrome (#b=…), where they work
+    var toCh = !!d && !over && wantChrome() && !pushedRefs()[d.ref];
+    var denied = !toCh && !!d && !over && pushCan() && (!isIOS() || standalone()) && Notification.permission === 'denied' && !pushedRefs()[d.ref];
+    var canPush = !toCh && !denied && !!d && !over && pushCan() && (!isIOS() || standalone()) && !pushedRefs()[d.ref];
+    var iosHow = !!d && !over && !!BACKEND && isIOS() && !standalone();
     if (canPush && Notification.permission === 'granted' && !MINE.pushBusy && !PUSH_AUTO[d.ref]) {   // v41: allowed once: no tap needed
       PUSH_AUTO[d.ref] = true; setTimeout(minePush, 0);
     }
-    $('mine-push-go').hidden = !canPush;
+    $('mine-push-go').hidden = !canPush && !toCh;
+    $('mine-push-go').textContent = t(toCh ? 'chromeGo' : 'pushOn');
     $('mine-push-go').disabled = !!MINE.pushBusy;
-    $('mine-push-note').textContent = MINE.pushMsg ? t(MINE.pushMsg) : '';
-    $('mine-push-note').hidden = !MINE.pushMsg;
-    $('mine-push').hidden = !canPush && !MINE.pushMsg;
+    var pushNote = toCh ? 'mineChrome' : (denied ? 'mnPushNo' : MINE.pushMsg);
+    $('mine-push-note').textContent = pushNote ? t(pushNote) : '';
+    $('mine-push-note').hidden = !pushNote;
+    $('mine-push').hidden = !canPush && !toCh && !pushNote;
     $('mine-ios').innerHTML = iosHow ? iosHowHtml() : ''; $('mine-ios').hidden = !iosHow;
-    when.textContent = can ? t(d.dir === 'from' ? 'mineWhenFrom' : 'mineWhenTo') : '';
+    // v44: saving the page on the phone is offered after the booking, not asked before it
+    $('mine-home').hidden = !(d && !over && SAVE.prompt && !SAVE.installed && !standalone());
+    $('mine-home').disabled = !!SAVE.busy;
+    $('mine-facts').innerHTML = d ? bookingFacts(mineBooking(d), lang, false, false) + (d.contact ? fact(t('fContact'), contactName(d.contact, lang)) : '') : '';
+    $('mine-facts-box').hidden = !d;
+    when.textContent = can && !mineLate(d) ? mineFreeLine(d) : '';   // v45: when late, the banner says it is free
     when.hidden = !when.textContent;
     $('mine-cancel').hidden = !can || MINE.ask;
     $('mine-ask').hidden = !can || !MINE.ask;
@@ -3072,13 +3634,22 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('mine-yes').disabled = MINE.busy; $('mine-no').disabled = MINE.busy;
     e.textContent = key ? t(key) : ''; e.hidden = !key;
   }
+  function mineHome() {
+    var p = SAVE.prompt;
+    if (!p || SAVE.busy) return;
+    SAVE.prompt = null; SAVE.busy = true; renderMine();
+    Promise.resolve(p.prompt()).then(function () { return p.userChoice; }).then(function (c) {
+      if (c && c.outcome === 'accepted') SAVE.installed = true;
+    }, function () { /* closed without saving */ }).then(function () { SAVE.busy = false; renderMine(); });
+  }
 
-  // Asks again every 30 seconds while the page is open, and just after the driver's details are due.
+  // Asks again every 30 seconds while the page is open (every 15 while the taxi is on its way), and just after the
+  // taxi's details are due.
   function mineTick() {
     clearTimeout(MINE.timer);
     var d = MINE.data;
     if (!MINE.secret || $('mine').hidden || MINE.err === 'mineNone' || mineOver(d)) return;
-    var wait = 30000, left = d && mineOpen(d) && !mineDriver(d) ? +d.reveal_at - (Date.now() + SKEW) : 0;
+    var wait = d && mineDriver(d) && !mineArrived(d) ? 15000 : 30000, left = d && mineOpen(d) && !mineDriver(d) ? +d.reveal_at - (Date.now() + SKEW) : 0;
     if (left > 0 && left < wait) wait = left + 1500;
     MINE.timer = setTimeout(loadMine, wait);
   }
@@ -3104,6 +3675,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function openMine(secret, scroll) {
     if (!BACKEND || !SECRET_RE.test(secret || '')) return false;
+    if (MINE.secret !== secret) mapDrop();
     MINE.secret = secret; MINE.data = null; MINE.err = ''; MINE.msg = ''; MINE.ask = false; MINE.busy = false; MINE.pushMsg = '';
     showPanel('mine'); renderMine(); loadMine();
     if (scroll) $('book-card').scrollIntoView({ block: 'start' });
@@ -3176,6 +3748,36 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function standalone() { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function isIOS() { var u = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
   function inAppBrowser() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|Snapchat/i.test(navigator.userAgent || ''); }
+  // v43 (owner, 1/12/2026): on Android the notifications arrive reliably only through Chrome (from a page saved by an
+  // «ad blocker» browser they did not come with the browser closed). Any other browser, and the browsers inside apps
+  // (Facebook, Viber…), get «Άνοιγμα στο Chrome»: the same page opens in Chrome and the booking goes on there from the
+  // same step (the booking half done travels in the address, #d=…, never to a server). In Chrome nothing is asked.
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent || '') || !!(navigator.userAgentData && navigator.userAgentData.platform === 'Android');
+  }
+  function inChrome() {
+    var b = navigator.userAgentData && navigator.userAgentData.brands, u = navigator.userAgent || '', i;
+    if (b && b.length) { for (i = 0; i < b.length; i++) if (b[i] && b[i].brand === 'Google Chrome') return true; return false; }
+    return /Chrome\/\d/.test(u) && !/; wv\)|Version\/\d|SamsungBrowser|EdgA?\/|OPR\/|OPT\/|YaBrowser|UCBrowser|DuckDuckGo|Firefox|Vivaldi|MiuiBrowser|HuaweiBrowser|HeyTapBrowser/i.test(u);
+  }
+  function wantChrome() { return !!BACKEND && isAndroid() && !inChrome(); }
+  // The same address, opened by Android in Chrome (intent link). Without Chrome on the phone, Android offers it in Play.
+  function chromeUrl(hash) {
+    var l = window.location;
+    return 'intent://' + l.host + l.pathname + l.search + (hash || '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+  function toChrome(hash) {
+    var a = document.createElement('a');
+    a.href = chromeUrl(hash); a.rel = 'noopener'; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    // Back on this page (Chrome did not open, or the passenger came back): from now on it may also go on here.
+    setTimeout(function () { SAVE.chromeTried = true; renderSave(); }, 2500);
+  }
+  function packDraft(d) {
+    var bytes = new TextEncoder().encode(JSON.stringify({ F: d.F, els: d.els })), bin = '', i;
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return window.btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
   function pushCan() { return !!(BACKEND && BACKEND.vapid && window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); }
   function pushedRefs() { try { return JSON.parse(window.localStorage.getItem(PUSH_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function markPushed(ref) { try { var m = pushedRefs(); m[ref] = Date.now(); window.localStorage.setItem(PUSH_KEY, JSON.stringify(m)); } catch (e) { /* the button shows again */ } }
@@ -3219,12 +3821,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return '<h4>' + esc(t('iosTitle')) + '</h4><ol>' + ['ios1', 'ios2', 'ios3'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ol>';
   }
 
+  // v44 «Ολοκλήρωση» (owner, 1/12/2026): no «Αποθηκεύστε» step before the check any more; the notifications are asked by
+  // the button itself and saving on the phone is offered after the booking. What stays: Android in another browser goes
+  // on in Chrome (v43), and an app's own browser on iPhone is asked to open the page in Safari.
   function saveWanted() {
-    if (!BACKEND || !phoneLike() || SAVE.skipped || SAVE.sub) return false;
-    return !(standalone() && pushCan() && Notification.permission === 'granted');
+    if (!BACKEND || !phoneLike() || SAVE.skipped) return false;
+    return wantChrome() || (inAppBrowser() && isIOS());
   }
+
   function saveMode() {
     if (SAVE.sub) return 'done';
+    if (wantChrome()) return 'chrome';   // v43
     if (inAppBrowser()) return 'inapp';
     if (isIOS() && !standalone()) return 'ios';
     if (!pushCan()) return 'nopush';
@@ -3236,13 +3843,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderSave() {
     if (!$('save')) return;
     var m = saveMode(), st = $('save-state');
-    var key = { inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone', failed: 'pushLater' }[m]
+    var key = { chrome: SAVE.chromeTried ? 'saveChromeBack' : 'saveChrome', inapp: 'saveInApp', ios: 'saveIos', nopush: 'saveNoPush', denied: 'saveDenied', done: 'saveDone', failed: 'pushLater' }[m]
       || SAVE.msg || ((SAVE.installed || standalone()) && m === 'push' ? 'saveSaved' : '');
     st.textContent = key ? t(key) + (m === 'done' && !SAVE.installed && !standalone() ? ' ' + t('saveMenu') : '') : ''; st.hidden = !key;
     st.classList.toggle('is-ok', m === 'done');
-    $('save-go').textContent = t(m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
+    $('save-go').textContent = t(m === 'chrome' ? 'chromeGo' : m === 'install' ? 'saveInstall' : (m === 'push' ? 'savePush' : 'saveNext'));
     $('save-go').disabled = SAVE.busy;
-    $('save-later').hidden = true;   // v42 (owner, 1/12/2026): no «Όχι τώρα»
+    // v42 (owner, 1/12/2026): no «Όχι τώρα». v43: only after «Άνοιγμα στο Chrome», for a phone where Chrome did not open.
+    $('save-later').hidden = !(m === 'chrome' && SAVE.chromeTried);
   }
   function showSave() {
     SAVE.msg = '';
@@ -3250,8 +3858,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('save').focus({ preventScroll: true });
   }
   function saveGo() {
-    var m = saveMode(), p;
+    var m = saveMode(), p, d;
     if (SAVE.busy) return;
+    if (m === 'chrome') {
+      draftSave(); d = draftRead();
+      toChrome(d && !d.done && d.F && d.els ? '#d=' + packDraft(d) : '');
+      return;
+    }
     if (m === 'install') {
       p = SAVE.prompt; SAVE.prompt = null; SAVE.busy = true; renderSave();
       Promise.resolve(p.prompt()).then(function () { return p.userChoice; }).then(function (c) {
@@ -3327,9 +3940,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (saveWanted()) showSave(); else toReview();
     return true;
   }
+  // v43: the booking half done, brought here by «Άνοιγμα στο Chrome» from another browser (#d=…): it goes on from
+  // «Αποθηκεύστε», as on the page saved on the phone. The address bar loses it at once.
+  function draftFromHash() {
+    var m = /^#d=([A-Za-z0-9_-]{8,})$/.exec(window.location.hash || ''), d = null;
+    if (!m || !BACKEND) return false;
+    try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) { /* it stays in the address bar */ }
+    try { d = JSON.parse(new TextDecoder().decode(keyBytes(m[1]))); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !d.F || typeof d.F !== 'object' || !d.els || typeof d.els !== 'object') return false;
+    draftWrite({ id: newSecret().slice(0, 16), at: Date.now(), path: draftPath(), F: d.F, els: d.els });
+    return draftResume();
+  }
   function minePush() {
     var d = MINE.data, secret = MINE.secret;
     if (!d || !secret || MINE.pushBusy) return;
+    if (wantChrome()) { toChrome('#b=' + secret); return; }   // v43: Chrome opens this booking and asks there
     MINE.pushBusy = true; MINE.pushMsg = ''; renderMine();
     askPush().then(function (sub) { return sendPush(secret, d.ref, sub); }).then(function (ok) {
       MINE.pushMsg = ok ? 'pushOk' : 'pushFail';
@@ -3389,8 +4014,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         if (r && r.ok && r.ref) {
           b.id = r.ref; b.driver = 0; b.sample = false; b.secret = F.secret;
           rememberMine(b, r.ref); draftDone(r.ref);
-          pushFor(b.secret, r.ref);
+          (PERM || Promise.resolve()).then(function () { pushFor(b.secret, r.ref); });   // after the browser's answer, if it was asked
           lastBooking = b; pending = null; tried = {}; F.secret = '';
+          // v44: straight to «Η κράτησή μου» (the banner says that it was booked)
+          if (openMine(b.secret, true)) return;
           showPanel('confirm'); renderConfirm(); settleSoon(true);
           $('confirm').focus({ preventScroll: true });
           return;
@@ -3413,8 +4040,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   // The server said no. A problem with one answer goes back to its step; anything else is explained on the check screen.
-  var REFUSED_FIELD = { dir: 'dir', time: 'time', too_soon: 'time', day_full: 'date', area: 'area', street: 'street', flight: 'flight', pay: 'pay', who: 'who', name: 'name', phone: 'phone', email: 'email' };
-  var FIELD_ERR = { dir: 'errDir', time: 'errTime', date: 'errDate', area: 'errArea', street: 'errStreet', flight: 'errFlight', pay: 'errPay', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
+  var REFUSED_FIELD = { contact: 'contact', dir: 'dir', time: 'time', too_soon: 'time', day_full: 'date', area: 'area', street: 'street', flight: 'flight', pay: 'pay', who: 'who', name: 'name', phone: 'phone', email: 'email' };
+  var FIELD_ERR = { contact: 'errContact', dir: 'errDir', time: 'errTime', date: 'errDate', area: 'errArea', street: 'errStreet', flight: 'errFlight', pay: 'errPay', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
   function refused(code) {
     var field = REFUSED_FIELD[code];
     if (!field) {
@@ -3441,13 +4068,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   // Step 2 of 2: only now is the booking recorded.
+  // v44 «Ολοκλήρωση»: the same tap asks for the notifications (the browser asks only the first time; no page can skip
+  // its question) and sends the booking. The booking never waits for the answer and never depends on it.
+  var PERM = null;
+  function askPermissionNow() {
+    PERM = null;
+    if (!pushCan() || (isIOS() && !standalone()) || Notification.permission !== 'default') return;
+    try { PERM = Promise.resolve(Notification.requestPermission()).then(null, function () { return 'default'; }); } catch (e) { PERM = null; }
+  }
   function confirmBooking() {
     if (!pending || NET.sending) return;
     if (draftBooked()) return;   // v41: already booked from the other window (browser / page saved on the phone)
     var res = validate();   // the time limit may have passed while the passenger was checking
     if (!res.ok) { pending = null; showPanel('form'); go(stepOf(res.first)); focusFirstError(res.first); return; }
     var b = res.values;
-    if (BACKEND) { sendBooking(b); return; }
+    if (BACKEND) { askPermissionNow(); sendBooking(b); return; }
     b.id = 'TF-' + ('000' + S.seq).slice(-4);
     b.driver = 0; b.sample = false;
     S.seq += 1;
@@ -3524,12 +4159,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       $(id).addEventListener('change', function () {
         if (!F.dir) delete tried[stepOf('dir')];   // the fields that appear now are not marked at once
         F.dir = $('dir-to').checked ? 'to' : ($('dir-from').checked ? 'from' : '');
-        renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode(); renderMeter();
+        renderDirMode(); renderFlightMode(); renderPayMode(); renderNameMode(); renderMeter(); renderContact();
         lookFlight(true);
         validate(['dir']);
         liveValidate();
       });
     });
+    // v44: how we contact the passenger
+    CONTACTS.forEach(function (k) {
+      $('ct-' + k).addEventListener('change', function () {
+        if ($('ct-' + k).checked) F.contact = k;
+        renderContact(); validate(['contact']); liveValidate();
+      });
+    });
+    $('wz-back').addEventListener('click', function () { if (F.step > 1) go(F.step - 1, true); });
+    $('mine-home').addEventListener('click', mineHome);
     ['pay-cash', 'pay-card'].forEach(function (id) {
       $(id).addEventListener('change', function () {
         F.pay = $('pay-card').checked ? 'card' : ($('pay-cash').checked ? 'cash' : '');
@@ -3683,8 +4327,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     setView(viewFromHash());
     if (BACKEND) {
       loadCalendar();
-      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); SAVE.prompt = e; renderSave(); });
-      window.addEventListener('appinstalled', function () { SAVE.installed = true; SAVE.prompt = null; renderSave(); });
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); SAVE.prompt = e; renderSave(); renderMine(); });
+      window.addEventListener('appinstalled', function () { SAVE.installed = true; SAVE.prompt = null; renderSave(); renderMine(); });
       if (pushCan()) {
         navigator.serviceWorker.register(swUrl()).catch(function () { /* notifications stay off */ });
         navigator.serviceWorker.addEventListener('message', function (e) {
@@ -3692,7 +4336,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           if (e.data && e.data.type === 'tf-refresh') mineFresh();   // v42: a notification came: the page shows the same
         });
       }
-      if (!mineFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
+      if (!mineFromHash() && !draftFromHash() && standalone() && !draftResume()) { var up = mineUpcoming(); if (up.length) openMine(up[0].secret, true); }
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState !== 'visible') return;
         if (!NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();   // v41: booked meanwhile in the other window
