@@ -820,28 +820,27 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .mn-plate{margin:0;font-size:.875rem;color:var(--muted)}
 .mn-call{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--sign);color:var(--sign-ink)}
 .mn-call[hidden]{display:none}
-/* v46 · the digital voucher (owner 2/12/2026): light like paper, every value at the size of the name */
-.vc{background:#F2F1EA;color:#16181B;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+/* v47 · the digital voucher (owner 2/12 and 3/12/2026, image approved 3/12 15:04): only for pick-ups at the airport;
+   «ΕΔΧ ΤΑΞΙ / ΨΗΦΙΑΚΟ VOUCHER» with a blue «Digital taxi voucher»; the pick-up point first; black on cream, a thin line between
+   the rows; every value on one line. On a phone narrower than usual everything a little smaller (cqw: 22px at the 324px card of a 390px phone),
+   and a value that still does not fit shrinks alone (vcFit). */
+.vc{container-type:inline-size;background:#F2F1EA;color:#000;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .vc[hidden]{display:none}
-.vc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px;border-bottom:2px dashed #C3C0B4}
-.vc-title{display:flex;flex-direction:column;gap:3px}
-.vc-title h3{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.875rem;line-height:.95;letter-spacing:.02em;color:#16181B}
-.vc-title span{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:#55585F}
-.vc-taxi{font-family:var(--font-display);font-weight:800;font-size:1.375rem;line-height:1;letter-spacing:.1em;background:var(--sign);color:#16181B;padding:5px 10px 3px;border-radius:7px 7px 3px 3px;border:2px solid #16181B}
-.vc-grid{margin:0;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
-.vc-f{display:flex;flex-direction:column;gap:1px;min-width:0}
+.vc-head{display:flex;flex-direction:column;gap:4px;padding:14px 16px 12px;border-bottom:2px solid #000}
+.vc-head h3{margin:0;font-family:var(--font-body);text-transform:none;font-weight:800;font-size:1.375rem;font-size:min(1.375rem,6.8cqw);line-height:1.15;letter-spacing:0;color:#000;white-space:nowrap}
+.vc-head span{font-size:.8125rem;font-weight:600;line-height:1.2;color:#1D4ED8}
+.vc-grid{margin:0;padding:4px 16px 12px;display:flex;flex-direction:column}
+.vc-f{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid #CFCBBE;min-width:0}
+.vc-f:last-child{border-bottom:0;padding-bottom:2px}
 .vc-f[hidden]{display:none}
-.vc-f dt{font-size:.6875rem;font-weight:700;letter-spacing:.08em;color:#55585F}
-.vc-f dd{margin:0;font-size:1.375rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;color:#16181B}
-.vc-f dd small{display:block;font-size:.9375rem;font-weight:600;color:#3B3E45}
-.vc-f dd.vc-wait{font-size:1.125rem;font-weight:600;color:#3B3E45}
-.vc-via{display:flex;align-items:center;gap:10px}
-.vc-tick{flex:none;width:26px;height:26px;box-sizing:border-box;border:2.5px solid #16181B;border-radius:6px;background:#16181B;display:grid;place-items:center}
-.vc-via span:last-child{display:flex;flex-direction:column}
-.vc-via small{font-size:.8125rem;font-weight:400;color:#55585F}
-.vc-ride{margin:0;background:#E3E0D5;padding:11px 16px 13px;display:flex;flex-direction:column;gap:1px}
-.vc-ride span{font-size:.6875rem;font-weight:700;letter-spacing:.08em;color:#55585F}
-.vc-ride b{font-size:.9375rem;font-weight:700;overflow-wrap:anywhere;color:#16181B}
+.vc-f dt{font-size:.6875rem;font-size:min(.6875rem,3.4cqw);font-weight:700;letter-spacing:.03em;color:#2B2D31;white-space:nowrap}
+.vc-f dd{margin:0;min-width:0}
+.vc-v{display:block;font-size:1.375rem;font-size:min(1.375rem,6.8cqw);font-weight:700;line-height:1.2;color:#000;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vc-wait .vc-v{font-size:1.125rem;font-size:min(1.125rem,5.56cqw);font-weight:600;line-height:1.25;color:#2B2D31}
+.vc-f dd small{display:block;font-size:.9375rem;font-size:min(.9375rem,4.63cqw);font-weight:600;color:#2B2D31;white-space:nowrap}
+.vc-ride{margin:0;background:#E3E0D5;padding:11px 16px 13px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.vc-ride span{font-size:.6875rem;font-size:min(.6875rem,3.4cqw);font-weight:700;letter-spacing:.03em;color:#2B2D31;white-space:nowrap}
+.vc-ride b{font-size:.9375rem;font-size:min(.9375rem,4.63cqw);font-weight:700;color:#000;white-space:nowrap}
 .mn-call:focus-visible{outline:none;box-shadow:0 0 0 4px var(--halo)}
 .mine-how{background:var(--ground);border:1px solid var(--edge);border-radius:18px}
 .mine-how h4{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -901,7 +900,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v46</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v47</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1201,19 +1200,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <div class="confirm" id="mine" tabindex="-1" hidden>
           <!-- v46: the digital voucher, open at the top (owner 2/12/2026). Labels in Greek and English: for the police and a foreign passenger -->
           <section class="vc" id="mine-voucher" aria-label="Ψηφιακό voucher · Digital voucher" hidden>
-            <div class="vc-head">
-              <div class="vc-title"><h3>ΨΗΦΙΑΚΟ VOUCHER</h3><span>DIGITAL VOUCHER</span></div>
-              <span class="vc-taxi" aria-hidden="true">TAXI</span>
-            </div>
+            <div class="vc-head"><h3>ΕΔΧ ΤΑΞΙ<br>ΨΗΦΙΑΚΟ VOUCHER</h3><span>Digital taxi voucher</span></div>
             <dl class="vc-grid">
-              <div class="vc-f"><dt>ΣΤΟΙΧΕΙΑ ΜΙΣΘΩΤΗ · HIRER</dt><dd id="vc-hirer"></dd></div>
               <div class="vc-f"><dt>ΣΗΜΕΙΟ ΠΑΡΑΛΑΒΗΣ · PICK-UP POINT</dt><dd id="vc-pickup"></dd></div>
+              <div class="vc-f"><dt>ΣΤΟΙΧΕΙΑ ΜΙΣΘΩΤΗ · HIRER</dt><dd id="vc-hirer"></dd></div>
               <div class="vc-f" id="vc-flight-row"><dt>ΑΡΙΘΜΟΣ ΠΤΗΣΗΣ · FLIGHT NO.</dt><dd id="vc-flight"></dd></div>
               <div class="vc-f"><dt>ΗΜΕΡΟΜΗΝΙΑ · DATE</dt><dd id="vc-date"></dd></div>
               <div class="vc-f"><dt>ΩΡΑ · TIME</dt><dd id="vc-time"></dd></div>
               <div class="vc-f"><dt>ΑΡΙΘΜΟΣ ΚΥΚΛΟΦΟΡΙΑΣ ΤΑΞΙ · TAXI PLATE</dt><dd id="vc-plate"></dd></div>
               <div class="vc-f"><dt>ΟΝΟΜΑΤΕΠΩΝΥΜΟ ΟΔΗΓΟΥ · DRIVER</dt><dd id="vc-driver"></dd></div>
-              <div class="vc-f"><dt>ΜΕΣΟ ΚΡΑΤΗΣΗΣ · BOOKED VIA</dt><dd class="vc-via"><span class="vc-tick" role="img" aria-label="Ναι · Yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFCF00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>Εφαρμογή<small>App</small></span></dd></div>
             </dl>
             <p class="vc-ride"><span>Η ΔΙΑΔΡΟΜΗ ΣΑΣ · YOUR RIDE</span><b id="vc-ride"></b></p>
           </section>
@@ -1795,7 +1790,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       time: 'Ώρα παραλαβής (ώρα Ελλάδας)', timeFirstDay: 'Διαλέξτε πρώτα ημέρα', tmTitle: 'Ώρα παραλαβής', tmGreek: 'ώρα Ελλάδας', tmNone: 'Δεν υπάρχουν ελεύθερες ώρες αυτή τη μέρα.',
       partNight: 'Νύχτα · νυχτερινή τιμή', partMorning: 'Πρωί', partAfternoon: 'Απόγευμα', partEvening: 'Βράδυ', timeChoose: 'Διαλέξτε ώρα', nightTag: 'νύχτα',
       leadHint: 'Δεχόμαστε κρατήσεις έως {lead} πριν από την παραλαβή.',
-      flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
+      flLooking: 'Αναζήτηση της πτήσης…', flFrom: 'από {city}', flKindDom: 'Εσωτερικού', flKindIn: 'Εντός Schengen', flKindOut: 'Εκτός Schengen', flNone: 'Δεν βρίσκουμε την πτήση {code}', flNoneHint: 'Ελέγξτε τον αριθμό στο εισιτήριό σας. Μπορείτε και να συνεχίσετε.',
       flAthens: 'Αθήνα', flLands: 'φτάνει', flPass: 'Έλεγχος διαβατηρίων', flSuggest: 'Προτείνουμε {time}', flTag: 'προτείνεται',
       flBags: 'Υπολογίζουμε 25 λεπτά μετά την προσγείωση, για τις βαλίτσες.', flBagsPass: 'Υπολογίζουμε 45 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων και τις βαλίτσες.',
       flHand: 'Υπολογίζουμε 15 λεπτά μετά την προσγείωση: έχετε μόνο χειραποσκευή.', flHandPass: 'Υπολογίζουμε 35 λεπτά μετά την προσγείωση, για τον έλεγχο διαβατηρίων: έχετε μόνο χειραποσκευή.',
@@ -1984,7 +1979,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       time: 'Pick-up time (Greek time)', timeFirstDay: 'Choose a day first', tmTitle: 'Pick-up time', tmGreek: 'Greek time', tmNone: 'No free times on this day.',
       partNight: 'Night · night fare', partMorning: 'Morning', partAfternoon: 'Afternoon', partEvening: 'Evening', timeChoose: 'Choose a time', nightTag: 'night',
       leadHint: 'We take bookings up to {lead} before pick-up.',
-      flLooking: 'Looking up the flight…', flFrom: 'from {city}', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
+      flLooking: 'Looking up the flight…', flFrom: 'from {city}', flKindDom: 'Domestic', flKindIn: 'Schengen', flKindOut: 'Non-Schengen', flNone: "We can't find flight {code}", flNoneHint: 'Check the number on your ticket. You can also continue.',
       flAthens: 'Athens', flLands: 'lands', flPass: 'Passport control', flSuggest: 'We suggest {time}', flTag: 'suggested',
       flBags: 'We allow 25 minutes after landing for your luggage.', flBagsPass: 'We allow 45 minutes after landing for passport control and your luggage.',
       flHand: 'We allow 15 minutes after landing: you have cabin bags only.', flHandPass: 'We allow 35 minutes after landing, for passport control: you have cabin bags only.',
@@ -2097,7 +2092,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '46', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '47', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2393,7 +2388,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var el = $('flight-info'), h = '', cls = 'fl-note';
     if (F.dir === 'from' && FL.code && FL.code === flightKey()) {
       if (FL.st === 'wait') { h = esc(t('flLooking')); cls += ' is-wait'; }
-      else if (FL.st === 'ok') h = ICON_OK + '<span>' + esc((FL.data.airline ? FL.data.airline + ' · ' : '') + t('flFrom').replace('{city}', cityName(FL.data))) + '</span>';
+      else if (FL.st === 'ok') h = ICON_OK + '<span>' + esc((FL.data.airline ? FL.data.airline + ' · ' : '') + t('flFrom').replace('{city}', cityName(FL.data)) + flightKind(FL.data)) + '</span>';
       else if (FL.st === 'none') { cls = 'fl-warn'; h = '<b>' + esc(t('flNone').replace('{code}', FL.label)) + '</b><p>' + esc(t('flNoneHint')) + '</p>'; }
     }
     el.className = cls; el.innerHTML = h; el.hidden = !h;
@@ -2444,6 +2439,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return ['fcStSched', 'muted'];
   }
   function flightExit(d) { return d && d.passport != null ? (d.passport ? 1 : 5) : 0; }
+  // v47 (owner 3/12/2026): the kind of flight, from the country of the airport it comes from (tf-flight-info).
+  function flightKind(d) { return !d ? '' : d.country === 'GR' ? ' · ' + t('flKindDom') : d.passport == null ? '' : ' · ' + t(d.passport ? 'flKindOut' : 'flKindIn'); }
   function flightWhy(d) {
     var k = d.passport ? (handOnly() ? 'fcHandPass' : 'fcBagsPass') : (handOnly() ? 'fcHand' : 'fcBags'), x = flightExit(d);
     return t(k) + (meetOn() ? ' · ' + t('fcInside') : x ? ' · ' + t('fcExit').replace('{n}', x) : '');
@@ -3544,11 +3541,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }, function () { $('mine-map').hidden = true; });
   }
 
-  /* ---------- v46 · the digital voucher (owner 2/12/2026) ----------
-     The same top for the passenger and the driver's app: hirer, pick-up point, flight, date, time, taxi plate, driver's full
-     name, booked via «Εφαρμογή» (ticked; the radio-taxi line went). Values in Greek, for the police; the date in numbers, on
-     a line of its own. Plate and driver only at the last stage (the server gives drv, with full_name, from then). Under it,
-     for the passenger only, the ride in one line. No booking code: it stays on the yellow banner. */
+  /* ---------- v46/v47 · the digital voucher (owner 2/12 and 3/12/2026) ----------
+     Only for pick-ups at the airport (v47: that is where the taxi is checked). The pick-up point first, then hirer, flight,
+     date, time, taxi plate, driver's full name. Values in Greek, for the police; the date in numbers, on a line of its own.
+     Plate and driver only at the last stage (the server gives drv, with full_name, from then). Under it, the ride in one line.
+     No booking code (it stays on the yellow banner) and no «booked via» line (v47: on the driver's voucher only). */
   var VC_AIA = 'AIA Ελ. Βενιζέλος';
   function vcPickup(d) {
     if (d.dir !== 'from') return placeLine(mineBooking(d), 'el');
@@ -3560,10 +3557,25 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function vcValue(id, main, small, wait) {
     var el = $(id);
     el.className = wait ? 'vc-wait' : '';
-    el.innerHTML = esc(main) + (small && small !== main ? '<small>' + esc(small) + '</small>' : '');
+    el.innerHTML = '<span class="vc-v">' + esc(main) + '</span>' + (small && small !== main ? '<small>' + esc(small) + '</small>' : '');
   }
+  // v47: every value on one line. From the size the style gives (a little smaller on a narrow phone), half a pixel down at a
+  // time until it fits, at most to 60%.
+  function vcFit() {
+    var box = $('mine-voucher');
+    if (!box || box.hidden) return;
+    var els = box.querySelectorAll('.vc-head h3, .vc-f dt, .vc-v, .vc-f dd small, .vc-ride span, .vc-ride b');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], f;
+      el.style.fontSize = '';
+      f = parseFloat(getComputedStyle(el).fontSize);
+      for (var min = f * 0.6; el.scrollWidth > el.clientWidth + 0.5 && f > min;) { f -= 0.5; el.style.fontSize = f + 'px'; }
+    }
+  }
+  window.addEventListener('resize', function () { vcFit(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { vcFit(); });
   function renderVoucher(d) {
-    var show = !!d && !mineOver(d);
+    var show = !!d && !mineOver(d) && d.dir === 'from';
     $('mine-voucher').hidden = !show;
     if (!show) return;
     var drv = mineDriver(d), full = drv ? (drv.full_name || drv.name || '') : '', wait = 'Στο τελικό στάδιο · At the final stage';
@@ -3577,6 +3589,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (drv && drv.plate) vcValue('vc-plate', drv.plate); else vcValue('vc-plate', wait, '', true);
     if (full) vcValue('vc-driver', full, latinName(full)); else vcValue('vc-driver', wait, '', true);
     $('vc-ride').textContent = d.dir === 'from' ? airport + ' → ' + place : place + ' → ' + airport;
+    vcFit();
   }
 
   function renderMine() {
