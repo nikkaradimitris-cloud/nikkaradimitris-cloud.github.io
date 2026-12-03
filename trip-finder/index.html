@@ -645,6 +645,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .mine-x{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer}
 .mine-x svg{width:22px;height:22px}
 .mine-x:active{background:var(--line)}
+/* v48 (owner 3/12/2026): whose booking, where it goes, how it stands — a doorman with four bookings knows them at a glance */
+.mine-link .mine-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.mine-link b.mine-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:1.05rem}
+.mine-link .mine-route{color:var(--soft,#C9CBD0);font-size:.95rem;line-height:1.3}
+.mine-st{flex:none;font-style:normal;font-size:.8rem;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.st-new{color:#FFCF00;background:rgba(255,207,0,.12)}
+.st-arrived{color:#111214;background:#FFCF00}
+.st-onboard{color:#8AB4FF;background:rgba(138,180,255,.14)}
+.st-done{color:#6FD3A6;background:rgba(111,211,166,.14)}
+.st-cancelled{color:#FF8A80;background:rgba(255,138,128,.14)}
+.mine-item.is-over .mine-link{border-color:var(--line)}
 /* v38: ο οδηγός μισή ώρα πριν (όνομα, πινακίδα, κλήση), οδηγίες για την έξοδο του αεροδρομίου, ακύρωση μέχρι την «Άφιξη» */
 .mine-status.is-assigned{border-color:var(--ok)}
 .mine-driver{display:grid;gap:12px;padding:14px;border:1.5px solid var(--ok);border-radius:14px;background:var(--panel)}
@@ -900,7 +911,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v47</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v48</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1829,6 +1840,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confSample: 'Αυτό είναι δείγμα: δεν στάλθηκε τίποτα σε κανέναν. Η κράτηση φαίνεται τώρα στον Πίνακα οδηγών.',
       confDrivers: 'Δείτε τον Πίνακα οδηγών', confNew: 'Νέα κράτηση', ref: 'Κράτηση',
       mineTitle: 'Η κράτησή μου', mineLoading: 'Φόρτωση…', mineDrop: 'Αφαίρεση από τη λίστα',
+      mbAirport: 'Αεροδρόμιο', mbNew: 'Ενεργή', mbArrived: 'Το ταξί έφτασε', mbOnboard: 'Σε διαδρομή', mbDone: 'Ολοκληρωμένη', mbCancelled: 'Ακυρώθηκε',
       mineNew: 'Η κράτησή σας καταχωρήθηκε. Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
       // v38: τα λόγια του ιδιοκτήτη (1/12 13:34)· μένει ίδιο κι αν η κράτηση περάσει σε άλλον οδηγό
       // v45: η δεύτερη πρόταση με τα λόγια του ιδιοκτήτη (2/12): «στο τελικό στάδιο», όχι «μισή ώρα»· φεύγει το «θα εμφανιστούν εδώ στις …»
@@ -2018,6 +2030,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       confSample: 'This is a sample: nothing was sent to anyone. The booking now shows on the Drivers board.',
       confDrivers: 'Open the Drivers board', confNew: 'New booking', ref: 'Booking',
       mineTitle: 'My booking', mineLoading: 'Loading…', mineDrop: 'Remove from the list',
+      mbAirport: 'Airport', mbNew: 'Active', mbArrived: 'Taxi arrived', mbOnboard: 'On board', mbDone: 'Completed', mbCancelled: 'Cancelled',
       mineNew: 'Your booking is registered. As soon as a driver takes it, you will see it here.',
       mineTaken: "Your ride has been assigned to a driver. We will let you know your taxi's details (name and plate) at the final stage.",
       mineAssigned: 'Your ride has been assigned to a driver.',
@@ -2092,7 +2105,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '47', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '48', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -3349,14 +3362,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function dropMine(secret) {
     var list = mineList().filter(function (x) { return x.secret !== secret; });
     try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* gone from the screen anyway */ }
-    writeMineCookie(list.slice(-4));
+    writeMineCookie(list.slice(-10));
   }
   function keepMine(item) {
     var old = null, list = mineList().filter(function (x) { if (x.secret === item.secret) old = x; return x.secret !== item.secret; });
     if (old && old.made && !item.made) item.made = old.made;   // v45: when this device made it stays with it
     list.push(item);
     try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* the booking is on the server either way */ }
-    writeMineCookie(list.slice(-4));
+    writeMineCookie(list.slice(-10));
   }
   // v40: iOS gives the page saved on the Home Screen a storage of its own; only cookies are copied to it (iOS 17.2+).
   var MINE_COOKIE = 'tf_mine';
@@ -3728,26 +3741,63 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return openMine(m[1], true);
   }
   // Above the form: the bookings made on this device that are not long past (up to 6 hours after the pick-up time).
-  function renderMineBar() {
+  // v48 (owner 3/12/2026): up to 10 (was 3: a hotel doorman with four lost one), and each card says whose booking it is,
+  // where it goes and how it stands. The server gives all of them in one call (tf_my_bookings, by their secrets); until it
+  // answers, or without network, a card shows «Η κράτησή μου» with the code, the day and the time, as before. Asked again
+  // every minute while the cards are on screen, and when the page comes back. «Ολοκληρωμένη» only from the driver's
+  // «Ολοκλήρωση» (the server never closes a booking by itself).
+  var MINE_SUM = { by: {}, at: 0, busy: false, timer: 0 };
+  var MB_STATE = { 'new': 'mbNew', arrived: 'mbArrived', onboard: 'mbOnboard', done: 'mbDone', cancelled: 'mbCancelled' };
+  function mineSumLoad(list, force) {
+    if (!BACKEND || MINE_SUM.busy || !list.length || (!force && Date.now() - MINE_SUM.at < 60000)) return;
+    MINE_SUM.busy = true;
+    api('tf_my_bookings', { p_secrets: list.map(function (x) { return x.secret; }) }, 12000).then(function (rows) {
+      var by = {};
+      (Array.isArray(rows) ? rows : []).forEach(function (r) { if (r && r.ref) by[r.ref] = r; });
+      MINE_SUM.by = by; MINE_SUM.at = Date.now();
+    }, function () { MINE_SUM.at = Date.now() - 45000; }).then(function () {   // no answer: again in 15″
+      MINE_SUM.busy = false;
+      renderMineBar(true);
+    });
+  }
+  function mineState(r) {
+    if (r.status === 'cancelled' || r.status === 'done' || r.status === 'onboard') return r.status;
+    return r.status === 'arrived' || r.arrived ? 'arrived' : 'new';
+  }
+  function mineRoute(r) {
+    var place = [r.street ? r.street + (r.number ? ' ' + r.number : '') : '', r.area || ''].filter(Boolean).join(', '), ap = t('mbAirport');
+    return r.dir === 'from' ? ap + ' → ' + place : place + ' → ' + ap;
+  }
+  function renderMineBar(fromServer) {
     var bar = $('mine-bar'), list = [], since;
     if (!bar) return;
+    clearTimeout(MINE_SUM.timer);
     if (BACKEND && !$('booking-form').hidden) {
       since = athensNowMs() - 6 * 3600000;
       list = mineList().filter(function (x) { return x.ref && ISO_RE.test(x.date || '') && TIME_RE.test(x.time || '') && wallMs(x.date, x.time) >= since; })
-        .sort(function (a, b) { return wallMs(a.date, a.time) - wallMs(b.date, b.time); }).slice(0, 3);
+        .sort(function (a, b) { return wallMs(a.date, a.time) - wallMs(b.date, b.time); }).slice(0, 10);
     }
     var now = athensNowMs();
     bar.innerHTML = list.map(function (x) {
       // v42 (owner, 1/12/2026): an old booking (its time has passed) has an ✕: it leaves this phone's list, nothing else.
       // A booking still to come has none, so that nobody loses it by mistake (it lives only on this phone).
-      var old = wallMs(x.date, x.time) < now;
-      return '<div class="mine-item' + (old ? ' has-x' : '') + '"><button type="button" class="mine-link" data-secret="' + esc(x.secret) + '"><b>' +
-        esc(t('mineTitle')) + '</b><span>' + esc(x.ref + ' · ' + fmtDate(x.date, S.lang) + ' · ' + x.time) + '</span></button>' +
+      var old = wallMs(x.date, x.time) < now, r = MINE_SUM.by[x.ref], st = r ? mineState(r) : '';
+      var head = r && r.name
+        ? '<span class="mine-top"><b class="mine-name">' + esc(r.name) + '</b><em class="mine-st st-' + st + '">' + esc(t(MB_STATE[st])) + '</em></span>' +
+          '<span class="mine-route">' + esc(mineRoute(r)) + '</span>'
+        : '<b>' + esc(t('mineTitle')) + '</b>';
+      return '<div class="mine-item' + (old ? ' has-x' : '') + (st === 'done' || st === 'cancelled' ? ' is-over' : '') + '">' +
+        '<button type="button" class="mine-link" data-secret="' + esc(x.secret) + '">' + head +
+        '<span>' + esc(x.ref + ' · ' + fmtDate(x.date, S.lang) + ' · ' + x.time) + '</span></button>' +
         (old ? '<button type="button" class="mine-x" data-drop="' + esc(x.secret) + '" aria-label="' + esc(t('mineDrop')) + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
         '</div>';
     }).join('');
     bar.hidden = !list.length;
+    if (list.length) {
+      if (!fromServer) mineSumLoad(list, false);
+      MINE_SUM.timer = setTimeout(function () { mineSumLoad(list, true); }, 60000);
+    }
   }
 
   /* ---------- v40: the page on the phone, and notifications (web push) ---------- */
@@ -4159,6 +4209,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     bound = true;
     window.addEventListener('hashchange', function () { if (mineFromHash()) return; setView(viewFromHash()); window.scrollTo(0, 0); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden && MINE.secret && !$('mine').hidden) loadMine(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('mine-bar').hidden) { MINE_SUM.at = 0; renderMineBar(); } });
     // On the public pages each language has its own address: switch here, without reloading, and show that address.
     function pickLang(lang, ev) {
       if (PAGE && ev) {
