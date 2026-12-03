@@ -911,7 +911,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v48</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v49</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -2105,7 +2105,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '48', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '49', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -3781,7 +3781,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     bar.innerHTML = list.map(function (x) {
       // v42 (owner, 1/12/2026): an old booking (its time has passed) has an ✕: it leaves this phone's list, nothing else.
       // A booking still to come has none, so that nobody loses it by mistake (it lives only on this phone).
-      var old = wallMs(x.date, x.time) < now, r = MINE_SUM.by[x.ref], st = r ? mineState(r) : '';
+      // v49 (owner 3/12/2026): a cancelled or completed one has its ✕ at once, whatever the time.
+      var r = MINE_SUM.by[x.ref], st = r ? mineState(r) : '', old = wallMs(x.date, x.time) < now || st === 'cancelled' || st === 'done';
       var head = r && r.name
         ? '<span class="mine-top"><b class="mine-name">' + esc(r.name) + '</b><em class="mine-st st-' + st + '">' + esc(t(MB_STATE[st])) + '</em></span>' +
           '<span class="mine-route">' + esc(mineRoute(r)) + '</span>'
