@@ -742,6 +742,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .faq-list details[open] summary::after{transform:rotate(-135deg);margin:5px 5px 0 0}
 .faq-list summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:10px}
 .faq-list p{margin:0 0 16px;font-size:.9rem;line-height:1.5;color:var(--soft)}
+.faq-list p + p{margin-top:-6px}
 .tail .foot{margin-top:auto;padding:22px 0 26px;border-top:1px solid var(--edge);display:grid;gap:10px}
 .tail .foot p{margin:0}
 .foot-brand{font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
@@ -950,7 +951,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/preview/en/" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v51</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v52</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1235,7 +1236,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         </div>
         <div class="confirm" id="save" tabindex="-1" hidden>
           <h3 data-i18n="saveTitle">Save this page on your phone</h3>
-          <p class="save-why" data-i18n="saveWhy">To get notifications, find your driver, follow your booking and be guided to the exit where your driver waits for you.</p>
+          <p class="save-why" data-i18n="saveWhy">To get notifications, find your driver, follow your booking and be guided to the exit where the taxi picks you up.</p>
           <p class="save-state" id="save-state" aria-live="polite" hidden></p>
           <button type="button" class="btn btn-sign cta-wide" id="save-go" data-i18n="saveNext">Continue</button>
           <button type="button" class="save-later" id="save-later" data-i18n="saveHere" hidden>Continue here, without notifications</button>
@@ -1318,9 +1319,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <h2 id="faq-title" data-i18n="faqTitle">Common questions</h2>
         <div class="faq-list">
           <details><summary data-i18n="fq1q">What if my flight is late?</summary><p data-i18n="fq1a">We adjust the time to the actual landing of your flight and wait for you up to 50 minutes from the time you come out of arrivals.</p></details>
-          <details><summary data-i18n="fq2q">When and how do I pay?</summary><p data-i18n="fq2a">In the taxi, at drop-off, by cash or card.</p></details>
-          <details><summary data-i18n="fq3q">Can I cancel?</summary><p data-i18n="fq3a">Yes, free of charge: up to 2 hours before a pickup from the airport and up to 1 hour before a ride to the airport, from «My booking». If the taxi is 15 minutes late, you can cancel at no charge.</p></details>
-          <details><summary data-i18n="fq4q">Where do I find the taxi at the airport?</summary><p data-i18n="fq4a">At Exit 5, or at Exit 1 if your flight comes from a country outside Schengen. Cross the first road: we wait for you on the traffic island. You will see the name and plate of your taxi in your booking, at the final stage.</p></details>
+          <details><summary data-i18n="fq2q">When and how do I pay?</summary><p data-i18n="fq2a">By card, when you book. From the airport the ride is prepaid: you pay nothing in the taxi.</p><p data-i18n="fq2b">To the airport you pay 60% of the minimum cost of the ride as a booking hold. The amount is returned in full after the ride is completed (when you see it depends on your bank) and you pay for the ride in the taxi.</p></details>
+          <details><summary data-i18n="fq3q">Can I cancel?</summary><p data-i18n="fq3a">Yes, from «My booking». Free of charge up to 2 hours before a pickup from the airport and up to 1 hour before a ride to the airport.</p><p data-i18n="fq3b">After that limit, or if you do not show up, the minimum cost of the ride is charged (from the airport) or 60% of it (to the airport). If the taxi is 15 minutes late, you can cancel at no charge and the whole amount is returned.</p></details>
+          <details><summary data-i18n="fq4q">How do I find my taxi?</summary><p data-i18n="fq4a">The taxi does not wait at the spot: it comes to pick you up at Exit 5 or Exit 1, depending on your flight. At the final stage you see the name and plate of the taxi in your booking, and where it is on the map.</p></details>
         </div>
       </section>
 
@@ -1814,7 +1815,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fcStLate: 'Καθυστέρηση', fcStCancel: 'Ακυρώθηκε', fcStDiv: 'Άλλο αεροδρόμιο',
       fcBags: 'Μετά τις βαλίτσες', fcBagsPass: 'Μετά τις βαλίτσες και τον έλεγχο διαβατηρίων',
       fcHand: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', fcHandPass: 'Μετά τον έλεγχο διαβατηρίων',
-      fcExit: 'σας περιμένουμε στην Έξοδο {n}', fcInside: 'σας περιμένουμε μέσα, στις αφίξεις',
+      fcExit: 'παραλαβή από την Έξοδο {n}', fcInside: 'σας περιμένουμε μέσα, στις αφίξεις',
       mnHNew: 'Η κράτηση καταχωρήθηκε', mnHAssigned: 'Η διαδρομή ανατέθηκε', mnHComing: 'Το ταξί σας έρχεται',
       mnHArrived: 'Το ταξί σας έφτασε', mnHOnboard: 'Καλό ταξίδι', mnHDone: 'Η διαδρομή ολοκληρώθηκε', mnHCancelled: 'Η κράτηση ακυρώθηκε',
       mnSubNew: 'Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
@@ -1847,11 +1848,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       faqTitle: 'Συχνές ερωτήσεις',
       fq1q: 'Τι γίνεται αν αργήσει η πτήση μου;',
       fq1a: 'Αναπροσαρμόζουμε τον χρόνο με βάση την προσγείωση της πτήσης σας και σας περιμένουμε έως και 50 λεπτά από την ώρα που βγαίνετε από τις αφίξεις.',
-      fq2q: 'Πότε και πώς πληρώνω;', fq2a: 'Στο ταξί, κατά την αποβίβαση, με μετρητά ή κάρτα.',
+      fq2q: 'Πότε και πώς πληρώνω;',
+      fq2a: 'Με κάρτα, όταν κλείνετε την κράτηση. Από το αεροδρόμιο η διαδρομή είναι προπληρωμένη: στο ταξί δεν πληρώνετε τίποτα.',
+      fq2b: 'Προς το αεροδρόμιο πληρώνετε το 60% του ελάχιστου κόστους ως δέσμευση κράτησης. Το ποσό επιστρέφεται εξ ολοκλήρου μετά την ολοκλήρωση της διαδρομής (το πότε θα το δείτε εξαρτάται από την τράπεζά σας) και τη διαδρομή την πληρώνετε στο ταξί.',
       fq3q: 'Μπορώ να ακυρώσω;',
-      fq3a: 'Ναι, δωρεάν: έως 2 ώρες πριν την παραλαβή από το αεροδρόμιο και έως 1 ώρα πριν για διαδρομή προς το αεροδρόμιο, από το «Η κράτησή μου». Αν το ταξί αργήσει 15 λεπτά, ακυρώνετε χωρίς χρέωση.',
-      fq4q: 'Πού θα βρω το ταξί στο αεροδρόμιο;',
-      fq4a: 'Στην Έξοδο 5, ή στην Έξοδο 1 αν η πτήση σας έρχεται από χώρα εκτός Σένγκεν. Περνάτε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα. Όνομα και πινακίδα του ταξί θα τα δείτε στην κράτησή σας, στο τελικό στάδιο.',
+      fq3a: 'Ναι, από το «Η κράτησή μου». Δωρεάν έως 2 ώρες πριν την παραλαβή από το αεροδρόμιο και έως 1 ώρα πριν για διαδρομή προς το αεροδρόμιο.',
+      fq3b: 'Μετά το όριο, ή αν δεν εμφανιστείτε, χρεώνεται το ελάχιστο κόστος της διαδρομής (από το αεροδρόμιο) ή το 60% του (προς το αεροδρόμιο). Αν το ταξί αργήσει 15 λεπτά, ακυρώνετε χωρίς χρέωση και επιστρέφεται όλο το ποσό.',
+      fq4q: 'Πώς θα βρω το ταξί μου;',
+      fq4a: 'Το ταξί δεν περιμένει στο σημείο: έρχεται και σας παραλαμβάνει από την Έξοδο 5 ή την Έξοδο 1, ανάλογα με την πτήση σας. Στο τελικό στάδιο βλέπετε στην κράτησή σας το όνομα και την πινακίδα του, και στον χάρτη πού βρίσκεται.',
       footWho: 'Επίσημα κίτρινα ταξί της Αθήνας με επαγγελματίες οδηγούς, από και προς το αεροδρόμιο.',
       n1: 'Διαδρομή', n2: 'Ημερομηνία', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Αποσκευές', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
       s1: 'Ημέρα και ώρα', s2: 'Διαδρομή', s3: 'Επιβάτες και αποσκευές', s4: 'Τα στοιχεία σας',
@@ -1941,9 +1945,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       howLandTitle: 'Όταν προσγειωθείτε',
       howNet: 'Ανοίξτε τα δεδομένα του κινητού σας ή συνδεθείτε στο δωρεάν Wi-Fi του αεροδρομίου, «ATH Free Wi-Fi».',
       howOpen: 'Ανοίξτε ξανά αυτή τη σελίδα από το ίδιο κινητό και πατήστε «Η κράτησή μου». Εκεί θα δείτε το ταξί σας.',
-      howExitA: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 1 και 2. Βγείτε από την Έξοδο 1 (Exit 1) και περάστε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
-      howExitB: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 4 και 5. Βγείτε από την Έξοδο 5 (Exit 5) και περάστε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
-      howExit: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων. Αν η πτήση σας έρχεται από χώρα εκτός Σένγκεν, βγείτε από την Έξοδο 1 (Exit 1)· αλλιώς από την Έξοδο 5 (Exit 5). Περάστε απέναντι τον πρώτο δρόμο: σας περιμένουμε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου.',
+      howExitA: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 1 και 2. Βγείτε από την Έξοδο 1 (Exit 1), περάστε απέναντι τον πρώτο δρόμο και περιμένετε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου: το ταξί έρχεται να σας παραλάβει εκεί.',
+      howExitB: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων, ανάμεσα στις Εξόδους 4 και 5. Βγείτε από την Έξοδο 5 (Exit 5), περάστε απέναντι τον πρώτο δρόμο και περιμένετε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου: το ταξί έρχεται να σας παραλάβει εκεί.',
+      howExit: 'Με τις αποσκευές σας βγαίνετε στην αίθουσα αφίξεων. Αν η πτήση σας έρχεται από χώρα εκτός Σένγκεν, βγείτε από την Έξοδο 1 (Exit 1)· αλλιώς από την Έξοδο 5 (Exit 5). Περάστε απέναντι τον πρώτο δρόμο και περιμένετε στη νησίδα, στο πεζοδρόμιο του δεύτερου δρόμου: το ταξί έρχεται να σας παραλάβει εκεί.',
       howMeetA: 'Σας περιμένουμε μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 1 και 2. Σας συνοδεύουμε ως το αυτοκίνητο.',
       howMeetB: 'Σας περιμένουμε μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνετε: ανάμεσα στις Εξόδους 4 και 5. Σας συνοδεύουμε ως το αυτοκίνητο.',
       howMeet: 'Σας περιμένουμε μέσα, στην αίθουσα αφίξεων, εκεί που βγαίνουν οι επιβάτες της πτήσης σας. Σας συνοδεύουμε ως το αυτοκίνητο.',
@@ -1951,7 +1955,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       revDriver: 'Θα σας ενημερώσουμε για τα στοιχεία του ταξί σας (όνομα και πινακίδα) στο τελικό στάδιο.',
       // v40: αποθήκευση στο κινητό και ειδοποιήσεις (τα λόγια του ιδιοκτήτη, 1/12 13:23)
       saveTitle: 'Αποθηκεύστε τη σελίδα στο κινητό',
-      saveWhy: 'Για να λαμβάνετε ειδοποιήσεις, να βρείτε το ταξί σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας περιμένουμε.',
+      saveWhy: 'Για να λαμβάνετε ειδοποιήσεις, να βρείτε το ταξί σας, να παρακολουθείτε την εξέλιξη της κράτησης και να καθοδηγηθείτε ως την έξοδο όπου σας παραλαμβάνουμε.',
       saveInstall: 'Αποθήκευση στο κινητό', savePush: 'Ενεργοποίηση ειδοποιήσεων', saveNext: 'Συνέχεια', saveHere: 'Συνέχεια εδώ, χωρίς ειδοποιήσεις',
       chromeGo: 'Άνοιγμα στο Chrome',
       saveChrome: 'Οι ειδοποιήσεις λειτουργούν μέσω Chrome. Η κράτησή σας θα συνεχίσει εκεί από αυτό το βήμα.',
@@ -2014,7 +2018,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fcStLate: 'Delayed', fcStCancel: 'Cancelled', fcStDiv: 'Diverted',
       fcBags: 'After the luggage', fcBagsPass: 'After the luggage and passport control',
       fcHand: 'Cabin bags only: you come out sooner', fcHandPass: 'After passport control',
-      fcExit: 'we wait for you at Exit {n}', fcInside: 'we wait for you inside, at arrivals',
+      fcExit: 'pickup at Exit {n}', fcInside: 'we wait for you inside, at arrivals',
       mnHNew: 'Booking received', mnHAssigned: 'Your ride is assigned', mnHComing: 'Your taxi is on its way',
       mnHArrived: 'Your taxi is here', mnHOnboard: 'Have a good trip', mnHDone: 'Ride completed', mnHCancelled: 'Booking cancelled',
       mnSubNew: 'As soon as a driver takes it, you will see it here.',
@@ -2046,11 +2050,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       faqTitle: 'Common questions',
       fq1q: 'What if my flight is late?',
       fq1a: 'We adjust the time to the actual landing of your flight and wait for you up to 50 minutes from the time you come out of arrivals.',
-      fq2q: 'When and how do I pay?', fq2a: 'In the taxi, at drop-off, by cash or card.',
+      fq2q: 'When and how do I pay?',
+      fq2a: 'By card, when you book. From the airport the ride is prepaid: you pay nothing in the taxi.',
+      fq2b: 'To the airport you pay 60% of the minimum cost of the ride as a booking hold. The amount is returned in full after the ride is completed (when you see it depends on your bank) and you pay for the ride in the taxi.',
       fq3q: 'Can I cancel?',
-      fq3a: 'Yes, free of charge: up to 2 hours before a pickup from the airport and up to 1 hour before a ride to the airport, from «My booking». If the taxi is 15 minutes late, you can cancel at no charge.',
-      fq4q: 'Where do I find the taxi at the airport?',
-      fq4a: 'At Exit 5, or at Exit 1 if your flight comes from a country outside Schengen. Cross the first road: we wait for you on the traffic island. You will see the name and plate of your taxi in your booking, at the final stage.',
+      fq3a: 'Yes, from «My booking». Free of charge up to 2 hours before a pickup from the airport and up to 1 hour before a ride to the airport.',
+      fq3b: 'After that limit, or if you do not show up, the minimum cost of the ride is charged (from the airport) or 60% of it (to the airport). If the taxi is 15 minutes late, you can cancel at no charge and the whole amount is returned.',
+      fq4q: 'How do I find my taxi?',
+      fq4a: 'The taxi does not wait at the spot: it comes to pick you up at Exit 5 or Exit 1, depending on your flight. At the final stage you see the name and plate of the taxi in your booking, and where it is on the map.',
       footWho: 'Official yellow Athens taxis with professional drivers, to and from the airport.',
       n1: 'Ride', n2: 'Date', n3: 'Time', n4: 'People', n5: 'Luggage', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
       s1: 'Day and time', s2: 'Your ride', s3: 'Passengers and luggage', s4: 'Your details',
@@ -2129,16 +2136,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       howLandTitle: 'When you land',
       howNet: "Turn on your mobile data, or connect to the airport's free Wi-Fi, «ATH Free Wi-Fi».",
       howOpen: 'Open this page again on the same phone and tap «My booking». Your driver will be shown there.',
-      howExitA: 'With your luggage, you come out into the arrivals hall between Exits 1 and 2. Leave through Exit 1 and cross the first road: your driver will wait for you on the traffic island, at the kerb of the second road.',
-      howExitB: 'With your luggage, you come out into the arrivals hall between Exits 4 and 5. Leave through Exit 5 and cross the first road: your driver will wait for you on the traffic island, at the kerb of the second road.',
-      howExit: 'With your luggage, you come out into the arrivals hall. If your flight comes from a country outside Schengen, leave through Exit 1; otherwise through Exit 5. Cross the first road: your driver will wait for you on the traffic island, at the kerb of the second road.',
+      howExitA: 'With your luggage, you come out into the arrivals hall between Exits 1 and 2. Leave through Exit 1, cross the first road and wait on the traffic island, at the kerb of the second road: the taxi comes to pick you up there.',
+      howExitB: 'With your luggage, you come out into the arrivals hall between Exits 4 and 5. Leave through Exit 5, cross the first road and wait on the traffic island, at the kerb of the second road: the taxi comes to pick you up there.',
+      howExit: 'With your luggage, you come out into the arrivals hall. If your flight comes from a country outside Schengen, leave through Exit 1; otherwise through Exit 5. Cross the first road and wait on the traffic island, at the kerb of the second road: the taxi comes to pick you up there.',
       howMeetA: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 1 and 2. They will walk you to the car.',
       howMeetB: 'Your driver will wait for you inside the arrivals hall, where you come out: between Exits 4 and 5. They will walk you to the car.',
       howMeet: 'Your driver will wait for you inside the arrivals hall, where passengers from your flight come out. They will walk you to the car.',
       howLate: 'If your flight is late, your driver is told and waits for you.',
       revDriver: "We will let you know your taxi's details (name and plate) at the final stage.",
       saveTitle: 'Save this page on your phone',
-      saveWhy: 'To get notifications, find your driver, follow your booking and be guided to the exit where your driver waits for you.',
+      saveWhy: 'To get notifications, find your driver, follow your booking and be guided to the exit where the taxi picks you up.',
       saveInstall: 'Save on my phone', savePush: 'Turn on notifications', saveNext: 'Continue', saveHere: 'Continue here, without notifications',
       chromeGo: 'Open in Chrome',
       saveChrome: 'Notifications work through Chrome. Your booking will continue there from this step.',
@@ -2185,7 +2192,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '51', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '52', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
