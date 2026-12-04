@@ -710,6 +710,26 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .tr{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--edge)}
 .tr svg{flex:none;color:var(--sign)}
 .tr span{font-size:.8125rem;font-weight:600;line-height:1.3}
+/* v50 (ιδιοκτήτης 4/12/2026): κάτω από τον τίτλο «Όλα σε πραγματικό χρόνο» (η κουκκίδα αναβοσβήνει απαλά) και τα τρία στάδια
+   πάνω σε μία γραμμή· η μεσαία στήλη έχει το πλάτος της μακριάς λέξης, ώστε οι τρεις μπαλίτσες να ισαπέχουν.
+   Κάτω από το κουμπί, η δωρεάν ακύρωση με το πράσινο τικ του ελέγχου. */
+.track{display:grid;gap:11px;margin-top:2px}
+.live{display:flex;align-items:center;gap:10px;margin:0;font-size:.8125rem;font-weight:600;line-height:1.2;color:var(--sign)}
+.live i{flex:none;width:8px;height:8px;margin-left:3.5px;border-radius:50%;background:var(--sign);box-shadow:0 0 0 4px var(--halo);animation:tf-live 2.4s ease-in-out infinite}
+@keyframes tf-live{0%,100%{box-shadow:0 0 0 2px var(--halo)}50%{box-shadow:0 0 0 6px rgba(255,207,0,.1)}}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 7.6rem minmax(0,1fr);column-gap:8px;position:relative}
+.flow::before{content:'';position:absolute;left:7px;right:7px;top:6px;height:3px;background:var(--sign)}
+.flow li{position:relative;padding-top:25px;font-size:.8125rem;font-weight:600;line-height:1.3}
+.flow li::before{content:'';position:absolute;z-index:1;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--ground);border:3px solid var(--sign)}
+.flow li:nth-child(2){text-align:center}
+.flow li:nth-child(2)::before{left:50%;margin-left:-7.5px}
+.flow li:nth-child(3){text-align:right}
+.flow li:nth-child(3)::before{left:auto;right:0;background:var(--sign)}
+.cta-note{display:flex;justify-content:center;align-items:center;gap:8px;margin:-4px 0 0;font-size:.8125rem;font-weight:500;color:var(--soft)}
+.cta-note svg{flex:none;color:var(--ok)}
+@media (min-width:700px){.flow{grid-template-columns:minmax(0,1fr) 11rem minmax(0,1fr)}}   /* φαρδιά οθόνη: και το μεσαίο σε μία γραμμή */
+@media (min-width:960px){.cta-note{justify-content:flex-start;margin-top:0}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
 
 /* the booking card: «Πίσω», the name of the step, «Βήμα n από 8» and a bar of eight segments */
 .card.book{border-radius:20px;padding:16px}
@@ -911,22 +931,30 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v49</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v50</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
   <main id="view-customer">
     <div class="split">
       <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow" data-i18n="eyebrow">Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»</p>
-        <h1 id="hero-title"><span data-i18n="h1a">Ταξί από και προς</span> <span class="hl" data-i18n="h1b">το αεροδρόμιο</span></h1>
-        <p class="lead" data-i18n="lead">Παρακολουθούμε την πτήση σας.</p>
+        <p class="eyebrow" data-i18n="eyebrow">Ταξί από και προς το αεροδρόμιο</p>
+        <h1 id="hero-title"><span data-i18n="h1a">Πτήση και ταξί</span> <span class="hl" data-i18n="h1b">υπό έλεγχο</span></h1>
+        <div class="track">
+          <p class="live"><i aria-hidden="true"></i><span data-i18n="live">Όλα σε πραγματικό χρόνο</span></p>
+          <ol class="flow">
+            <li data-i18n="fl1">Έλεγχος πτήσης</li>
+            <li data-i18n="fl2">Προγραμματισμός ταξί</li>
+            <li data-i18n="fl3">Το ταξί σας περιμένει</li>
+          </ol>
+        </div>
         <div class="trust">
           <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-i18n="tr1">Επίσημο κίτρινο ταξί</span></div>
           <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span data-i18n="tr2">Μία τιμή, γνωστή από πριν</span></div>
-          <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span data-i18n="tr3">Δωρεάν ακύρωση έως 2 ώρες πριν</span></div>
+          <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="10.5" r="2"/><path d="M5 16c.5-1.5 1.6-2.3 3-2.3s2.5.8 3 2.3"/><line x1="14.5" y1="10" x2="19" y2="10"/><line x1="14.5" y1="14" x2="19" y2="14"/></svg><span data-i18n="tr3">Όνομα και πινακίδα πριν μπείτε</span></div>
         </div>
-        <a class="btn btn-sign go-book" href="#book-card" data-i18n="goBook">Κλείστε ταξί</a>
+        <a class="btn btn-sign go-book" href="#book-card" data-i18n="goBook">Κλείστε το ταξί σας</a>
+        <p class="cta-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="ctaNote">Δωρεάν ακύρωση έως 2 ώρες πριν</span></p>
         <div class="faresign">
           <div class="faresign-head"><span data-i18n="signRoute">Αεροδρόμιο ↔ κέντρο Αθήνας</span><span data-i18n="signFlat">Σταθερή τιμή</span></div>
           <div class="faresign-body">
@@ -1730,8 +1758,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     el: {
       // v44 · νέος σχεδιασμός για τον επιβάτη (εικόνα 1/12/2026, «ναι» του ιδιοκτήτη 2/12): πρώτη οθόνη, βήματα, επικοινωνία,
       // κάρτα πτήσης, έλεγχος με «Ολοκλήρωση», «Η κράτησή μου» με χάρτη. Ουδέτερα (υπάρχουν και γυναίκες οδηγοί).
-      h1a: 'Ταξί από και προς', h1b: 'το αεροδρόμιο',
-      tr1: 'Επίσημο κίτρινο ταξί', tr2: 'Μία τιμή, γνωστή από πριν', tr3: 'Δωρεάν ακύρωση έως 2 ώρες πριν',
+      h1a: 'Πτήση και ταξί', h1b: 'υπό έλεγχο',
+      tr1: 'Επίσημο κίτρινο ταξί', tr2: 'Μία τιμή, γνωστή από πριν', tr3: 'Όνομα και πινακίδα πριν μπείτε',
       back: 'Πίσω', stepOf: 'Βήμα {n} από {all}', stepOfShort: '{n} από {all}', n7: 'Επικοινωνία',
       ctTitle: 'Πώς θέλετε να επικοινωνήσουμε μαζί σας;', ctPhone: 'Στο κινητό σας {phone}',
       ctNetSub: 'Μήνυμα και κλήση μέσω ίντερνετ', ctCall: 'Κανονική κλήση', ctCallSub: 'Σας καλούμε στο κινητό',
@@ -1775,13 +1803,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errTooMany: 'Έχουν γίνει ήδη αρκετές κρατήσεις με αυτά τα στοιχεία. Δοκιμάστε αργότερα.',
       errBusy: 'Πολλές κρατήσεις αυτή τη στιγμή. Δοκιμάστε σε λίγα λεπτά.',
       tabCustomer: 'Σελίδα πελάτη', tabDrivers: 'Πίνακας οδηγών',
-      eyebrow: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»',
+      eyebrow: 'Ταξί από και προς το αεροδρόμιο',
       h1: 'Ταξί αεροδρομίου με την επίσημη χρέωση',
-      lead: 'Παρακολουθούμε την πτήση σας.',
+      // v50: «Όλα σε πραγματικό χρόνο» και τα τρία στάδια κάτω από τον τίτλο
+      live: 'Όλα σε πραγματικό χρόνο', fl1: 'Έλεγχος πτήσης', fl2: 'Προγραμματισμός ταξί', fl3: 'Το ταξί σας περιμένει',
       signRoute: 'Αεροδρόμιο ↔ κέντρο Αθήνας', signFlat: 'Σταθερή τιμή',
       signDay: 'Ημέρα · 05:00\u2060–\u206024:00', signNight: 'Νύχτα · 00:00\u2060–\u206005:00',
       signFoot: 'Τιμή ανά ταξί, για διευθύνσεις εντός δακτυλίου.',
-      bookTitle: 'Κλείστε το ταξί σας', goBook: 'Κλείστε ταξί',
+      bookTitle: 'Κλείστε το ταξί σας', goBook: 'Κλείστε το ταξί σας', ctaNote: 'Δωρεάν ακύρωση έως 2 ώρες πριν',
       n1: 'Διαδρομή', n2: 'Ημερομηνία', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Αποσκευές', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
       s1: 'Ημέρα και ώρα', s2: 'Διαδρομή', s3: 'Επιβάτες και αποσκευές', s4: 'Τα στοιχεία σας',
       dirFrom: 'Από το αεροδρόμιο', dirTo: 'Προς το αεροδρόμιο',
@@ -1922,8 +1951,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     },
     en: {
       // v44 · the new look for the passenger
-      h1a: 'Taxi to and from', h1b: 'the airport',
-      tr1: 'Official yellow taxi', tr2: 'One price, known in advance', tr3: 'Free cancellation up to 2 hours before',
+      h1a: 'Flight and taxi,', h1b: 'under control',
+      tr1: 'Official yellow taxi', tr2: 'One price, known in advance', tr3: 'Name and plate before you get in',
       back: 'Back', stepOf: 'Step {n} of {all}', stepOfShort: '{n} of {all}', n7: 'Contact',
       ctTitle: 'How should we contact you?', ctPhone: 'On your mobile {phone}',
       ctNetSub: 'Message and call over the internet', ctCall: 'Normal call', ctCallSub: 'We call your mobile',
@@ -1965,13 +1994,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errTooMany: 'Several bookings were already made with these details. Please try later.',
       errBusy: 'Too many bookings right now. Please try again in a few minutes.',
       tabCustomer: 'Customer page', tabDrivers: 'Drivers board',
-      eyebrow: 'Athens International Airport',
+      eyebrow: 'Taxi to and from Athens airport',
       h1: 'Athens airport taxi at the official fare',
-      lead: 'We track your flight.',
+      live: 'All in real time', fl1: 'Flight tracking', fl2: 'Taxi scheduling', fl3: 'Your taxi is waiting',
       signRoute: 'Airport ↔ Athens city centre', signFlat: 'Flat fare',
       signDay: 'Day · 05:00\u2060–\u206024:00', signNight: 'Night · 00:00\u2060–\u206005:00',
       signFoot: 'Price per taxi, for addresses inside the city-centre ring.',
-      bookTitle: 'Book your taxi', goBook: 'Book a taxi',
+      bookTitle: 'Book your taxi', goBook: 'Book your taxi', ctaNote: 'Free cancellation up to 2 hours before',
       n1: 'Ride', n2: 'Date', n3: 'Time', n4: 'People', n5: 'Luggage', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
       s1: 'Day and time', s2: 'Your ride', s3: 'Passengers and luggage', s4: 'Your details',
       dirFrom: 'From the airport', dirTo: 'To the airport',
@@ -2105,7 +2134,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '49', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '50', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
