@@ -864,6 +864,28 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .mk-you{display:flex;flex-direction:column;align-items:center}
 .mk-you span{padding:3px 9px;border-radius:999px;background:var(--ink);color:#16181B;font-size:.75rem;font-weight:700;white-space:nowrap}
 .mk-you::after{content:'';width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--sign);border:3px solid #111214;box-shadow:0 0 0 6px rgba(255,207,0,.22)}
+/* v53 · the passenger on their own map (the label under the dot, so it does not cover the exit's label above its own dot),
+   and «Δείξτε στο ταξί πού είστε» (backlog 23, owner 4/12/2026) */
+.mk-me{display:flex;flex-direction:column;align-items:center}
+.mk-me span{padding:3px 9px;border-radius:999px;background:var(--ink);color:#16181B;font-size:.75rem;font-weight:700;white-space:nowrap}
+.mk-me::before{content:'';width:12px;height:12px;margin-bottom:4px;border-radius:50%;background:#4C8DFF;border:3px solid #FFFFFF;box-shadow:0 0 6px rgba(0,0,0,.5)}
+.mn-share{display:flex;flex-direction:column;gap:6px}
+.mn-share[hidden],.mn-shared[hidden],.mn-share-err[hidden],.how-dia[hidden]{display:none}
+.mn-share-go{width:100%;min-height:52px;gap:10px;font-size:1.03rem}
+.mn-share-go svg{flex:none;color:var(--sign)}
+.mn-share-hint{margin:0;font-size:.84rem;line-height:1.4;color:var(--muted);text-align:center}
+.mn-shared{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:18px;background:var(--ground);border:1.5px solid var(--ok)}
+.mn-live{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgba(111,211,166,.22)}
+.mn-shared-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.mn-shared-tx b{font-weight:700;line-height:1.3}
+.mn-shared-tx span{font-size:.84rem;line-height:1.35;color:var(--muted)}
+.mn-shared-stop{flex:none;min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--field-line);background:var(--panel);color:var(--ink);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.mn-shared-stop:focus-visible{outline:none;box-shadow:0 0 0 4px var(--halo)}
+.mn-share-err{margin:0;font-size:.84rem;line-height:1.4;color:var(--muted)}
+/* the drawing in the instructions and in the questions: exit → first road → island → taxi */
+.how-dia{margin:2px 0 10px}
+.faq-dia{margin:0 0 16px}
+.how-dia svg,.faq-dia svg{display:block;width:100%;height:auto}
 .mn-drv{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--ground);border:1px solid var(--edge)}
 .mn-drv[hidden]{display:none}
 .mn-av{flex:none;width:52px;height:52px;display:grid;place-items:center;padding-top:3px;border-radius:50%;background:var(--ink);color:#16181B;font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1}
@@ -952,7 +974,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="false">EN</a>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v52</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v53</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1279,6 +1301,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             <span class="mn-pay" id="mine-pay" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span id="mine-pay-text"></span></span>
           </div>
           <div class="mn-map" id="mine-map" role="img" hidden><div class="mn-map-in" id="mine-map-in"></div></div>
+          <!-- v53 · the passenger shows the taxi where they are (backlog 23, owner 4/12/2026): from the final stage until boarding -->
+          <div class="mn-share" id="mine-share" hidden>
+            <button type="button" class="btn mn-share-go" id="mine-share-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="shareGo">Δείξτε στο ταξί πού είστε</span></button>
+            <p class="mn-share-hint" data-i18n="shareHint">Μόνο το ταξί σας θα βλέπει πού είστε, ώσπου να επιβιβαστείτε.</p>
+          </div>
+          <div class="mn-shared" id="mine-shared" hidden>
+            <span class="mn-live" aria-hidden="true"></span>
+            <div class="mn-shared-tx"><b data-i18n="shareOn">Το ταξί βλέπει πού είστε</b><span data-i18n="shareKeep">Κρατήστε αυτή τη σελίδα ανοιχτή.</span></div>
+            <button type="button" class="mn-shared-stop" id="mine-share-stop" data-i18n="shareStop">Διακοπή</button>
+          </div>
+          <p class="mn-share-err" id="mine-share-err" role="status" hidden></p>
           <div class="mn-drv" id="mine-driver" hidden>
             <span class="mn-av" id="mine-av" aria-hidden="true"></span>
             <div class="mn-dt"><p class="mine-driver-name" id="mine-driver-name"></p><p class="mn-plate" id="mine-driver-plate"></p></div>
@@ -1286,6 +1319,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           </div>
           <section class="mine-how" id="mine-how" aria-labelledby="mine-how-title" hidden>
             <h4 id="mine-how-title" data-i18n="howLandTitle">Όταν προσγειωθείτε</h4>
+            <div class="how-dia" id="mine-how-dia" hidden></div>
             <ol id="mine-how-list"></ol>
           </section>
           <div class="mine-push" id="mine-push" hidden>
@@ -1322,7 +1356,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <details><summary data-i18n="fq1q">Τι γίνεται αν αργήσει η πτήση μου;</summary><p data-i18n="fq1a">Αναπροσαρμόζουμε τον χρόνο με βάση την προσγείωση της πτήσης σας και σας περιμένουμε έως και 50 λεπτά από την ώρα που βγαίνετε από τις αφίξεις.</p></details>
           <details><summary data-i18n="fq2q">Πότε και πώς πληρώνω;</summary><p data-i18n="fq2a">Με κάρτα, όταν κλείνετε την κράτηση. Από το αεροδρόμιο η διαδρομή είναι προπληρωμένη: στο ταξί δεν πληρώνετε τίποτα.</p><p data-i18n="fq2b">Προς το αεροδρόμιο πληρώνετε το 60% του ελάχιστου κόστους ως δέσμευση κράτησης. Το ποσό επιστρέφεται εξ ολοκλήρου μετά την ολοκλήρωση της διαδρομής (το πότε θα το δείτε εξαρτάται από την τράπεζά σας) και τη διαδρομή την πληρώνετε στο ταξί.</p></details>
           <details><summary data-i18n="fq3q">Μπορώ να ακυρώσω;</summary><p data-i18n="fq3a">Ναι, από το «Η κράτησή μου». Δωρεάν έως 2 ώρες πριν την παραλαβή από το αεροδρόμιο και έως 1 ώρα πριν για διαδρομή προς το αεροδρόμιο.</p><p data-i18n="fq3b">Μετά το όριο, ή αν δεν εμφανιστείτε, χρεώνεται το ελάχιστο κόστος της διαδρομής (από το αεροδρόμιο) ή το 60% του (προς το αεροδρόμιο). Αν το ταξί αργήσει 15 λεπτά, ακυρώνετε χωρίς χρέωση και επιστρέφεται όλο το ποσό.</p></details>
-          <details><summary data-i18n="fq4q">Πώς θα βρω το ταξί μου;</summary><p data-i18n="fq4a">Το ταξί δεν περιμένει στο σημείο: έρχεται και σας παραλαμβάνει από την Έξοδο 5 ή την Έξοδο 1, ανάλογα με την πτήση σας. Στο τελικό στάδιο βλέπετε στην κράτησή σας το όνομα και την πινακίδα του, και στον χάρτη πού βρίσκεται.</p></details>
+          <details><summary data-i18n="fq4q">Πώς θα βρω το ταξί μου;</summary><p data-i18n="fq4a">Το ταξί δεν περιμένει στο σημείο: έρχεται και σας παραλαμβάνει από την Έξοδο 5 ή την Έξοδο 1, ανάλογα με την πτήση σας. Στο τελικό στάδιο βλέπετε στην κράτησή σας το όνομα και την πινακίδα του, και στον χάρτη πού βρίσκεται.</p><div class="faq-dia" id="faq-dia"></div></details>
         </div>
       </section>
 
@@ -1824,6 +1858,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       mnCar: 'Κίτρινο ταξί', mnPayTaxi: 'Πληρωμή στο ταξί', mnWhere: 'Πού θα βρείτε το ταξί',
       mnYou: 'Εσείς', mnPickup: 'Παραλαβή', mnFacts: 'Στοιχεία κράτησης',
       mnMapAria: 'Χάρτης: το ταξί και το σημείο παραλαβής', mnInside: 'Αίθουσα αφίξεων',
+      // v53 · the passenger shows the taxi where they are; the drawing in the instructions (backlog 23, owner 4/12/2026)
+      mnWait: 'Περιμένετε εδώ', mnMapAriaMe: 'Χάρτης: το ταξί, εσείς και το σημείο παραλαβής',
+      shareGo: 'Δείξτε στο ταξί πού είστε', shareHint: 'Μόνο το ταξί σας θα βλέπει πού είστε, ώσπου να επιβιβαστείτε.',
+      shareOn: 'Το ταξί βλέπει πού είστε', shareKeep: 'Κρατήστε αυτή τη σελίδα ανοιχτή.', shareStop: 'Διακοπή',
+      shareDenied: 'Η τοποθεσία είναι κλειστή για αυτή τη σελίδα. Ανοίγει από τις ρυθμίσεις του browser.',
+      shareNoFix: 'Το κινητό δεν βρίσκει ακόμα τη θέση σας. Έξω από το κτίριο τη βρίσκει πιο εύκολα.',
+      diaHall: 'Αίθουσα αφίξεων', diaHall2: 'Arrivals', diaRoad1: '1ος δρόμος', diaIsland: 'Νησίδα', diaRoad2: '2ος δρόμος',
+      diaExits: 'Έξοδος 1 ή 5',
+      diaAria: 'Σχέδιο: βγείτε από την έξοδο, περάστε απέναντι τον πρώτο δρόμο και περιμένετε στη νησίδα· το ταξί έρχεται εκεί.',
       mnHome: 'Αποθήκευση στο κινητό', mnHomeHint: 'Για να βρίσκετε την κράτηση με ένα πάτημα.',
       mnPushNo: 'Οι ειδοποιήσεις είναι κλειστές: τα νέα θα τα βλέπετε μόνο όταν ανοίγετε αυτή τη σελίδα. Ανοίγουν από τις ρυθμίσεις του browser. Θα επικοινωνήσουμε μαζί σας όπως διαλέξατε.',
       mnPaid: 'Διαδρομή πληρωμένη',
@@ -2027,6 +2070,14 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       mnCar: 'Yellow taxi', mnPayTaxi: 'Pay in the taxi', mnWhere: 'Where to find your taxi',
       mnYou: 'You', mnPickup: 'Pick-up', mnFacts: 'Booking details',
       mnMapAria: 'Map: the taxi and the pick-up point', mnInside: 'Arrivals hall',
+      mnWait: 'Wait here', mnMapAriaMe: 'Map: the taxi, you and the pick-up point',
+      shareGo: 'Show the taxi where you are', shareHint: 'Only your taxi will see where you are, until you get in.',
+      shareOn: 'The taxi can see where you are', shareKeep: 'Keep this page open.', shareStop: 'Stop',
+      shareDenied: 'Location is blocked for this page. You can allow it in your browser settings.',
+      shareNoFix: 'Your phone cannot find your location yet. It finds it more easily outside the building.',
+      diaHall: 'Arrivals hall', diaHall2: '', diaRoad1: '1st road', diaIsland: 'Traffic island', diaRoad2: '2nd road',
+      diaExits: 'Exit 1 or 5',
+      diaAria: 'Drawing: leave through the exit, cross the first road and wait on the traffic island; the taxi comes there.',
       mnHome: 'Save on this phone', mnHomeHint: 'To find your booking with one tap.',
       mnPushNo: 'Notifications are off: you will see the news only when you open this page. You can turn them on in the browser settings. We will contact you as you chose.',
       mnPaid: 'Ride paid',
@@ -2193,7 +2244,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '52', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '53', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2345,6 +2396,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     renderCountries();
     $('review-confirm').textContent = t(NET.sending ? 'sending' : 'revConfirm');
+    renderFaqDia();   // v53
   }
 
   function row(label, amount, cls) {
@@ -3586,7 +3638,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   /* ---------- v44 · the taxi on the map: free and without any account (MapLibre + OpenFreeMap, as in Taxi Chat) ----------
      Loaded only when there is a taxi to show (from the last half hour until boarding). The pick-up at the airport is the
      terminal until the owner sends the pin of the waiting point; elsewhere it is the point the driver's app found. */
-  var MAP = { loading: null, map: null, taxi: null, goal: null, goalKey: '', fitted: false };
+  // v53 (backlog 23, owner 4/12/2026): also the passenger, once they press «Δείξτε στο ταξί πού είστε» («Εσείς», with how
+  // sure the phone is), and the waiting point on the island («Περιμένετε εδώ») as soon as the server has its pin (d.wait).
+  var MAP = { loading: null, map: null, taxi: null, goal: null, goalKey: '', me: null, meText: '', acc: null, ready: false, fitted: false, fitKey: '' };
   var AIRPORT_PT = [23.9445, 37.9364];   // lng, lat
   function mapBase() { return PAGE && PAGE.lang === 'en' ? '../maplibre/' : 'maplibre/'; }
   function loadMapLib() {
@@ -3605,7 +3659,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function mapDrop() {
     if (MAP.map) { try { MAP.map.remove(); } catch (e) { /* already gone */ } }
-    MAP.map = null; MAP.taxi = null; MAP.goal = null; MAP.goalKey = ''; MAP.fitted = false;
+    MAP.map = null; MAP.taxi = null; MAP.goal = null; MAP.goalKey = ''; MAP.me = null; MAP.meText = ''; MAP.acc = null;
+    MAP.ready = false; MAP.fitted = false; MAP.fitKey = '';
   }
   function markerEl(cls, text) {
     var el = document.createElement('div');
@@ -3613,34 +3668,196 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     el.innerHTML = '<span>' + esc(text) + '</span>';
     return el;
   }
-  function mineMap(d) {
-    var box = $('mine-map'), pos = d && d.pos, show = !!pos && !mineOver(d) && isFinite(+pos.lat) && isFinite(+pos.lng);
+  // The circle of how sure the phone is about the position (metres), drawn on the map under the markers.
+  function circleFeature(lng, lat, r) {
+    var pts = [], dLat = r / 111320, dLng = r / (111320 * Math.max(0.2, Math.cos(lat * Math.PI / 180)));
+    for (var i = 0; i <= 48; i++) { var a = i / 48 * 2 * Math.PI; pts.push([lng + dLng * Math.cos(a), lat + dLat * Math.sin(a)]); }
+    return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } };
+  }
+  function mapAcc() {
+    var m = MAP.map, a = MAP.acc;
+    if (!m || !MAP.ready) return;
+    var data = { type: 'FeatureCollection', features: a && a.r > 0 ? [circleFeature(a.lng, a.lat, Math.min(a.r, 2000))] : [] };
+    try {
+      var src = m.getSource('me-acc');
+      if (src) { src.setData(data); return; }
+      m.addSource('me-acc', { type: 'geojson', data: data });
+      m.addLayer({ id: 'me-acc-fill', type: 'fill', source: 'me-acc', paint: { 'fill-color': '#4C8DFF', 'fill-opacity': 0.16 } });
+      m.addLayer({ id: 'me-acc-line', type: 'line', source: 'me-acc', paint: { 'line-color': '#4C8DFF', 'line-opacity': 0.6, 'line-width': 1.5 } });
+    } catch (e) { /* the style is not ready: the next fix draws it */ }
+  }
+  // quick: only the passenger moved (a new fix from the phone): move the dot, and move the map only if something new appeared.
+  function mineMap(d, quick) {
+    var box = $('mine-map'), over = !d || mineOver(d), pos = !over && d.pos;
+    var taxi = pos && isFinite(+pos.lat) && isFinite(+pos.lng) ? [+pos.lng, +pos.lat] : null;
+    var me = !over && SHARE.on && SHARE.pos && SHARE.ref === d.ref ? SHARE.pos : null;
+    var show = !!(taxi || me);
     box.hidden = !show;
     if (!show) { if (MAP.map) mapDrop(); return; }
-    box.setAttribute('aria-label', t('mnMapAria'));
-    var taxi = [+pos.lng, +pos.lat], x = mineExit(d);
-    var goal = d.dir === 'from' ? AIRPORT_PT : (pos.goal && pos.goal.length === 2 ? [+pos.goal[1], +pos.goal[0]] : null);
-    var goalText = d.dir === 'from' ? [t('mnYou'), d.meet ? t('mnInside') : (x ? t('mnExit').replace('{n}', x) : '')].filter(Boolean).join(' · ') : t('mnPickup');
+    box.setAttribute('aria-label', t(me ? 'mnMapAriaMe' : 'mnMapAria'));
+    var x = mineExit(d), wait = d.dir === 'from' && !d.meet && d.wait && d.wait.length === 2 && isFinite(+d.wait[0]) && isFinite(+d.wait[1]) ? [+d.wait[1], +d.wait[0]] : null;
+    var goal = d.dir === 'from' ? (wait || AIRPORT_PT) : (taxi && pos.goal && pos.goal.length === 2 ? [+pos.goal[1], +pos.goal[0]] : null);
+    // v53: «Εσείς» is the passenger's own dot now; the pin says where to wait (at the terminal, until it has its own pin: the exit)
+    var goalText = d.dir === 'from' ? (d.meet ? t('mnInside') : (wait ? t('mnWait') : (x ? t('mnExit').replace('{n}', x) : t('diaExits')))) : t('mnPickup');
+    var mePt = me ? [me.lng, me.lat] : null;
     loadMapLib().then(function (ml) {
       if ($('mine-map').hidden || !MINE.data) return;
       if (!MAP.map) {
-        MAP.map = new ml.Map({ container: 'mine-map-in', style: 'https://tiles.openfreemap.org/styles/dark', center: taxi, zoom: 13,
+        MAP.map = new ml.Map({ container: 'mine-map-in', style: 'https://tiles.openfreemap.org/styles/dark', center: taxi || mePt || goal, zoom: 13,
           interactive: false, attributionControl: { compact: true }, fadeDuration: 0 });
-        MAP.taxi = new ml.Marker({ element: markerEl('mk-taxi', 'TAXI') }).setLngLat(taxi).addTo(MAP.map);
-      } else MAP.taxi.setLngLat(taxi);
+        MAP.map.on('load', function () { MAP.ready = true; mapAcc(); });
+      }
+      if (taxi) { if (MAP.taxi) MAP.taxi.setLngLat(taxi); else MAP.taxi = new ml.Marker({ element: markerEl('mk-taxi', 'TAXI') }).setLngLat(taxi).addTo(MAP.map); }
+      else if (MAP.taxi) { MAP.taxi.remove(); MAP.taxi = null; }
       var gk = goal ? goal.join(',') + '|' + goalText : '';
       if (gk !== MAP.goalKey) {
         if (MAP.goal) MAP.goal.remove();
-        MAP.goal = goal ? new ml.Marker({ element: markerEl('mk-you', goalText), anchor: 'bottom' }).setLngLat(goal).addTo(MAP.map) : null;
+        // offset: the dot under the label sits on the point itself
+        MAP.goal = goal ? new ml.Marker({ element: markerEl('mk-you', goalText), anchor: 'bottom', offset: [0, 10] }).setLngLat(goal).addTo(MAP.map) : null;
         MAP.goalKey = gk;
       }
-      if (goal) {
-        MAP.map.fitBounds([[Math.min(taxi[0], goal[0]), Math.min(taxi[1], goal[1])], [Math.max(taxi[0], goal[0]), Math.max(taxi[1], goal[1])]],
+      var meText = t('mnYou');
+      if (MAP.me && (!mePt || MAP.meText !== meText)) { MAP.me.remove(); MAP.me = null; }
+      if (mePt) {
+        if (MAP.me) MAP.me.setLngLat(mePt);
+        else { MAP.me = new ml.Marker({ element: markerEl('mk-me', meText), anchor: 'top', offset: [0, -9] }).setLngLat(mePt).addTo(MAP.map); MAP.meText = meText; }
+      }
+      MAP.acc = me && me.acc > 0 ? { lng: me.lng, lat: me.lat, r: me.acc } : null;
+      mapAcc();
+      var pts = [taxi, goal, mePt].filter(Boolean), fk = (taxi ? 't' : '') + (goal ? 'g' : '') + (mePt ? 'm' : '');
+      if (quick && MAP.fitted && fk === MAP.fitKey) return;
+      if (pts.length > 1) {
+        var lngs = pts.map(function (q) { return q[0]; }), lats = pts.map(function (q) { return q[1]; });
+        MAP.map.fitBounds([[Math.min.apply(null, lngs), Math.min.apply(null, lats)], [Math.max.apply(null, lngs), Math.max.apply(null, lats)]],
           { padding: { top: 62, bottom: 36, left: 72, right: 72 }, maxZoom: 16, duration: MAP.fitted ? 700 : 0 });
-      } else MAP.map.easeTo({ center: taxi, zoom: 15, duration: MAP.fitted ? 700 : 0 });
-      MAP.fitted = true;
+      } else MAP.map.easeTo({ center: pts[0], zoom: 15, duration: MAP.fitted ? 700 : 0 });
+      MAP.fitted = true; MAP.fitKey = fk;
     }, function () { $('mine-map').hidden = true; });
   }
+
+  /* ---------- v53 · «Δείξτε στο ταξί πού είστε» (backlog 23, owner 4/12/2026) ----------
+     Only from the final stage (the taxi's name and plate) until boarding, and only after the passenger presses the button and
+     the browser allows it. While the page is open the phone's position goes to the server about every 10″ (tf_my_position);
+     only the driver of this booking sees it, on the map of his booking in Taxi Chat. «Διακοπή» stops and deletes it; boarding,
+     completion and cancelling delete it on the server. A web page cannot send it with the page closed or the phone locked:
+     the driver then sees the last position and how old it is. Pressed once for a booking, it comes back by itself when the
+     page is opened again, if the browser still allows it. */
+  var SHARE = { on: false, ref: '', secret: '', watch: null, timer: 0, pos: null, sentAt: 0, sentPos: null, busy: false, err: '', asked: {} };
+  function shareKey(ref) { return 'tf.share.' + ref; }
+  function shareWanted(ref) { try { return localStorage.getItem(shareKey(ref)) === '1'; } catch (e) { return false; } }
+  function shareRemember(ref, on) {
+    try { if (on) localStorage.setItem(shareKey(ref), '1'); else localStorage.removeItem(shareKey(ref)); } catch (e) { /* private mode */ }
+  }
+  function shareAllowed(d) { return !!BACKEND && !!d && !!mineDriver(d) && !mineOver(d) && !!navigator.geolocation; }
+  function distM(a, b) {
+    var k = Math.PI / 180, x = (b.lng - a.lng) * k * Math.cos((a.lat + b.lat) / 2 * k), y = (b.lat - a.lat) * k;
+    return Math.sqrt(x * x + y * y) * 6371000;
+  }
+  function shareStart(d) {
+    if (!shareAllowed(d) || SHARE.watch != null) return;
+    SHARE.on = true; SHARE.ref = d.ref; SHARE.secret = MINE.secret; SHARE.err = ''; SHARE.pos = null; SHARE.sentAt = 0; SHARE.sentPos = null;
+    shareRemember(d.ref, true);
+    try {
+      SHARE.watch = navigator.geolocation.watchPosition(shareFix, shareFail, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+    } catch (e) { shareStop(false); SHARE.err = 'shareDenied'; }
+    if (SHARE.on) {
+      clearInterval(SHARE.timer);
+      SHARE.timer = setInterval(function () { if (!document.hidden) shareSend(true); }, 15000);   // standing still: no new fixes
+    }
+    renderMine();
+  }
+  function shareStop(tell) {
+    var secret = SHARE.secret, ref = SHARE.ref;
+    if (SHARE.watch != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(SHARE.watch); } catch (e) { /* gone */ } }
+    clearInterval(SHARE.timer);
+    SHARE.watch = null; SHARE.timer = 0; SHARE.on = false; SHARE.pos = null; SHARE.sentPos = null; SHARE.busy = false;
+    if (ref) shareRemember(ref, false);
+    // the server deletes it at boarding anyway; «Διακοπή» deletes it now
+    if (tell && secret && BACKEND) api('tf_my_position', { p_secret: secret }, 12000).then(null, function () { /* no network */ });
+  }
+  function shareFix(p) {
+    var c = p && p.coords;
+    if (!SHARE.on || !c || !isFinite(c.latitude) || !isFinite(c.longitude)) return;
+    SHARE.pos = { lat: c.latitude, lng: c.longitude, acc: isFinite(c.accuracy) ? Math.round(c.accuracy) : null, at: Date.now() };
+    shareSend(false);
+    if (SHARE.err) { SHARE.err = ''; renderMine(); }
+    else if (MINE.data && MINE.data.ref === SHARE.ref) mineMap(MINE.data, true);
+  }
+  function shareFail(e) {
+    if (e && e.code === 1) { shareStop(true); SHARE.err = 'shareDenied'; }   // the passenger (or the browser) said no
+    else if (!SHARE.pos) SHARE.err = 'shareNoFix';                          // no fix yet (inside the building, no GPS)
+    renderMine();
+  }
+  // At most every 10″, or sooner after 25 m; a position older than 2′ is not sent again as if it were new.
+  function shareSend(force) {
+    var p = SHARE.pos, now = Date.now();
+    if (!SHARE.on || !p || !SHARE.secret || SHARE.busy || now - p.at > 120000) return;
+    var moved = SHARE.sentPos ? distM(SHARE.sentPos, p) : Infinity;
+    if (now - SHARE.sentAt < (force ? 9000 : 10000) && moved < 25) return;
+    SHARE.busy = true; SHARE.sentAt = now; SHARE.sentPos = { lat: p.lat, lng: p.lng };
+    api('tf_my_position', { p_secret: SHARE.secret, p_lat: +p.lat.toFixed(6), p_lng: +p.lng.toFixed(6), p_acc: p.acc }, 12000).then(function (r) {
+      SHARE.busy = false;
+      if (r && r.ok && r.on === false) { shareStop(false); renderMine(); }   // boarded, cancelled, or outside the final stage
+    }, function () { SHARE.busy = false; SHARE.sentAt = 0; });                // no answer: the next fix tries again
+  }
+  function shareResume(d) {
+    if (SHARE.asked[d.ref] || !navigator.permissions || !navigator.permissions.query) return;
+    SHARE.asked[d.ref] = true;
+    navigator.permissions.query({ name: 'geolocation' }).then(function (st) {
+      if (st && st.state === 'granted' && !SHARE.on && MINE.data && MINE.data.ref === d.ref && shareAllowed(MINE.data)) shareStart(MINE.data);
+    }, function () { /* unknown: the button stays */ });
+  }
+  function renderShare(d) {
+    var ok = shareAllowed(d);
+    if (SHARE.on && (!ok || SHARE.ref !== d.ref)) shareStop(false);   // boarded, cancelled, or another booking on screen
+    if (ok && !SHARE.on && !SHARE.err && shareWanted(d.ref)) shareResume(d);
+    var on = ok && SHARE.on && SHARE.ref === d.ref, err = ok && SHARE.err ? t(SHARE.err) : '';
+    $('mine-share').hidden = !ok || on;
+    $('mine-shared').hidden = !on;
+    $('mine-share-err').textContent = err; $('mine-share-err').hidden = !err;
+  }
+
+  /* ---------- v53 · the drawing in the instructions and in «Πώς θα βρω το ταξί μου;» (owner 4/12/2026: «και στα δύο») ----------
+     The arrivals hall with the exit, the kerb, the first road with its crossing, the island where the passenger waits, the
+     second road where the taxi pulls in. A drawing of the order of the steps, not of the exact spot. Only the exit changes. */
+  function diagramSvg(exitText, id) {
+    var W = 340, H = 206, dx = 86, cl = 'dia-clip-' + id, hall2 = t('diaHall2'), wait = t('mnWait');
+    function tx(x, y, s, a) { return '<text x="' + x + '" y="' + y + '" ' + a + '>' + esc(s) + '</text>'; }
+    var bw = Math.max(70, exitText.length * 7.8 + 22), pw = wait.length * 7.1 + 22, h = '';
+    h += '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t('diaAria')) + '">';
+    h += '<defs><clipPath id="' + cl + '"><rect width="' + W + '" height="' + H + '" rx="12"/></clipPath></defs><g clip-path="url(#' + cl + ')">';
+    h += '<rect width="' + W + '" height="' + H + '" fill="#1B1D20"/>';
+    // the arrivals hall, its glass doors and the exit sign
+    h += '<rect width="' + W + '" height="54" fill="#3A3D43"/><rect y="50" width="' + W + '" height="4" fill="#2C2F34"/>';
+    h += tx(W - 14, hall2 ? 22 : 29, t('diaHall'), 'text-anchor="end" font-size="12.5" font-weight="700" fill="#E3E4E6"');
+    if (hall2) h += tx(W - 14, 38, hall2, 'text-anchor="end" font-size="11" font-weight="600" fill="#A6A9B0"');
+    h += '<rect x="' + (dx - 27) + '" y="40" width="54" height="14" rx="2" fill="#7E93AB"/><rect x="' + (dx - 1) + '" y="40" width="2" height="14" fill="#3A3D43"/>';
+    h += '<rect x="' + (dx - bw / 2) + '" y="9" width="' + bw + '" height="24" rx="6" fill="#FFCF00"/>';
+    h += tx(dx, 26, exitText, 'text-anchor="middle" font-size="13.5" font-weight="800" fill="#16181B"');
+    // the kerb, the first road and its crossing
+    h += '<rect y="54" width="' + W + '" height="12" fill="#5A5E65"/>';
+    h += '<line x1="0" y1="88" x2="' + W + '" y2="88" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="14 12"/>';
+    for (var i = 0; i < 5; i++) h += '<rect x="' + (dx - 20) + '" y="' + (70 + i * 8.2) + '" width="40" height="4.6" rx="1" fill="#E9E9E4"/>';
+    h += tx(W - 14, 104, t('diaRoad1'), 'text-anchor="end" font-size="12" font-weight="700" fill="#A6A9B0"');
+    // the island
+    h += '<rect y="110" width="' + W + '" height="26" fill="#5A5E65"/><rect y="110" width="' + W + '" height="2" fill="#6E737B"/><rect y="134" width="' + W + '" height="2" fill="#6E737B"/>';
+    h += tx(W - 14, 127.5, t('diaIsland'), 'text-anchor="end" font-size="12" font-weight="700" fill="#F2F1EA"');
+    // the walk, and where to wait
+    h += '<path d="M' + dx + ' 58L' + dx + ' 112" stroke="#FFCF00" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5" fill="none"/>';
+    h += '<g transform="translate(' + dx + ',123)"><circle r="15" fill="rgba(255,207,0,.25)"/><circle r="8.5" fill="#FFCF00" stroke="#16181B" stroke-width="3"/></g>';
+    h += '<rect x="' + (dx + 22) + '" y="113" width="' + pw + '" height="21" rx="10.5" fill="#F2F1EA"/>';
+    h += tx(dx + 22 + pw / 2, 127.8, wait, 'text-anchor="middle" font-size="12.5" font-weight="800" fill="#16181B"');
+    // the second road, with the taxi pulling in to the island
+    h += '<line x1="0" y1="164" x2="' + W + '" y2="164" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="14 12"/>';
+    h += tx(W - 14, 183, t('diaRoad2'), 'text-anchor="end" font-size="12" font-weight="700" fill="#A6A9B0"');
+    h += '<g transform="translate(128,139)"><path d="M80 8h24M86 15h30M80 22h24" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>';
+    h += '<rect width="72" height="30" rx="8" fill="#FFCF00"/><rect x="10" y="4" width="12" height="22" rx="3.5" fill="#16181B" opacity=".85"/>';
+    h += '<rect x="54" y="5" width="10" height="20" rx="3.5" fill="#16181B" opacity=".6"/><rect x="25" y="8" width="25" height="14" rx="2.5" fill="#16181B"/>';
+    h += tx(37.5, 18.6, 'TAXI', 'text-anchor="middle" font-size="9" font-weight="900" fill="#FFCF00" letter-spacing=".4"') + '</g>';
+    h += '<rect y="194" width="' + W + '" height="12" fill="#25302A"/></g></svg>';
+    return h;
+  }
+  function renderFaqDia() { var el = $('faq-dia'); if (el) el.innerHTML = diagramSvg(t('diaExits'), 'faq'); }
 
   /* ---------- v46/v47 · the digital voucher (owner 2/12 and 3/12/2026) ----------
      Only for pick-ups at the airport (v47: that is where the taxi is checked). The pick-up point first, then hirer, flight,
@@ -3706,6 +3923,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (d && !over) pay = minePay(d);
     $('mine-pay-text').textContent = pay; $('mine-pay').hidden = !pay;
     $('mine-pay').classList.toggle('is-paid', !!(d && d.paid));
+    if (d) renderShare(d); else { $('mine-share').hidden = true; $('mine-shared').hidden = true; $('mine-share-err').hidden = true; }
     mineMap(d);
     $('mine-driver').hidden = !drv;
     if (drv) {
@@ -3719,6 +3937,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('mine-how').hidden = !how;
     $('mine-how-title').textContent = t(drv ? 'mnWhere' : 'howLandTitle');
     $('mine-how-list').innerHTML = how ? mineHowKeys(d, !!drv).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
+    // v53: the drawing above the instructions, with the exit of the flight (not for «Παραλαβή μέσα»: they wait inside)
+    var dia = $('mine-how-dia'), diaOn = how && !d.meet, dx = diaOn ? mineExit(d) : 0, dk = diaOn ? S.lang + '|' + dx : '';
+    dia.hidden = !diaOn;
+    if (dia.getAttribute('data-k') !== dk) { dia.innerHTML = diaOn ? diagramSvg(dx ? t('mnExit').replace('{n}', dx) : t('diaExits'), 'mine') : ''; dia.setAttribute('data-k', dk); }
     // notifications for this booking on this phone (on iPhone only from the page saved on the Home Screen)
     // v43: on Android in another browser the same button opens this booking in Chrome (#b=…), where they work
     var toCh = !!d && !over && wantChrome() && !pushedRefs()[d.ref];
@@ -4328,6 +4550,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     });
     $('wz-back').addEventListener('click', function () { if (F.step > 1) go(F.step - 1, true); });
     $('mine-home').addEventListener('click', mineHome);
+    // v53: «Δείξτε στο ταξί πού είστε» and «Διακοπή»; back on screen: send where the phone is at once
+    $('mine-share-go').addEventListener('click', function () { SHARE.err = ''; if (MINE.data) shareStart(MINE.data); });
+    $('mine-share-stop').addEventListener('click', function () { shareStop(true); renderMine(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && SHARE.on) shareSend(true); });
     ['pay-cash', 'pay-card'].forEach(function (id) {
       $(id).addEventListener('change', function () {
         F.pay = $('pay-card').checked ? 'card' : ($('pay-cash').checked ? 'cash' : '');
