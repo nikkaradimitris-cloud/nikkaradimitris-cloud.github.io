@@ -1882,6 +1882,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fcBags: 'Μετά τις βαλίτσες', fcBagsPass: 'Μετά τις βαλίτσες και τον έλεγχο διαβατηρίων',
       fcHand: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', fcHandPass: 'Μετά τον έλεγχο διαβατηρίων',
       fcExit: 'παραλαβή από την Έξοδο {n}', fcInside: 'σας περιμένουμε μέσα, στις αφίξεις',
+      whyBags: 'Χρειάζεστε επιπλέον {min} λεπτά για να αποβιβαστείτε και να παραλάβετε τις αποσκευές σας. Γι’ αυτό προτείνουμε τις {time}.',
+      whyBagsPass: 'Χρειάζεστε περισσότερο χρόνο για να αποβιβαστείτε, να παραλάβετε τις αποσκευές σας και να περάσετε τον έλεγχο διαβατηρίων. Γι’ αυτό προτείνουμε τις {time}.',
+      whyHand: 'Χρειάζεστε επιπλέον {min} λεπτά για να αποβιβαστείτε. Γι’ αυτό προτείνουμε τις {time}.',
+      whyHandPass: 'Χρειάζεστε περισσότερο χρόνο για να αποβιβαστείτε και να περάσετε τον έλεγχο διαβατηρίων. Γι’ αυτό προτείνουμε τις {time}.',
       mnHNew: 'Η κράτηση καταχωρήθηκε', mnHAssigned: 'Η διαδρομή ανατέθηκε', mnHComing: 'Το ταξί σας έρχεται',
       mnHArrived: 'Το ταξί σας έφτασε', mnHOnboard: 'Καλό ταξίδι', mnHDone: 'Η διαδρομή ολοκληρώθηκε', mnHCancelled: 'Η κράτηση ακυρώθηκε',
       mnSubNew: 'Μόλις την αναλάβει οδηγός, θα το δείτε εδώ.',
@@ -2097,6 +2101,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fcBags: 'After the luggage', fcBagsPass: 'After the luggage and passport control',
       fcHand: 'Cabin bags only: you come out sooner', fcHandPass: 'After passport control',
       fcExit: 'pickup at Exit {n}', fcInside: 'we wait for you inside, at arrivals',
+      whyBags: 'You need an extra {min} minutes to disembark and collect your luggage. That is why we suggest {time}.',
+      whyBagsPass: 'You need more time to disembark, collect your luggage and go through passport control. That is why we suggest {time}.',
+      whyHand: 'You need an extra {min} minutes to disembark. That is why we suggest {time}.',
+      whyHandPass: 'You need more time to disembark and go through passport control. That is why we suggest {time}.',
       mnHNew: 'Booking received', mnHAssigned: 'Your ride is assigned', mnHComing: 'Your taxi is on its way',
       mnHArrived: 'Your taxi is here', mnHOnboard: 'Have a good trip', mnHDone: 'Ride completed', mnHCancelled: 'Booking cancelled',
       mnSubNew: 'As soon as a driver takes it, you will see it here.',
@@ -2642,19 +2650,28 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var k = d.passport ? (handOnly() ? 'fcHandPass' : 'fcBagsPass') : (handOnly() ? 'fcHand' : 'fcBags'), x = flightExit(d);
     return t(k) + (meetOn() ? ' · ' + t('fcInside') : x ? ' · ' + t('fcExit').replace('{n}', x) : '');
   }
+  // v56 (owner 7/12/2026 17:12): why we suggest this time, in his words; then where we pick him up.
+  function flightWhyText(d, time) {
+    var k = d.passport ? (handOnly() ? 'whyHandPass' : 'whyBagsPass') : (handOnly() ? 'whyHand' : 'whyBags');
+    return t(k).replace('{min}', flightGap()).replace('{time}', time);
+  }
+  function flightWhere(d) {
+    var x = flightExit(d), w = meetOn() ? t('fcInside') : x ? t('fcExit').replace('{n}', x) : '';
+    return w ? w.charAt(0).toUpperCase() + w.slice(1) + '.' : '';
+  }
   // Above the time: the flight and the suggested pick-up. Below it: a warning when the time does not suit the flight.
   function renderFlightTime() {
     var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '', calm = false;
     if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
     if (p) {
-      var why = t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
+      var why = p.kind === 'match' ? flightWhyText(d, p.time) : t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
       var st = p.kind === 'none' ? null : flightStatus(d, p.landDate);
       card = '<div class="fc"><div class="fc-top"><b>' + esc(d.code) + '</b>' + (st ? '<span class="fc-st is-' + st[1] + '">' + esc(t(st[0])) + '</span>' : '') + '</div>' +
         '<p class="fc-route">' + esc(cityName(d) + ' → ' + t('flAthens') + (d.airline ? ' · ' + d.airline : '')) + '</p>' +
         (p.kind === 'none' ? '' :
           '<div class="fc-grid"><div><small>' + esc(p.landDate === F.date ? t('fcLand') : t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang))) + '</small><strong>' + esc(p.land) + '</strong></div>' +
           (p.kind === 'match' ? '<div><small>' + esc(t('fcSug')) + '</small><strong class="fc-sug">' + esc(p.time) + '</strong></div>' : '') + '</div>' +
-          (p.kind === 'match' ? '<p class="fc-why">' + esc(flightWhy(d)) + '</p>' : '')) + '</div>';
+          (p.kind === 'match' ? '<p class="fc-why">' + esc((flightWhyText(d, p.time) + ' ' + flightWhere(d)).trim()) + '</p>' : '')) + '</div>';
       if (p.kind === 'match') {
         sug = p.time;
         var key = FL.code + '|' + F.date;
