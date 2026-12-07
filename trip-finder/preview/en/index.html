@@ -1518,30 +1518,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         var r = rows[i], ld = r.arr < r.dep ? addDays(r.d, 1) : r.d;
         if (ld === src && (!hit || r.arr < hit)) hit = r.arr;
       }
-      if (hit) return (w === 0 && liveLand(day, hit)) || hit;
+      if (hit) return (w === 0 && typeof liveLand === 'function' && liveLand(day, hit)) || hit;
     }
     return '';
-  }
-  // v55 (7/12/2026, TF-0025): the flight of that very day, already late (or landed) on its live card (tf-flight-info `live`):
-  // the landing from the estimate, not from the timetable. Only the same flight (scheduled landing that day, at that time)
-  // and only when the estimate falls on the same day; otherwise the timetable, as before.
-  function liveLand(day, sched) {
-    var lv = FL.data && FL.data.live;
-    if (!lv || !lv.eta || !lv.sched || (lv.st !== 'estimated' && lv.st !== 'landed')) return '';
-    return lv.sched === day + ' ' + sched && lv.eta.slice(0, 10) === day ? lv.eta.slice(11, 16) : '';
-  }
-  // v55: minutes in words, «1 ώρα και 20 λεπτά» / «1 hour and 20 minutes»
-  function waitWords(m) {
-    var h = Math.floor(m / 60), r = m % 60, out = [];
-    if (h) out.push(h + ' ' + t(h === 1 ? 'wHour' : 'wHours'));
-    if (r) out.push(r + ' ' + t(r === 1 ? 'wMin' : 'wMins'));
-    return out.join(' ' + t('wAnd') + ' ');
-  }
-  function hmMin(x) { return +x.slice(0, 2) * 60 + +x.slice(3, 5); }
-  // v55: how long the passenger would wait at the airport with the chosen time (0 when not long, see T.longWait)
-  function longWait(p) {
-    var m = p && p.kind === 'match' && F.time ? hmMin(F.time) - hmMin(p.time) : 0;
-    return m >= T.longWait ? m : 0;
   }
   // What to tell the passenger for the day he chose:
   //   match – the pick-up is on that day (land; time = the suggested pick-up)
@@ -1564,6 +1543,27 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return { kind: 'none' };
   }
   /*PURE-END*/
+  // v55 (7/12/2026, TF-0025): the flight of that very day, already late (or landed) on its live card (tf-flight-info `live`):
+  // the landing from the estimate, not from the timetable. Only the same flight (scheduled landing that day, at that time)
+  // and only when the estimate falls on the same day; otherwise the timetable, as before.
+  function liveLand(day, sched) {
+    var lv = FL.data && FL.data.live;
+    if (!lv || !lv.eta || !lv.sched || (lv.st !== 'estimated' && lv.st !== 'landed')) return '';
+    return lv.sched === day + ' ' + sched && lv.eta.slice(0, 10) === day ? lv.eta.slice(11, 16) : '';
+  }
+  // v55: minutes in words, «1 ώρα και 20 λεπτά» / «1 hour and 20 minutes»
+  function waitWords(m) {
+    var h = Math.floor(m / 60), r = m % 60, out = [];
+    if (h) out.push(h + ' ' + t(h === 1 ? 'wHour' : 'wHours'));
+    if (r) out.push(r + ' ' + t(r === 1 ? 'wMin' : 'wMins'));
+    return out.join(' ' + t('wAnd') + ' ');
+  }
+  function hmMin(x) { return +x.slice(0, 2) * 60 + +x.slice(3, 5); }
+  // v55: how long the passenger would wait at the airport with the chosen time (0 when not long, see T.longWait)
+  function longWait(p) {
+    var m = p && p.kind === 'match' && F.time ? hmMin(F.time) - hmMin(p.time) : 0;
+    return m >= T.longWait ? m : 0;
+  }
 
   function athensNowMs() {
     try {
@@ -2608,9 +2608,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   // The times the passenger can choose that day: the half hours, and the flight's suggested time among them.
   function timeChoices(iso, now) {
-    var slots = slotsFor(iso, now), x = flightSuggestion(iso);
+    var slots = slotsFor(iso, now), x = flightSuggestion(iso), from = flightFirst(iso);
     if (x && slots.indexOf(x) === -1 && wallMs(iso, x) >= now + T.leadMinutes * 60000) slots = slots.concat([x]).sort();
+    // v56 (owner 30/11 and 7/12/2026 17:22): for a flight we know, no time before the passenger is out
+    if (from) slots = slots.filter(function (s) { return s >= from; });
     return slots;
+  }
+  // v56: the first time he may choose that day for his flight: the suggested pick-up, when he comes out that same day
+  // ('match'). Otherwise no limit and the warning, as before: a landing late at night (out after midnight) cannot tell the
+  // next day's own flight from the night before, and hiding the times there would leave him none on either day.
+  function flightFirst(iso) {
+    if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
+    var p = flightPlan(FL.data.rows, iso, flightGap());
+    return p.kind === 'match' ? p.time : '';
   }
   function flightPlanNow() {
     if (F.dir !== 'from' || FL.st !== 'ok' || !F.date || !FL.code || FL.code !== flightKey()) return null;
