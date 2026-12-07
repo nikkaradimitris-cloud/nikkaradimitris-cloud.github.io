@@ -576,6 +576,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .fl-warn{padding:12px 14px;border:1.5px solid var(--warn-line);border-radius:14px;background:var(--warn-bg);color:var(--warn-ink)}
 .fl-warn .fl-go{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:12px;background:var(--meter);color:var(--meter-ink);font-weight:700}
 .fl-warn small{display:block;margin-top:8px;text-align:center;font-size:.84rem;opacity:.8}
+.fl-warn.is-calm{border:1px solid var(--line);background:var(--panel);color:inherit}
+.fl-warn.is-calm p{color:var(--muted)}
 .rev-warn{margin:10px 0 0;font-size:.92rem;line-height:1.4}
 .tm-btn .tm-tag{flex:none;margin-left:auto;margin-right:-4px;padding:3px 9px;border-radius:999px;background:var(--sign);color:var(--sign-ink);font-size:.75rem;font-weight:700}
 .tm-btn .tm-tag[hidden]{display:none}
@@ -981,7 +983,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Test</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v55</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v56</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1956,7 +1958,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       handT: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', hand: 'Χωρίς βαλίτσες βγαίνετε περίπου 15 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
       handPass: 'Χωρίς βαλίτσες, μετά τον έλεγχο διαβατηρίων, βγαίνετε περίπου 35 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
       flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
-      flLong: 'Θα περιμένετε {wait} στο αεροδρόμιο', flLongText: 'Η πτήση σας φτάνει {land} και βγαίνετε γύρω στις {out}. Η παραλαβή που διαλέξατε είναι στις {time}.',
+      flLong: 'Έχετε {wait} μέχρι την παραλαβή', flLongText: 'Βγαίνετε κατά προσέγγιση στις {out}. Μπορείτε να περιηγηθείτε στο αεροδρόμιο «Ελευθέριος Βενιζέλος», ανακαλύπτοντας καταστήματα και εστιατόρια.',
+      flLongReview: 'Έχετε {wait} μέχρι την παραλαβή· βγαίνετε κατά προσέγγιση στις {out}.',
       wHour: 'ώρα', wHours: 'ώρες', wMin: 'λεπτό', wMins: 'λεπτά', wAnd: 'και',
       flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
       flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
@@ -2168,7 +2171,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       handT: 'Cabin bags only: you are out sooner', hand: 'With no luggage to collect you are out about 15 minutes after landing. We suggest {time}.',
       handPass: 'With no luggage to collect, after passport control, you are out about 35 minutes after landing. We suggest {time}.',
       flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
-      flLong: 'You would wait {wait} at the airport', flLongText: 'Your flight lands at {land} and you are out around {out}. The pick-up you chose is at {time}.',
+      flLong: 'You have {wait} until pick-up', flLongText: 'You are out at approximately {out}. You can explore Athens Airport “Eleftherios Venizelos”, discovering shops and restaurants.',
+      flLongReview: 'You have {wait} until pick-up; you are out at approximately {out}.',
       wHour: 'hour', wHours: 'hours', wMin: 'minute', wMins: 'minutes', wAnd: 'and',
       flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
       flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
@@ -2277,7 +2281,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '55', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '56', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2640,7 +2644,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   // Above the time: the flight and the suggested pick-up. Below it: a warning when the time does not suit the flight.
   function renderFlightTime() {
-    var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '';
+    var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '', calm = false;
     if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
     if (p) {
       var why = t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
@@ -2663,11 +2667,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '') +
             '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
         } else if (longWait(p)) {
-          // v55 (TF-0025): a time long after he is out: he would wait at the airport
+          // v55 (TF-0025): a time long after he is out. v56 (owner 7/12/2026 17:00–17:03): said as time he has, not as a
+          // threat («Θα περιμένετε»), with his words about the airport, in a calm box; the change button stays.
+          calm = true;
           warn = '<b>' + esc(t('flLong').replace('{wait}', waitWords(longWait(p)))) + '</b><p>' +
-            esc(t('flLongText').replace('{land}', p.land).replace('{out}', p.time).replace('{time}', F.time)) + '</p>' +
-            (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '') +
-            '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
+            esc(t('flLongText').replace('{out}', p.time)) + '</p>' +
+            (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '');
         }
       } else if (p.kind === 'other') {
         var late = p.landDate === F.date;   // lands that day, but late: the pick-up is after midnight
@@ -2679,7 +2684,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     FL.sug = sug;
     $('fl-card').innerHTML = card; $('fl-card').hidden = !card;
-    $('fl-warn').innerHTML = warn; $('fl-warn').hidden = !warn;
+    $('fl-warn').innerHTML = warn; $('fl-warn').hidden = !warn; $('fl-warn').classList.toggle('is-calm', calm);
     $('time-tag').hidden = !(sug && F.time === sug);
   }
   // «Αλλαγή σε …»: the day (if another) and the time the flight suits
@@ -2695,7 +2700,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!p) return '';
     if (p.kind === 'match') {
       if (F.time && F.time < p.time) return t('flEarly').replace('{land}', p.land) + '. ' + t('flSuggest').replace('{time}', p.time) + '.';
-      return longWait(p) ? t('flLong').replace('{wait}', waitWords(longWait(p))) + '. ' + t('flSuggest').replace('{time}', p.time) + '.' : '';
+      return longWait(p) ? t('flLongReview').replace('{wait}', waitWords(longWait(p))).replace('{out}', p.time) : '';
     }
     if (p.kind === 'other') {
       return p.landDate === F.date ? t('flEarly').replace('{land}', p.land) + '. ' + t('flLateText').replace('{day}', fmtDate(p.date, S.lang))
@@ -2917,6 +2922,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('review-rule').hidden = true;   // accepted with the tick at «Στοιχεία»
     var fw = $('review-flight'), msg = b.dir === 'from' ? flightReviewText() : '';
     fw.textContent = msg; fw.hidden = !msg;
+    fw.classList.toggle('is-calm', !!msg && !!longWait(flightPlanNow()));   // v56: time he has, not a warning
   }
 
   function renderConfirm() {
