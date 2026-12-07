@@ -982,7 +982,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Δοκιμαστική</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v54</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v55</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1427,6 +1427,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     leadMinutes: 30,     // κράτηση το αργότερο τόσα λεπτά πριν (ΔΟΚΙΜΕΣ 30/11: 30· κανονικά 120· v32: 2 ώρες, πριν 5)
     freeFrom: 120,       // v45: δωρεάν ακύρωση έως τόσα λεπτά πριν την παραλαβή, από το αεροδρόμιο (ιδιοκτήτης 2/12/2026)
     freeTo: 60,          // v45: … και προς το αεροδρόμιο
+    longWait: 30,        // v55: προειδοποίηση όταν η παραλαβή είναι τόσα λεπτά (ή περισσότερα) μετά την έξοδο του επιβάτη (TF-0025)
     lateAfter: 15,       // v45: «Το ταξί αργεί»: τόσα λεπτά μετά το ραντεβού χωρίς «Άφιξη»
     maxPeople: 4,       // άτομα ανά ταξί, ενήλικες και παιδιά μαζί
     daysAhead: 4         // κράτηση το νωρίτερο τόσες μέρες πριν (σήμερα + 4)
@@ -1516,9 +1517,30 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         var r = rows[i], ld = r.arr < r.dep ? addDays(r.d, 1) : r.d;
         if (ld === src && (!hit || r.arr < hit)) hit = r.arr;
       }
-      if (hit) return hit;
+      if (hit) return (w === 0 && liveLand(day, hit)) || hit;
     }
     return '';
+  }
+  // v55 (7/12/2026, TF-0025): the flight of that very day, already late (or landed) on its live card (tf-flight-info `live`):
+  // the landing from the estimate, not from the timetable. Only the same flight (scheduled landing that day, at that time)
+  // and only when the estimate falls on the same day; otherwise the timetable, as before.
+  function liveLand(day, sched) {
+    var lv = FL.data && FL.data.live;
+    if (!lv || !lv.eta || !lv.sched || (lv.st !== 'estimated' && lv.st !== 'landed')) return '';
+    return lv.sched === day + ' ' + sched && lv.eta.slice(0, 10) === day ? lv.eta.slice(11, 16) : '';
+  }
+  // v55: minutes in words, «1 ώρα και 20 λεπτά» / «1 hour and 20 minutes»
+  function waitWords(m) {
+    var h = Math.floor(m / 60), r = m % 60, out = [];
+    if (h) out.push(h + ' ' + t(h === 1 ? 'wHour' : 'wHours'));
+    if (r) out.push(r + ' ' + t(r === 1 ? 'wMin' : 'wMins'));
+    return out.join(' ' + t('wAnd') + ' ');
+  }
+  function hmMin(x) { return +x.slice(0, 2) * 60 + +x.slice(3, 5); }
+  // v55: how long the passenger would wait at the airport with the chosen time (0 when not long, see T.longWait)
+  function longWait(p) {
+    var m = p && p.kind === 'match' && F.time ? hmMin(F.time) - hmMin(p.time) : 0;
+    return m >= T.longWait ? m : 0;
   }
   // What to tell the passenger for the day he chose:
   //   match – the pick-up is on that day (land; time = the suggested pick-up)
@@ -1935,6 +1957,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       handT: 'Μόνο χειραποσκευή: βγαίνετε νωρίτερα', hand: 'Χωρίς βαλίτσες βγαίνετε περίπου 15 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
       handPass: 'Χωρίς βαλίτσες, μετά τον έλεγχο διαβατηρίων, βγαίνετε περίπου 35 λεπτά μετά την προσγείωση. Προτείνουμε {time}.',
       flEarly: 'Η πτήση σας φτάνει {land}', flChange: 'Αλλαγή σε {time}', flKeep: 'Μπορείτε και να συνεχίσετε με {time}.',
+      flLong: 'Θα περιμένετε {wait} στο αεροδρόμιο', flLongText: 'Η πτήση σας φτάνει {land} και βγαίνετε γύρω στις {out}. Η παραλαβή που διαλέξατε είναι στις {time}.',
+      wHour: 'ώρα', wHours: 'ώρες', wMin: 'λεπτό', wMins: 'λεπτά', wAnd: 'και',
       flOtherDay: 'Η πτήση σας φτάνει άλλη μέρα', flOtherText: 'Φτάνει {day} στις {land}. Διαλέξατε {chosen}.', flLateText: 'Η παραλαβή πέφτει μετά τα μεσάνυχτα: {day}.', flChangeDay: 'Αλλαγή σε {day}, {time}',
       flNoFly: 'Η πτήση δεν πετά συνήθως αυτή τη μέρα', flNoFlyText: 'Ελέγξτε την ημέρα και τον αριθμό. Μπορείτε και να συνεχίσετε.',
       flight: 'Αριθμός πτήσης', flightPh: 'π.χ. A3 601',
@@ -2145,6 +2169,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       handT: 'Cabin bags only: you are out sooner', hand: 'With no luggage to collect you are out about 15 minutes after landing. We suggest {time}.',
       handPass: 'With no luggage to collect, after passport control, you are out about 35 minutes after landing. We suggest {time}.',
       flEarly: 'Your flight lands at {land}', flChange: 'Change to {time}', flKeep: 'You can also continue with {time}.',
+      flLong: 'You would wait {wait} at the airport', flLongText: 'Your flight lands at {land} and you are out around {out}. The pick-up you chose is at {time}.',
+      wHour: 'hour', wHours: 'hours', wMin: 'minute', wMins: 'minutes', wAnd: 'and',
       flOtherDay: 'Your flight lands on another day', flOtherText: 'It lands {day} at {land}. You chose {chosen}.', flLateText: 'The pick-up falls after midnight: {day}.', flChangeDay: 'Change to {day}, {time}',
       flNoFly: 'This flight does not usually fly on this day', flNoFlyText: 'Check the day and the number. You can also continue.',
       flight: 'Flight number', flightPh: 'e.g. A3 601',
@@ -2252,7 +2278,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '54', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '55', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2591,6 +2617,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     diverted: ['fcStDiv', 'bad'], scheduled: ['fcStOk', 'ok'], estimated: ['fcStOk', 'ok'] };
   // Today's flight has a status on its page; for another day the times are those of the timetable.
   function flightStatus(d, landDate) {
+    var lv = d && d.live;
+    // v55: the live card of that day: late (15′ or more), landed or cancelled
+    if (lv && lv.sched && landDate && lv.sched.slice(0, 10) === landDate) {
+      if (lv.st === 'landed') return FC_ST.landed;
+      if (lv.st === 'cancelled') return FC_ST.cancelled;
+      if (lv.st === 'estimated' && lv.eta && (Date.parse(lv.eta.replace(' ', 'T') + 'Z') - Date.parse(lv.sched.replace(' ', 'T') + 'Z')) >= 15 * 60000) return FC_ST.delayed;
+    }
     if (d && landDate && landDate === todayIso(athensNowMs())) {
       for (var i = 0; i < d.rows.length; i++) {
         var r = d.rows[i], ld = r.arr < r.dep ? addDays(r.d, 1) : r.d;
@@ -2630,6 +2663,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           warn = '<b>' + esc(t('flEarly').replace('{land}', p.land)) + '</b><p>' + esc(why) + '</p>' +
             (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '') +
             '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
+        } else if (longWait(p)) {
+          // v55 (TF-0025): a time long after he is out: he would wait at the airport
+          warn = '<b>' + esc(t('flLong').replace('{wait}', waitWords(longWait(p)))) + '</b><p>' +
+            esc(t('flLongText').replace('{land}', p.land).replace('{out}', p.time).replace('{time}', F.time)) + '</p>' +
+            (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '') +
+            '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
         }
       } else if (p.kind === 'other') {
         var late = p.landDate === F.date;   // lands that day, but late: the pick-up is after midnight
@@ -2655,7 +2694,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function flightReviewText() {
     var p = flightPlanNow();
     if (!p) return '';
-    if (p.kind === 'match') return F.time && F.time < p.time ? t('flEarly').replace('{land}', p.land) + '. ' + t('flSuggest').replace('{time}', p.time) + '.' : '';
+    if (p.kind === 'match') {
+      if (F.time && F.time < p.time) return t('flEarly').replace('{land}', p.land) + '. ' + t('flSuggest').replace('{time}', p.time) + '.';
+      return longWait(p) ? t('flLong').replace('{wait}', waitWords(longWait(p))) + '. ' + t('flSuggest').replace('{time}', p.time) + '.' : '';
+    }
     if (p.kind === 'other') {
       return p.landDate === F.date ? t('flEarly').replace('{land}', p.land) + '. ' + t('flLateText').replace('{day}', fmtDate(p.date, S.lang))
         : t('flOtherText').replace('{day}', fmtDate(p.landDate, S.lang)).replace('{land}', p.land).replace('{chosen}', fmtDate(F.date, S.lang));
