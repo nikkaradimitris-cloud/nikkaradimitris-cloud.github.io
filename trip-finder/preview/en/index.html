@@ -988,7 +988,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Test</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v58</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v59</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -2296,7 +2296,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '58', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '59', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -3320,10 +3320,54 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function latinCode(v) {
     return String(v || '').trim().toUpperCase().replace(/[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ]/g, function (ch) { return LOOKALIKE[ch]; });
   }
+  /* ---------- places the page's own list does not know (v59, backlog 27) ---------- */
+  // When the area is not in the page's list, the page asks the server's index of places: neighbourhoods, local names,
+  // hotels and landmarks of mainland Attica from OpenStreetMap, each with its road kilometres from the airport (the same
+  // way as the list). The answer becomes one more area of the list and is priced the same way: nothing changes on the
+  // screen. A hotel or landmark written whole in the street field counts too. Without a connection, the page works as before.
+  var FIND = { cache: {}, timer: 0 };
+  function findKey(area, street) { return norm(area) + '|' + norm(street); }
+  // The page's own area when the server's place has the same name (its kilometres, port and ring rules stay), else a new one.
+  function foundArea(r) {
+    var k = soundWords(r.name).join(''), keys = initAreas(), i, id = 'gp' + r.id;
+    for (i = 0; i < keys.length; i++) if (keys[i].key === k && keys[i].id !== 'athens' && keys[i].id !== 'center') return keys[i].id;
+    if (!areaById(id)) {
+      var a = { id: id, km: r.km, group: 'g6', el: r.name, en: r.name_en || r.name, aliases: [], found: true };
+      if (r.ath === 'in' || r.ath === 'maybe' || r.ath === 'out') a.ath = r.ath;
+      if (r.ath === 'in') a.ring = true;
+      AREAS.push(a);
+    }
+    return id;
+  }
+  // The area of the form: the page's list first, then what the index answered for the same area and street.
+  function formArea() {
+    return matchArea(F.areaText) || FIND.cache[findKey(F.areaText, $('street').value.trim())] || '';
+  }
+  function findArea() {
+    var area = F.areaText, street = $('street').value.trim(), key = findKey(area, street);
+    clearTimeout(FIND.timer);
+    if (!BACKEND || matchArea(area) || norm(area).length < 3 || (key in FIND.cache)) return;
+    FIND.timer = setTimeout(function () {
+      if (findKey(F.areaText, $('street').value.trim()) !== key || matchArea(F.areaText)) return;   // typed on meanwhile
+      api('tf_find_place', { p_area: area, p_street: street }, 8000).then(function (d) {
+        var r = d && d.found;
+        FIND.cache[key] = r && +r.km > 0 && +r.id > 0 ? foundArea(r) : '';
+        if (FIND.cache[key] && findKey(F.areaText, $('street').value.trim()) === key && F.area !== FIND.cache[key]) {
+          F.area = FIND.cache[key]; renderMeter(); liveValidate();
+        }
+      }, function () { /* no connection right now: the price stays «by the meter», as before */ });
+    }, 450);
+  }
+  function areaTyped() {
+    F.area = formArea();
+    if (F.area) clearTimeout(FIND.timer); else findArea();
+    renderMeter(); liveValidate();
+  }
+
   function readForm() {
     var pi = phoneInfo($('phone').value, F.country), areaText = $('area').value.trim();
     // Read from the field itself, not only while typing: autofill and restored pages fill fields without telling the page.
-    if (areaText !== F.areaText) { F.areaText = areaText; F.area = matchArea(areaText); renderMeter(); }
+    if (areaText !== F.areaText) { F.areaText = areaText; F.area = formArea(); renderMeter(); if (!F.area) findArea(); }
     return {
       dir: F.dir, pay: F.dir === 'to' ? F.pay : '', area: F.area, areaText: areaText, street: $('street').value.trim(),
       number: $('number').value.trim(),
@@ -4764,7 +4808,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         liveValidate();
       });
     });
-    $('area').addEventListener('input', function () { F.areaText = $('area').value.trim(); F.area = matchArea(F.areaText); renderMeter(); liveValidate(); });
+    $('area').addEventListener('input', function () { F.areaText = $('area').value.trim(); areaTyped(); });
     $('time').addEventListener('change', function () {
       var v = $('time').value, sp = v.indexOf(' ');
       if (sp > 0) { setDayTime(v.slice(0, sp), v.slice(sp + 1), true); return; }   // v57: a time of the next day
@@ -4794,7 +4838,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       }
     });
     ['street', 'number', 'flight', 'name', 'phone', 'email'].forEach(function (id) {
-      $(id).addEventListener('input', function () { if (id === 'street' || id === 'number') renderMeter(); if (id === 'flight') lookFlight(); liveValidate(); });
+      $(id).addEventListener('input', function () {
+        if (id === 'street' && !matchArea(F.areaText)) { areaTyped(); return; }   // v59: a hotel or landmark in the street
+        if (id === 'street' || id === 'number') renderMeter(); if (id === 'flight') lookFlight(); liveValidate();
+      });
     });
     $('who').addEventListener('change', function () { liveValidate(); });
     $('cc-btn').addEventListener('click', openCountries);
