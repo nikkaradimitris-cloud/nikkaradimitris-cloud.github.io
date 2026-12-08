@@ -824,9 +824,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .rv-when{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .rv-when b{font-family:var(--font-display);font-weight:800;font-size:1.85rem;line-height:1;text-transform:uppercase}
 .rv-when small{font-size:.8125rem;color:var(--muted)}
-/* v60 (backlog 27): one «Διεύθυνση» field with suggestions; the old area / street / number stay hidden, filled from the pick */
-#addrbox #f-area,#addrbox .addr{display:none}
-#f-addr > input{padding-right:46px}
+/* v61 (backlog 27): «Περιοχή» (area, hotel or service) and «Οδός» + «Αριθμός», each with suggestions */
+#f-area > input,#f-street > input{padding-right:46px}
+#addrbox .addr[hidden],#addrbox .field[hidden]{display:none}
+#addrbox .addr.no-num{grid-template-columns:minmax(0,1fr)}
 .addr-ok,.addr-x{position:absolute;right:8px;top:calc(var(--fh) / 2 - 17px);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;padding:0;color:var(--muted)}
 .addr-ok{color:#1FA55B;pointer-events:none}
 .addr-ok svg{width:24px;height:24px}.addr-x svg{width:18px;height:18px}
@@ -838,9 +839,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .sugg span{min-width:0}
 .sugg b{display:block;font-weight:700;font-size:1.02rem;line-height:1.25;overflow-wrap:anywhere}
 .sugg small{display:block;color:var(--muted);font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+.sugg li.own b{font-weight:600}
 .addr-hint{margin:-4px 0 12px;color:var(--muted);font-size:.9rem;line-height:1.35}
-.addr-near{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 12px;font-size:.92rem;line-height:1.3}
-.addr-near-x{flex:none;border:1.5px solid var(--line);border-radius:999px;background:none;color:inherit;font:inherit;font-size:.82rem;font-weight:600;padding:5px 11px}
+.addr-hint.is-flag{color:var(--ink);font-weight:600}
 @media (prefers-color-scheme:dark){.addr-ok{color:#3DDC84}}
 .rv-route{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:12px;row-gap:10px;align-items:start}
 .rv-dot{width:12px;height:12px;margin-top:4px;border-radius:50%}
@@ -1006,7 +1007,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Test</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v60</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v61</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1114,25 +1115,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
               <div class="fl-note" id="flight-info" aria-live="polite" hidden></div>
               <div class="addrbox" id="addrbox" hidden>
                 <p class="where-title" id="area-label">Address</p>
-                <div class="field fl" id="f-addr">
-                  <input type="text" id="addr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-ph="addrPh" placeholder="Street and number, area or hotel" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addr-list">
-                  <label for="addr" data-i18n="addr">Address</label>
-                  <button type="button" class="addr-x" id="addr-x" data-i18n-aria="addrClear" aria-label="Clear" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-                  <span class="addr-ok" id="addr-ok" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7.5"/></svg></span>
-                  <p class="err" id="addr-err" hidden></p>
-                </div>
-                <p class="addr-near" id="addr-near" hidden><span id="addr-near-t"></span><button type="button" class="addr-near-x" id="addr-near-x" data-i18n="addrNearX">Other area</button></p>
-                <ul class="sugg" id="addr-list" role="listbox" hidden></ul>
-                <p class="addr-hint" id="addr-hint" aria-live="polite" hidden></p>
                 <div class="field fl" id="f-area">
-                  <input type="text" id="area" autocomplete="address-level2" data-i18n-ph="areaPh" placeholder="e.g. Plaka" enterkeyhint="next">
+                  <input type="text" id="area" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-ph="areaPh" placeholder="Area, hotel or service" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="area-list">
                   <label for="area" data-i18n="area">Area</label>
+                  <button type="button" class="addr-x" id="area-x" data-i18n-aria="addrClear" aria-label="Clear" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                  <span class="addr-ok" id="area-ok" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7.5"/></svg></span>
                   <p class="err" id="area-err" hidden></p>
                 </div>
-                <div class="addr">
+                <ul class="sugg" id="area-list" role="listbox" hidden></ul>
+                <p class="addr-hint" id="area-hint" aria-live="polite" hidden></p>
+                <div class="addr" id="addr-row">
                   <div class="field fl" id="f-street">
-                    <input type="text" id="street" autocomplete="address-line1" data-i18n-ph="streetPh" placeholder="e.g. Ermou" enterkeyhint="next">
+                    <input type="text" id="street" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-ph="streetPh" placeholder="e.g. Ermou" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="street-list">
                     <label for="street" data-i18n="street">Street</label>
+                    <button type="button" class="addr-x" id="street-x" data-i18n-aria="addrClear" aria-label="Clear" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                    <span class="addr-ok" id="street-ok" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7.5"/></svg></span>
                     <p class="err" id="street-err" hidden></p>
                   </div>
                   <div class="field fl" id="f-number">
@@ -1141,6 +1138,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                     <p class="err" id="number-err" hidden></p>
                   </div>
                 </div>
+                <ul class="sugg" id="street-list" role="listbox" hidden></ul>
+                <p class="addr-hint" id="street-hint" aria-live="polite" hidden></p>
                 <div class="field fl" id="f-note">
                   <input type="text" id="note" autocomplete="off" placeholder=" " enterkeyhint="go">
                   <label for="note" data-i18n="note">Note for the driver (optional)</label>
@@ -1978,7 +1977,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       apArr: 'Αεροδρόμιο Αθηνών, αφίξεις', apArrIn: 'Αεροδρόμιο Αθηνών, αφίξεις · παραλαβή μέσα από το αεροδρόμιο',
       meetLabel: 'Παραλαβή μέσα από το αεροδρόμιο (+{m})', infoAria: 'Τι σημαίνει;',
       meetInfo: 'Απολαύστε την άφιξή σας. Σε αυτήν την παροχή, ερχόμαστε μέσα στο αεροδρόμιο να σας παραλάβουμε και να σας οδηγήσουμε στο όχημα.', bMeet: 'Παραλαβή μέσα από το αεροδρόμιο', tMeet: 'Παραλαβή μέσα από το αεροδρόμιο', apDep: 'Αεροδρόμιο Αθηνών, αναχωρήσεις',
-      area: 'Περιοχή', areaPh: 'π.χ. Πλάκα', street: 'Οδός', streetPh: 'π.χ. Ερμού', streetPort: 'Πύλη ή πλοίο', streetPortPh: 'π.χ. Πύλη Ε7',
+      area: 'Περιοχή', areaPh: 'Περιοχή, ξενοδοχείο ή υπηρεσία', street: 'Οδός', streetPh: 'π.χ. Ερμού', streetPort: 'Πύλη ή πλοίο', streetPortPh: 'π.χ. Πύλη Ε7',
       number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση (προαιρετικό)',
       noteKm: 'Σημείωση δείγματος: τα χιλιόμετρα είναι κατά προσέγγιση. Στην κανονική σελίδα θα τα μετράει ο χάρτης από τη διεύθυνση.',
       calPrev: 'Προηγούμενος μήνας', calNext: 'Επόμενος μήνας',
@@ -2021,7 +2020,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       noteFlat: 'Τελική τιμή ανά ταξί.', noteUnknown: 'Η τιμή βγαίνει από το ταξίμετρο.', priceMeter: 'Με ταξίμετρο', noteEst: 'Η τιμή είναι εκτίμηση. Η τελική βγαίνει από το ταξίμετρο.',
       rateDay: 'ταρίφα ημέρας', rateNight: 'ταρίφα νύχτας',
       submit: 'Συνέχεια', next: 'Επόμενο', progress: 'Βήμα {n} από 4', stepEdit: 'Αλλαγή', paxOne: 'επιβάτης', paxMany: 'επιβάτες',
-      errDir: 'Διαλέξτε «Από» ή «Προς» το αεροδρόμιο.', errArea: 'Γράψτε την περιοχή.', errStreet: 'Γράψτε την οδό.', errAddr: 'Διαλέξτε τη διεύθυνση από τη λίστα.', addr: 'Διεύθυνση', addrPh: 'Οδός και αριθμός, περιοχή ή ξενοδοχείο', addrClear: 'Καθαρισμός', addrNum: 'Γράψτε και τον αριθμό.', addrNear: 'Περιοχή: {a}. Γράψτε οδό και αριθμό.', addrNearX: 'Άλλη περιοχή', addrWait: 'Ψάχνουμε…', addrNone: 'Δεν το βρίσκουμε. Γράψτε οδό και περιοχή, π.χ. «Ερμού 12 Σύνταγμα».', addrNoneNear: 'Δεν το βρίσκουμε στην περιοχή {a}. Γράψτε την οδό αλλιώς ή διαλέξτε άλλη περιοχή.', addrDown: 'Η αναζήτηση δεν απαντά. Δοκιμάστε ξανά σε λίγο.', errStreetPort: 'Γράψτε την πύλη ή το πλοίο.', errNumber: 'Γράψτε τον αριθμό.',
+      errDir: 'Διαλέξτε «Από» ή «Προς» το αεροδρόμιο.', errArea: 'Γράψτε την περιοχή.', errStreet: 'Γράψτε την οδό.', errAreaPick: 'Διαλέξτε την περιοχή από τη λίστα.', errStreetPick: 'Διαλέξτε την οδό από τη λίστα.', addrClear: 'Καθαρισμός', addrWait: 'Ψάχνουμε…', areaNotFound: 'Δεν το βρίσκουμε. Γράψτε το αλλιώς ή την κοντινότερη περιοχή.', streetNone: 'Δεν βρίσκουμε αυτή την οδό στην περιοχή {a}. Αν είναι σωστή, συνεχίστε: ο οδηγός θα σας τηλεφωνήσει για επιβεβαίωση.', streetOwn: 'Η οδός μου δεν είναι στη λίστα', streetOwnSub: 'Συνέχεια με «{a}». Ο οδηγός θα σας τηλεφωνήσει.', streetOwnOk: 'Ο οδηγός θα σας τηλεφωνήσει για να επιβεβαιώσει τη διεύθυνση.', streetFirst: 'Διαλέξτε πρώτα την περιοχή.', addrDown: 'Η αναζήτηση δεν απαντά. Δοκιμάστε ξανά σε λίγο.', errStreetPort: 'Γράψτε την πύλη ή το πλοίο.', errNumber: 'Γράψτε τον αριθμό.',
       errDate: 'Διαλέξτε μια διαθέσιμη ημέρα.', errTime: 'Διαλέξτε ώρα παραλαβής.',
       errFlight: 'Γράψτε τον αριθμό πτήσης, π.χ. A3 601.', errName: 'Γράψτε το όνομα του επιβάτη.', errNameDigits: 'Το όνομα δεν δέχεται αριθμούς.', errNameFull: 'Γράψτε όνομα και επώνυμο του επιβάτη.', errWho: 'Για να συνεχίσετε, τσεκάρετε το «Επιβεβαιώνω».',
       errPhone: 'Γράψτε το κινητό σας.', errEmail: 'Γράψτε ένα σωστό email.',
@@ -2196,7 +2195,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       apArr: 'Athens Airport, arrivals', apArrIn: 'Athens Airport, arrivals · pick-up inside the airport',
       meetLabel: 'Pick-up inside the airport (+{m})', infoAria: 'What does this mean?',
       meetInfo: 'Enjoy your arrival. With this service, the driver comes inside the airport to meet you and walks you to the car.', bMeet: 'Pick-up inside the airport', tMeet: 'Pick-up inside the airport', apDep: 'Athens Airport, departures',
-      area: 'Area', areaPh: 'e.g. Plaka', street: 'Street', streetPh: 'e.g. Ermou', streetPort: 'Gate or ship', streetPortPh: 'e.g. Gate E7',
+      area: 'Area', areaPh: 'Area, hotel or service', street: 'Street', streetPh: 'e.g. Ermou', streetPort: 'Gate or ship', streetPortPh: 'e.g. Gate E7',
       number: 'Number', numberPh: 'e.g. 12', note: 'Note for the driver (optional)',
       noteKm: 'Sample note: distances are approximate. On the real page the map will measure them from the address.',
       calPrev: 'Previous month', calNext: 'Next month',
@@ -2239,7 +2238,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       noteFlat: 'Final price per taxi.', noteUnknown: 'The price comes from the meter.', priceMeter: 'By the meter', noteEst: 'This is an estimate. The final price comes from the meter.',
       rateDay: 'day rate', rateNight: 'night rate',
       submit: 'Continue', next: 'Next', progress: 'Step {n} of 4', stepEdit: 'Edit', paxOne: 'passenger', paxMany: 'passengers',
-      errDir: 'Choose «From» or «To» the airport.', errArea: 'Enter the area.', errStreet: 'Enter the street.', errAddr: 'Choose the address from the list.', addr: 'Address', addrPh: 'Street and number, area or hotel', addrClear: 'Clear', addrNum: 'Add the street number.', addrNear: 'Area: {a}. Type the street and number.', addrNearX: 'Other area', addrWait: 'Searching…', addrNone: 'Not found. Type the street and area, e.g. “Ermou 12 Syntagma”.', addrNoneNear: 'Not found in {a}. Type the street differently or choose another area.', addrDown: 'The search is not answering. Please try again shortly.', errStreetPort: 'Enter the gate or the ship.', errNumber: 'Enter the number.',
+      errDir: 'Choose «From» or «To» the airport.', errArea: 'Enter the area.', errStreet: 'Enter the street.', errAreaPick: 'Choose the area from the list.', errStreetPick: 'Choose the street from the list.', addrClear: 'Clear', addrWait: 'Searching…', areaNotFound: 'Not found. Type it differently or the nearest area.', streetNone: 'We cannot find this street in {a}. If it is right, go on: the driver will call you to confirm.', streetOwn: 'My street is not on the list', streetOwnSub: 'Go on with “{a}”. The driver will call you.', streetOwnOk: 'The driver will call you to confirm the address.', streetFirst: 'Choose the area first.', addrDown: 'The search is not answering. Please try again shortly.', errStreetPort: 'Enter the gate or the ship.', errNumber: 'Enter the number.',
       errDate: 'Choose an available day.', errTime: 'Choose a pick-up time.',
       errFlight: 'Enter the flight number, e.g. A3 601.', errName: "Enter the passenger's name.", errNameDigits: 'The name cannot contain numbers.', errNameFull: "Enter the passenger's first and last name.", errWho: 'To continue, tick «I confirm».',
       errPhone: 'Enter your mobile number.', errEmail: 'Enter a valid email address.',
@@ -2324,7 +2323,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '60', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '61', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2405,7 +2404,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', base: '', alt: false, fixFrom: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '', pick: null }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', base: '', alt: false, fixFrom: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '', pick: null, apick: null, spick: null, own: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -3351,13 +3350,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function latinCode(v) {
     return String(v || '').trim().toUpperCase().replace(/[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ]/g, function (ch) { return LOOKALIKE[ch]; });
   }
-  /* ---------- places the page's own list does not know (v59, backlog 27) ---------- */
-  // When the area is not in the page's list, the page asks the server's index of places: neighbourhoods, local names,
-  // hotels and landmarks of mainland Attica from OpenStreetMap, each with its road kilometres from the airport (the same
-  // way as the list). The answer becomes one more area of the list and is priced the same way: nothing changes on the
-  // screen. A hotel or landmark written whole in the street field counts too. Without a connection, the page works as before.
-  var FIND = { cache: {}, timer: 0 };
-  function findKey(area, street) { return norm(area) + '|' + norm(street); }
+  /* ---------- places the page's own list does not know (v59 → v61, backlog 27) ---------- */
+  // An area chosen from the suggestions that the page's list does not know (the server's index of mainland Attica, from
+  // OpenStreetMap, with its road kilometres from the airport, the same way as the list) becomes one more area of the list
+  // and is priced the same way.
   // The page's own area when the server's place has the same name (its kilometres, port and ring rules stay), else a new one.
   function foundArea(r) {
     var k = soundWords(r.name).join(''), keys = initAreas(), i, id = 'gp' + r.id;
@@ -3370,44 +3366,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     return id;
   }
-  // The area of the form: the page's list first, then what the index answered for the same area and street.
-  function formArea() {
-    return matchArea(F.areaText) || FIND.cache[findKey(F.areaText, $('street').value.trim())] || '';
-  }
-  function findArea() {
-    var area = F.areaText, street = $('street').value.trim(), key = findKey(area, street);
-    clearTimeout(FIND.timer);
-    if (!BACKEND || matchArea(area) || norm(area).length < 3 || (key in FIND.cache)) return;
-    FIND.timer = setTimeout(function () {
-      if (findKey(F.areaText, $('street').value.trim()) !== key || matchArea(F.areaText)) return;   // typed on meanwhile
-      api('tf_find_place', { p_area: area, p_street: street }, 8000).then(function (d) {
-        var r = d && d.found;
-        FIND.cache[key] = r && +r.km > 0 && +r.id > 0 ? foundArea(r) : '';
-        if (FIND.cache[key] && findKey(F.areaText, $('street').value.trim()) === key && F.area !== FIND.cache[key]) {
-          F.area = FIND.cache[key]; renderMeter(); liveValidate();
-        }
-      }, function () { /* no connection right now: the price stays «by the meter», as before */ });
-    }, 450);
-  }
-  function areaTyped() {
-    F.area = formArea();
-    if (F.area) clearTimeout(FIND.timer); else findArea();
-    renderMeter(); liveValidate();
-  }
 
-  // ---- v60 (8/12/2026, backlog 27): one «Διεύθυνση» field with suggestions ------------------------------------------
-  // The owner (13:04): «Ηκονιο» + a street that is not there got a price — «έτσι δεν προστατεύεις ούτε τον οδηγό ούτε
-  // τη διαδρομή». Image approved 13:29. The passenger types (Greek, Latin, misspelt; never GPS) and picks one of up to 5
-  // suggestions (tf-addr: TomTom + our place index). An area first («Νέο Ικόνιο») → then the street in it; a street
-  // without number → the number. Only a picked address is booked (tf_book + addr_id). The hidden fields area / street /
-  // number are filled from the pick, so the price, the check and the booking read them as before.
-  var AD = { seq: 0, timer: 0, list: [], near: null, street: null };
+  // ---- v61 (8/12/2026, backlog 27): «Περιοχή» and «Οδός» + «Αριθμός», each with suggestions ------------------------
+  // The owner (14:18): two fields; the area also takes a hotel or a service. Image approved 14:25. The area comes from the
+  // list (tf-addr mode area: our index of Attica + TomTom); a hotel or a service is the address itself and the street row
+  // goes. The street comes from the streets near the chosen area (mode street: every named street of Attica, from the
+  // OpenStreetMap file). The number is required for the pick-up, optional for the drop-off (14:20). A street that is
+  // not on the list goes on, flagged for the driver, who calls first (14:20). «Συνέχεια» makes the address (mode pick);
+  // only that address is booked (tf_book + addr_id). Never GPS: only what the passenger types (13:14).
+  var AD = { area: { seq: 0, timer: 0, list: [] }, street: { seq: 0, timer: 0, list: [] }, busy: false };
   var AD_ICON = {
-    addr: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
     street: '<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.5v3M12 17v3"/>',
-    poi: '<path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/>',
+    poi: '<path d="M3 21h18M5 21V10.5M19 21V10.5M9.5 21v-5h5v5M2.5 10.5 12 4l9.5 6.5"/>',
     hotel: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
-    area: '<path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>'
+    area: '<path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    own: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
   };
   function addrApi(body, ms) {
     var ctl = window.AbortController ? new AbortController() : null;
@@ -3416,37 +3389,58 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined
     }).then(function (r) { clearTimeout(stop); return r.json(); }, function (e) { clearTimeout(stop); throw e; });
   }
-  function addrHint(key, a) {
-    var h = $('addr-hint');
+  function adHint(k, key, a) {
+    var h = $(k + '-hint');
     h.textContent = key ? t(key).replace('{a}', a || '') : '';
     h.hidden = !key;
+    h.classList.toggle('is-flag', key === 'streetNone' || key === 'streetOwnOk');
   }
-  function addrList(list) {
-    var ul = $('addr-list'), h = '', i, it;
-    AD.list = list || [];
-    for (i = 0; i < AD.list.length; i++) {
-      it = AD.list[i];
-      h += '<li role="option" data-i="' + i + '"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        (AD_ICON[it.t] || AD_ICON.addr) + '</svg><span><b>' + esc(it.main || '') + '</b>' + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</span></li>';
+  function adIcon(name) {
+    return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (AD_ICON[name] || AD_ICON.poi) + '</svg>';
+  }
+  // own: the street as typed, offered at the end of the list («Η οδός μου δεν είναι στη λίστα»)
+  function adList(k, list, own) {
+    var ul = $(k + '-list'), h = '', i, it, L = AD[k];
+    L.list = list || [];
+    for (i = 0; i < L.list.length; i++) {
+      it = L.list[i];
+      h += '<li role="option" data-i="' + i + '">' + adIcon(it.t) + '<span><b>' + esc(it.main || '') + '</b>' +
+        (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</span></li>';
+    }
+    if (own && L.list.length) {
+      h += '<li role="option" class="own" data-i="own">' + adIcon('own') + '<span><b>' + esc(t('streetOwn')) + '</b><small>' +
+        esc(t('streetOwnSub').replace('{a}', own)) + '</small></span></li>';
     }
     ul.innerHTML = h;
-    ul.hidden = !AD.list.length;
-    $('addr').setAttribute('aria-expanded', AD.list.length ? 'true' : 'false');
+    ul.hidden = !L.list.length;
+    $(k).setAttribute('aria-expanded', L.list.length ? 'true' : 'false');
   }
+  function placeStreet() { return !!(F.spick && F.spick.t !== 'street'); }   // a place chosen in the street field
   function renderAddr() {
-    var done = !!(F.pick && F.pick.id);
-    if (done && !areaById(F.area)) F.area = pickAreaOf(F.pick);   // a page brought back still has its price
-    $('f-addr').classList.toggle('is-done', done);
-    $('addr-ok').hidden = !done;
-    $('addr-x').hidden = done || !$('addr').value;
-    $('addr-near').hidden = !(AD.near && !done);
-    $('addr-near-t').textContent = AD.near ? t('addrNear').replace('{a}', AD.near.name) : '';
+    var a = F.apick, row = !a || a.t === 'area', place = placeStreet();
+    if (F.pick && F.pick.id && !areaById(F.area)) F.area = pickAreaOf(F.pick);   // a page brought back still has its price
+    else if (!(F.pick && F.pick.id) && a && a.t === 'area' && !areaById(F.area)) F.area = areaOfPick(a);
+    $('area-ok').hidden = !a;
+    $('area-x').hidden = !!a || !$('area').value;
+    $('addr-row').hidden = !row;
+    $('street-ok').hidden = !F.spick;
+    $('street-x').hidden = !!F.spick || !$('street').value;
+    $('f-number').hidden = place;
+    $('addr-row').classList.toggle('no-num', place);
   }
   function addrReset() {
-    clearTimeout(AD.timer); AD.seq++; AD.near = null; AD.street = null;
-    addrList([]); addrHint('');
+    ['area', 'street'].forEach(function (k) { clearTimeout(AD[k].timer); AD[k].seq++; adList(k, []); adHint(k, ''); });
+    AD.busy = false;
   }
-  // The price area of a pick: the page's own list first (its km and its ring rules); otherwise the point's road km.
+  // The price area of a chosen area: the page's own list first (its km, port and ring rules), else the index's km.
+  function areaOfPick(a) {
+    var id = matchArea(a.main || '');
+    if (id && id !== 'athens' && id !== 'center') return id;
+    if (+a.km > 0 && +a.pid > 0) return foundArea({ id: a.pid, name: a.main, name_en: a.main, km: +a.km, ath: a.ath || '' });
+    return id || '';
+  }
+  // The price area of a made address: the page's own list first (its km and its ring rules); otherwise the point's road km.
   function pickAreaOf(p) {
     var id = p.area_id && areaById(p.area_id) ? p.area_id : '', base, a;
     if (id) return id;
@@ -3465,78 +3459,176 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return id;
   }
   function addrSet(d) {
-    var p = { id: d.id, label: d.label, ring: d.ring || '', km: d.km, area: d.area || '', area_el: d.area_el || '', muni_el: d.muni_el || '', area_id: '' };
-    F.pick = p; AD.near = null; AD.street = null; AD.seq++;
-    $('addr').value = d.label;
-    $('area').value = d.area || d.area_el || d.muni_el || '';
-    $('street').value = d.street || '';
-    $('number').value = d.number || '';
+    var p = { id: d.id, t: d.t || 'addr', label: d.label, ring: d.ring || '', km: d.km, area: d.area || '', area_el: d.area_el || '',
+              muni_el: d.muni_el || '', street: d.street || '', number: d.number || '', verified: d.verified !== false,
+              num: d.num || '', key: d.key || '', area_id: '' };
+    F.pick = p;
     F.area = pickAreaOf(p);
-    F.areaText = $('area').value.trim();
-    addrList([]); addrHint('');
     renderAddr(); renderMeter(); liveValidate();
   }
-  function addrUnpick() {
-    F.pick = null; F.area = ''; F.areaText = '';
-    $('area').value = ''; $('street').value = ''; $('number').value = '';
-    renderMeter();
+  // The fields changed: the address is made again at «Συνέχεια»; the price goes back to the chosen area.
+  function pickDrop() {
+    if (!F.pick) return;
+    F.pick = null;
+    F.area = F.apick && F.apick.t === 'area' ? areaOfPick(F.apick) : '';
   }
-  function addrTyped() {
-    var q = $('addr').value.replace(/\s+/g, ' ').trim();
-    if (F.pick && q !== String(F.pick.label).replace(/\s+/g, ' ').trim()) addrUnpick();
-    if (AD.street && norm(q).indexOf(norm(AD.street.main)) !== 0) AD.street = null;   // left the chosen street
-    clearTimeout(AD.timer);
-    renderAddr();
-    if (F.pick) { addrList([]); return; }
-    if (AD.street && !/\d/.test(q.slice(AD.street.main.length))) { AD.seq++; addrList([]); addrHint('addrNum'); return; }
-    if (q.length < 3 || !BACKEND) { AD.seq++; addrList([]); addrHint(''); return; }
-    AD.timer = setTimeout(function () { addrSearch(q); }, 280);
+  function addrKey() { return (F.apick ? F.apick.tok : '') + '|' + (F.spick ? F.spick.tok : 'own:' + (F.own || '')); }
+  function addrReady() {
+    if (!F.pick || !F.pick.id || !F.apick) return false;
+    if (F.apick.t !== 'area' || placeStreet()) return true;   // a hotel, a service or a place: the address itself
+    return F.pick.key === addrKey() && F.pick.num === $('number').value.trim();
   }
-  function addrSearch(q) {
-    var seq = ++AD.seq, body = { q: q, lang: S.lang }, near = AD.near;
-    if (AD.street) body.street = AD.street.tok; else if (near) body.near = near.at;
-    var slow = setTimeout(function () { if (seq === AD.seq) addrHint('addrWait'); }, 700);
-    addrApi(body).then(function (d) {
+
+  function areaTyped() {
+    var q = $('area').value.replace(/\s+/g, ' ').trim();
+    if (F.apick && q !== F.apick.main) {   // changed after choosing: the area, its street and the address go
+      F.apick = null; F.spick = null; F.own = ''; F.pick = null; F.area = '';
+      AD.street.seq++; adList('street', []); adHint('street', '');
+    }
+    clearTimeout(AD.area.timer);
+    renderAddr(); renderMeter(); liveValidate();
+    if (F.apick) { AD.area.seq++; adList('area', []); return; }
+    if (q.length < 2 || !BACKEND) { AD.area.seq++; adList('area', []); adHint('area', ''); return; }
+    AD.area.timer = setTimeout(function () { areaSearch(q); }, 280);
+  }
+  function areaSearch(q) {
+    var seq = ++AD.area.seq;
+    var slow = setTimeout(function () { if (seq === AD.area.seq) adHint('area', 'addrWait'); }, 700);
+    addrApi({ mode: 'area', q: q, lang: S.lang }).then(function (d) {
       clearTimeout(slow);
-      if (seq !== AD.seq || F.pick) return;
+      if (seq !== AD.area.seq || F.apick) return;
       var list = d && d.ok && d.list ? d.list : [];
-      addrList(list);
-      addrHint(list.length ? '' : (d && d.down ? 'addrDown' : (near ? 'addrNoneNear' : 'addrNone')), near && near.name);
+      adList('area', list);
+      adHint('area', list.length ? '' : (d && d.down ? 'addrDown' : 'areaNotFound'));
     }, function () {
       clearTimeout(slow);
-      if (seq !== AD.seq) return;
-      addrList([]); addrHint('addrDown');
+      if (seq !== AD.area.seq) return;
+      adList('area', []); adHint('area', 'addrDown');
     });
   }
-  function addrChoose(i) {
-    var it = AD.list[i], el = $('addr'), seq;
-    if (!it) return;
-    if (it.t === 'area') {   // an area first: then the street in it
-      AD.near = { name: it.main, at: it.near }; AD.street = null; el.value = '';
-      addrList([]); addrHint(''); renderAddr(); el.focus();
+  function areaChoose(i) {
+    var it = AD.area.list[+i];
+    if (!it || !it.tok) return;
+    F.apick = { t: it.t, main: it.main, tok: it.tok, km: +it.km || 0, ath: it.ath || '', pid: +it.pid || 0 };
+    F.spick = null; F.own = ''; F.pick = null;
+    $('area').value = it.main;
+    AD.area.seq++; adList('area', []); adHint('area', '');
+    AD.street.seq++; adList('street', []); adHint('street', '');
+    if (it.t !== 'area') {   // a hotel or a service: the address itself
+      F.area = '';
+      renderAddr(); renderMeter(); liveValidate();
+      placePick('area', it.tok);
       return;
     }
-    if (it.t === 'street') {   // a street without number: the number next
-      AD.street = it; el.value = it.main + ' ';
-      addrList([]); addrHint('addrNum'); renderAddr(); el.focus();
-      try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) { /* not on this field */ }
+    F.area = areaOfPick(F.apick);
+    renderAddr(); renderMeter(); liveValidate();
+    if ($('street').value.trim()) streetTyped(); else $('street').focus();
+  }
+  function placePick(k, tok) {
+    var seq = ++AD[k].seq;
+    adHint(k, 'addrWait');
+    addrApi({ mode: 'pick', pick: tok, lang: S.lang, q: $(k).value }, 12000).then(function (d) {
+      if (seq !== AD[k].seq) return;
+      if (!(d && d.ok && d.id)) { adHint(k, 'addrDown'); return; }
+      adHint(k, '');
+      addrSet(d);
+      if (isText(document.activeElement)) document.activeElement.blur();
+    }, function () { if (seq === AD[k].seq) adHint(k, 'addrDown'); });
+  }
+
+  function streetTyped() {
+    var q = $('street').value.replace(/\s+/g, ' ').trim();
+    if (F.spick && q !== F.spick.main) F.spick = null;
+    if (F.own && q !== F.own) F.own = '';
+    if (F.apick && F.apick.t === 'area') pickDrop();
+    clearTimeout(AD.street.timer);
+    renderAddr(); renderMeter(); liveValidate();
+    if (F.spick || F.own) { AD.street.seq++; adList('street', []); return; }
+    if (!F.apick) { AD.street.seq++; adList('street', []); adHint('street', q ? 'streetFirst' : ''); return; }
+    if (q.length < 2 || !BACKEND) { AD.street.seq++; adList('street', []); adHint('street', ''); return; }
+    AD.street.timer = setTimeout(function () { streetSearch(q); }, 250);
+  }
+  function streetSearch(q) {
+    var seq = ++AD.street.seq, area = F.apick;
+    var slow = setTimeout(function () { if (seq === AD.street.seq) adHint('street', 'addrWait'); }, 700);
+    addrApi({ mode: 'street', q: q, area: area.tok, lang: S.lang }).then(function (d) {
+      clearTimeout(slow);
+      if (seq !== AD.street.seq || F.spick || F.apick !== area) return;
+      var list = d && d.ok && d.list ? d.list : [];
+      if (!list.length && (!d || !d.ok || d.down)) { adList('street', []); adHint('street', 'addrDown'); return; }
+      adList('street', list, q.length >= 3 ? q : '');
+      // nothing near the area: it goes on as typed, flagged for the driver (the owner, 14:20)
+      if (!list.length && q.length >= 4) { F.own = q; adHint('street', 'streetNone', area.main); }
+      else adHint('street', '');
+      liveValidate();
+    }, function () {
+      clearTimeout(slow);
+      if (seq !== AD.street.seq) return;
+      adList('street', []); adHint('street', 'addrDown');
+    });
+  }
+  function streetChoose(i) {
+    var it, q = $('street').value.replace(/\s+/g, ' ').trim();
+    AD.street.seq++;
+    if (i === 'own') {
+      if (q.length < 3) return;
+      F.own = q; F.spick = null;
+      adList('street', []); adHint('street', 'streetOwnOk');
+      renderAddr(); liveValidate();
+      $('number').focus();
       return;
     }
-    seq = ++AD.seq;
-    addrList([]); addrHint('addrWait');
-    addrApi({ pick: it.tok, lang: S.lang, q: el.value }, 12000).then(function (d) {
-      if (seq !== AD.seq) return;
-      if (d && d.ok && d.id) { addrSet(d); if (document.activeElement === el) el.blur(); } else addrHint('addrDown');
-    }, function () { if (seq === AD.seq) addrHint('addrDown'); });
+    it = AD.street.list[+i];
+    if (!it || !it.tok) return;
+    adList('street', []); adHint('street', '');
+    $('street').value = it.main;
+    F.own = ''; F.spick = { t: it.t, main: it.main, tok: it.tok };
+    pickDrop();
+    renderAddr(); renderMeter(); liveValidate();
+    if (it.t !== 'street') { placePick('street', it.tok); return; }   // a place near the area («Δημοτικό Θέατρο»)
+    $('number').focus();
+  }
+  function numberTyped() {
+    if (!placeStreet() && F.apick && F.apick.t === 'area') pickDrop();
+    renderMeter(); liveValidate();
+  }
+  // «Συνέχεια» on the route: the address is made now: the street and the number, or the street as typed (flagged).
+  function addrFinish(next) {
+    var a = F.apick, num = $('number').value.trim(), k = 'street', body, seq, key = addrKey();
+    if (AD.busy || !a) return;
+    if (a.t !== 'area') { k = 'area'; body = { mode: 'pick', pick: a.tok, lang: S.lang, q: $('area').value }; }
+    else if (placeStreet()) body = { mode: 'pick', pick: F.spick.tok, lang: S.lang, q: $('street').value };
+    else if (F.spick) body = { mode: 'pick', pick: F.spick.tok, number: num, lang: S.lang, q: $('street').value };
+    else if (F.own) body = { mode: 'pick', unverified: true, area: a.tok, street: F.own, number: num, lang: S.lang, q: F.own };
+    else return;
+    AD.busy = true;
+    seq = ++AD[k].seq;
+    adHint(k, 'addrWait');
+    addrApi(body, 12000).then(function (d) {
+      AD.busy = false;
+      if (seq !== AD[k].seq) return;
+      if (!(d && d.ok && d.id)) { adHint(k, 'addrDown'); if (F.step !== 1) go(1); return; }
+      adHint(k, F.own ? 'streetOwnOk' : '');
+      d.num = num; d.key = key;
+      addrSet(d);
+      next();
+    }, function () {
+      AD.busy = false;
+      if (seq !== AD[k].seq) return;
+      adHint(k, 'addrDown');
+      if (F.step !== 1) go(1);
+    });
   }
 
   function readForm() {
-    var pi = phoneInfo($('phone').value, F.country), areaText = $('area').value.trim();
-    // Read from the field itself, not only while typing: autofill and restored pages fill fields without telling the page.
-    if (areaText !== F.areaText) { F.areaText = areaText; F.area = formArea(); renderMeter(); if (!F.area) findArea(); }
+    var pi = phoneInfo($('phone').value, F.country), p = F.pick && F.pick.id ? F.pick : null;
+    // v61: the address comes from the pick; before it, from the fields (only for the checks of step 1)
+    var areaText = p ? (p.area || p.area_el || '') : (F.apick ? F.apick.main : $('area').value.trim());
+    F.areaText = areaText;
     return {
-      dir: F.dir, pay: F.dir === 'to' ? F.pay : '', area: F.area, areaText: areaText, street: $('street').value.trim(),
-      number: $('number').value.trim(), addrId: F.pick && F.pick.id || '', ring: pickRing(),
+      dir: F.dir, pay: F.dir === 'to' ? F.pay : '', area: F.area, areaText: areaText,
+      street: p ? p.street : $('street').value.trim(), number: p ? p.number : $('number').value.trim(),
+      addrId: p ? p.id : '', ring: pickRing(),
       date: F.date, time: $('time').value,
       flight: F.dir === 'from' ? latinCode($('flight').value) : '', name: $('name').value.trim(), pax: F.pax, kids: F.kids, bagsL: F.bagsL, bagsS: F.bagsS,
       phone: pi.e164 || $('phone').value.trim(), phoneIntl: pi.intl, phoneCountry: pi.country, phoneState: pi.state,
@@ -3553,7 +3645,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   var PANE = [0, 3, 1, 4, 5, 2, 6, 7];
   var STEP_NAME = ['', 'n1', 'n2', 'n4', 'n5', 'n3', 'n6', 'n7'];
   var LUGGAGE_STEP = 4;
-  var STEP_FIELDS = { 1: ['dir', 'flight', 'addr'], 2: ['date'], 3: [], 4: ['pay'], 5: ['time'], 6: ['name', 'phone', 'email', 'who'], 7: ['contact'] };
+  var STEP_FIELDS = { 1: ['dir', 'flight', 'area', 'street', 'number'], 2: ['date'], 3: [], 4: ['pay'], 5: ['time'], 6: ['name', 'phone', 'email', 'who'], 7: ['contact'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -3733,17 +3825,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     list[at + 1].focus({ preventScroll: true });
   }
 
-  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'addr', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who', 'contact'];
+  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who', 'contact'];
 
   function checks(v) {
     var nowMs = athensNowMs(), dateOk = !!v.date && dayStatus(v.date, nowMs) === 'open';
     var letters = (v.name.match(/\p{L}/gu) || []).length;
     return {
       dir: v.dir ? null : 'errDir',
-      addr: !v.dir || v.addrId ? null : 'errAddr',   // v60: only an address chosen from the suggestions
-      area: null,
-      street: null,
-      number: null,   // the street number is optional
+      // v61: the area and the street from the lists (or the street as typed, flagged); the number for the pick-up (14:20)
+      area: !v.dir || F.apick ? null : (v.areaText ? 'errAreaPick' : 'errArea'),
+      street: !v.dir || !F.apick || F.apick.t !== 'area' || F.spick || F.own ? null : (v.street ? 'errStreetPick' : 'errStreet'),
+      number: v.dir === 'to' && F.apick && F.apick.t === 'area' && !placeStreet() && !v.number ? 'errNumber' : null,
       date: dateOk ? null : 'errDate',
       time: dateOk && v.time && timeChoices(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
       flight: v.dir !== 'from' || (/\d/.test(v.flight) && v.flight.replace(/\s/g, '').length >= 3) ? null : 'errFlight',
@@ -3808,6 +3900,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       tried[F.step] = true;
       var part = validate(STEP_FIELDS[F.step]);
       if (!part.ok) { focusFirstError(part.first); return; }
+      if (F.step === 1 && !addrReady()) { addrFinish(function () { go(2, true); }); return; }   // v61: the address is made now
       go(F.step + 1, true);
       return;
     }
@@ -3815,6 +3908,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var res = validate();
     if (res.values.phoneState === 'check') F.phoneWarned = res.values.phone;   // warned once: a second press accepts the number
     if (!res.ok) { go(stepOf(res.first)); focusFirstError(res.first); return; }
+    if (!addrReady()) { addrFinish(function () { onSubmit({ preventDefault: function () {} }); }); return; }   // v61: changed, then jumped ahead
     pending = res.values;
     draftSave();   // v41: the page saved on the phone goes on from here
     // v40: before the check screen, once: save the page on the phone and turn on notifications (owner, 1/12/2026)
@@ -4826,10 +4920,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   // The server said no. A problem with one answer goes back to its step; anything else is explained on the check screen.
-  var REFUSED_FIELD = { contact: 'contact', dir: 'dir', time: 'time', too_soon: 'time', day_full: 'date', addr: 'addr', area: 'addr', street: 'addr', flight: 'flight', pay: 'pay', who: 'who', name: 'name', phone: 'phone', email: 'email' };
-  var FIELD_ERR = { contact: 'errContact', dir: 'errDir', time: 'errTime', date: 'errDate', addr: 'errAddr', area: 'errAddr', street: 'errAddr', flight: 'errFlight', pay: 'errPay', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
+  var REFUSED_FIELD = { contact: 'contact', dir: 'dir', time: 'time', too_soon: 'time', day_full: 'date', addr: 'street', area: 'area', street: 'street', number: 'number', flight: 'flight', pay: 'pay', who: 'who', name: 'name', phone: 'phone', email: 'email' };
+  var FIELD_ERR = { contact: 'errContact', dir: 'errDir', time: 'errTime', date: 'errDate', addr: 'errStreetPick', area: 'errAreaPick', street: 'errStreetPick', number: 'errNumber', flight: 'errFlight', pay: 'errPay', who: 'errWho', name: 'errName', phone: 'errPhoneBad', email: 'errEmail' };
   function refused(code) {
-    var field = REFUSED_FIELD[code];
+    var field = code === 'addr' && F.apick && F.apick.t !== 'area' ? 'area' : REFUSED_FIELD[code];
+    if (code === 'addr' || code === 'number') pickDrop();   // v61: made again at «Συνέχεια»
     if (!field) {
       reviewError(code === 'too_many' ? 'errTooMany' : (code === 'busy' ? 'errBusy' : 'errSend'));
       if (code !== 'too_many' && code !== 'busy') showWhy('Τεχνικά: ο διακομιστής απάντησε «' + String(code || '—').slice(0, 40) + '»');
@@ -4975,22 +5070,28 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         liveValidate();
       });
     });
-    $('area').addEventListener('input', function () { F.areaText = $('area').value.trim(); areaTyped(); });
-    $('addr').addEventListener('input', addrTyped);
-    $('addr').addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' && ev.keyCode !== 229 && AD.list.length && !$('addr-list').hidden) { ev.preventDefault(); ev.stopPropagation(); addrChoose(0); }
-      else if (ev.key === 'Escape') $('addr-list').hidden = true;
+    // v61: the two fields with their lists
+    $('area').addEventListener('input', areaTyped);
+    $('street').addEventListener('input', streetTyped);
+    $('number').addEventListener('input', numberTyped);
+    ['area', 'street'].forEach(function (k) {
+      var choose = k === 'area' ? areaChoose : streetChoose;
+      $(k).addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' && ev.keyCode !== 229 && AD[k].list.length && !$(k + '-list').hidden) { ev.preventDefault(); ev.stopPropagation(); choose(0); }
+        else if (ev.key === 'Escape') $(k + '-list').hidden = true;
+      });
+      $(k).addEventListener('focus', function () { if (AD[k].list.length && !(k === 'area' ? F.apick : F.spick)) $(k + '-list').hidden = false; });
+      $(k + '-list').addEventListener('mousedown', function (ev) { ev.preventDefault(); });   // the field keeps the keyboard
+      $(k + '-list').addEventListener('click', function (ev) {
+        var li = ev.target.closest('li[data-i]');
+        if (li) choose(li.getAttribute('data-i'));
+      });
+      $(k + '-x').addEventListener('click', function () { $(k).value = ''; (k === 'area' ? areaTyped : streetTyped)(); $(k).focus(); });
     });
-    $('addr').addEventListener('focus', function () { if (!F.pick && AD.list.length) $('addr-list').hidden = false; });
-    $('addr-list').addEventListener('mousedown', function (ev) { ev.preventDefault(); });   // the field keeps the keyboard
-    $('addr-list').addEventListener('click', function (ev) {
-      var li = ev.target.closest('li[data-i]');
-      if (li) addrChoose(+li.getAttribute('data-i'));
-    });
-    $('addr-x').addEventListener('click', function () { $('addr').value = ''; addrTyped(); $('addr').focus(); });
-    $('addr-near-x').addEventListener('click', function () { AD.near = null; addrTyped(); $('addr').focus(); });
     document.addEventListener('click', function (ev) {
-      if (!$('addr-list').hidden && !ev.target.closest('#f-addr') && !ev.target.closest('#addr-list')) $('addr-list').hidden = true;
+      ['area', 'street'].forEach(function (k) {
+        if (!$(k + '-list').hidden && !ev.target.closest('#f-' + k) && !ev.target.closest('#' + k + '-list')) $(k + '-list').hidden = true;
+      });
     });
     $('time').addEventListener('change', function () {
       var v = $('time').value, sp = v.indexOf(' ');
@@ -5020,10 +5121,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         try { el.setSelectionRange(before.length, before.length); } catch (e) { /* not supported on this field */ }
       }
     });
-    ['street', 'number', 'flight', 'name', 'phone', 'email'].forEach(function (id) {
+    ['flight', 'name', 'phone', 'email'].forEach(function (id) {
       $(id).addEventListener('input', function () {
-        if (id === 'street' && !matchArea(F.areaText)) { areaTyped(); return; }   // v59: a hotel or landmark in the street
-        if (id === 'street' || id === 'number') renderMeter(); if (id === 'flight') lookFlight(); liveValidate();
+        if (id === 'flight') lookFlight();
+        liveValidate();
       });
     });
     $('who').addEventListener('change', function () { liveValidate(); });
