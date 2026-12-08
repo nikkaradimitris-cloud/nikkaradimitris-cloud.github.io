@@ -988,7 +988,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Test</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v57</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v58</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1882,7 +1882,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       rvPayFrom: 'Πληρωμή στο ταξί, κατά την αποβίβαση.', rvPayTo: '{method}, στο ταξί, κατά την αποβίβαση.',
       rvFlight: 'Πτήση {code} · προσγείωση {land}', rvFlightCode: 'Πτήση {code}', rvExit: 'Έξοδος {n}',
       fcLand: 'Προσγείωση', fcSug: 'Προτεινόμενη παραλαβή', fcLands: 'Προσγείωση {day}',
-      fcSugs: 'Παραλαβή {day}', fcDep: 'Αναχώρηση {day}, {time} (τοπική ώρα)', fcPlus: '+1 μέρα', flAlt: 'Η πτήση μου φεύγει {day}, {time}',
+      flFixed: 'Η πτήση σας φτάνει {day}', fcSugs: 'Παραλαβή {day}', fcDep: 'Αναχώρηση {day}, {time} (τοπική ώρα)', fcPlus: '+1 μέρα', flAlt: 'Η πτήση μου φεύγει {day}, {time}',
       fcStOk: 'Στην ώρα της', fcStSched: 'Πρόγραμμα', fcStAir: 'Σε πτήση', fcStLanded: 'Προσγειώθηκε',
       fcStLate: 'Καθυστέρηση', fcStCancel: 'Ακυρώθηκε', fcStDiv: 'Άλλο αεροδρόμιο',
       fcBags: 'Μετά τις βαλίτσες', fcBagsPass: 'Μετά τις βαλίτσες και τον έλεγχο διαβατηρίων',
@@ -2102,7 +2102,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       rvPayFrom: 'You pay in the taxi, at drop-off.', rvPayTo: '{method}, in the taxi, at drop-off.',
       rvFlight: 'Flight {code} · lands {land}', rvFlightCode: 'Flight {code}', rvExit: 'Exit {n}',
       fcLand: 'Landing', fcSug: 'Suggested pick-up', fcLands: 'Lands {day}',
-      fcSugs: 'Pick-up {day}', fcDep: 'Departs {day}, {time} (local time)', fcPlus: '+1 day', flAlt: 'My flight departs {day}, {time}',
+      flFixed: 'Your flight arrives on {day}', fcSugs: 'Pick-up {day}', fcDep: 'Departs {day}, {time} (local time)', fcPlus: '+1 day', flAlt: 'My flight departs {day}, {time}',
       fcStOk: 'On time', fcStSched: 'Schedule', fcStAir: 'In the air', fcStLanded: 'Landed',
       fcStLate: 'Delayed', fcStCancel: 'Cancelled', fcStDiv: 'Diverted',
       fcBags: 'After the luggage', fcBagsPass: 'After the luggage and passport control',
@@ -2296,7 +2296,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '57', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '58', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2374,7 +2374,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', base: '', alt: false, pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '' }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', base: '', alt: false, fixFrom: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -2459,7 +2459,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderDays(elId) {
     var el = $(elId), L = I18N[S.lang], nowMs = athensNowMs(), today = todayIso(nowMs), h = '<div class="days5">';
     for (var i = 0; i <= T.daysAhead; i++) {
-      var iso = addDays(today, i), st = dayStatus(iso, nowMs), p = parts(iso), dis = st !== 'open', sel = !dis && F.date === iso, cls = 'day';
+      var iso = addDays(today, i), st = dayStatus(iso, nowMs), p = parts(iso), dis = st !== 'open', sel = !dis && (F.date ? F.base || F.date : '') === iso, cls = 'day';   // v58: his arrival day
       if (st === 'past' || st === 'late' || st === 'far') cls += ' is-off';
       if (st === 'full') cls += ' is-full';
       if (sel) cls += ' is-sel';
@@ -2495,7 +2495,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       if (iso === today) cls += ' is-today';
       if (mode === 'customer') {
         dis = st !== 'open';
-        pressed = F.date === iso && st === 'open';
+        pressed = (F.date ? F.base || F.date : '') === iso && st === 'open';   // v58: his arrival day, not the next day of a pick-up after midnight
         if (pressed) cls += ' is-sel';
       } else {
         dis = st === 'past';
@@ -2511,6 +2511,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   /* ---------- rendering: customer page ---------- */
   function renderTimes() {
     var sel = $('time');
+    if (F.date && F.dir === 'from' && applyFixDay()) { renderCal('cal', 'customer'); renderDateOut(); }   // v58: the flight came after the day
+    if (F.date && F.base && F.date !== F.base && !flightWindow(athensNowMs())) {   // v58: no flight moves his day any more (other direction, number gone): back to the day he picked
+      if (F.time && F.date + ' ' + F.time === FL.auto) FL.filled = '';
+      F.date = F.base; F.time = '';
+      renderCal('cal', 'customer'); renderDateOut();
+    }
     if (!F.date) {
       sel.innerHTML = '<option value="">' + esc(t('timeFirstDay')) + '</option>';
       sel.disabled = true; F.time = '';
@@ -2537,7 +2543,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   /* ---------- v34 · the flight (rides from the airport) ----------
      The page asks the server (tf-flight-info) about the flight number. The answer has the flight's rows (day, departure,
      arrival) for today and ~3 weeks back; flightPlan() turns them into the landing on the chosen day and the suggested
-     pick-up. Nothing is ever forbidden: a time that does not suit the flight only gets a warning (the owner, 30/11/2026). */
+     pick-up. Nothing is ever forbidden: a time that does not suit the flight only gets a warning (a rule of the page, never a decision of the owner: he said so on 7/12/2026). */
   // The cities flights come from, in Greek (the flight page gives them in English).
   var CITY_EL = {
     HER: 'Ηράκλειο', SKG: 'Θεσσαλονίκη', RHO: 'Ρόδος', CHQ: 'Χανιά', CFU: 'Κέρκυρα', JTR: 'Σαντορίνη', JMK: 'Μύκονος', KGS: 'Κως',
@@ -2572,7 +2578,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!now) { FL.timer = setTimeout(function () { lookFlight(true); }, 700); return; }
     var key = flightKey();
     if (key === FL.code && (FL.st === 'wait' || FL.st === 'ok' || FL.st === 'none')) return;
-    FL.code = key; FL.label = latinCode($('flight').value); FL.data = null; FL.filled = ''; F.alt = false;
+    FL.code = key; FL.label = latinCode($('flight').value); FL.data = null; FL.filled = ''; F.alt = false; F.fixFrom = '';
     FL.st = key && BACKEND ? 'wait' : '';
     renderFlight();
     if (!FL.st) return;
@@ -2637,16 +2643,42 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     return o;
   }
   function flightOcc(base) {
-    var rows = FL.data.rows, on = landingRow(rows, base), next = landingRow(rows, addDays(base, 1)), prev;
-    var alt = next && next.depDay === base ? next : null;   // leaves that day, lands the next
-    if (on && !(F.alt && alt)) {
+    var rows = FL.data.rows, on = liveOcc(landingRow(rows, base)), next = landingRow(rows, addDays(base, 1)), prev;
+    var alt = next && next.depDay === base ? liveOcc(next) : null;   // leaves that day, lands the next
+    if (on && occUsable(on) && !(F.alt && alt && occUsable(alt))) {
       if (alt && on.depDay !== base) on.alt = alt;
-      return liveOcc(on);
+      return on;
     }
-    if (alt) return liveOcc(alt);
-    prev = landingRow(rows, addDays(base, -1));
-    if (prev && pickupAfter(prev.ld, prev.land, flightGap()).date === base) return liveOcc(prev);
+    if (alt && occUsable(alt)) return alt;
+    prev = liveOcc(landingRow(rows, addDays(base, -1)));
+    if (prev && occUsable(prev) && pickupAfter(prev.ld, prev.land, flightGap()).date === base) return prev;
     return null;
+  }
+  // v58: a flight he can still book: some of the hours after he is out are still ahead
+  function occUsable(o) {
+    var q = o && pickupAfter(o.ld, o.land, flightGap());
+    return !!q && wallMs(q.date, q.time) + 3 * 3600000 >= athensNowMs() + T.leadMinutes * 60000;
+  }
+  // v58 (owner 8/12/2026 02:42): he picked a day his flight does not land (8th for a flight landing on the 9th): the page
+  // picks the nearest day it does, up to 3 days before or after (a later day first), and says so under the calendar.
+  // Days are not taken off the calendar: the flight's days are known only from past weeks, and a new timetable would
+  // lock out right days.
+  function flightFixDay(base) {
+    if (F.dir !== 'from' || FL.st !== 'ok' || !FL.data || !FL.code || FL.code !== flightKey() || flightOcc(base)) return '';
+    var now = athensNowMs(), k, s, d;
+    for (k = 1; k <= 3; k++) {
+      for (s = 0; s < 2; s++) {
+        d = addDays(base, s ? -k : k);
+        if (dayStatus(d, now) === 'open' && flightOcc(d)) return d;
+      }
+    }
+    return '';
+  }
+  function applyFixDay() {
+    var base = F.base || F.date, d = base ? flightFixDay(base) : '';
+    if (!d) return false;
+    F.fixFrom = F.fixFrom || base; F.base = d; F.date = d; F.time = ''; FL.filled = '';
+    return true;
   }
   function flightPlanNow() {
     if (F.dir !== 'from' || FL.st !== 'ok' || !F.date || !FL.code || FL.code !== flightKey()) return null;
@@ -2665,7 +2697,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function flightWindow(now) {
     var p = flightPlanNow();
     if (!p || p.kind !== 'match') return null;
-    var start = wallMs(p.date, p.time), last = Math.max(start + 3 * 3600000, wallMs(addDays(p.date, 1), '00:00') - 60000),
+    var start = wallMs(p.date, p.time), last = Math.max(start + 3 * 3600000, wallMs(addDays(p.landDate, 1), '00:00') - 60000),   // v58: the day it lands
         min = now + T.leadMinutes * 60000, out = [];
     [p.date, addDays(p.date, 1)].forEach(function (d) {
       if (dayStatus(d, now) !== 'open') return;
@@ -2775,7 +2807,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // v57: the card of the flight he means: landing and suggested pick-up, with their days whenever a day differs; the day the
   // flight leaves when it lands the next day («+1 μέρα»); why this time; the other flight when it may be the one he means.
   function flightCardMatch(d, p) {
-    var multi = p.landDate !== p.base || p.date !== p.base || (p.depDay && p.depDay !== p.landDate);
+    var multi = p.landDate !== p.base || p.date !== p.base || (p.depDay && p.depDay !== p.landDate) || !!F.fixFrom;   // v58: and after a correction
     var over = p.depDay && p.depDay !== p.landDate;
     return '<div class="fc-grid"><div><small>' + esc(multi ? t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang)) : t('fcLand')) + '</small><strong>' + esc(p.land) + '</strong></div>' +
       '<div><small>' + esc(multi ? t('fcSugs').replace('{day}', fmtDate(p.date, S.lang)) : t('fcSug')) + '</small><strong class="fc-sug">' + esc(p.time) + '</strong></div></div>' +
@@ -2854,8 +2886,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
 
   function renderDateOut() {
-    $('date-out').textContent = F.date ? t('dateChosen') + ' ' + fmtDate(F.date, S.lang) : '';
-    $('date-out').hidden = true;
+    // v58: after a correction, under the calendar: «Η πτήση σας φτάνει Τετ 9 Δεκ»
+    var fix = F.date && F.fixFrom && F.base && F.fixFrom !== F.base;
+    $('date-out').textContent = fix ? t('flFixed').replace('{day}', fmtDate(F.base, S.lang)) : F.date ? t('dateChosen') + ' ' + fmtDate(F.date, S.lang) : '';
+    $('date-out').hidden = !fix;
   }
 
   function dirTitle() { return F.dir === 'from' ? 'areaTo' : (F.dir === 'to' ? 'areaFrom' : 'areaNone'); }
@@ -4663,6 +4697,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (mode === 'customer') {
       F.base = iso; F.alt = false;   // v57: the day he picked (his arrival day): the flight he means is found from it
       F.date = iso;
+      F.fixFrom = ''; FL.filled = '';   // v58: the suggestion comes again (it was lost on a second tap)
+      applyFixDay();                     // v58: a day his flight does not land: the nearest day it does
       renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderMeter();
       liveValidate();
     } else {
