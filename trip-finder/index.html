@@ -786,6 +786,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .fc-grid strong{display:block;margin-top:2px;font-family:var(--font-display);font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
 .fc-grid .fc-sug{color:var(--sign)}
 .fc-why{margin:0;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.fc-dep{margin:0;font-size:.8125rem;line-height:1.4;color:var(--soft)}
+.fc-plus{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--sign);color:var(--sign-ink);font-size:.75rem;font-weight:800}
+.fl-alt{display:block;margin:2px 0 0;padding:0;border:0;background:none;color:var(--sign);font:inherit;font-size:.875rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.tms-day{margin:18px 8px 0;font-size:1rem;font-weight:800;color:var(--ink)}
+.tv-day{font-size:.55em;font-weight:700;opacity:.85;white-space:nowrap}
 .fl-note{color:var(--ok)}
 
 /* how we contact the passenger: three cards, one chosen; under it what to keep in mind */
@@ -984,7 +989,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Δοκιμαστική</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v56</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v58</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -1561,8 +1566,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function hmMin(x) { return +x.slice(0, 2) * 60 + +x.slice(3, 5); }
   // v55: how long the passenger would wait at the airport with the chosen time (0 when not long, see T.longWait)
-  function longWait(p) {
-    var m = p && p.kind === 'match' && F.time ? hmMin(F.time) - hmMin(p.time) : 0;
+  function longWait(p) {   // v57: across midnight too
+    var m = p && p.kind === 'match' && F.time && F.date ? Math.round((wallMs(F.date, F.time) - wallMs(p.date, p.time)) / 60000) : 0;
     return m >= T.longWait ? m : 0;
   }
 
@@ -1878,6 +1883,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       rvPayFrom: 'Πληρωμή στο ταξί, κατά την αποβίβαση.', rvPayTo: '{method}, στο ταξί, κατά την αποβίβαση.',
       rvFlight: 'Πτήση {code} · προσγείωση {land}', rvFlightCode: 'Πτήση {code}', rvExit: 'Έξοδος {n}',
       fcLand: 'Προσγείωση', fcSug: 'Προτεινόμενη παραλαβή', fcLands: 'Προσγείωση {day}',
+      flFixed: 'Η πτήση σας φτάνει {day}', fcSugs: 'Παραλαβή {day}', fcDep: 'Αναχώρηση {day}, {time} (τοπική ώρα)', fcPlus: '+1 μέρα', flAlt: 'Η πτήση μου φεύγει {day}, {time}',
       fcStOk: 'Στην ώρα της', fcStSched: 'Πρόγραμμα', fcStAir: 'Σε πτήση', fcStLanded: 'Προσγειώθηκε',
       fcStLate: 'Καθυστέρηση', fcStCancel: 'Ακυρώθηκε', fcStDiv: 'Άλλο αεροδρόμιο',
       fcBags: 'Μετά τις βαλίτσες', fcBagsPass: 'Μετά τις βαλίτσες και τον έλεγχο διαβατηρίων',
@@ -1937,7 +1943,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fq4q: 'Πώς θα βρω το ταξί μου;',
       fq4a: 'Το ταξί δεν περιμένει στο σημείο: έρχεται και σας παραλαμβάνει από την Έξοδο 5 ή την Έξοδο 1, ανάλογα με την πτήση σας. Στο τελικό στάδιο βλέπετε στην κράτησή σας το όνομα και την πινακίδα του, και στον χάρτη πού βρίσκεται.',
       footWho: 'Επίσημα κίτρινα ταξί της Αθήνας με επαγγελματίες οδηγούς, από και προς το αεροδρόμιο.',
-      n1: 'Διαδρομή', n2: 'Ημερομηνία', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Αποσκευές', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
+      n1: 'Διαδρομή', n2: 'Ημερομηνία', n2From: 'Ημέρα άφιξης', n3: 'Ώρα', n4: 'Επιβάτες', n5: 'Αποσκευές', n6: 'Στοιχεία', perTaxi: 'ανά ταξί', meterEstNote: 'η τελική βγαίνει από το ταξίμετρο',
       s1: 'Ημέρα και ώρα', s2: 'Διαδρομή', s3: 'Επιβάτες και αποσκευές', s4: 'Τα στοιχεία σας',
       dirFrom: 'Από το αεροδρόμιο', dirTo: 'Προς το αεροδρόμιο',
       areaTo: 'Πού πηγαίνετε;', areaFrom: 'Από πού σας παίρνουμε;', areaNone: 'Διεύθυνση',
@@ -2097,6 +2103,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       rvPayFrom: 'You pay in the taxi, at drop-off.', rvPayTo: '{method}, in the taxi, at drop-off.',
       rvFlight: 'Flight {code} · lands {land}', rvFlightCode: 'Flight {code}', rvExit: 'Exit {n}',
       fcLand: 'Landing', fcSug: 'Suggested pick-up', fcLands: 'Lands {day}',
+      flFixed: 'Your flight arrives on {day}', fcSugs: 'Pick-up {day}', fcDep: 'Departs {day}, {time} (local time)', fcPlus: '+1 day', flAlt: 'My flight departs {day}, {time}',
       fcStOk: 'On time', fcStSched: 'Schedule', fcStAir: 'In the air', fcStLanded: 'Landed',
       fcStLate: 'Delayed', fcStCancel: 'Cancelled', fcStDiv: 'Diverted',
       fcBags: 'After the luggage', fcBagsPass: 'After the luggage and passport control',
@@ -2154,7 +2161,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       fq4q: 'How do I find my taxi?',
       fq4a: 'The taxi does not wait at the spot: it comes to pick you up at Exit 5 or Exit 1, depending on your flight. At the final stage you see the name and plate of the taxi in your booking, and where it is on the map.',
       footWho: 'Official yellow Athens taxis with professional drivers, to and from the airport.',
-      n1: 'Ride', n2: 'Date', n3: 'Time', n4: 'People', n5: 'Luggage', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
+      n1: 'Ride', n2: 'Date', n2From: 'Arrival day', n3: 'Time', n4: 'People', n5: 'Luggage', n6: 'Details', perTaxi: 'per taxi', meterEstNote: 'final price from the meter',
       s1: 'Day and time', s2: 'Your ride', s3: 'Passengers and luggage', s4: 'Your details',
       dirFrom: 'From the airport', dirTo: 'To the airport',
       areaTo: 'Where are you going?', areaFrom: 'Where do we pick you up?', areaNone: 'Address',
@@ -2290,7 +2297,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '56', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '58', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2368,7 +2375,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var today = todayIso(nowMs);
     return { lang: 'el', me: 1, seq: 1, fullDays: [addDays(today, 3), addDays(today, 4), addDays(today, 9)], bookings: [], seedDriver: { S1: 0, S2: 0, S3: 2 } };
   }
-  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '' }; }
+  function blankForm() { return { step: 1, visited: { 1: true }, dir: '', pay: '', area: '', areaText: '', date: '', time: '', base: '', alt: false, fixFrom: '', pax: 1, kids: 0, bagsL: 0, bagsS: 0, country: defaultCountry(), phoneWarned: '', secret: '', contact: '' }; }
   function persistable() { return { lang: S.lang, me: S.me, seq: S.seq, fullDays: S.fullDays, bookings: S.bookings, seedDriver: S.seedDriver }; }
   function loadStored() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(persistable())); } catch (e) { /* the page works without storage */ } }
@@ -2453,7 +2460,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderDays(elId) {
     var el = $(elId), L = I18N[S.lang], nowMs = athensNowMs(), today = todayIso(nowMs), h = '<div class="days5">';
     for (var i = 0; i <= T.daysAhead; i++) {
-      var iso = addDays(today, i), st = dayStatus(iso, nowMs), p = parts(iso), dis = st !== 'open', sel = !dis && F.date === iso, cls = 'day';
+      var iso = addDays(today, i), st = dayStatus(iso, nowMs), p = parts(iso), dis = st !== 'open', sel = !dis && (F.date ? F.base || F.date : '') === iso, cls = 'day';   // v58: his arrival day
       if (st === 'past' || st === 'late' || st === 'far') cls += ' is-off';
       if (st === 'full') cls += ' is-full';
       if (sel) cls += ' is-sel';
@@ -2489,7 +2496,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       if (iso === today) cls += ' is-today';
       if (mode === 'customer') {
         dis = st !== 'open';
-        pressed = F.date === iso && st === 'open';
+        pressed = (F.date ? F.base || F.date : '') === iso && st === 'open';   // v58: his arrival day, not the next day of a pick-up after midnight
         if (pressed) cls += ' is-sel';
       } else {
         dis = st === 'past';
@@ -2505,6 +2512,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   /* ---------- rendering: customer page ---------- */
   function renderTimes() {
     var sel = $('time');
+    if (F.date && F.dir === 'from' && applyFixDay()) { renderCal('cal', 'customer'); renderDateOut(); }   // v58: the flight came after the day
+    if (F.date && F.base && F.date !== F.base && !flightWindow(athensNowMs())) {   // v58: no flight moves his day any more (other direction, number gone): back to the day he picked
+      if (F.time && F.date + ' ' + F.time === FL.auto) FL.filled = '';
+      F.date = F.base; F.time = '';
+      renderCal('cal', 'customer'); renderDateOut();
+    }
     if (!F.date) {
       sel.innerHTML = '<option value="">' + esc(t('timeFirstDay')) + '</option>';
       sel.disabled = true; F.time = '';
@@ -2512,11 +2525,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       renderFlightTime();
       return;
     }
-    var slots = timeChoices(F.date, athensNowMs());
-    if (slots.indexOf(F.time) === -1) { if (F.time && F.time === FL.auto) FL.filled = ''; F.time = ''; }   // v44: the page's own suggestion follows
+    var items = timeItems(athensNowMs());
+    if (!items.some(function (x) { return x.d === F.date && x.t === F.time; })) {   // v44: the page's own suggestion follows
+      if (F.time && F.date + ' ' + F.time === FL.auto) FL.filled = '';
+      F.time = '';
+    }
     var h = '<option value="">' + esc(t('timeChoose')) + '</option>';
-    slots.forEach(function (s) {
-      h += '<option value="' + s + '"' + (s === F.time ? ' selected' : '') + '>' + s + (isNight(s) ? ' · ' + esc(t('nightTag')) : '') + '</option>';
+    items.forEach(function (x) {   // v57: a time of another day carries it: «2026-12-08 00:30»
+      h += '<option value="' + (x.d === F.date ? x.t : x.d + ' ' + x.t) + '"' + (x.d === F.date && x.t === F.time ? ' selected' : '') + '>' + x.t +
+        (x.d !== F.date ? ' · ' + esc(fmtDate(x.d, S.lang)) : '') + (isNight(x.t) ? ' · ' + esc(t('nightTag')) : '') + '</option>';
     });
     sel.innerHTML = h; sel.disabled = false;
     renderTimeButton();
@@ -2527,7 +2544,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   /* ---------- v34 · the flight (rides from the airport) ----------
      The page asks the server (tf-flight-info) about the flight number. The answer has the flight's rows (day, departure,
      arrival) for today and ~3 weeks back; flightPlan() turns them into the landing on the chosen day and the suggested
-     pick-up. Nothing is ever forbidden: a time that does not suit the flight only gets a warning (the owner, 30/11/2026). */
+     pick-up. Nothing is ever forbidden: a time that does not suit the flight only gets a warning (a rule of the page, never a decision of the owner: he said so on 7/12/2026). */
   // The cities flights come from, in Greek (the flight page gives them in English).
   var CITY_EL = {
     HER: 'Ηράκλειο', SKG: 'Θεσσαλονίκη', RHO: 'Ρόδος', CHQ: 'Χανιά', CFU: 'Κέρκυρα', JTR: 'Σαντορίνη', JMK: 'Μύκονος', KGS: 'Κως',
@@ -2562,7 +2579,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!now) { FL.timer = setTimeout(function () { lookFlight(true); }, 700); return; }
     var key = flightKey();
     if (key === FL.code && (FL.st === 'wait' || FL.st === 'ok' || FL.st === 'none')) return;
-    FL.code = key; FL.label = latinCode($('flight').value); FL.data = null; FL.filled = '';
+    FL.code = key; FL.label = latinCode($('flight').value); FL.data = null; FL.filled = ''; F.alt = false; F.fixFrom = '';
     FL.st = key && BACKEND ? 'wait' : '';
     renderFlight();
     if (!FL.st) return;
@@ -2601,38 +2618,106 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('bags-warn').innerHTML = ''; $('bags-warn').hidden = true;
     if (F.date && F.dir === 'from') renderTimes(); else renderFlightTime();
   }
-  // The suggested pick-up of the flight on that day ('' if none): it is offered even if it is not a half hour (v35).
-  function flightSuggestion(iso) {
-    if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
-    var p = flightPlan(FL.data.rows, iso, flightGap());
-    return p.kind === 'match' ? p.time : '';
+  // v57 (owner 7/12/2026 17:55–18:04, «όλοι οι συνδυασμοί»): the flight he means is found from the day he picked (F.base,
+  // his arrival day) and kept while he picks a time, also a time on the next day:
+  //   1. the flight that lands that day (if it left the day before, the card says so and offers the one that leaves that day);
+  //   2. else a flight that leaves that day and lands the next (he picked the day it leaves);
+  //   3. else a landing late the evening before, out after midnight on that day.
+  // Otherwise (a flight that does not fly around that day) the warnings of before.
+  function landingRow(rows, day) {
+    for (var w = 0; w <= 3; w++) {
+      var src = addDays(day, -7 * w), hit = null;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i], ld = r.arr < r.dep ? addDays(r.d, 1) : r.d;
+        if (ld === src && (!hit || r.arr < hit.arr)) hit = r;
+      }
+      if (hit) return { ld: day, land: hit.arr, dep: hit.dep, depDay: hit.arr < hit.dep ? addDays(day, -1) : day, exact: w === 0 };
+    }
+    return null;
   }
-  // The times the passenger can choose that day: the half hours, and the flight's suggested time among them.
-  function timeChoices(iso, now) {
-    var slots = slotsFor(iso, now), x = flightSuggestion(iso), from = flightFirst(iso);
-    if (x && slots.indexOf(x) === -1 && wallMs(iso, x) >= now + T.leadMinutes * 60000) slots = slots.concat([x]).sort();
-    // v56 (owner 30/11 and 7/12/2026 17:22): for a flight we know, no time before the passenger is out
-    if (from) slots = slots.filter(function (s) { return s >= from; });
-    return slots;
+  // today's flight already late (or landed) on its live card: the landing of the estimate, also past midnight
+  function liveOcc(o) {
+    var lv = FL.data && FL.data.live;
+    if (!o || !o.exact || !lv || !lv.eta || !lv.sched || (lv.st !== 'estimated' && lv.st !== 'landed') || lv.sched !== o.ld + ' ' + o.land) return o;
+    var ld = lv.eta.slice(0, 10), land = lv.eta.slice(11, 16);
+    if (Math.abs(wallMs(ld, land) - wallMs(o.ld, o.land)) <= 12 * 3600000) { o.ld = ld; o.land = land; }
+    return o;
   }
-  // v56: the first time he may choose that day for his flight: the suggested pick-up, when he comes out that same day
-  // ('match'). Otherwise no limit and the warning, as before: a landing late at night (out after midnight) cannot tell the
-  // next day's own flight from the night before, and hiding the times there would leave him none on either day.
-  function flightFirst(iso) {
-    if (F.dir !== 'from' || FL.st !== 'ok' || !FL.code || FL.code !== flightKey()) return '';
-    var p = flightPlan(FL.data.rows, iso, flightGap());
-    return p.kind === 'match' ? p.time : '';
+  function flightOcc(base) {
+    var rows = FL.data.rows, on = liveOcc(landingRow(rows, base)), next = landingRow(rows, addDays(base, 1)), prev;
+    var alt = next && next.depDay === base ? liveOcc(next) : null;   // leaves that day, lands the next
+    if (on && occUsable(on) && !(F.alt && alt && occUsable(alt))) {
+      if (alt && on.depDay !== base) on.alt = alt;
+      return on;
+    }
+    if (alt && occUsable(alt)) return alt;
+    prev = liveOcc(landingRow(rows, addDays(base, -1)));
+    if (prev && occUsable(prev) && pickupAfter(prev.ld, prev.land, flightGap()).date === base) return prev;
+    return null;
+  }
+  // v58: a flight he can still book: some of the hours after he is out are still ahead
+  function occUsable(o) {
+    var q = o && pickupAfter(o.ld, o.land, flightGap());
+    return !!q && wallMs(q.date, q.time) + 3 * 3600000 >= athensNowMs() + T.leadMinutes * 60000;
+  }
+  // v58 (owner 8/12/2026 02:42): he picked a day his flight does not land (8th for a flight landing on the 9th): the page
+  // picks the nearest day it does, up to 3 days before or after (a later day first), and says so under the calendar.
+  // Days are not taken off the calendar: the flight's days are known only from past weeks, and a new timetable would
+  // lock out right days.
+  function flightFixDay(base) {
+    if (F.dir !== 'from' || FL.st !== 'ok' || !FL.data || !FL.code || FL.code !== flightKey() || flightOcc(base)) return '';
+    var now = athensNowMs(), k, s, d;
+    for (k = 1; k <= 3; k++) {
+      for (s = 0; s < 2; s++) {
+        d = addDays(base, s ? -k : k);
+        if (dayStatus(d, now) === 'open' && flightOcc(d)) return d;
+      }
+    }
+    return '';
+  }
+  function applyFixDay() {
+    var base = F.base || F.date, d = base ? flightFixDay(base) : '';
+    if (!d) return false;
+    F.fixFrom = F.fixFrom || base; F.base = d; F.date = d; F.time = ''; FL.filled = '';
+    return true;
   }
   function flightPlanNow() {
     if (F.dir !== 'from' || FL.st !== 'ok' || !F.date || !FL.code || FL.code !== flightKey()) return null;
-    var p = flightPlan(FL.data.rows, F.date, flightGap()), now = athensNowMs();
+    var base = F.base || F.date, o = flightOcc(base), now = athensNowMs(), q, p;
+    if (o) {
+      q = pickupAfter(o.ld, o.land, flightGap());
+      return { kind: 'match', base: base, landDate: o.ld, land: o.land, depDay: o.depDay, dep: o.dep, alt: o.alt || null, date: q.date, time: q.time };
+    }
+    p = flightPlan(FL.data.rows, base, flightGap());
     // a landing on a day already gone helps nobody: as if it did not fly around that day
     if (p.kind === 'other' && dayStatus(p.date, now) === 'past') return { kind: 'none' };
     return p;
   }
+  // v57: the times he may choose for that flight, each with its day: from the moment he is out, every half hour to the end
+  // of that day, and on into the next day up to 3 hours after he is out (a late landing). No time before he is out (v56).
+  function flightWindow(now) {
+    var p = flightPlanNow();
+    if (!p || p.kind !== 'match') return null;
+    var start = wallMs(p.date, p.time), last = Math.max(start + 3 * 3600000, wallMs(addDays(p.landDate, 1), '00:00') - 60000),   // v58: the day it lands
+        min = now + T.leadMinutes * 60000, out = [];
+    [p.date, addDays(p.date, 1)].forEach(function (d) {
+      if (dayStatus(d, now) !== 'open') return;
+      (d === p.date ? ALL_SLOTS.concat([p.time]) : ALL_SLOTS).forEach(function (x) {
+        var ms = wallMs(d, x);
+        if (ms >= start && ms <= last && ms >= min && !out.some(function (y) { return y.d === d && y.t === x; })) out.push({ d: d, t: x });
+      });
+    });
+    return out.sort(function (a, b) { return wallMs(a.d, a.t) - wallMs(b.d, b.t); });
+  }
+  // The times the passenger can choose that day: the flight's window (v57), or without a known flight the half hours.
+  function timeChoices(iso, now) {
+    var w = flightWindow(now);
+    if (w) return w.filter(function (x) { return x.d === iso; }).map(function (x) { return x.t; });
+    return slotsFor(iso, now);
+  }
   function slotOpen(iso, time) { var now = athensNowMs(); return dayStatus(iso, now) === 'open' && timeChoices(iso, now).indexOf(time) !== -1; }
-  function changeBtn(iso, time, label) {
-    return '<button type="button" class="fl-go" data-fl-day="' + iso + '" data-fl-time="' + time + '">' + esc(label) + '</button>';
+  function changeBtn(iso, time, label, keep) {
+    return '<button type="button" class="fl-go" data-fl-day="' + iso + '" data-fl-time="' + time + '"' + (keep ? ' data-fl-keep="1"' : '') + '>' + esc(label) + '</button>';
   }
   // v44: the flight card of the design (status, landing, suggested pick-up in yellow, why and where we wait)
   var FC_ST = { landed: ['fcStLanded', 'ok'], departed: ['fcStAir', 'ok'], delayed: ['fcStLate', 'warn'], cancelled: ['fcStCancel', 'bad'],
@@ -2679,20 +2764,25 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       var st = p.kind === 'none' ? null : flightStatus(d, p.landDate);
       card = '<div class="fc"><div class="fc-top"><b>' + esc(d.code) + '</b>' + (st ? '<span class="fc-st is-' + st[1] + '">' + esc(t(st[0])) + '</span>' : '') + '</div>' +
         '<p class="fc-route">' + esc(cityName(d) + ' → ' + t('flAthens') + (d.airline ? ' · ' + d.airline : '')) + '</p>' +
-        (p.kind === 'none' ? '' :
-          '<div class="fc-grid"><div><small>' + esc(p.landDate === F.date ? t('fcLand') : t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang))) + '</small><strong>' + esc(p.land) + '</strong></div>' +
-          (p.kind === 'match' ? '<div><small>' + esc(t('fcSug')) + '</small><strong class="fc-sug">' + esc(p.time) + '</strong></div>' : '') + '</div>' +
-          (p.kind === 'match' ? '<p class="fc-why">' + esc((flightWhyText(d, p.time) + ' ' + flightWhere(d)).trim()) + '</p>' : '')) + '</div>';
+        (p.kind === 'none' ? '' : p.kind === 'match' ? flightCardMatch(d, p) :
+          '<div class="fc-grid"><div><small>' + esc(p.landDate === F.date ? t('fcLand') : t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang))) + '</small><strong>' + esc(p.land) + '</strong></div></div>') + '</div>';
       if (p.kind === 'match') {
-        sug = p.time;
-        var key = FL.code + '|' + F.date;
-        // filled once per flight and day (the passenger can still change it); a time the page filled follows the suggestion
-        if (slotOpen(F.date, p.time) && ((!F.time && FL.filled !== key) || (F.time && F.time === FL.auto && F.time !== p.time))) {
-          FL.filled = key; FL.auto = p.time; F.time = p.time; $('time').value = p.time; renderTimeButton(); renderMeter(); liveValidate();
+        sug = p.date + ' ' + p.time;
+        var key = FL.code + '|' + p.base + (F.alt ? '|alt' : ''), cur = F.time ? F.date + ' ' + F.time : '';
+        // filled once per flight and day (the passenger can still change it); a time the page filled follows the suggestion,
+        // also onto the next day (v57: then the day of the booking moves with it)
+        if (slotOpen(p.date, p.time) && ((!F.time && FL.filled !== key) || (F.time && cur === FL.auto && cur !== sug))) {
+          FL.filled = key; FL.auto = sug;
+          if (p.date !== F.date) {
+            F.date = p.date; F.time = p.time;
+            renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderMeter(); liveValidate();
+            return;   // renderTimes drew it all again
+          }
+          F.time = p.time; $('time').value = p.time; renderTimeButton(); renderMeter(); liveValidate();
         }
-        if (F.time && F.time < p.time) {
+        if (F.time && wallMs(F.date, F.time) < wallMs(p.date, p.time)) {
           warn = '<b>' + esc(t('flEarly').replace('{land}', p.land)) + '</b><p>' + esc(why) + '</p>' +
-            (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '') +
+            (slotOpen(p.date, p.time) ? changeBtn(p.date, p.time, t('flChange').replace('{time}', p.time), true) : '') +
             '<small>' + esc(t('flKeep').replace('{time}', F.time)) + '</small>';
         } else if (longWait(p)) {
           // v55 (TF-0025): a time long after he is out. v56 (owner 7/12/2026 17:00–17:03): said as time he has, not as a
@@ -2700,7 +2790,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           calm = true;
           warn = '<b>' + esc(t('flLong').replace('{wait}', waitWords(longWait(p)))) + '</b><p>' +
             esc(t('flLongText').replace('{out}', p.time)) + '</p>' +
-            (slotOpen(F.date, p.time) ? changeBtn(F.date, p.time, t('flChange').replace('{time}', p.time)) : '');
+            (slotOpen(p.date, p.time) ? changeBtn(p.date, p.time, t('flChange').replace('{time}', p.time), true) : '');
         }
       } else if (p.kind === 'other') {
         var late = p.landDate === F.date;   // lands that day, but late: the pick-up is after midnight
@@ -2713,10 +2803,22 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     FL.sug = sug;
     $('fl-card').innerHTML = card; $('fl-card').hidden = !card;
     $('fl-warn').innerHTML = warn; $('fl-warn').hidden = !warn; $('fl-warn').classList.toggle('is-calm', calm);
-    $('time-tag').hidden = !(sug && F.time === sug);
+    $('time-tag').hidden = !(sug && F.time && F.date + ' ' + F.time === sug);
+  }
+  // v57: the card of the flight he means: landing and suggested pick-up, with their days whenever a day differs; the day the
+  // flight leaves when it lands the next day («+1 μέρα»); why this time; the other flight when it may be the one he means.
+  function flightCardMatch(d, p) {
+    var multi = p.landDate !== p.base || p.date !== p.base || (p.depDay && p.depDay !== p.landDate) || !!F.fixFrom;   // v58: and after a correction
+    var over = p.depDay && p.depDay !== p.landDate;
+    return '<div class="fc-grid"><div><small>' + esc(multi ? t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang)) : t('fcLand')) + '</small><strong>' + esc(p.land) + '</strong></div>' +
+      '<div><small>' + esc(multi ? t('fcSugs').replace('{day}', fmtDate(p.date, S.lang)) : t('fcSug')) + '</small><strong class="fc-sug">' + esc(p.time) + '</strong></div></div>' +
+      (over ? '<p class="fc-dep">' + esc(t('fcDep').replace('{day}', fmtDate(p.depDay, S.lang)).replace('{time}', p.dep)) + '<b class="fc-plus">' + esc(t('fcPlus')) + '</b></p>' : '') +
+      '<p class="fc-why">' + esc((flightWhyText(d, p.time) + ' ' + flightWhere(d)).trim()) + '</p>' +
+      (p.alt ? '<button type="button" class="fl-alt">' + esc(t('flAlt').replace('{day}', fmtDate(p.alt.depDay, S.lang)).replace('{time}', p.alt.dep)) + '</button>' : '');
   }
   // «Αλλαγή σε …»: the day (if another) and the time the flight suits
-  function setDayTime(iso, time) {
+  function setDayTime(iso, time, keep) {
+    if (!keep) { F.base = iso; F.alt = false; }   // v57: a time of the flight's own window keeps the flight he means
     if (iso !== F.date) { F.date = iso; renderCal('cal', 'customer'); renderDateOut(); }
     renderTimes();
     F.time = time; $('time').value = time;
@@ -2727,7 +2829,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var p = flightPlanNow();
     if (!p) return '';
     if (p.kind === 'match') {
-      if (F.time && F.time < p.time) return t('flEarly').replace('{land}', p.land) + '. ' + t('flSuggest').replace('{time}', p.time) + '.';
+      if (F.time && wallMs(F.date, F.time) < wallMs(p.date, p.time)) return t('flEarly').replace('{land}', p.land) + '. ' + t('flSuggest').replace('{time}', p.time) + '.';
       return longWait(p) ? t('flLongReview').replace('{wait}', waitWords(longWait(p))).replace('{out}', p.time) : '';
     }
     if (p.kind === 'other') {
@@ -2739,21 +2841,34 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderTimeButton() {
     $('time-btn').disabled = !F.date;
     $('time-btn').classList.toggle('is-empty', !F.time);
-    $('time-val').textContent = F.time || t(F.date ? 'timeChoose' : 'timeFirstDay');
+    var base = F.base || F.date;   // v57: a time on the next day says so
+    $('time-val').innerHTML = F.time ? esc(F.time) + (F.date !== base ? '<small class="tv-day"> · ' + esc(fmtDate(F.date, S.lang)) + '</small>' : '')
+      : esc(t(F.date ? 'timeChoose' : 'timeFirstDay'));
   }
   // The free times of the chosen day, by part of the day, as on a departures board.
   var PARTS = [['partNight', 0, 300], ['partMorning', 300, 720], ['partAfternoon', 720, 1080], ['partEvening', 1080, 1440]];
+  function timeItems(now) {   // v57: the times of the step, each with its day
+    if (!F.date) return [];
+    return flightWindow(now) || timeChoices(F.date, now).map(function (x) { return { d: F.date, t: x }; });
+  }
   function renderTimeList() {
-    var slots = F.date ? timeChoices(F.date, athensNowMs()) : [], out = '';
-    PARTS.forEach(function (part) {
-      var mine = slots.filter(function (x) { var m = +x.slice(0, 2) * 60 + +x.slice(3, 5); return m >= part[1] && m < part[2]; });
-      if (!mine.length) return;
-      out += '<p class="ccs-sec">' + esc(t(part[0])) + '</p><div class="tms-grid">' + mine.map(function (x) {
-        return '<button type="button" class="tms-slot' + (x === F.time ? ' is-on' : '') + (x === FL.sug ? ' is-sug' : '') + '" data-t="' + x + '">' + x + '</button>';
-      }).join('') + '</div>';
+    var items = timeItems(athensNowMs()), days = [], out = '';
+    items.forEach(function (x) { if (days.indexOf(x.d) === -1) days.push(x.d); });
+    var many = days.length > 1 || (days.length === 1 && days[0] !== F.date);
+    days.forEach(function (d) {
+      var mine = items.filter(function (x) { return x.d === d; }).map(function (x) { return x.t; });
+      if (many) out += '<p class="tms-day">' + esc(fmtDate(d, S.lang)) + '</p>';
+      PARTS.forEach(function (part) {
+        var them = mine.filter(function (x) { var m = +x.slice(0, 2) * 60 + +x.slice(3, 5); return m >= part[1] && m < part[2]; });
+        if (!them.length) return;
+        out += '<p class="ccs-sec">' + esc(t(part[0])) + '</p><div class="tms-grid">' + them.map(function (x) {
+          return '<button type="button" class="tms-slot' + (d === F.date && x === F.time ? ' is-on' : '') + (d + ' ' + x === FL.sug ? ' is-sug' : '') +
+            '" data-d="' + d + '" data-t="' + x + '">' + x + '</button>';
+        }).join('') + '</div>';
+      });
     });
     $('tms-list').innerHTML = out || '<p class="ccs-none">' + esc(t('tmNone')) + '</p>';
-    $('tms-sub').textContent = F.date ? fmtDate(F.date, S.lang) + ' · ' + t('tmGreek') : '';
+    $('tms-sub').textContent = F.date ? (many ? '' : fmtDate(F.date, S.lang) + ' · ') + t('tmGreek') : '';
   }
   function openTimes() {
     if (!F.date || SHEET.id) return;
@@ -2763,17 +2878,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var on = $('tms-list').querySelector('.tms-slot.is-on');
     if (on) on.scrollIntoView({ block: 'center' });
   }
-  function pickTime(x) {
+  function pickTime(x, d) {
     var sel = $('time');
-    sel.value = x;
+    sel.value = d && d !== F.date ? d + ' ' + x : x;   // v57: a time of another day
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     closeSheet();
     $('time-btn').focus({ preventScroll: true });
   }
 
   function renderDateOut() {
-    $('date-out').textContent = F.date ? t('dateChosen') + ' ' + fmtDate(F.date, S.lang) : '';
-    $('date-out').hidden = true;
+    // v58: after a correction, under the calendar: «Η πτήση σας φτάνει Τετ 9 Δεκ»
+    var fix = F.date && F.fixFrom && F.base && F.fixFrom !== F.base;
+    $('date-out').textContent = fix ? t('flFixed').replace('{day}', fmtDate(F.base, S.lang)) : F.date ? t('dateChosen') + ' ' + fmtDate(F.date, S.lang) : '';
+    $('date-out').hidden = !fix;
   }
 
   function dirTitle() { return F.dir === 'from' ? 'areaTo' : (F.dir === 'to' ? 'areaFrom' : 'areaNone'); }
@@ -2920,7 +3037,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function reviewFlightLine(b) {
     if (b.dir !== 'from' || !b.flight) return '';
-    var p = flightPlanNow(), out = [p && p.kind !== 'none' && p.land ? t('rvFlight').replace('{code}', b.flight).replace('{land}', p.land) : t('rvFlightCode').replace('{code}', b.flight)];
+    var p = flightPlanNow(), out = [p && p.kind !== 'none' && p.land ? t('rvFlight').replace('{code}', b.flight)
+      .replace('{land}', (p.landDate && p.landDate !== F.date ? fmtDate(p.landDate, S.lang) + ' ' : '') + p.land) : t('rvFlightCode').replace('{code}', b.flight)];   // v57: its day when another
     if (!b.meet && FL.st === 'ok' && flightExit(FL.data)) out.push(t('rvExit').replace('{n}', flightExit(FL.data)));
     return out.join(' · ');
   }
@@ -3245,7 +3363,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function renderSteps() {
     var n, bar = $('wz-bar').children;
     for (n = 1; n <= STEPS; n++) $('pane-' + PANE[n]).hidden = n !== F.step;
-    $('wz-title').textContent = t(STEP_NAME[F.step]);
+    $('wz-title').textContent = t(STEP_NAME[F.step] === 'n2' && F.dir === 'from' ? 'n2From' : STEP_NAME[F.step]);   // v57
     $('wz-count').textContent = t('stepOf').replace('{n}', F.step).replace('{all}', STEPS + 1);
     $('wz-back').hidden = F.step <= 1;
     for (n = 0; n < bar.length; n++) bar[n].className = n < F.step ? 'is-on' : '';
@@ -4578,7 +4696,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!day || day.disabled) return;
     var iso = day.getAttribute('data-day');
     if (mode === 'customer') {
+      F.base = iso; F.alt = false;   // v57: the day he picked (his arrival day): the flight he means is found from it
       F.date = iso;
+      F.fixFrom = ''; FL.filled = '';   // v58: the suggestion comes again (it was lost on a second tap)
+      applyFixDay();                     // v58: a day his flight does not land: the nearest day it does
       renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderMeter();
       liveValidate();
     } else {
@@ -4645,15 +4766,24 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       });
     });
     $('area').addEventListener('input', function () { F.areaText = $('area').value.trim(); F.area = matchArea(F.areaText); renderMeter(); liveValidate(); });
-    $('time').addEventListener('change', function () { F.time = $('time').value; renderTimeButton(); renderMeter(); renderFlightTime(); liveValidate(); });
+    $('time').addEventListener('change', function () {
+      var v = $('time').value, sp = v.indexOf(' ');
+      if (sp > 0) { setDayTime(v.slice(0, sp), v.slice(sp + 1), true); return; }   // v57: a time of the next day
+      F.time = v; renderTimeButton(); renderMeter(); renderFlightTime(); liveValidate();
+    });
     $('flight').addEventListener('change', function () { lookFlight(true); });
     $('fl-warn').addEventListener('click', function (ev) {
       var b = ev.target.closest('.fl-go');
-      if (b) setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time'));
+      if (b) setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time'), b.getAttribute('data-fl-keep') === '1');
+    });
+    $('fl-card').addEventListener('click', function (ev) {   // v57: «Η πτήση μου φεύγει …»: the flight that leaves that day
+      if (!ev.target.closest('.fl-alt')) return;
+      F.alt = true; FL.filled = ''; F.time = '';
+      renderTimes();
     });
     $('bags-warn').addEventListener('click', function (ev) {   // v42: only cabin bags, the earlier time
       var b = ev.target.closest('.fl-go');
-      if (b) { setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time')); renderBagsWarn(); }
+      if (b) { setDayTime(b.getAttribute('data-fl-day'), b.getAttribute('data-fl-time'), b.getAttribute('data-fl-keep') === '1'); renderBagsWarn(); }
     });
     // Digits typed into the name are dropped straight away
     $('name').addEventListener('input', function () {
@@ -4688,7 +4818,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('tms-x').addEventListener('click', function () { closeSheet(); $('time-btn').focus({ preventScroll: true }); });
     $('tms').addEventListener('click', function (ev) {
       var b = ev.target.closest('.tms-slot');
-      if (b) pickTime(b.getAttribute('data-t'));
+      if (b) pickTime(b.getAttribute('data-t'), b.getAttribute('data-d'));
       else if (ev.target === $('tms')) closeSheet();   // the dark space around the sheet
     });
     $('tms').addEventListener('keydown', function (ev) {
