@@ -1008,7 +1008,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Δοκιμαστική</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v61</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v62</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -2324,7 +2324,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '61', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '62', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2395,8 +2395,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function pickRing() { return F.pick && F.pick.ring || ''; }
   function quoteFor(b) { var a = areaById(b.area); return a ? quote(withPick(a, b.ring), b.time, b.bagsL, b.dir === 'from' && b.meet, b.street, b.number) : null; }
   function noteOf(b) { return b.notes || b.place || ''; }
-  function ends(b, lang) {
-    var ap = I18N[lang][b.dir === 'from' ? (b.meet ? 'apArrIn' : 'apArr') : 'apDep'], pl = placeLine(b, lang);
+  // show: what the passenger sees (v62: the Latin line when he wrote in Latin); the drivers' cards keep the Greek
+  function ends(b, lang, show) {
+    var ap = I18N[lang][b.dir === 'from' ? (b.meet ? 'apArrIn' : 'apArr') : 'apDep'], pl = show && b.latLine ? b.latLine : placeLine(b, lang);
     return b.dir === 'from' ? { pickup: ap, drop: pl } : { pickup: pl, drop: ap };
   }
 
@@ -3048,8 +3049,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function fact(k, v, wide) { return '<div' + (wide ? ' class="wide"' : '') + '><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; }
 
   function bookingFacts(b, lang, withContact, withPrice) {
-    var L = I18N[lang], q = quoteFor(b), e = ends(b, lang);
-    return fact(L.fPickup, e.pickup, true) + fact(L.fDrop, e.drop, true) +
+    var L = I18N[lang], q = quoteFor(b), e = ends(b, lang, true), gl = b.latLine && b.elLine ? ' · ' + b.elLine : '';
+    return fact(L.fPickup, e.pickup + (b.dir === 'from' ? '' : gl), true) + fact(L.fDrop, e.drop + (b.dir === 'from' ? gl : ''), true) +
       fact(L.fWhen, fmtDate(b.date, lang) + ' · ' + b.time + ' ' + L.tzNote, true) +
       (b.flight ? fact(L.fFlight, b.flight) : '') + fact(L[b.dir === 'from' ? 'fBoarding' : 'fPassenger'], b.name) +
       fact(L.fPax, fmtPeople(b.pax, b.kids, lang)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
@@ -3072,8 +3073,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!b.meet && FL.st === 'ok' && flightExit(FL.data)) out.push(t('rvExit').replace('{n}', flightExit(FL.data)));
     return out.join(' · ');
   }
-  function endHtml(label, main, sub, cls) {
+  function endHtml(label, main, sub, cls, el) {
     return '<span class="rv-dot ' + cls + '" aria-hidden="true"></span><div><span class="rv-k">' + esc(label) + '</span><span class="rv-v">' + esc(main) + '</span>' +
+      (el ? '<span class="rv-s rv-el" lang="el">' + esc(el) + '</span>' : '') +
       (sub ? '<span class="rv-s">' + esc(sub) + '</span>' : '') + '</div>';
   }
   var ICON_TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -3083,12 +3085,13 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   function renderReview() {
     if (!pending) return;
-    var b = pending, lang = S.lang, L = I18N[lang], e = ends(b, lang), fl = reviewFlightLine(b), note = noteOf(b);
+    var b = pending, lang = S.lang, L = I18N[lang], e = ends(b, lang, true), fl = reviewFlightLine(b), note = noteOf(b);
+    var gl = b.latLine ? b.elLine || '' : '';   // v62: the Greek beneath the Latin
     renderMeter();
     $('rv-count').textContent = t('stepOfShort').replace('{n}', STEPS + 1).replace('{all}', STEPS + 1);
     $('rv-when').innerHTML = '<b>' + esc(dayLabel(b.date) + ' · ' + b.time) + '</b><small>' + esc(t('tmGreek')) + '</small>';
-    $('rv-route').innerHTML = endHtml(L.fPickup, e.pickup, b.dir === 'from' ? fl : note, 'is-a') +
-      endHtml(L.fDrop, e.drop, b.dir === 'from' ? note : '', 'is-b');
+    $('rv-route').innerHTML = endHtml(L.fPickup, e.pickup, b.dir === 'from' ? fl : note, 'is-a', b.dir === 'from' ? '' : gl) +
+      endHtml(L.fDrop, e.drop, b.dir === 'from' ? note : '', 'is-b', b.dir === 'from' ? gl : '');
     $('rv-who').innerHTML = '<b>' + esc(b.name) + '</b><span>' + esc(fmtPeople(b.pax, b.kids, lang) + ' · ' + (b.bagsL || b.bagsS ? fmtBags(b.bagsL, b.bagsS, lang) : t('rvNoBags'))) + '</span>' +
       '<span>' + esc(L.fContact + ': ' + contactName(b.contact, lang)) + ' · <span class="nw">' + esc(b.phoneIntl || b.phone) + '</span></span>';
     // v45: free cancellation up to 2 hours before from the airport, 1 hour to the airport
@@ -3401,13 +3404,21 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       (AD_ICON[name] || AD_ICON.poi) + '</svg>';
   }
   // own: the street as typed, offered at the end of the list («Η οδός μου δεν είναι στη λίστα»)
+  // v62 (greeklish, 21:37): on the English page, or when the passenger types in Latin, Latin first and the Greek beneath
+  // («Glyfada» / «Γλυφάδα · Area»): what his agency wrote and what the driver gets, side by side. The driver keeps the Greek.
+  function latQ(q) { return S.lang === 'en' || (/[a-z]/i.test(q || '') && !/\p{Script=Greek}/u.test(q || '')); }
   function adList(k, list, own) {
-    var ul = $(k + '-list'), h = '', i, it, L = AD[k];
+    var ul = $(k + '-list'), h = '', i, it, L = AD[k], lat, seen = {}, key;
     L.list = list || [];
     for (i = 0; i < L.list.length; i++) {
       it = L.list[i];
-      h += '<li role="option" data-i="' + i + '">' + adIcon(it.t) + '<span><b>' + esc(it.main || '') + '</b>' +
-        (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</span></li>';
+      lat = L.lat && it.lm;
+      // the same street twice (ours and the map service's English one, «Lazaridou»): once, in the same area
+      key = lat ? it.t + '|' + it.lm.toLowerCase() + '|' + String(it.ls || '').split(', ').pop().toLowerCase() : '';
+      if (key && seen[key]) continue;
+      if (key) seen[key] = 1;
+      h += '<li role="option" data-i="' + i + '">' + adIcon(it.t) + '<span><b>' + esc((lat ? it.lm : it.main) || '') + '</b>' +
+        ((lat ? it.ls : it.sub) ? '<small>' + esc(lat ? it.ls : it.sub) + '</small>' : '') + '</span></li>';
     }
     if (own && L.list.length) {
       h += '<li role="option" class="own" data-i="own">' + adIcon('own') + '<span><b>' + esc(t('streetOwn')) + '</b><small>' +
@@ -3436,9 +3447,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   // The price area of a chosen area: the page's own list first (its km, port and ring rules), else the index's km.
   function areaOfPick(a) {
-    var id = matchArea(a.main || '');
+    var id = matchArea(a.gr || a.main || '');   // v62: the Greek name when the field shows the Latin one
     if (id && id !== 'athens' && id !== 'center') return id;
-    if (+a.km > 0 && +a.pid > 0) return foundArea({ id: a.pid, name: a.main, name_en: a.main, km: +a.km, ath: a.ath || '' });
+    if (+a.km > 0 && +a.pid > 0) return foundArea({ id: a.pid, name: a.gr || a.main, name_en: a.main, km: +a.km, ath: a.ath || '' });
     return id || '';
   }
   // The price area of a made address: the page's own list first (its km and its ring rules); otherwise the point's road km.
@@ -3462,7 +3473,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function addrSet(d) {
     var p = { id: d.id, t: d.t || 'addr', label: d.label, ring: d.ring || '', km: d.km, area: d.area || '', area_el: d.area_el || '',
               muni_el: d.muni_el || '', street: d.street || '', number: d.number || '', verified: d.verified !== false,
-              num: d.num || '', key: d.key || '', area_id: '' };
+              num: d.num || '', key: d.key || '', area_id: '', lat: d.label_lat || '', el: d.label_el || '' };
     F.pick = p;
     F.area = pickAreaOf(p);
     renderAddr(); renderMeter(); liveValidate();
@@ -3499,6 +3510,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       clearTimeout(slow);
       if (seq !== AD.area.seq || F.apick) return;
       var list = d && d.ok && d.list ? d.list : [];
+      AD.area.lat = latQ(q);
       adList('area', list);
       adHint('area', list.length ? '' : (d && d.down ? 'addrDown' : 'areaNotFound'));
     }, function () {
@@ -3508,11 +3520,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     });
   }
   function areaChoose(i) {
-    var it = AD.area.list[+i];
+    var it = AD.area.list[+i], lat;
     if (!it || !it.tok) return;
-    F.apick = { t: it.t, main: it.main, tok: it.tok, km: +it.km || 0, ath: it.ath || '', pid: +it.pid || 0 };
+    lat = !!(AD.area.lat && it.lm);
+    F.apick = { t: it.t, main: lat ? it.lm : it.main, gr: it.gm || '', lat: lat, tok: it.tok, km: +it.km || 0, ath: it.ath || '', pid: +it.pid || 0 };
     F.spick = null; F.own = ''; F.pick = null;
-    $('area').value = it.main;
+    $('area').value = F.apick.main;
     AD.area.seq++; adList('area', []); adHint('area', '');
     AD.street.seq++; adList('street', []); adHint('street', '');
     if (it.t !== 'area') {   // a hotel or a service: the address itself
@@ -3557,6 +3570,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       if (seq !== AD.street.seq || F.spick || F.apick !== area) return;
       var list = d && d.ok && d.list ? d.list : [];
       if (!list.length && (!d || !d.ok || d.down)) { adList('street', []); adHint('street', 'addrDown'); return; }
+      AD.street.lat = latQ(q);
       adList('street', list, q.length >= 3 ? q : '');
       // nothing near the area: it goes on as typed, flagged for the driver (the owner, 14:20)
       if (!list.length && q.length >= 4) { F.own = q; adHint('street', 'streetNone', area.main); }
@@ -3581,9 +3595,10 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     it = AD.street.list[+i];
     if (!it || !it.tok) return;
+    var lat = !!(AD.street.lat && it.lm), main = lat ? it.lm : it.main;
     adList('street', []); adHint('street', '');
-    $('street').value = it.main;
-    F.own = ''; F.spick = { t: it.t, main: it.main, tok: it.tok };
+    $('street').value = main;
+    F.own = ''; F.spick = { t: it.t, main: main, tok: it.tok, lat: lat };
     pickDrop();
     renderAddr(); renderMeter(); liveValidate();
     if (it.t !== 'street') { placePick('street', it.tok); return; }   // a place near the area («Δημοτικό Θέατρο»)
@@ -3625,8 +3640,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var pi = phoneInfo($('phone').value, F.country), p = F.pick && F.pick.id ? F.pick : null;
     // v61: the address comes from the pick; before it, from the fields (only for the checks of step 1)
     var areaText = p ? (p.area || p.area_el || '') : (F.apick ? F.apick.main : $('area').value.trim());
+    // v62: the check shows «Lazaraki 12, Glyfada» and beneath it what the driver gets («Λαζαράκη 12, Γλυφάδα»)
+    var showLat = !!(p && p.lat && (S.lang === 'en' || (F.apick && F.apick.lat) || (F.spick && F.spick.lat) || (F.own && latQ(F.own))));
     F.areaText = areaText;
     return {
+      latLine: showLat ? p.lat : '', elLine: showLat && p.el && p.el !== p.lat ? p.el : '',
       dir: F.dir, pay: F.dir === 'to' ? F.pay : '', area: F.area, areaText: areaText,
       street: p ? p.street : $('street').value.trim(), number: p ? p.number : $('number').value.trim(),
       addrId: p ? p.id : '', ring: pickRing(),
