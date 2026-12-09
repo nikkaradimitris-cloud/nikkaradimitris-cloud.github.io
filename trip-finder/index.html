@@ -852,6 +852,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .rv-k{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .rv-v{font-weight:600;overflow-wrap:anywhere}
 .rv-s{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.fact-el{display:block;margin-top:2px;font-size:.86em;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
 .rv-who{display:flex;flex-direction:column;gap:2px;font-size:.875rem;color:var(--soft);overflow-wrap:anywhere}
 .rv-who b{font-size:1rem;color:var(--ink)}
 #review .rv-price{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:var(--panel);border:0}
@@ -1008,7 +1009,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Δοκιμαστική</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v62</p>
+    <p class="testnote" id="test-note">Δοκιμαστική σελίδα. Οι κρατήσεις δεν εκτελούνται ακόμα. · v63</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
@@ -2324,7 +2325,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '62', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '63', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "el", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -3046,11 +3047,15 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       row(t('tKmNight'), fmtMoney(T.kmNight, lang)) + row(t('tAirport'), fmtMoney(T.airportFee, lang)) + row(t('tLuggage'), fmtMoney(T.luggage, lang)) + row(t('tMeet'), fmtMoney(T.meet, lang)) + row(t('tPrebook'), fmtMoney(T.prebook, lang));
   }
 
-  function fact(k, v, wide) { return '<div' + (wide ? ' class="wide"' : '') + '><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; }
+  // el (v63): the Greek beneath the Latin, smaller
+  function fact(k, v, wide, el) {
+    return '<div' + (wide ? ' class="wide"' : '') + '><dt>' + esc(k) + '</dt><dd>' + esc(v) +
+      (el ? '<small class="fact-el" lang="el">' + esc(el) + '</small>' : '') + '</dd></div>';
+  }
 
   function bookingFacts(b, lang, withContact, withPrice) {
-    var L = I18N[lang], q = quoteFor(b), e = ends(b, lang, true), gl = b.latLine && b.elLine ? ' · ' + b.elLine : '';
-    return fact(L.fPickup, e.pickup + (b.dir === 'from' ? '' : gl), true) + fact(L.fDrop, e.drop + (b.dir === 'from' ? gl : ''), true) +
+    var L = I18N[lang], q = quoteFor(b), e = ends(b, lang, true), gl = b.latLine && b.elLine ? b.elLine : '';
+    return fact(L.fPickup, e.pickup, true, b.dir === 'from' ? '' : gl) + fact(L.fDrop, e.drop, true, b.dir === 'from' ? gl : '') +
       fact(L.fWhen, fmtDate(b.date, lang) + ' · ' + b.time + ' ' + L.tzNote, true) +
       (b.flight ? fact(L.fFlight, b.flight) : '') + fact(L[b.dir === 'from' ? 'fBoarding' : 'fPassenger'], b.name) +
       fact(L.fPax, fmtPeople(b.pax, b.kids, lang)) + fact(L.fBags, fmtBags(b.bagsL, b.bagsS, lang)) +
@@ -3407,14 +3412,18 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   // v62 (greeklish, 21:37): on the English page, or when the passenger types in Latin, Latin first and the Greek beneath
   // («Glyfada» / «Γλυφάδα · Area»): what his agency wrote and what the driver gets, side by side. The driver keeps the Greek.
   function latQ(q) { return S.lang === 'en' || (/[a-z]/i.test(q || '') && !/\p{Script=Greek}/u.test(q || '')); }
+  // a name without accents and initials, to compare («Α. Λαζαράκη» → «λαζαρακη»)
+  function bare(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(^|\s)\p{L}{1,3}\.\s*/gu, ' ').replace(/\s+/g, ' ').trim();
+  }
   function adList(k, list, own) {
     var ul = $(k + '-list'), h = '', i, it, L = AD[k], lat, seen = {}, key;
     L.list = list || [];
     for (i = 0; i < L.list.length; i++) {
       it = L.list[i];
       lat = L.lat && it.lm;
-      // the same street twice (ours and the map service's English one, «Lazaridou»): once, in the same area
-      key = lat ? it.t + '|' + it.lm.toLowerCase() + '|' + String(it.ls || '').split(', ').pop().toLowerCase() : '';
+      // the same street twice, ours and the map service's («Lazaridou», «Α. Λαζαράκη» = «Λαζαράκη»): once, in the same area
+      key = it.t === 'street' ? bare(lat ? it.lm : it.main) + '|' + bare(String((lat ? it.ls : it.sub) || '').split(', ').pop()) : '';
       if (key && seen[key]) continue;
       if (key) seen[key] = 1;
       h += '<li role="option" data-i="' + i + '">' + adIcon(it.t) + '<span><b>' + esc((lat ? it.lm : it.main) || '') + '</b>' +
@@ -4031,6 +4040,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   function keepMine(item) {
     var old = null, list = mineList().filter(function (x) { if (x.secret === item.secret) old = x; return x.secret !== item.secret; });
     if (old && old.made && !item.made) item.made = old.made;   // v45: when this device made it stays with it
+    if (old && old.lat && !item.lat) { item.lat = old.lat; if (old.el) item.el = old.el; }   // v62: and the address in Latin
     list.push(item);
     try { window.localStorage.setItem(MINE_KEY, JSON.stringify(list.slice(-10))); } catch (e) { /* the booking is on the server either way */ }
     writeMineCookie(list.slice(-10));
@@ -4046,6 +4056,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     } catch (e) { return []; }
   }
   function writeMineCookie(list) {
+    // v62: without the address lines (a cookie holds 4 KB; the Greek takes 6 bytes a letter there)
+    list = list.map(function (x) { var c = {}, k; for (k in x) if (k !== 'lat' && k !== 'el') c[k] = x[k]; return c; });
     try {
       document.cookie = MINE_COOKIE + '=' + encodeURIComponent(JSON.stringify(list)) + '; Max-Age=' + (6 * 86400) + '; Path=' + cookiePath()
         + '; SameSite=Lax' + (window.location.protocol === 'https:' ? '; Secure' : '');
@@ -4053,7 +4065,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   // v45: `made` = when it was booked, Athens clock (athensNowMs): a booking made after its free-cancellation limit (only
   // possible in the tests, with bookings up to 30′ before) gets the rule alone, without «έληξε».
-  function rememberMine(b, ref) { keepMine({ ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir, made: athensNowMs() }); }
+  function rememberMine(b, ref) {
+    var item = { ref: ref, secret: F.secret, date: b.date, time: b.time, dir: b.dir, made: athensNowMs() };
+    if (b.latLine) { item.lat = b.latLine; if (b.elLine) item.el = b.elLine; }   // v62: «Η κράτησή μου» shows them as the check did
+    keepMine(item);
+  }
 
   /* ---------- «Η κράτησή μου»: the booking as it stands now, the driver half an hour before, cancelling until «Άφιξη» ---------- */
   // The server finds the booking by the secret this device made when it was booked. It also decides (v38, owner 1/12):
@@ -4485,7 +4501,9 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     // v44: saving the page on the phone is offered after the booking, not asked before it
     $('mine-home').hidden = !(d && !over && SAVE.prompt && !SAVE.installed && !standalone());
     $('mine-home').disabled = !!SAVE.busy;
-    $('mine-facts').innerHTML = d ? bookingFacts(mineBooking(d), lang, false, false) + (d.contact ? fact(t('fContact'), contactName(d.contact, lang)) : '') : '';
+    var mb = d ? mineBooking(d) : null, mx = d ? mineList().filter(function (x) { return x.secret === MINE.secret; })[0] : null;
+    if (mb && mx && mx.lat) { mb.latLine = mx.lat; mb.elLine = mx.el || ''; }   // v62: Latin first, then the Greek, as at the check
+    $('mine-facts').innerHTML = d ? bookingFacts(mb, lang, false, false) + (d.contact ? fact(t('fContact'), contactName(d.contact, lang)) : '') : '';
     $('mine-facts-box').hidden = !d;
     when.textContent = can && !mineLate(d) ? mineFreeLine(d) : '';   // v45: when late, the banner says it is free
     when.hidden = !when.textContent;
@@ -4598,8 +4616,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (r.status === 'cancelled' || r.status === 'done' || r.status === 'onboard') return r.status;
     return r.status === 'arrived' || r.arrived ? 'arrived' : 'new';
   }
-  function mineRoute(r) {
-    var place = [r.street ? r.street + (r.number ? ' ' + r.number : '') : '', r.area || ''].filter(Boolean).join(', '), ap = t('mbAirport');
+  function mineRoute(r, x) {
+    var place = x && x.lat ? x.lat : [r.street ? r.street + (r.number ? ' ' + r.number : '') : '', r.area || ''].filter(Boolean).join(', '), ap = t('mbAirport');
     return r.dir === 'from' ? ap + ' → ' + place : place + ' → ' + ap;
   }
   function renderMineBar(fromServer) {
@@ -4619,7 +4637,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       var r = MINE_SUM.by[x.ref], st = r ? mineState(r) : '', old = wallMs(x.date, x.time) < now || st === 'cancelled' || st === 'done';
       var head = r && r.name
         ? '<span class="mine-top"><b class="mine-name">' + esc(r.name) + '</b><em class="mine-st st-' + st + '">' + esc(t(MB_STATE[st])) + '</em></span>' +
-          '<span class="mine-route">' + esc(mineRoute(r)) + '</span>'
+          '<span class="mine-route">' + esc(mineRoute(r, x)) + '</span>'
         : '<b>' + esc(t('mineTitle')) + '</b>';
       return '<div class="mine-item' + (old ? ' has-x' : '') + (st === 'done' || st === 'cancelled' ? ' is-over' : '') + '">' +
         '<button type="button" class="mine-link" data-secret="' + esc(x.secret) + '">' + head +
