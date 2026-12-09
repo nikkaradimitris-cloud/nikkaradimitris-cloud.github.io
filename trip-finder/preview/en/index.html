@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-<meta name="theme-color" content="#111214">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <title>Trip Finder · Athens airport taxi (test)</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="alternate" hreflang="el" href="https://nikkaradimitris-cloud.github.io/trip-finder/preview/">
@@ -990,9 +991,639 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .top-row{align-items:flex-start}
 .brand-logo{display:block;flex:none;width:var(--logo-w);height:auto;color:var(--ink)}
 .top-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--logo-w)*.2254 - 31.16px);padding-top:calc(var(--logo-w)*.1481 - 20px)}
+/* ===== v64 · ODEX 2026 (backlog 28· σχέδιο design/v64, εγκρίθηκε 9/12/2026 11:54· οι μέσα οθόνες «ναι» 12:54).
+   Χρώματα εμπιστοσύνης: μπλε κουμπιά, λευκό ή σκούρο μπλε φόντο ανάλογα με τη ρύθμιση του κινητού· κίτρινο μόνο η πινακίδα
+   ODEX, οι πινακίδες του αεροδρομίου και το ταξί. Οι κάρτες της πρώτης οθόνης είναι το πρότυπο: ίδια χρώματα, ίδια κομμάτια
+   σε όλη τη σελίδα. Μπαίνει τελευταίο και υπερισχύει· τα μεγέθη των βημάτων στα μικρά κινητά μένουν όπως ήταν. ===== */
+:root:not(#tf):not(#v64){
+  --bg:#F4F6FA;--sf:#FFFFFF;--sf2:#EEF2F8;--ink2:#33415A;--mut:#66748A;--pri:#1B4FD8;--pris:#E8EFFE;--oks:#E2F5EE;--warns:#FFF1D6;--warnt:#A86400;
+  --stage:linear-gradient(180deg,#EDF2FF 0%,#F7F9FE 100%);--dots:rgba(27,79,216,.07);--vch:#FFF7DD;--vchl:#EED89A;--bad:#C0392B;--bads:#FDECEA;
+  --sh:0 1px 2px rgba(11,26,48,.05),0 12px 32px -12px rgba(11,26,48,.18);--sh2:0 1px 2px rgba(11,26,48,.06),0 6px 18px -6px rgba(11,26,48,.16);
+  --taxi:#FFC800;--pri-sh:0 10px 24px -10px rgba(27,79,216,.7);
+  --ground:var(--bg);--panel:var(--sf);--ink:#0B1A30;--muted:var(--mut);--soft:var(--ink2);--line:#E1E7F0;
+  --field:var(--sf2);--field-line:#D5DDEA;--edge:#E1E7F0;--box-line:#9AA6B8;--sign:var(--pri);--sign-ink:#FFFFFF;--sign-edge:var(--pri);
+  --focus:var(--pri);--halo:rgba(27,79,216,.22);--tint:var(--pris);
+  --meter:var(--sf);--meter-ink:var(--ink);--full:var(--bad);--ok:#0A936A;
+  --warn-bg:var(--warns);--warn-line:#E8C27A;--warn-ink:var(--ink);
+  --warn:#E5A100;--warn-halo:rgba(229,161,0,.28);--warn-pulse:rgba(229,161,0,.5);
+  --err-halo:rgba(192,57,43,.16);--err-pulse:rgba(192,57,43,.4);
+  --lift:var(--sh);--font-display:var(--font-body);
+  --m-bg:#E9EEF5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not(#tf):not(#v64){
+    --bg:#0A0F1C;--sf:#111A2C;--sf2:#172238;--ink2:#C5CFE0;--mut:#8B98AF;--pri:#3F77F6;--pris:#16264A;--oks:#0D2C24;--warns:#33260B;--warnt:#F6B73C;
+    --stage:linear-gradient(180deg,#14213F 0%,#111A2C 100%);--dots:rgba(120,160,255,.08);--vch:#2A2513;--vchl:#5C4F24;--bad:#FF8A7A;--bads:#3A1714;
+    --sh:0 1px 2px rgba(0,0,0,.5),0 14px 34px -12px rgba(0,0,0,.7);--sh2:0 1px 2px rgba(0,0,0,.5),0 8px 20px -8px rgba(0,0,0,.6);
+    --pri-sh:0 10px 24px -10px rgba(63,119,246,.55);
+    --ink:#EDF2FA;--line:#22304A;--field-line:#2A3A57;--edge:#22304A;--box-line:#5B6B86;
+    --halo:rgba(63,119,246,.32);--ok:#34D399;--warn-line:#6B5524;
+    --warn:#F6B73C;--warn-halo:rgba(246,183,60,.26);--warn-pulse:rgba(246,183,60,.45);
+    --err-halo:rgba(255,138,122,.18);--err-pulse:rgba(255,138,122,.45);
+    --m-bg:#0E1729;
+    color-scheme:dark;
+  }
+}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:var(--font-body);text-transform:none;letter-spacing:-.02em;line-height:1.15;font-weight:700}
+h2{font-size:1.25rem}
+::selection{background:var(--pris)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.ic6{width:20px;height:20px;flex:none}
+
+/* header: the ODEX sign on the left, the languages on the right (σχέδιο v64) */
+.top{--logo-w:118px;padding:20px 0 12px}
+.top-row{align-items:center}
+.top-side{gap:6px;padding-top:0}
+.lang{border:0;background:var(--sf2);box-shadow:none;padding:3px;gap:0;border-radius:999px}
+.lang-btn{border:0;border-radius:999px;min-height:32px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mut);background:transparent}
+.lang-btn[aria-pressed="true"],.lang-btn[aria-current="true"]{background:var(--sf);color:var(--ink);box-shadow:var(--sh2)}
+.chip{border:0;background:var(--warns);color:var(--warnt);font-size:.66rem;letter-spacing:.06em;padding:3px 9px}
+.testnote{border:0;background:var(--sf2);color:var(--ink2);border-radius:12px;font-weight:500}
+
+/* ---------- the splash: the sign, the plane flies over the line and fills it, the version (σχέδιο 9/12 11:29–11:37) ----------
+   The first time on a phone the whole story (flight, landing, the taxi takes the passengers): ~3,4″. Then only the flight: ~1,5″.
+   One tap closes it; with «less motion» on the phone it does not move. In the colours of the page. */
+.splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(60% 38% at 50% 45%,var(--dots),transparent 70%),var(--bg);color:var(--ink);
+  animation:sp-out .35s ease 3.05s both;-webkit-tap-highlight-color:transparent}
+.splash.is-gone{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;animation:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;margin-top:-6vh}
+.sp-logo{display:block;width:74vw;max-width:300px;height:auto;color:var(--ink);animation:sp-in .45s ease-out both}
+.sp-go{transform-box:fill-box;animation:sp-go .55s ease-in-out 2.5s both}
+.sp-run{position:relative;width:300px;height:46px;margin-top:34px}
+.sp-track{position:absolute;left:0;right:0;bottom:6px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--line) 0 12px,transparent 12px 20px)}
+.sp-fill{position:absolute;left:0;right:0;bottom:6px;height:3px;border-radius:2px;background:var(--pri);transform-origin:left center;animation:sp-fill 2.7s linear .25s both}
+.sp-roll{position:absolute;left:0;bottom:17px;width:44px;height:25.1px;margin-left:-12px;animation:sp-roll 1.5s linear .25s both}
+.sp-bob{display:block;width:100%;height:100%;animation:sp-bob .4s ease-in-out .25s 2 alternate both}
+.sp-plane{display:block;width:100%;height:100%;fill:var(--ink);transform-origin:40% 60%;animation:sp-land .4s ease-in-out 1.05s both,sp-park .3s ease 1.5s both}
+.sp-pin{position:absolute;left:184px;bottom:8px;width:30px;height:26.2px;color:var(--ink);animation:sp-ppl .3s ease-out 1.5s both}
+.sp-ppl{display:block;width:100%;height:100%;animation:sp-board .3s ease-in 2.25s both}
+.sp-car{position:absolute;left:0;bottom:4px;width:56px;height:26.25px;animation:sp-car 1.45s linear 1.6s both}
+.sp-taxi{display:block;width:100%;height:100%}
+.sp-ver{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));margin:0;font-size:13px;letter-spacing:.06em;color:var(--mut)}
+@keyframes sp-in{from{opacity:0;transform:scale(.96)}}
+@keyframes sp-go{0%,100%{transform:none}45%{transform:translateX(9%)}}
+@keyframes sp-fill{0%{transform:scaleX(0);animation-timing-function:ease-in-out}44.4%{transform:scaleX(.6)}85.2%{transform:scaleX(.6);animation-timing-function:ease-in}100%{transform:scaleX(1)}}
+@keyframes sp-roll{0%{transform:translateX(0);animation-timing-function:ease-in-out}80%{transform:translateX(185px);animation-timing-function:ease-out}100%{transform:translateX(215px)}}
+@keyframes sp-bob{from{transform:none}to{transform:translateY(-4px)}}
+@keyframes sp-land{from{transform:rotate(-7deg)}to{transform:translateY(10px) rotate(0)}}
+@keyframes sp-park{to{opacity:0}}
+@keyframes sp-ppl{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes sp-board{to{opacity:0;transform:translateX(-18px)}}
+@keyframes sp-car{0%{transform:translateX(-48px);opacity:0;animation-timing-function:ease-out}10%{opacity:1}45%{transform:translateX(118px)}66%{transform:translateX(118px);animation-timing-function:ease-in}92%{opacity:1}100%{transform:translateX(330px);opacity:0}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+/* the short one: only the flight, the plane runs over the whole line and lifts off */
+.splash.is-short{animation-delay:1.3s}
+.splash.is-short .sp-pin,.splash.is-short .sp-car{display:none}
+.splash.is-short .sp-fill{animation:sp-fill2 1s cubic-bezier(.5,0,.75,.65) .15s both}
+.splash.is-short .sp-roll{animation:sp-roll2 1s cubic-bezier(.5,0,.75,.65) .15s both}
+.splash.is-short .sp-bob{animation:sp-bob .25s ease-in-out .15s 4 alternate both}
+.splash.is-short .sp-plane{transform:rotate(-7deg);animation:sp-lift .35s cubic-bezier(.45,0,.7,1) 1s both}
+.splash.is-short .sp-go{animation:sp-go .35s ease-in-out .95s both}
+@keyframes sp-fill2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sp-roll2{from{transform:translateX(0)}to{transform:translateX(300px)}}
+@keyframes sp-lift{from{transform:rotate(-7deg);opacity:1}to{transform:translate(40px,-36px) rotate(-20deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .splash{animation:sp-out .3s ease 1s both}
+  .splash *{animation:none !important}
+  .sp-fill{transform:none}.sp-pin,.sp-car{display:none}.sp-roll{transform:translateX(255px)}
+}
+
+/* ---------- the first screen: the story card (6 scenes, ~8″ a round), the title, three reasons, the button, the price ---------- */
+.hero{gap:16px}
+.story{background:var(--sf);border-radius:24px;box-shadow:var(--sh);padding:12px 12px 14px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.story .segs{display:flex;gap:4px;margin:0 2px 10px}
+.story .segs i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;display:block}
+.story .segs i.done{background:var(--pri)}
+.story .segs u{display:block;height:100%;width:0;background:var(--pri)}
+.story .segs i.cur u{animation:st-fill var(--scene,1400ms) linear both}
+.story.is-held .segs i.cur u,.story.is-still .segs i.cur u{animation-play-state:paused}
+@keyframes st-fill{from{width:0}to{width:100%}}
+.story .stage{position:relative;height:186px;border-radius:18px;overflow:hidden;cursor:pointer;
+  background:radial-gradient(var(--dots) 1px,transparent 1.2px) 0 0/16px 16px,var(--stage)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.scene.is-on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.caps{position:relative;min-height:57px}
+.cap{display:none;padding:12px 4px 0}
+.cap.is-on{display:block}
+.cap b{display:block;font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.cap span{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--mut)}
+.story svg.ic{width:20px;height:20px;flex:none}
+.story .logo{display:block;height:auto;color:var(--ink)}
+.story .logo.big{width:176px}.story .logo.mid{width:140px}
+.story .s1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding-bottom:8px}
+.story .route{position:relative;width:250px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 17px)}
+.story .route .done{position:absolute;left:0;top:0;width:58%;height:3px;border-radius:3px;background:var(--pri);transform-origin:left center}
+.story .fly{position:absolute;top:-23px;left:58%;margin-left:-8px}
+.story .pl{display:block;width:34px;height:19.4px;fill:var(--ink);transform:rotate(-7deg)}
+.story .mini{position:absolute;left:24px;right:24px;top:18px;background:var(--sf);border-radius:16px;box-shadow:var(--sh2);padding:10px 12px}
+.story .mr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);padding:4px 0}
+.story .mr .ic{width:16px;height:16px;color:var(--pri)}.story .mr b{font-weight:600;color:var(--ink)}
+.story .mr em.ok{margin-left:auto;width:20px;height:20px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center}
+.story .mr em .ic{width:13px;height:13px;color:var(--ok)}
+.story .mp{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:13px;color:var(--mut)}
+.story .mp b{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em}.story .mp small{font-size:15px;margin-left:2px}
+.story .mbtn{margin-top:8px;height:32px;border-radius:10px;background:var(--ok);color:#fff;font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:6px}
+.story .mbtn .ic{width:16px;height:16px}
+.story .flight{position:absolute;left:20px;right:20px;top:18px;background:var(--sf);border-radius:16px;box-shadow:var(--sh2);padding:12px 14px}
+.story .fh,.fc-top{display:flex;align-items:center;gap:7px;font-size:13px}
+.story .fh b,.fc-top b{font-size:15px;white-space:nowrap}
+.story .fr,.fc-top .fc-route{color:var(--mut);white-space:nowrap}
+.fpl{display:inline-flex;flex:none}.fpl .pl,.fpl svg{display:block;width:22px;height:12.6px;fill:var(--pri);transform:none}
+.story .late,.pill.late{margin-left:auto;font-style:normal;font-weight:700;font-size:12px;color:var(--warnt);background:var(--warns);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.story .ft{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.story .ft .ic{width:16px;height:16px;color:var(--mut)}
+.story .ft .was,.fc-time .was{color:var(--mut);text-decoration:line-through;font-weight:500;font-size:16px}
+.story .ft .fl{margin-left:auto;font-size:12px;font-weight:500;color:var(--mut)}
+.story .note{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;
+  background:color-mix(in srgb,var(--sf) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--sh);border:1px solid var(--line)}
+.appi{width:30px;height:30px;flex:none;display:block}
+.story .note b{display:block;font-size:13px}.story .note span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.story .note time{margin-left:auto;align-self:flex-start;font-size:11px;color:var(--mut)}
+.story .drv{position:absolute;left:16px;right:16px;top:16px;display:flex;align-items:center;gap:10px;background:var(--sf);border-radius:16px;box-shadow:var(--sh2);padding:12px}
+.av6{width:38px;height:38px;border-radius:50%;background:var(--pris);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.story .drv b{display:block;font-size:15px}.story .drv div span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.story .drv .plate{margin-left:auto;font-size:13px}
+.story .vch{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:var(--vch);border:1px dashed var(--vchl);border-radius:14px;padding:11px 14px}
+.story .vch b{display:block;font-size:14px}.story .vch span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.story .vch em{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.story .vch em .ic{width:15px;height:15px}
+.story .term{position:absolute;left:0;right:0;top:34px;height:92px;display:flex;gap:3px;padding:0 10px;opacity:.9}
+.story .term i{flex:1;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 16%,var(--sf)) 0%,color-mix(in srgb,var(--pri) 8%,var(--sf)) 100%);border-radius:3px 3px 0 0}
+.story .sign5{position:absolute;left:22px;top:44px;background:#FFC800;color:#111;font-weight:700;font-size:13px;padding:4px 9px;border-radius:4px;box-shadow:var(--sh2)}
+.story .sign5 small{font-weight:600;font-size:10px;margin-left:3px}.story .sign5 small:empty{display:none}
+.story .road{position:absolute;left:0;right:0;top:126px;bottom:0;background:color-mix(in srgb,var(--ink) 9%,var(--sf))}
+.story .road::after{content:"";position:absolute;left:0;right:0;top:30px;height:3px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 22%,transparent) 0 14px,transparent 14px 26px)}
+.story .car{position:absolute;left:70px;top:96px;width:112px}.story .taxi{display:block;width:100%;height:auto}
+.story .pp{position:absolute;left:214px;top:94px;width:52px;color:var(--ink)}.story .ppl{display:block;width:100%;height:auto}
+.story .s6{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 22px}
+.story .s6 p{margin:0;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;line-height:1.3;color:var(--ink)}
+.story .s6 .ic{width:26px;height:26px;color:var(--pri)}
+/* each scene moves a little when it comes */
+.scene.is-on .route .done{animation:st-route .9s ease-out both}
+.scene.is-on .fly{animation:st-fly .9s ease-out both}
+.scene.is-on .mini{animation:st-up .45s ease-out both}
+.scene.is-on .mbtn{animation:st-pop .35s ease-out .45s both}
+.scene.is-on .flight{animation:st-down .4s ease-out both}
+.scene.is-on .late{animation:st-pop .3s ease-out .35s both}
+.scene.is-on .note{animation:st-up .4s ease-out .5s both}
+.scene.is-on .drv{animation:st-down .4s ease-out both}
+.scene.is-on .vch{animation:st-up .4s ease-out .35s both}
+.scene.is-on .car{animation:st-car .9s ease-out both}
+.scene.is-on .pp{animation:st-fade .4s ease-out .2s both}
+.s6.is-on .logo,.s6.is-on p{animation:st-fade .5s ease-out both}
+@keyframes st-route{from{transform:scaleX(0)}}
+@keyframes st-fly{from{left:0}}
+@keyframes st-up{from{opacity:0;transform:translateY(10px)}}
+@keyframes st-down{from{opacity:0;transform:translateY(-10px)}}
+@keyframes st-pop{from{opacity:0;transform:scale(.9)}}
+@keyframes st-car{from{transform:translateX(-170px)}}
+@keyframes st-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.story *{animation:none !important}.story .segs i.cur u{width:100%}.scene{transition:none}}
+.eyebrow{margin:6px 2px -10px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--mut);background:none;border:0;padding:0;box-shadow:none}
+#hero-title{margin:0 2px;font-family:var(--font-body);text-transform:none;font-size:29px;line-height:1.12;font-weight:700;letter-spacing:-.025em}
+#hero-title .hl{display:block;color:var(--pri)}
+.trust{display:block;background:var(--sf);border-radius:18px;box-shadow:var(--sh2);padding:4px 14px}
+.tr{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 0;border:0;border-radius:0;background:none}
+.tr + .tr{border-top:1px solid var(--line)}
+.tr svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--pris);color:var(--pri);stroke-width:1.8}
+.tr span{font-size:15px;font-weight:550;line-height:1.3}
+.btn{border-radius:14px;border:0;background:var(--sf2);color:var(--ink);font-weight:650;box-shadow:none}
+.btn-primary{background:var(--pri);color:#fff;border:0}
+.btn-sign,.cta{background:var(--pri);color:#fff;border:0;border-radius:16px;box-shadow:var(--pri-sh);font-family:var(--font-body);font-weight:650;letter-spacing:0;text-transform:none}
+.btn-sign:focus-visible,.cta:focus-visible,.btn:focus-visible{outline:none;box-shadow:0 0 0 4px var(--halo)}
+.btn-sign::after,.go-book::after{content:'';flex:none;width:20px;height:20px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn-sign,.go-book{gap:10px}
+.go-book{min-height:56px;font-size:17px}
+.cta-note{margin:-4px 0 0;font-size:14px;font-weight:500;color:var(--mut)}
+.cta-note svg{color:var(--ok)}
+.faresign{background:var(--sf);color:var(--ink);border-radius:18px;box-shadow:var(--sh2);margin-top:6px}
+.faresign-head{background:none;color:var(--mut);padding:14px 16px 0;font-family:var(--font-body);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;line-height:1.3}
+.faresign-head span + span{color:var(--pri)}
+.faresign-body{padding:4px 16px 12px}
+.fare{padding:6px 0 0;gap:2px}
+.fare + .fare{border-left:1px solid var(--line);padding-left:16px}
+.fare-num{font-family:var(--font-body);font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.fare-num small{font-size:16px;margin-left:2px}
+.fare-cap{font-size:12.5px;font-weight:500;color:var(--mut)}
+.faresign-foot{border-top:1px solid var(--line);padding:10px 16px 12px;font-size:12.5px;color:var(--mut)}
+.onboard h2,.fold summary h2,.faq h2,.section > h2{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.perk{background:var(--sf);border:0;border-radius:18px;box-shadow:var(--sh2);padding:14px 12px}
+.perk svg{width:38px;height:38px;padding:8px;border-radius:11px;background:var(--pris);color:var(--pri)}
+.perk h3{font-size:15px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.fold details{background:var(--sf);border:0;border-radius:18px;box-shadow:var(--sh2)}
+.fold summary::after{border-color:var(--mut);width:9px;height:9px;border-right-width:2.2px;border-bottom-width:2.2px}
+.tariff{background:var(--sf2);border:0;border-radius:14px}
+.tariff h3{font-size:15px}
+.steps li::before{font-family:var(--font-body);font-weight:700;font-size:28px;line-height:1;color:var(--pri)}
+.steps h3{font-size:16px}
+
+/* ---------- the booking card: a white card with the step, the blue button right under it on the page ---------- */
+.card.book{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.book.is-typing{padding:0}
+.bk-card{background:var(--sf);border-radius:24px;box-shadow:var(--sh);padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
+#booking-form .bk-card{gap:0}
+.book.is-typing .bk-card{padding:6px 12px 10px}
+.wz-head{min-height:40px;gap:10px}
+.wz-back{width:40px;height:40px;background:var(--sf2);color:var(--ink)}
+.wz-back svg{width:20px;height:20px}
+.wz-title{font-family:var(--font-body);text-transform:none;font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2;padding-top:0}
+.wz-count{font-size:12.5px;font-weight:550;color:var(--mut)}
+.wz-bar{gap:4px;margin:12px 2px 16px}
+.wz-bar span{height:3px;border-radius:3px;background:var(--line)}
+.wz-bar span.is-on{background:var(--pri)}
+.wz-bar.is-done span{background:var(--ok)}
+.wpane{animation:none}
+.wpane.pane-in{animation:paneIn .3s ease}
+@media (prefers-reduced-motion:reduce){.wpane.pane-in{animation:none}}
+#submit,#review-confirm,#confirm-mine{margin-top:14px;min-height:56px;font-size:17px;width:100%}
+.book.is-typing #submit{margin-top:10px;min-height:calc(48px + var(--grow,0px))}
+.where-title{font-family:var(--font-body);text-transform:none;font-size:15px;font-weight:650;letter-spacing:0;margin:6px 2px 0}
+/* fields: soft, filled, a blue ring when in use */
+input[type=text],input[type=tel],input[type=email],select,textarea{background:var(--sf2);border:1.5px solid transparent;border-radius:14px;color:var(--ink)}
+input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focus,textarea:focus{background:var(--sf);border-color:var(--pri);box-shadow:0 0 0 4px var(--halo)}
+.field.fl > input{font-size:17px;font-weight:600;letter-spacing:-.005em}
+.field.fl > label{color:var(--mut);font-weight:500}
+.field.fl > input:focus + label,.field.fl > input:not(:placeholder-shown) + label,.field.fl > input:-webkit-autofill + label{font-size:12px;font-weight:550;color:var(--mut)}
+.field.fl > input::placeholder{font-weight:500}
+@media (min-height:701px){.field.fl{--fh:56px;--fpt:24px;--fpb:6px;--flt:9px}}
+.addr-ok{color:var(--ok)}
+.addr-ok svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--oks);stroke-width:3}
+.addr-x{color:var(--mut)}
+.sugg{background:var(--sf);border:0;border-radius:16px;box-shadow:var(--sh)}
+.sugg li+li{border-top:1px solid var(--line)}
+.sugg li:active{background:var(--sf2)}
+.sugg .ic{color:var(--pri)}
+.addr-hint{color:var(--mut)}
+.hint{color:var(--mut)}
+/* the two big choices: a tile with the pictogram, a blue tick when chosen */
+.seg2 label{position:relative;align-items:flex-start;justify-content:space-between;text-align:left;gap:8px;padding:12px 12px 11px;border-radius:16px;border:1.5px solid transparent;background:var(--sf2);color:var(--ink2);font-weight:650;font-size:14.5px;line-height:1.22}
+.seg2 .pict{color:var(--mut)}
+.seg2 .pict svg{width:28px;height:28px}
+.seg2 input:checked + label{background:var(--pris);border-color:var(--pri);color:var(--ink);box-shadow:none}
+.seg2 input:checked + label .pict{color:var(--pri)}
+.seg2 input:checked + label::after{content:'';position:absolute;top:10px;right:10px;width:21px;height:21px;border-radius:50%;
+  background:var(--pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.3 4.3L19 7.2'/%3E%3C/svg%3E") center/13px no-repeat}
+.seg2 input:focus-visible + label{box-shadow:0 0 0 4px var(--halo)}
+@media (min-height:701px){.seg2 label{min-height:92px}}
+/* the flight found at step 1 (σκηνή 3 in one line): the plane, where it comes from, the kind of flight */
+.fl-note{display:flex;align-items:center;gap:7px;margin:0 4px;font-size:13px;font-weight:500;color:var(--mut)}
+.fl-note b{color:var(--ink2);font-weight:600;white-space:nowrap}
+.fl-note .fi-air{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fl-note .fi-kind{margin-left:auto;flex:none;font-style:normal;font-size:11.5px;font-weight:650;color:var(--pri);background:var(--pris);padding:3px 8px;border-radius:999px}
+.fl-note.is-wait{color:var(--mut)}
+.fl-warn{border:0;border-radius:14px;background:var(--warns);color:var(--ink)}
+.fl-warn b{color:var(--warnt)}
+.fl-warn p{color:var(--ink2)}
+.fl-warn .fl-go{background:var(--pri);color:#fff;border-radius:12px}
+.fl-warn.is-calm{border:0;background:var(--pris);color:var(--ink)}
+.fl-warn.is-calm b{color:var(--ink)}.fl-warn.is-calm p{color:var(--ink2)}
+/* the days */
+.days5{gap:7px}
+.days5 .day{border:0;border-radius:14px;background:var(--sf2);color:var(--ink)}
+.days5 .day-w{font-size:12px;font-weight:550;color:var(--mut)}
+.days5 .day-n{font-family:var(--font-body);font-weight:700;font-size:23px;line-height:1.1;letter-spacing:-.02em}
+.days5 .day-m{font-size:11.5px;font-weight:500;color:var(--mut)}
+.days5 .day.is-sel{background:var(--pri);color:#fff;box-shadow:var(--pri-sh)}
+.days5 .day.is-sel .day-w,.days5 .day.is-sel .day-m{color:rgba(255,255,255,.85)}
+.days5 .day.is-off{background:transparent;opacity:.45}
+.days5 .day.is-full{background:var(--sf2);opacity:.85}
+.days5 .day.is-full .day-n{font-size:23px;color:var(--mut)}
+.day-tag{font-family:var(--font-body);text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:650;color:var(--bad)}
+.date-out{display:flex;align-items:center;gap:9px;margin-top:14px;padding:11px 12px;border-radius:12px;background:var(--pris);font-size:14.5px;font-weight:600;color:var(--ink)}
+.date-out::before{content:'';flex:none;width:18px;height:18px;background:var(--pri);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+/* people and luggage: an icon, the words, − and + */
+.stepper{justify-content:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stepper > div:not(.stepper-ctl){flex:1;min-width:0}
+.st-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--pris);color:var(--pri);display:grid;place-items:center}
+.st-ic svg{width:20px;height:20px}
+.stepper-label{font-size:16px;font-weight:650}
+.stepper-hint{font-size:12.5px;line-height:1.3;color:var(--mut);margin-top:2px}
+.stepper-ctl{gap:8px;margin-left:auto}
+.st-btn{width:40px;height:40px;border:0;background:var(--sf2);color:var(--ink);font-size:22px;font-weight:500;padding:0 0 2px}
+.st-btn[data-d="1"]{background:var(--pri);color:#fff}
+.st-btn:disabled{opacity:.4}
+.stepper output{font-family:var(--font-body);font-weight:700;font-size:20px;min-width:22px}
+/* the time: the flight on its stage (σκηνή 3), the time in a box with its label, why we suggest it */
+.fl-card{padding:12px 10px;border-radius:18px;background:radial-gradient(var(--dots) 1px,transparent 1.2px) 0 0/16px 16px,var(--stage)}
+.fl-card > .fl-note{margin:0 4px}
+.fc{background:var(--sf);border:0;border-radius:16px;box-shadow:var(--sh2);padding:12px 14px;gap:0}
+.fc-top{justify-content:flex-start}
+.fc-st{margin-left:auto;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.fc-st.is-ok{background:var(--oks);color:var(--ok)}
+.fc-st.is-warn{background:var(--warns);color:var(--warnt)}
+.fc-st.is-bad{background:var(--bads);color:var(--bad)}
+.fc-st.is-muted{background:var(--sf2);color:var(--mut)}
+.fc-time{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.fc-time svg{width:16px;height:16px;color:var(--mut)}
+.fc-time small{margin-left:auto;font-size:12px;font-weight:500;color:var(--mut);text-align:right}
+.fc-meta{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.fc-dep{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.fc-plus{background:var(--warns);color:var(--warnt)}
+.fl-alt{margin:8px 0 0;color:var(--pri)}
+#f-time > label{position:absolute;left:15px;top:9px;z-index:1;margin:0;font-size:12px;font-weight:550;color:var(--mut);pointer-events:none}
+.tm-btn{min-height:62px;padding:24px 14px 7px;border:0;border-radius:14px;background:var(--sf2);color:var(--ink)}
+.tm-btn .tm-val{font-family:var(--font-body);font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.tm-btn.is-empty .tm-val{font-size:16px;font-weight:500;color:var(--mut)}
+.tm-btn .tm-tag{margin-right:2px;padding:4px 9px;background:var(--pris);color:var(--pri);font-size:12px;font-weight:650}
+.tm-btn svg{color:var(--mut)}
+.tm-btn:focus-visible{box-shadow:0 0 0 4px var(--halo)}
+.fl-why{display:flex;gap:10px;margin:12px 2px 0;font-size:13.5px;line-height:1.42;color:var(--ink2)}
+.fl-why::before{content:'';flex:none;width:20px;height:20px;margin-top:1px;background:var(--pri);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.8'/%3E%3Cpath d='M12 11v5.4'/%3E%3Cpath d='M12 7.7h.01' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.8'/%3E%3Cpath d='M12 11v5.4'/%3E%3Cpath d='M12 7.7h.01' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
+#f-time .hint{padding-left:32px}
+.tms-slot{font-family:var(--font-body);font-weight:700;font-size:19px;letter-spacing:-.01em;border:0;background:var(--sf2)}
+.tms-slot.is-on{background:var(--pri);color:#fff;box-shadow:var(--pri-sh)}
+.tms-slot.is-sug:not(.is-on){box-shadow:inset 0 0 0 2px var(--pri)}
+.tms-day{font-size:15px}
+/* the mobile number and the country list */
+.cc-chip{border:0;background:var(--sf);box-shadow:var(--sh2);border-radius:10px;color:var(--ink)}
+.cc.is-empty .cc-chip{box-shadow:inset 0 0 0 1.5px var(--pri)}
+.ccs{background:rgba(6,12,24,.45)}
+.ccs-in{background:var(--sf);box-shadow:var(--sh)}
+.ccs-title{font-size:17px;font-weight:700}
+.ccs-x{background:var(--sf2);color:var(--ink)}
+.ccs-search{border-bottom-color:var(--line)}
+.ccs-row.is-on{background:var(--pris)}
+.ccs-row:active{background:var(--sf2)}
+/* the airport rule and the tick */
+.rule{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink2)}
+.rule b{color:var(--ink)}
+.rule-check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;align-items:start}
+.rule-ic{width:22px;height:22px;color:var(--pri);margin-top:1px}
+.rule-check > p{grid-column:2}
+.rule-check > .check{grid-column:1 / -1;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:650}
+.check input[type=checkbox]{border:2px solid var(--box-line);background:var(--sf)}
+.check input[type=checkbox]::before{background:#fff}
+.check input[type=checkbox]:checked{background:var(--pri);border-color:var(--pri)}
+.field > label.check-box{border:0;background:var(--sf2)}
+.info-btn[aria-expanded="true"]{color:var(--pri);background:var(--pris)}
+.tip{background:var(--ink);color:var(--bg)}
+/* how we contact you: a card per way, a blue ring for the one chosen */
+.ct-q{font-family:var(--font-body);text-transform:none;font-size:16px;font-weight:650;letter-spacing:-.005em;line-height:1.3}
+.ct-phone{margin-top:3px;font-size:13.5px}
+.ct-opt{min-height:64px;padding:11px 12px;border:1.5px solid transparent;border-radius:14px;background:var(--sf2)}
+.ct-ic{width:38px;height:38px;border-radius:11px;background:var(--sf);box-shadow:var(--sh2);color:var(--pri)}
+.ct-t b{font-size:15.5px;font-weight:650}
+.ct-t small{font-size:12.5px}
+.ct-mark{width:22px;height:22px;border:2px solid color-mix(in srgb,var(--mut) 55%,transparent);position:relative}
+.ct-mark svg{display:none}
+.ct-opts input:checked + .ct-opt{border-color:var(--pri);background:var(--pris)}
+.ct-opts input:checked + .ct-opt .ct-mark{background:transparent;border-color:var(--pri)}
+.ct-opts input:checked + .ct-opt .ct-mark::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--pri)}
+.ct-note{border:0;border-radius:12px;background:var(--sf2);font-size:13px;line-height:1.4;color:var(--ink2);padding:10px 12px}
+.ct-note svg{color:var(--pri)}
+.ct-note.is-warn{background:var(--warns);border:0}
+.ct-note.is-warn svg{color:var(--warnt)}
+#contact-err::before,#who-err::before,#dir-err::before,#pay-err::before{background:var(--warn);color:#fff}
+/* the check: the ride (from → to), when, who, the price, what we promise; «Ολοκλήρωση» under the card */
+#review{gap:0}
+#review > .bk-card{gap:0}
+.rv-head{margin-bottom:0}
+.rv-card{background:none;border:0;border-radius:0;padding:0;gap:0}
+.rv-route{position:relative;display:flex;flex-direction:column;gap:0}
+.rv-route::before{content:'';position:absolute;left:10px;top:24px;bottom:24px;border-left:2px dashed color-mix(in srgb,var(--pri) 45%,transparent)}
+.rv-pt,.rv-route > .rv-pt{position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;padding:6px 0;min-width:0}
+.rv-pt > div{min-width:0}
+.rv-pt .rv-v{display:block;font-size:15.5px;font-weight:650;line-height:1.3}
+.rv-pt .rv-s{display:block;margin-top:1px;font-size:12.5px;color:var(--mut)}
+.rv-d0{flex:none;width:22px;height:22px;border-radius:50%;border:2.5px solid var(--pri);background:var(--sf)}
+.rv-d1{flex:none;width:22px;height:22px;color:var(--pri)}
+.rv-d1 svg{display:block;width:22px;height:22px;fill:var(--pris)}
+.rv-okc{flex:none;margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center}
+.rv-okc svg{width:14px;height:14px}
+.rv-rows{margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+.rv-row{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:14px;line-height:1.35;color:var(--ink2)}
+.rv-row svg{flex:none;width:19px;height:19px;margin:0 1.5px;color:var(--pri)}
+.rv-row b{color:var(--ink);font-weight:650}
+.rv-row small{color:var(--mut);font-size:12px}
+#review .rv-price{margin:6px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;align-items:flex-end}
+#review .meter-label{font-size:14px;font-weight:600;color:var(--ink)}
+#review .meter-sub{font-size:12px;color:var(--mut)}
+#review .meter-price{font-family:var(--font-body);font-weight:750;font-size:34px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.rv-ok{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);gap:4px;font-size:13px;line-height:1.38;color:var(--ink2)}
+.rv-ok svg{color:var(--ok)}
+.rv-bell{margin-top:4px;padding:0;border:0;background:none;gap:9px;font-size:13px;line-height:1.38;color:var(--ink2)}
+.rv-bell svg{color:var(--pri)}
+.rev-warn{margin-top:12px}
+#review .rule{margin-top:12px}
+.rv-pay{margin-top:12px;font-size:13.5px}
+#review-error{margin-top:12px}
+/* after «Ολοκλήρωση»: the booking card of the story (σκηνή 2) with «Η κράτηση έγινε» */
+#confirm{gap:0}
+#confirm > .bk-card{gap:0}
+.cf-head{min-height:36px}
+.cf-head h3{flex:1;min-width:0;font-size:20px;letter-spacing:-.015em}
+.confirm-ref{flex:none;margin:0;padding:5px 10px;border-radius:999px;background:var(--sf2);color:var(--ink2);font-family:var(--font-body);font-size:12.5px;font-weight:650;letter-spacing:.02em}
+.cf-stage{padding:12px 10px;border-radius:18px;background:radial-gradient(var(--dots) 1px,transparent 1.2px) 0 0/16px 16px,var(--stage)}
+.cf-mini{background:var(--sf);border-radius:16px;box-shadow:var(--sh2);padding:12px 14px}
+.cf-mini .mr{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:14px;color:var(--ink2);min-width:0}
+.cf-mini .mr svg{flex:none;width:18px;height:18px;color:var(--pri)}
+.cf-mini .mr b{font-weight:650;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.cf-mini .mr .rv-okc{margin-left:auto}
+.cf-mini .mp{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px;padding-top:9px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.cf-mini .mp b{font-size:30px;font-weight:750;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.cf-mini .mbtn{margin-top:10px;min-height:42px;border-radius:12px;background:var(--ok);color:#fff;font-size:15px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;text-align:center}
+.cf-mini .mbtn svg{width:18px;height:18px;flex:none}
+.cf-bell{margin-top:14px}
+#confirm .hint,#confirm .ios-how,#confirm .mn-facts,#confirm .samplenote{margin-top:12px}
+#confirm .actions{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.link-btn{align-self:center;margin-top:12px;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--pri);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#confirm-drivers{margin-top:12px}
+
+/* ---------- «Η κράτησή μου»: the booking, the flight (σκηνή 3), the taxi with its plate (σκηνή 4), the voucher, the exit (σκηνή 5) ---------- */
+#mine{gap:12px}
+.mn-sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 4px -3px;font-size:13px;font-weight:650;color:var(--ink2)}
+.mn-sec em{font-style:normal;font-weight:500;font-size:12px;color:var(--mut)}
+.mn-sec:first-child{margin-top:0}
+.mn-sec[hidden]{display:none}
+.mn-ban{gap:0;padding:16px 16px 14px;border-radius:24px;background:var(--sf);color:var(--ink);box-shadow:var(--sh);border:0}
+.mn-ban.is-over,.mn-ban.is-wait{background:var(--sf);border:0}
+.mn-ban.is-stop{background:var(--sf);border:0;box-shadow:var(--sh),inset 0 0 0 1.5px var(--bad)}
+.mn-ref{font-family:var(--font-body);font-weight:550;font-size:12.5px;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--mut)}
+.mn-hrow{display:flex;align-items:center;gap:10px;margin-top:6px}
+.mn-head{margin:0;font-family:var(--font-body);text-transform:none;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.mn-badge{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.mn-badge:empty{display:none}
+.mn-badge svg{width:16px;height:16px}
+.mn-badge.is-ok{background:var(--ok);color:#fff}
+.mn-badge.is-live{background:var(--pris)}
+.mn-badge.is-live i{width:11px;height:11px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 5px color-mix(in srgb,var(--pri) 22%,transparent);animation:mn-live 2s ease-in-out infinite}
+.mn-badge.is-wait{background:var(--sf2);color:var(--mut)}
+.mn-badge.is-stop{background:var(--bads);color:var(--bad)}
+@keyframes mn-live{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--pri) 8%,transparent)}}
+.mn-sub{margin-top:5px;font-size:14.5px;font-weight:500;line-height:1.38;color:var(--ink2)}
+.mn-trk{margin-top:14px}
+.mn-trk[hidden]{display:none}
+.mn-segs{display:flex;gap:4px}
+.mn-segs i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;display:block}
+.mn-segs i.done{background:var(--pri)}
+.mn-segs i.cur{background:linear-gradient(90deg,var(--pri) 0 45%,var(--line) 45%)}
+.mn-trl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:7px;font-size:11px;font-weight:550;color:var(--mut);line-height:1.25}
+.mn-trl .on{color:var(--ink);font-weight:650}.mn-trl .cur{color:var(--pri);font-weight:650}
+.mn-pay{margin-top:12px;align-self:flex-start;gap:7px;padding:6px 11px 6px 9px;background:var(--sf2);color:var(--ink2);font-size:12.5px;font-weight:600}
+.mn-pay svg{color:var(--mut)}
+.mn-pay.is-paid svg{color:var(--ok)}
+.mn-stage{padding:14px 12px 12px;border-radius:18px;background:radial-gradient(var(--dots) 1px,transparent 1.2px) 0 0/16px 16px,var(--stage)}
+.mn-note{margin-top:10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--sf) 88%,transparent);box-shadow:var(--sh);border:1px solid var(--line)}
+.mn-note b{display:block;font-size:13.5px}.mn-note span{display:block;margin-top:1px;font-size:12.5px;color:var(--mut)}
+.mn-note time{margin-left:auto;align-self:flex-start;font-size:11px;color:var(--mut)}
+.mn-map{height:230px;border-radius:20px;border:0;background:var(--m-bg);box-shadow:var(--sh2)}
+.mk-car{width:22px;height:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.mk-car svg{display:block;width:100%;height:100%}
+.mk-you span{background:#FFC800;color:#111;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700;box-shadow:var(--sh2)}
+.mk-you::after{width:12px;height:12px;background:var(--sf);border:3px solid #111;box-shadow:none}
+.mk-me span{background:var(--sf);color:var(--pri);box-shadow:var(--sh2)}
+.mk-me::before{background:var(--pri)}
+.mn-drv{display:block;padding:14px;border-radius:18px;background:var(--sf);border:0;box-shadow:var(--sh2)}
+.mn-drow{display:flex;align-items:center;gap:11px}
+.mn-av{width:44px;height:44px;padding:0;border-radius:50%;background:var(--pris);color:var(--pri);font-family:var(--font-body);font-weight:700;font-size:15px;letter-spacing:.02em}
+.mn-dt .mine-driver-name{font-family:var(--font-body);font-size:16.5px;font-weight:700;line-height:1.25;text-transform:none}
+.mn-car{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.mn-plate{margin:0 0 0 auto;flex:none}
+.plate{display:flex;align-items:center;gap:5px;padding:2px 7px 2px 0;border:1.5px solid #111;border-radius:5px;background:#FFD21F;color:#111;font-weight:700;font-size:14px;letter-spacing:.04em;line-height:1.3;white-space:nowrap}
+.plate i{font-style:normal;font-size:8px;line-height:1;color:#FFD21F;background:#1F3FAE;padding:6px 3px;border-radius:3px 0 0 3px;letter-spacing:0}
+.mn-call{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;height:50px;margin-top:12px;border-radius:14px;background:var(--pri);color:#fff;font-weight:650;font-size:16px;text-decoration:none}
+.mn-call svg{width:19px;height:19px}
+.mn-drv.is-wait .mn-av{background:transparent;border:1.5px dashed color-mix(in srgb,var(--mut) 60%,transparent);color:var(--mut)}
+.mn-drv.is-wait .mn-av svg{width:20px;height:20px}
+.mn-drv.is-wait .mine-driver-name{font-size:15px;font-weight:650;color:var(--ink2)}
+.plate.is-wait{background:transparent;border:1.5px dashed color-mix(in srgb,var(--mut) 60%,transparent);width:96px;padding:0;gap:0}
+.plate.is-wait i{background:color-mix(in srgb,var(--mut) 30%,transparent);color:transparent}
+.plate.is-wait s{display:block;width:52px;height:7px;margin:0 auto;border-radius:4px;background:color-mix(in srgb,var(--mut) 30%,transparent)}
+.mn-share-go{min-height:50px;border-radius:14px;background:var(--pris);color:var(--pri);font-weight:650}
+.mn-share-go svg{color:var(--pri)}
+.mn-share-hint{font-size:12.5px;line-height:1.35;color:var(--mut)}
+.mn-shared{padding:12px 14px;border:0;border-radius:14px;background:var(--oks)}
+.mn-live{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.mn-shared-tx b{font-size:14.5px}.mn-shared-tx span{font-size:12.5px;color:var(--mut)}
+.mn-shared-stop{border:0;border-radius:10px;background:var(--sf);color:var(--ink2);font-weight:650}
+/* the voucher: the ticket of the story (σκηνή 4) with everything the police need, in Greek and English, every value legible */
+.vc{background:var(--vch);color:var(--ink);border:1.5px dashed var(--vchl);border-radius:18px;overflow:visible}
+.vc-head{flex-direction:row;align-items:flex-start;gap:10px;padding:14px 16px 0;border:0}
+.vc-head > div{min-width:0;flex:1}
+.vc-k{margin:0;font-size:10.5px;font-weight:750;letter-spacing:.09em;color:var(--ink2)}
+.vc-head h3{margin-top:2px;font-family:var(--font-body);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--ink);white-space:normal}
+.vc-head span{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--mut)}
+.vc-badge{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.vc-badge svg{width:16px;height:16px}
+.vc-badge.is-ok{background:var(--ok);color:#fff}
+.vc-badge.is-wait{background:var(--warns);color:var(--warnt)}
+.vc-perf{position:relative;margin:12px 0 2px;border-top:1.5px dashed var(--vchl)}
+.vc-perf::before,.vc-perf::after{content:'';position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.vc-perf::before{left:-10px}.vc-perf::after{right:-10px}
+.vc-grid{padding:0 16px 4px}
+.vc-f{border-bottom:1px solid color-mix(in srgb,var(--vchl) 45%,transparent);padding:7px 0}
+.vc-f dt{color:var(--mut);font-weight:650;letter-spacing:.05em}
+.vc-v{color:var(--ink);font-weight:650}
+.vc-wait .vc-v{color:var(--mut);font-weight:550}
+.vc-f dd small{color:var(--mut);font-weight:500}
+.vc-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid color-mix(in srgb,var(--vchl) 45%,transparent)}
+.vc-2 .vc-f{border-bottom:0}
+.vc-2 .vc-f + .vc-f{border-left:1px solid color-mix(in srgb,var(--vchl) 45%,transparent);padding-left:12px}
+.vc-ride{margin:4px 16px 0;padding:10px 0 14px;background:none;border-top:1.5px dashed var(--vchl)}
+.vc-ride span{color:var(--mut);font-weight:650;letter-spacing:.05em}
+.vc-ride b{color:var(--ink);font-weight:650;white-space:normal}
+/* where to find the taxi: the exit, the first road, the island, the taxi (σκηνή 5) */
+.mine-how{margin:0;padding:14px 12px 12px;border:0;border-radius:18px;background:var(--sf);box-shadow:var(--sh2)}
+.mine-how h4{margin:0 4px 10px;font-size:16px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.how-dia{margin:0 0 4px}
+.how-dia svg,.faq-dia svg{border-radius:14px}
+.mine-how ol{list-style:none;margin:10px 2px 0;padding:0;display:grid;gap:2px;counter-reset:hw}
+.mine-how li{counter-increment:hw;display:flex;gap:10px;padding:4px 0;font-size:13.5px;line-height:1.42;color:var(--ink2)}
+.mine-how li::before{content:counter(hw);flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--pris);color:var(--pri);font-size:12px;font-weight:700;display:grid;place-items:center}
+.mine-how ol li:only-child::before{display:none}
+.dw-bld{fill:color-mix(in srgb,var(--pri) 10%,var(--sf))}.dw-roof{fill:color-mix(in srgb,var(--pri) 26%,var(--sf))}
+.dw-gl{fill:color-mix(in srgb,var(--pri) 20%,var(--sf))}.dw-door{fill:color-mix(in srgb,var(--pri) 42%,var(--sf))}
+.dw-walk{fill:color-mix(in srgb,var(--ink) 5%,var(--sf))}.dw-road{fill:color-mix(in srgb,var(--ink) 13%,var(--sf))}
+.dw-lane{stroke:color-mix(in srgb,var(--sf) 75%,transparent);stroke-width:2;stroke-dasharray:12 10;fill:none}
+.dw-isl{fill:color-mix(in srgb,var(--ok) 16%,var(--sf))}.dw-kerb{stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:1;fill:none}
+.dw-path{fill:none;stroke:var(--pri);stroke-width:2.4;stroke-dasharray:4 4;stroke-linecap:round}
+.dw-arr{fill:none;stroke:var(--pri);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dw-ppl{color:var(--ink)}
+.dw-bg{fill:var(--sf2)}
+.dw-txt{fill:var(--mut);font:600 9.5px var(--font-body)}
+.dw-hall{fill:var(--ink2);font:650 10px var(--font-body)}
+.dw-sign{fill:#111;font:700 12px var(--font-body)}
+.dw-pill{fill:var(--sf)}.dw-pt{fill:var(--pri);font:700 10px var(--font-body)}
+.mine-push .btn,.mn-home{min-height:50px;border-radius:14px;background:var(--sf2);color:var(--ink);font-weight:650}
+.ios-how{border:0;border-radius:18px;background:var(--sf);box-shadow:var(--sh2)}
+.ios-how h4{font-size:15px;font-weight:700;text-transform:none}
+.ios-how li{color:var(--ink2)}
+#mine-when{margin:6px 4px 0;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.mn-facts{border:0;border-radius:14px;background:var(--sf);box-shadow:var(--sh2);padding:0 14px}
+.mn-facts summary{min-height:50px;font-size:15px}
+.mn-facts summary::after{border-color:var(--mut)}
+.btn.btn-stop{background:transparent;border:1.5px solid color-mix(in srgb,var(--bad) 55%,transparent);color:var(--bad);min-height:50px}
+.mine-ask{border:0;border-radius:16px;background:var(--bads)}
+#mine .actions .btn,#mine-new{width:100%;min-height:50px}
+.facts dt{color:var(--mut)}
+/* the bookings of this phone above the form */
+.mine-link{border:0;border-radius:16px;background:var(--sf);box-shadow:var(--sh2);padding:12px 14px}
+.mine-link b{color:var(--pri)}
+.mine-link b.mine-name{color:var(--ink)}
+.mine-link .mine-route{color:var(--ink2)}
+.mine-link span{color:var(--mut)}
+.mine-item.is-over .mine-link{opacity:.75}
+.mine-x{color:var(--mut)}
+.st-new{color:var(--pri);background:var(--pris)}
+.st-arrived{color:var(--warnt);background:var(--warns)}
+.st-onboard{color:var(--pri);background:var(--pris)}
+.st-done{color:var(--ok);background:var(--oks)}
+.st-cancelled{color:var(--bad);background:var(--bads)}
+/* save the page on the phone */
+#save{background:var(--sf);border-radius:24px;box-shadow:var(--sh);padding:16px;border:0}
+.save-state{border:0;background:var(--sf2)}
+.save-state.is-ok{background:var(--oks)}
+/* the questions and the footer */
+.faq-list{background:var(--sf);border:0;border-radius:18px;box-shadow:var(--sh2)}
+.faq-list details + details{border-top:1px solid var(--line)}
+.faq-list summary{font-size:15px;font-weight:550}
+.faq-list summary::after{border-color:var(--mut)}
+.faq-list p{color:var(--ink2)}
+.tail .foot{border-top:1px solid var(--line)}
+.foot-brand{font-family:var(--font-body);text-transform:none;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.foot-who{color:var(--ink2)}
+.foot{border-top-color:var(--line);color:var(--mut)}
+.err{color:var(--warnt)}
+.samplenote{color:var(--mut)}
+@media (max-height:700px){
+  .wz-title{font-size:18px}
+  .wz-bar{margin:8px 2px 10px}
+  #submit,#review-confirm,#confirm-mine{min-height:50px}
+  .rv-row{padding:5px 0;font-size:13px}
+  .rv-pt{padding:4px 0}
+  #review .meter-price{font-size:28px}
+  .rv-ok{margin-top:8px;padding-top:8px}
+  .tm-btn{min-height:54px;padding-top:21px}
+  .tm-btn .tm-val{font-size:22px}
+  .stepper{padding:10px 0}
+}
+@media (min-width:960px){
+  #hero-title{font-size:40px}
+  .story{max-width:440px}
+}
+@media (prefers-color-scheme:dark){.story .mbtn,.story .vch em,.cf-mini .mbtn,.mn-badge.is-ok,.vc-badge.is-ok{color:#062A1E}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="odex-sign" viewBox="0 0 172.8 69"><rect width="172.8" height="51.2" rx="6.4" fill="#FFCF00"/><path fill="#16181B" d="M23.94 40.2Q18.14 40.2 15.15 37.4Q12.16 34.61 12.16 29.28V21.92Q12.16 16.55 15.15 13.78Q18.14 11 23.94 11Q29.79 11 32.77 13.78Q35.76 16.55 35.76 21.92V29.28Q35.76 34.61 32.77 37.4Q29.79 40.2 23.94 40.2ZM23.94 34.86Q26.82 34.86 28.22 33.34Q29.61 31.81 29.61 28.93V22.27Q29.61 19.39 28.22 17.86Q26.82 16.34 23.94 16.34Q21.15 16.34 19.73 17.86Q18.31 19.39 18.31 22.27V28.93Q18.31 31.81 19.73 33.34Q21.15 34.86 23.94 34.86ZM42.51 39.68Q41.95 39.68 41.95 39.12V12.08Q41.95 11.52 42.51 11.52H51.88Q58.63 11.52 61.9 14.64Q65.17 17.75 65.17 23.86V26.74Q65.17 33.19 61.92 36.43Q58.68 39.68 51.88 39.68ZM48.1 34.43H51.5Q55.41 34.43 57.24 32.46Q59.06 30.48 59.06 26.61V23.99Q59.06 20.42 57.24 18.59Q55.41 16.77 51.5 16.77H48.1ZM71.66 39.68Q71.1 39.68 71.1 39.12V12.08Q71.1 11.52 71.66 11.52H88.82Q89.37 11.52 89.37 12.08V16.34Q89.37 16.85 88.82 16.85H77.25V22.96H87.78Q88.34 22.96 88.34 23.51V27.47Q88.34 27.99 87.78 27.99H77.25V34.35H88.82Q89.37 34.35 89.37 34.86V39.12Q89.37 39.68 88.82 39.68ZM93.42 39.68Q93.07 39.68 92.99 39.49Q92.9 39.29 93.07 39.04L102.06 25.23L93.63 12.16Q93.46 11.91 93.54 11.71Q93.63 11.52 93.93 11.52H99.91Q100.34 11.52 100.51 11.86L103.91 17.37Q104.38 18.14 104.83 19.04Q105.28 19.95 105.67 20.76H105.8Q106.18 19.9 106.72 18.91Q107.26 17.93 107.69 17.19L110.91 11.86Q111.13 11.52 111.56 11.52H117.36Q117.66 11.52 117.77 11.71Q117.88 11.91 117.66 12.16L109.28 25.28L118.18 39.04Q118.35 39.29 118.24 39.49Q118.14 39.68 117.84 39.68H111.86Q111.43 39.68 111.17 39.34L107.6 33.49Q107.17 32.76 106.64 31.75Q106.1 30.74 105.63 29.79H105.54Q105.07 30.69 104.55 31.68Q104.03 32.67 103.6 33.36L99.95 39.29Q99.74 39.68 99.26 39.68Z"/><rect x="129.28" y="7.68" width="35.84" height="35.84" rx="4.48" fill="#16181B"/><path fill="#FFCF00" d="M139.42 17.28L143.48 17.28L148.84 25.6L143.48 33.92L139.42 33.92L144.78 25.6ZM145.56 17.28L149.62 17.28L154.98 25.6L149.62 33.92L145.56 33.92L150.92 25.6Z"/><path fill="currentColor" d="M3.23 68.3Q3.11 68.3 3.11 68.16V65.71L0.66 60.96Q0.62 60.89 0.65 60.85Q0.68 60.8 0.75 60.8H2.01Q2.14 60.8 2.17 60.89L3.19 63.06Q3.35 63.4 3.5 63.74Q3.66 64.09 3.8 64.42H3.81Q3.96 64.07 4.11 63.74Q4.26 63.4 4.42 63.04L5.43 60.89Q5.48 60.8 5.59 60.8H6.83Q6.9 60.8 6.93 60.85Q6.95 60.89 6.92 60.96L4.48 65.71V68.16Q4.48 68.3 4.34 68.3ZM8.44 68.3Q8.32 68.3 8.32 68.16V60.94Q8.32 60.8 8.44 60.8H12.83Q12.95 60.8 12.95 60.94V61.88Q12.95 62.01 12.83 62.01H9.69V63.93H12.55Q12.68 63.93 12.68 64.06V64.94Q12.68 65.08 12.55 65.08H9.69V67.08H12.83Q12.95 67.08 12.95 67.22V68.16Q12.95 68.3 12.83 68.3ZM15.08 68.3Q14.96 68.3 14.96 68.16V60.94Q14.96 60.8 15.08 60.8H16.2Q16.33 60.8 16.33 60.94V67.08H19.34Q19.48 67.08 19.48 67.22V68.16Q19.48 68.3 19.34 68.3ZM21.11 68.3Q20.99 68.3 20.99 68.16V60.94Q20.99 60.8 21.11 60.8H22.24Q22.36 60.8 22.36 60.94V67.08H25.37Q25.51 67.08 25.51 67.22V68.16Q25.51 68.3 25.37 68.3ZM29.72 68.44Q28.21 68.44 27.46 67.71Q26.7 66.98 26.7 65.62V63.48Q26.7 62.1 27.46 61.38Q28.21 60.66 29.72 60.66Q31.22 60.66 31.98 61.38Q32.73 62.1 32.73 63.48V65.62Q32.73 66.98 31.98 67.71Q31.22 68.44 29.72 68.44ZM29.72 67.23Q30.54 67.23 30.95 66.8Q31.36 66.37 31.36 65.55V63.55Q31.36 62.72 30.95 62.29Q30.54 61.86 29.72 61.86Q28.91 61.86 28.49 62.29Q28.07 62.72 28.07 63.55V65.55Q28.07 66.37 28.49 66.8Q28.91 67.23 29.72 67.23ZM36.14 68.3Q36.03 68.3 36 68.18L33.97 60.95Q33.92 60.8 34.1 60.8H35.21Q35.33 60.8 35.36 60.91L36.45 65.01Q36.55 65.31 36.61 65.64Q36.67 65.97 36.73 66.29Q36.8 66.6 36.85 66.88H36.88Q36.99 66.48 37.11 66.08Q37.22 65.69 37.35 65.29L38.22 62.49L37.79 61.1Q37.77 61.03 37.81 60.99Q37.85 60.95 37.91 60.95H39.03Q39.14 60.95 39.17 61.06L40.31 65.31Q40.43 65.7 40.52 66.09Q40.61 66.49 40.7 66.88H40.71Q40.77 66.6 40.83 66.27Q40.9 65.94 40.96 65.6Q41.03 65.26 41.1 64.97L42.15 60.91Q42.18 60.8 42.3 60.8H43.45Q43.61 60.8 43.56 60.95L41.59 68.18Q41.56 68.3 41.44 68.3H40.07Q39.95 68.3 39.91 68.18L39.25 65.83Q39.13 65.42 39.02 65.02Q38.92 64.62 38.82 64.25H38.8Q38.69 64.62 38.58 65.01Q38.47 65.4 38.34 65.8L37.62 68.19Q37.58 68.3 37.47 68.3ZM49.56 68.3Q49.42 68.3 49.42 68.16V62.01H47.45Q47.32 62.01 47.32 61.88V60.94Q47.32 60.8 47.45 60.8H52.78Q52.91 60.8 52.91 60.94V61.88Q52.91 62.01 52.78 62.01H50.81V68.16Q50.81 68.3 50.67 68.3ZM53.17 68.3Q53.02 68.3 53.05 68.15L55.52 60.9Q55.56 60.8 55.67 60.8H57.14Q57.26 60.8 57.3 60.9L59.78 68.15Q59.83 68.3 59.68 68.3H58.47Q58.35 68.3 58.32 68.19L56.84 63.49Q56.73 63.11 56.62 62.74Q56.51 62.37 56.41 61.99H56.38Q56.28 62.36 56.17 62.73Q56.06 63.1 55.95 63.47L54.51 68.18Q54.47 68.3 54.35 68.3ZM54.74 66.73 55 65.61H57.78L58.05 66.73ZM60.57 68.3Q60.49 68.3 60.47 68.25Q60.45 68.21 60.49 68.14L62.91 64.44L60.64 60.96Q60.61 60.89 60.62 60.85Q60.64 60.8 60.72 60.8H62.05Q62.14 60.8 62.2 60.88L63.25 62.55Q63.38 62.76 63.51 62.99Q63.64 63.22 63.76 63.43H63.77Q63.89 63.2 64.03 62.96Q64.17 62.71 64.3 62.51L65.31 60.88Q65.37 60.8 65.47 60.8H66.75Q66.83 60.8 66.85 60.85Q66.87 60.89 66.83 60.96L64.58 64.45L66.96 68.14Q67.01 68.21 66.98 68.25Q66.96 68.3 66.88 68.3H65.55Q65.45 68.3 65.39 68.22L64.28 66.44Q64.14 66.24 64 65.98Q63.86 65.72 63.73 65.48H63.71Q63.58 65.71 63.44 65.96Q63.3 66.21 63.16 66.42L62.04 68.21Q61.98 68.3 61.88 68.3ZM68.46 68.3Q68.33 68.3 68.33 68.16V60.94Q68.33 60.8 68.46 60.8H69.57Q69.71 60.8 69.71 60.94V68.16Q69.71 68.3 69.57 68.3ZM75.35 66.21Q74.92 66.21 74.69 65.99Q74.47 65.77 74.47 65.4V65.21Q74.47 64.83 74.69 64.61Q74.92 64.39 75.35 64.39Q75.8 64.39 76.02 64.61Q76.23 64.83 76.23 65.21V65.4Q76.23 65.77 76.02 65.99Q75.8 66.21 75.35 66.21ZM80.27 68.3Q80.12 68.3 80.16 68.15L82.63 60.9Q82.67 60.8 82.78 60.8H84.25Q84.37 60.8 84.41 60.9L86.89 68.15Q86.94 68.3 86.79 68.3H85.57Q85.46 68.3 85.42 68.19L83.95 63.49Q83.83 63.11 83.73 62.74Q83.62 62.37 83.51 61.99H83.49Q83.39 62.36 83.28 62.73Q83.17 63.1 83.06 63.47L81.61 68.18Q81.58 68.3 81.45 68.3ZM81.84 66.73 82.11 65.61H84.89L85.16 66.73ZM89.28 68.3Q89.15 68.3 89.15 68.16V62.01H87.18Q87.04 62.01 87.04 61.88V60.94Q87.04 60.8 87.18 60.8H92.5Q92.64 60.8 92.64 60.94V61.88Q92.64 62.01 92.5 62.01H90.53V68.16Q90.53 68.3 90.39 68.3ZM94.39 68.3Q94.26 68.3 94.26 68.16V60.94Q94.26 60.8 94.39 60.8H95.5Q95.64 60.8 95.64 60.94V63.88H98.84V60.94Q98.84 60.8 98.98 60.8H100.09Q100.21 60.8 100.21 60.94V68.16Q100.21 68.3 100.09 68.3H98.98Q98.84 68.3 98.84 68.16V65.07H95.64V68.16Q95.64 68.3 95.5 68.3ZM102.49 68.3Q102.37 68.3 102.37 68.16V60.94Q102.37 60.8 102.49 60.8H106.88Q107 60.8 107 60.94V61.88Q107 62.01 106.88 62.01H103.74V63.93H106.6Q106.73 63.93 106.73 64.06V64.94Q106.73 65.08 106.6 65.08H103.74V67.08H106.88Q107 67.08 107 67.22V68.16Q107 68.3 106.88 68.3ZM109.13 68.3Q109.01 68.3 109.01 68.16V60.94Q109.01 60.8 109.13 60.8H110.76Q110.87 60.8 110.92 60.89L112.76 64.61Q112.96 64.99 113.12 65.34Q113.29 65.7 113.42 66.02Q113.56 66.34 113.67 66.62H113.7Q113.68 66.31 113.67 65.95Q113.65 65.58 113.65 65.22Q113.64 64.85 113.64 64.55V60.94Q113.64 60.8 113.77 60.8H114.84Q114.98 60.8 114.98 60.94V68.16Q114.98 68.3 114.84 68.3H113.24Q113.13 68.3 113.08 68.21L111.3 64.61Q111.12 64.27 110.96 63.91Q110.79 63.55 110.64 63.19Q110.48 62.84 110.35 62.52H110.31Q110.32 62.87 110.33 63.24Q110.35 63.6 110.35 63.97Q110.35 64.34 110.35 64.7V68.16Q110.35 68.3 110.21 68.3ZM119.47 68.44Q118.01 68.44 117.35 67.85Q116.69 67.26 116.77 66.2Q116.79 66.01 116.93 66.01H118Q118.15 66.01 118.14 66.18Q118.14 66.74 118.48 67Q118.83 67.26 119.54 67.26Q120.24 67.26 120.57 67.03Q120.91 66.81 120.91 66.34Q120.91 66.12 120.83 65.96Q120.75 65.79 120.56 65.66Q120.36 65.53 120.03 65.39L118.37 64.68Q117.82 64.44 117.49 64.16Q117.16 63.88 117.02 63.51Q116.88 63.15 116.88 62.68Q116.89 61.7 117.53 61.19Q118.18 60.67 119.45 60.67Q120.34 60.67 120.96 60.92Q121.59 61.17 121.9 61.64Q122.2 62.12 122.14 62.83Q122.11 63.03 122 63.03H120.91Q120.84 63.03 120.81 62.99Q120.77 62.94 120.79 62.83Q120.82 62.37 120.46 62.1Q120.1 61.83 119.43 61.83Q118.85 61.83 118.55 62.04Q118.26 62.24 118.26 62.65Q118.26 62.87 118.34 63.04Q118.42 63.2 118.62 63.34Q118.82 63.48 119.16 63.63L120.8 64.33Q121.36 64.55 121.68 64.84Q122.01 65.12 122.15 65.48Q122.3 65.85 122.28 66.35Q122.28 67.35 121.61 67.89Q120.93 68.44 119.47 68.44ZM126.17 68.3Q126.02 68.3 126.05 68.15L128.52 60.9Q128.56 60.8 128.67 60.8H130.14Q130.26 60.8 130.3 60.9L132.78 68.15Q132.83 68.3 132.68 68.3H131.47Q131.35 68.3 131.32 68.19L129.84 63.49Q129.73 63.11 129.62 62.74Q129.51 62.37 129.4 61.99H129.38Q129.28 62.36 129.17 62.73Q129.06 63.1 128.95 63.47L127.5 68.18Q127.47 68.3 127.34 68.3ZM127.73 66.73 128 65.61H130.78L131.05 66.73ZM134.21 68.3Q134.09 68.3 134.09 68.16V60.94Q134.09 60.8 134.21 60.8H135.32Q135.46 60.8 135.46 60.94V68.16Q135.46 68.3 135.32 68.3ZM137.73 68.3Q137.6 68.3 137.6 68.16V60.94Q137.6 60.8 137.73 60.8H140.13Q141.61 60.8 142.28 61.37Q142.96 61.93 142.96 63.02Q142.96 63.81 142.6 64.35Q142.24 64.9 141.53 65.1V65.13L143.37 68.14Q143.42 68.21 143.39 68.25Q143.36 68.3 143.28 68.3H142.01Q141.91 68.3 141.85 68.21L140.12 65.31H138.97V68.16Q138.97 68.3 138.84 68.3ZM138.97 64.22H140.07Q140.86 64.22 141.22 63.95Q141.58 63.67 141.58 63.07Q141.58 62.47 141.25 62.22Q140.92 61.97 140.13 61.97H138.97ZM145.2 68.3Q145.08 68.3 145.08 68.16V60.94Q145.08 60.8 145.2 60.8H147.33Q148.82 60.8 149.52 61.42Q150.23 62.05 150.23 63.25Q150.23 64.43 149.51 65.05Q148.78 65.68 147.34 65.68H146.45V68.16Q146.45 68.3 146.31 68.3ZM146.45 64.51H147.32Q148.1 64.51 148.48 64.21Q148.85 63.91 148.85 63.26Q148.85 62.57 148.48 62.28Q148.1 61.98 147.31 61.98H146.45ZM154.82 68.44Q153.31 68.44 152.55 67.71Q151.8 66.98 151.8 65.62V63.48Q151.8 62.1 152.55 61.38Q153.31 60.66 154.82 60.66Q156.32 60.66 157.07 61.38Q157.83 62.1 157.83 63.48V65.62Q157.83 66.98 157.07 67.71Q156.32 68.44 154.82 68.44ZM154.82 67.23Q155.63 67.23 156.04 66.8Q156.45 66.37 156.45 65.55V63.55Q156.45 62.72 156.04 62.29Q155.63 61.86 154.82 61.86Q154 61.86 153.59 62.29Q153.17 62.72 153.17 63.55V65.55Q153.17 66.37 153.59 66.8Q154 67.23 154.82 67.23ZM159.97 68.3Q159.84 68.3 159.84 68.16V60.94Q159.84 60.8 159.97 60.8H162.37Q163.85 60.8 164.52 61.37Q165.2 61.93 165.2 63.02Q165.2 63.81 164.84 64.35Q164.48 64.9 163.77 65.1V65.13L165.61 68.14Q165.66 68.21 165.63 68.25Q165.6 68.3 165.52 68.3H164.25Q164.15 68.3 164.09 68.21L162.36 65.31H161.22V68.16Q161.22 68.3 161.08 68.3ZM161.22 64.22H162.32Q163.11 64.22 163.47 63.95Q163.83 63.67 163.83 63.07Q163.83 62.47 163.49 62.22Q163.16 61.97 162.37 61.97H161.22ZM168.81 68.3Q168.67 68.3 168.67 68.16V62.01H166.7Q166.56 62.01 166.56 61.88V60.94Q166.56 60.8 166.7 60.8H172.02Q172.16 60.8 172.16 60.94V61.88Q172.16 62.01 172.02 62.01H170.05V68.16Q170.05 68.3 169.92 68.3Z"/></symbol></defs></svg>
+<!-- v64 · the splash (design/v64/splash-story.html, splash-short.html): the whole story the first time on a phone, then only the flight -->
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><rect width="172.8" height="51.2" rx="6.4" fill="#FFCF00"/><path fill="#16181B" d="M23.94 40.2Q18.14 40.2 15.15 37.4Q12.16 34.61 12.16 29.28V21.92Q12.16 16.55 15.15 13.78Q18.14 11 23.94 11Q29.79 11 32.77 13.78Q35.76 16.55 35.76 21.92V29.28Q35.76 34.61 32.77 37.4Q29.79 40.2 23.94 40.2ZM23.94 34.86Q26.82 34.86 28.22 33.34Q29.61 31.81 29.61 28.93V22.27Q29.61 19.39 28.22 17.86Q26.82 16.34 23.94 16.34Q21.15 16.34 19.73 17.86Q18.31 19.39 18.31 22.27V28.93Q18.31 31.81 19.73 33.34Q21.15 34.86 23.94 34.86ZM42.51 39.68Q41.95 39.68 41.95 39.12V12.08Q41.95 11.52 42.51 11.52H51.88Q58.63 11.52 61.9 14.64Q65.17 17.75 65.17 23.86V26.74Q65.17 33.19 61.92 36.43Q58.68 39.68 51.88 39.68ZM48.1 34.43H51.5Q55.41 34.43 57.24 32.46Q59.06 30.48 59.06 26.61V23.99Q59.06 20.42 57.24 18.59Q55.41 16.77 51.5 16.77H48.1ZM71.66 39.68Q71.1 39.68 71.1 39.12V12.08Q71.1 11.52 71.66 11.52H88.82Q89.37 11.52 89.37 12.08V16.34Q89.37 16.85 88.82 16.85H77.25V22.96H87.78Q88.34 22.96 88.34 23.51V27.47Q88.34 27.99 87.78 27.99H77.25V34.35H88.82Q89.37 34.35 89.37 34.86V39.12Q89.37 39.68 88.82 39.68ZM93.42 39.68Q93.07 39.68 92.99 39.49Q92.9 39.29 93.07 39.04L102.06 25.23L93.63 12.16Q93.46 11.91 93.54 11.71Q93.63 11.52 93.93 11.52H99.91Q100.34 11.52 100.51 11.86L103.91 17.37Q104.38 18.14 104.83 19.04Q105.28 19.95 105.67 20.76H105.8Q106.18 19.9 106.72 18.91Q107.26 17.93 107.69 17.19L110.91 11.86Q111.13 11.52 111.56 11.52H117.36Q117.66 11.52 117.77 11.71Q117.88 11.91 117.66 12.16L109.28 25.28L118.18 39.04Q118.35 39.29 118.24 39.49Q118.14 39.68 117.84 39.68H111.86Q111.43 39.68 111.17 39.34L107.6 33.49Q107.17 32.76 106.64 31.75Q106.1 30.74 105.63 29.79H105.54Q105.07 30.69 104.55 31.68Q104.03 32.67 103.6 33.36L99.95 39.29Q99.74 39.68 99.26 39.68Z"/><rect x="129.28" y="7.68" width="35.84" height="35.84" rx="4.48" fill="#16181B"/><path class="sp-go" fill="#FFCF00" d="M139.42 17.28L143.48 17.28L148.84 25.6L143.48 33.92L139.42 33.92L144.78 25.6ZM145.56 17.28L149.62 17.28L154.98 25.6L149.62 33.92L145.56 33.92L150.92 25.6Z"/><path fill="currentColor" d="M3.23 68.3Q3.11 68.3 3.11 68.16V65.71L0.66 60.96Q0.62 60.89 0.65 60.85Q0.68 60.8 0.75 60.8H2.01Q2.14 60.8 2.17 60.89L3.19 63.06Q3.35 63.4 3.5 63.74Q3.66 64.09 3.8 64.42H3.81Q3.96 64.07 4.11 63.74Q4.26 63.4 4.42 63.04L5.43 60.89Q5.48 60.8 5.59 60.8H6.83Q6.9 60.8 6.93 60.85Q6.95 60.89 6.92 60.96L4.48 65.71V68.16Q4.48 68.3 4.34 68.3ZM8.44 68.3Q8.32 68.3 8.32 68.16V60.94Q8.32 60.8 8.44 60.8H12.83Q12.95 60.8 12.95 60.94V61.88Q12.95 62.01 12.83 62.01H9.69V63.93H12.55Q12.68 63.93 12.68 64.06V64.94Q12.68 65.08 12.55 65.08H9.69V67.08H12.83Q12.95 67.08 12.95 67.22V68.16Q12.95 68.3 12.83 68.3ZM15.08 68.3Q14.96 68.3 14.96 68.16V60.94Q14.96 60.8 15.08 60.8H16.2Q16.33 60.8 16.33 60.94V67.08H19.34Q19.48 67.08 19.48 67.22V68.16Q19.48 68.3 19.34 68.3ZM21.11 68.3Q20.99 68.3 20.99 68.16V60.94Q20.99 60.8 21.11 60.8H22.24Q22.36 60.8 22.36 60.94V67.08H25.37Q25.51 67.08 25.51 67.22V68.16Q25.51 68.3 25.37 68.3ZM29.72 68.44Q28.21 68.44 27.46 67.71Q26.7 66.98 26.7 65.62V63.48Q26.7 62.1 27.46 61.38Q28.21 60.66 29.72 60.66Q31.22 60.66 31.98 61.38Q32.73 62.1 32.73 63.48V65.62Q32.73 66.98 31.98 67.71Q31.22 68.44 29.72 68.44ZM29.72 67.23Q30.54 67.23 30.95 66.8Q31.36 66.37 31.36 65.55V63.55Q31.36 62.72 30.95 62.29Q30.54 61.86 29.72 61.86Q28.91 61.86 28.49 62.29Q28.07 62.72 28.07 63.55V65.55Q28.07 66.37 28.49 66.8Q28.91 67.23 29.72 67.23ZM36.14 68.3Q36.03 68.3 36 68.18L33.97 60.95Q33.92 60.8 34.1 60.8H35.21Q35.33 60.8 35.36 60.91L36.45 65.01Q36.55 65.31 36.61 65.64Q36.67 65.97 36.73 66.29Q36.8 66.6 36.85 66.88H36.88Q36.99 66.48 37.11 66.08Q37.22 65.69 37.35 65.29L38.22 62.49L37.79 61.1Q37.77 61.03 37.81 60.99Q37.85 60.95 37.91 60.95H39.03Q39.14 60.95 39.17 61.06L40.31 65.31Q40.43 65.7 40.52 66.09Q40.61 66.49 40.7 66.88H40.71Q40.77 66.6 40.83 66.27Q40.9 65.94 40.96 65.6Q41.03 65.26 41.1 64.97L42.15 60.91Q42.18 60.8 42.3 60.8H43.45Q43.61 60.8 43.56 60.95L41.59 68.18Q41.56 68.3 41.44 68.3H40.07Q39.95 68.3 39.91 68.18L39.25 65.83Q39.13 65.42 39.02 65.02Q38.92 64.62 38.82 64.25H38.8Q38.69 64.62 38.58 65.01Q38.47 65.4 38.34 65.8L37.62 68.19Q37.58 68.3 37.47 68.3ZM49.56 68.3Q49.42 68.3 49.42 68.16V62.01H47.45Q47.32 62.01 47.32 61.88V60.94Q47.32 60.8 47.45 60.8H52.78Q52.91 60.8 52.91 60.94V61.88Q52.91 62.01 52.78 62.01H50.81V68.16Q50.81 68.3 50.67 68.3ZM53.17 68.3Q53.02 68.3 53.05 68.15L55.52 60.9Q55.56 60.8 55.67 60.8H57.14Q57.26 60.8 57.3 60.9L59.78 68.15Q59.83 68.3 59.68 68.3H58.47Q58.35 68.3 58.32 68.19L56.84 63.49Q56.73 63.11 56.62 62.74Q56.51 62.37 56.41 61.99H56.38Q56.28 62.36 56.17 62.73Q56.06 63.1 55.95 63.47L54.51 68.18Q54.47 68.3 54.35 68.3ZM54.74 66.73 55 65.61H57.78L58.05 66.73ZM60.57 68.3Q60.49 68.3 60.47 68.25Q60.45 68.21 60.49 68.14L62.91 64.44L60.64 60.96Q60.61 60.89 60.62 60.85Q60.64 60.8 60.72 60.8H62.05Q62.14 60.8 62.2 60.88L63.25 62.55Q63.38 62.76 63.51 62.99Q63.64 63.22 63.76 63.43H63.77Q63.89 63.2 64.03 62.96Q64.17 62.71 64.3 62.51L65.31 60.88Q65.37 60.8 65.47 60.8H66.75Q66.83 60.8 66.85 60.85Q66.87 60.89 66.83 60.96L64.58 64.45L66.96 68.14Q67.01 68.21 66.98 68.25Q66.96 68.3 66.88 68.3H65.55Q65.45 68.3 65.39 68.22L64.28 66.44Q64.14 66.24 64 65.98Q63.86 65.72 63.73 65.48H63.71Q63.58 65.71 63.44 65.96Q63.3 66.21 63.16 66.42L62.04 68.21Q61.98 68.3 61.88 68.3ZM68.46 68.3Q68.33 68.3 68.33 68.16V60.94Q68.33 60.8 68.46 60.8H69.57Q69.71 60.8 69.71 60.94V68.16Q69.71 68.3 69.57 68.3ZM75.35 66.21Q74.92 66.21 74.69 65.99Q74.47 65.77 74.47 65.4V65.21Q74.47 64.83 74.69 64.61Q74.92 64.39 75.35 64.39Q75.8 64.39 76.02 64.61Q76.23 64.83 76.23 65.21V65.4Q76.23 65.77 76.02 65.99Q75.8 66.21 75.35 66.21ZM80.27 68.3Q80.12 68.3 80.16 68.15L82.63 60.9Q82.67 60.8 82.78 60.8H84.25Q84.37 60.8 84.41 60.9L86.89 68.15Q86.94 68.3 86.79 68.3H85.57Q85.46 68.3 85.42 68.19L83.95 63.49Q83.83 63.11 83.73 62.74Q83.62 62.37 83.51 61.99H83.49Q83.39 62.36 83.28 62.73Q83.17 63.1 83.06 63.47L81.61 68.18Q81.58 68.3 81.45 68.3ZM81.84 66.73 82.11 65.61H84.89L85.16 66.73ZM89.28 68.3Q89.15 68.3 89.15 68.16V62.01H87.18Q87.04 62.01 87.04 61.88V60.94Q87.04 60.8 87.18 60.8H92.5Q92.64 60.8 92.64 60.94V61.88Q92.64 62.01 92.5 62.01H90.53V68.16Q90.53 68.3 90.39 68.3ZM94.39 68.3Q94.26 68.3 94.26 68.16V60.94Q94.26 60.8 94.39 60.8H95.5Q95.64 60.8 95.64 60.94V63.88H98.84V60.94Q98.84 60.8 98.98 60.8H100.09Q100.21 60.8 100.21 60.94V68.16Q100.21 68.3 100.09 68.3H98.98Q98.84 68.3 98.84 68.16V65.07H95.64V68.16Q95.64 68.3 95.5 68.3ZM102.49 68.3Q102.37 68.3 102.37 68.16V60.94Q102.37 60.8 102.49 60.8H106.88Q107 60.8 107 60.94V61.88Q107 62.01 106.88 62.01H103.74V63.93H106.6Q106.73 63.93 106.73 64.06V64.94Q106.73 65.08 106.6 65.08H103.74V67.08H106.88Q107 67.08 107 67.22V68.16Q107 68.3 106.88 68.3ZM109.13 68.3Q109.01 68.3 109.01 68.16V60.94Q109.01 60.8 109.13 60.8H110.76Q110.87 60.8 110.92 60.89L112.76 64.61Q112.96 64.99 113.12 65.34Q113.29 65.7 113.42 66.02Q113.56 66.34 113.67 66.62H113.7Q113.68 66.31 113.67 65.95Q113.65 65.58 113.65 65.22Q113.64 64.85 113.64 64.55V60.94Q113.64 60.8 113.77 60.8H114.84Q114.98 60.8 114.98 60.94V68.16Q114.98 68.3 114.84 68.3H113.24Q113.13 68.3 113.08 68.21L111.3 64.61Q111.12 64.27 110.96 63.91Q110.79 63.55 110.64 63.19Q110.48 62.84 110.35 62.52H110.31Q110.32 62.87 110.33 63.24Q110.35 63.6 110.35 63.97Q110.35 64.34 110.35 64.7V68.16Q110.35 68.3 110.21 68.3ZM119.47 68.44Q118.01 68.44 117.35 67.85Q116.69 67.26 116.77 66.2Q116.79 66.01 116.93 66.01H118Q118.15 66.01 118.14 66.18Q118.14 66.74 118.48 67Q118.83 67.26 119.54 67.26Q120.24 67.26 120.57 67.03Q120.91 66.81 120.91 66.34Q120.91 66.12 120.83 65.96Q120.75 65.79 120.56 65.66Q120.36 65.53 120.03 65.39L118.37 64.68Q117.82 64.44 117.49 64.16Q117.16 63.88 117.02 63.51Q116.88 63.15 116.88 62.68Q116.89 61.7 117.53 61.19Q118.18 60.67 119.45 60.67Q120.34 60.67 120.96 60.92Q121.59 61.17 121.9 61.64Q122.2 62.12 122.14 62.83Q122.11 63.03 122 63.03H120.91Q120.84 63.03 120.81 62.99Q120.77 62.94 120.79 62.83Q120.82 62.37 120.46 62.1Q120.1 61.83 119.43 61.83Q118.85 61.83 118.55 62.04Q118.26 62.24 118.26 62.65Q118.26 62.87 118.34 63.04Q118.42 63.2 118.62 63.34Q118.82 63.48 119.16 63.63L120.8 64.33Q121.36 64.55 121.68 64.84Q122.01 65.12 122.15 65.48Q122.3 65.85 122.28 66.35Q122.28 67.35 121.61 67.89Q120.93 68.44 119.47 68.44ZM126.17 68.3Q126.02 68.3 126.05 68.15L128.52 60.9Q128.56 60.8 128.67 60.8H130.14Q130.26 60.8 130.3 60.9L132.78 68.15Q132.83 68.3 132.68 68.3H131.47Q131.35 68.3 131.32 68.19L129.84 63.49Q129.73 63.11 129.62 62.74Q129.51 62.37 129.4 61.99H129.38Q129.28 62.36 129.17 62.73Q129.06 63.1 128.95 63.47L127.5 68.18Q127.47 68.3 127.34 68.3ZM127.73 66.73 128 65.61H130.78L131.05 66.73ZM134.21 68.3Q134.09 68.3 134.09 68.16V60.94Q134.09 60.8 134.21 60.8H135.32Q135.46 60.8 135.46 60.94V68.16Q135.46 68.3 135.32 68.3ZM137.73 68.3Q137.6 68.3 137.6 68.16V60.94Q137.6 60.8 137.73 60.8H140.13Q141.61 60.8 142.28 61.37Q142.96 61.93 142.96 63.02Q142.96 63.81 142.6 64.35Q142.24 64.9 141.53 65.1V65.13L143.37 68.14Q143.42 68.21 143.39 68.25Q143.36 68.3 143.28 68.3H142.01Q141.91 68.3 141.85 68.21L140.12 65.31H138.97V68.16Q138.97 68.3 138.84 68.3ZM138.97 64.22H140.07Q140.86 64.22 141.22 63.95Q141.58 63.67 141.58 63.07Q141.58 62.47 141.25 62.22Q140.92 61.97 140.13 61.97H138.97ZM145.2 68.3Q145.08 68.3 145.08 68.16V60.94Q145.08 60.8 145.2 60.8H147.33Q148.82 60.8 149.52 61.42Q150.23 62.05 150.23 63.25Q150.23 64.43 149.51 65.05Q148.78 65.68 147.34 65.68H146.45V68.16Q146.45 68.3 146.31 68.3ZM146.45 64.51H147.32Q148.1 64.51 148.48 64.21Q148.85 63.91 148.85 63.26Q148.85 62.57 148.48 62.28Q148.1 61.98 147.31 61.98H146.45ZM154.82 68.44Q153.31 68.44 152.55 67.71Q151.8 66.98 151.8 65.62V63.48Q151.8 62.1 152.55 61.38Q153.31 60.66 154.82 60.66Q156.32 60.66 157.07 61.38Q157.83 62.1 157.83 63.48V65.62Q157.83 66.98 157.07 67.71Q156.32 68.44 154.82 68.44ZM154.82 67.23Q155.63 67.23 156.04 66.8Q156.45 66.37 156.45 65.55V63.55Q156.45 62.72 156.04 62.29Q155.63 61.86 154.82 61.86Q154 61.86 153.59 62.29Q153.17 62.72 153.17 63.55V65.55Q153.17 66.37 153.59 66.8Q154 67.23 154.82 67.23ZM159.97 68.3Q159.84 68.3 159.84 68.16V60.94Q159.84 60.8 159.97 60.8H162.37Q163.85 60.8 164.52 61.37Q165.2 61.93 165.2 63.02Q165.2 63.81 164.84 64.35Q164.48 64.9 163.77 65.1V65.13L165.61 68.14Q165.66 68.21 165.63 68.25Q165.6 68.3 165.52 68.3H164.25Q164.15 68.3 164.09 68.21L162.36 65.31H161.22V68.16Q161.22 68.3 161.08 68.3ZM161.22 64.22H162.32Q163.11 64.22 163.47 63.95Q163.83 63.67 163.83 63.07Q163.83 62.47 163.49 62.22Q163.16 61.97 162.37 61.97H161.22ZM168.81 68.3Q168.67 68.3 168.67 68.16V62.01H166.7Q166.56 62.01 166.56 61.88V60.94Q166.56 60.8 166.7 60.8H172.02Q172.16 60.8 172.16 60.94V61.88Q172.16 62.01 172.02 62.01H170.05V68.16Q170.05 68.3 169.92 68.3Z"/></svg><div class="sp-run"><span class="sp-track"></span><span class="sp-fill"></span><span class="sp-pin"><svg class="sp-ppl" viewBox="0 0 30 26.2"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/><g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g><rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></svg></span><span class="sp-car"><svg class="sp-taxi" viewBox="0 0 64 30" aria-hidden="true"><rect x="28" y="1.2" width="9" height="3.6" rx="1" fill="#fff" stroke="#16181B" stroke-width=".8"/><path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/><path fill="#1B2433" d="M19.8 13.1l5.3-5.4c.7-.7 1.6-1.1 2.6-1.1H33.6v6.5zM35.4 6.6h5.4c1.2 0 2.3.5 3.1 1.3l4.9 5.2H35.4z"/><circle cx="15" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="15" cy="23.2" r="1.8" fill="#A9B3C2"/><circle cx="50" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="50" cy="23.2" r="1.8" fill="#A9B3C2"/><rect x="59.6" y="15.2" width="2.6" height="1.8" rx=".6" fill="#fff"/></svg></span><span class="sp-roll"><span class="sp-bob"><svg class="sp-plane" viewBox="0 0 28 16"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span></span></div></div><p class="sp-ver" id="sp-ver">Version 64</p></div><script>(function (w, d) {
+  var s = d.getElementById('splash');
+  try {
+    // not for a link straight to a booking (a notification), nor for the automatic checks
+    if ((w.navigator.webdriver && !/[?&]splash\b/.test(w.location.search)) || /^#(b|ref)=/.test(w.location.hash)) { s.parentNode.removeChild(s); return; }
+    if (w.localStorage.getItem('odex-splash')) s.className += ' is-short'; else w.localStorage.setItem('odex-splash', '1');
+  } catch (e) { s.className += ' is-short'; }
+})(window, document);</script>
 <div class="wrap">
 
   <header class="top">
@@ -1008,23 +1639,34 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <span class="chip" id="chip" data-i18n="chip">Test</span>
       </div>
     </div>
-    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v63</p>
+    <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v64</p>
   </header>
 
   <!-- ===================== Customer page ===================== -->
   <main id="view-customer">
     <div class="split">
       <section class="hero" aria-labelledby="hero-title">
+        <section class="story" id="story" data-i18n-aria="storyAria" aria-label="ODEX in six pictures">
+          <div class="segs" aria-hidden="true"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div>
+          <div class="stage" tabindex="0" aria-hidden="true">
+            <div class="scene s1 is-on"><svg class="logo big" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><use href="#odex-sign"/></svg><div class="route"><i class="done"></i><span class="fly"><svg class="pl" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span></div></div>
+            <div class="scene s2"><div class="mini"><div class="mr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg><b data-i18n="sc2a">Syntagma, Athens</b><em class="ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg></em></div><div class="mr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="sc2b">Tomorrow · 14:35 · flight A3 1663</span></div><div class="mp"><span data-i18n="sc2c">Flat fare</span><b>50<small>€</small></b></div><div class="mbtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg><span data-i18n="sc2d">Booked</span></div></div></div>
+            <div class="scene s3"><div class="flight"><div class="fh"><span class="fpl"><svg class="pl" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span><b>A3 1663</b><span class="fr" data-i18n="sc3a">Milan → Athens</span><em class="late">+20′</em></div><div class="ft"><span class="was">14:35</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>14:55</b><span class="fl" data-i18n="sc3b">landing</span></div></div><div class="note"><svg class="appi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#16181B"/><path d="M7.5 7l5 5-5 5M12.5 7l5 5-5 5" fill="none" stroke="#FFC800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-i18n="sc3c">Driver notified</b><span data-i18n="sc3d">New pick-up time 15:20</span></div><time data-i18n="sc3e">now</time></div></div>
+            <div class="scene s4"><div class="drv"><span class="av6">ΓΠ</span><div><b data-i18n="sc4a">Giorgos P.</b><span data-i18n="sc4b">Skoda Octavia · yellow taxi</span></div><span class="plate"><i>GR</i>ΤΑΕ 1234</span></div><div class="vch"><div><b data-i18n="sc4c">Digital voucher</b><span data-i18n="sc4d">Digital taxi voucher · AIA, Exit 5</span></div><em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg></em></div></div>
+            <div class="scene s5"><div class="term"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sign5"><span data-i18n="sc5a">Exit 5</span> <small data-i18n="sc5b"></small></div><div class="road"></div><span class="car"><svg class="taxi" viewBox="0 0 64 30" aria-hidden="true"><rect x="28" y="1.2" width="9" height="3.6" rx="1" fill="#fff" stroke="#16181B" stroke-width=".8"/><path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/><path fill="#1B2433" d="M19.8 13.1l5.3-5.4c.7-.7 1.6-1.1 2.6-1.1H33.6v6.5zM35.4 6.6h5.4c1.2 0 2.3.5 3.1 1.3l4.9 5.2H35.4z"/><circle cx="15" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="15" cy="23.2" r="1.8" fill="#A9B3C2"/><circle cx="50" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="50" cy="23.2" r="1.8" fill="#A9B3C2"/><rect x="59.6" y="15.2" width="2.6" height="1.8" rx=".6" fill="#fff"/></svg></span><span class="pp"><svg class="ppl" viewBox="0 0 30 26.2" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/><g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g><rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></svg></span></div>
+            <div class="scene s6"><svg class="logo mid" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><use href="#odex-sign"/></svg><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-3 8.2-7 9.8-4-1.6-7-5.4-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg><span data-i18n="sc6a">Built to be the most reliable taxi at the airport.</span></p></div>
+          </div>
+          <div class="caps">
+            <div class="cap is-on"><b data-i18n="sc1t">Athens Airport specialists</b><span data-i18n="sc1s">Taxis to and from the airport.</span></div>
+            <div class="cap"><b data-i18n="sc2t">One price, up front</b><span data-i18n="sc2s">You see it before you book.</span></div>
+            <div class="cap"><b data-i18n="sc3t">Flight check</b><span data-i18n="sc3s">If the flight is late, the driver is told.</span></div>
+            <div class="cap"><b data-i18n="sc4t">Name and plate before you get in</b><span data-i18n="sc4s">And a digital voucher for the pick-up.</span></div>
+            <div class="cap"><b data-i18n="sc5t">Your taxi is waiting</b><span data-i18n="sc5s">At the exit, when you come out.</span></div>
+            <div class="cap"><b data-i18n="sc6t">By professional drivers</b><span data-i18n="sc6s">We know how to get every pick-up right.</span></div>
+          </div>
+        </section>
         <p class="eyebrow" data-i18n="eyebrow">Taxi to and from Athens airport</p>
-        <h1 id="hero-title"><span data-i18n="h1a">Flight and taxi,</span> <span class="hl" data-i18n="h1b">under control</span></h1>
-        <div class="track">
-          <p class="live"><i aria-hidden="true"></i><span data-i18n="live">All in real time</span></p>
-          <ol class="flow">
-            <li data-i18n="fl1">Flight tracking</li>
-            <li data-i18n="fl2">Taxi scheduling</li>
-            <li data-i18n="fl3">Your taxi is waiting</li>
-          </ol>
-        </div>
+        <h1 id="hero-title"><span data-i18n="h1a">Flight and taxi,</span> <span class="hl" data-i18n="h1b">under control.</span></h1>
         <div class="trust">
           <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-i18n="tr1">Official yellow taxi</span></div>
           <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span data-i18n="tr2">One price, known in advance</span></div>
@@ -1094,6 +1736,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <div class="mine-bar" id="mine-bar" hidden></div>
 
         <form id="booking-form" novalidate>
+          <div class="bk-card">
           <div class="wz-head">
             <button type="button" class="wz-back" id="wz-back" data-i18n-aria="back" aria-label="Back" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <h3 class="wz-title" id="wz-title" data-i18n="n1">Ride</h3>
@@ -1165,6 +1808,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                 <label for="time-btn" data-i18n="time">Pick-up time (Greek time)</label>
                 <button type="button" class="tm-btn is-empty" id="time-btn" aria-haspopup="dialog" disabled><span class="tm-val" id="time-val">Διαλέξτε πρώτα ημέρα</span><span class="tm-tag" id="time-tag" data-i18n="flTag" hidden>suggested</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
                 <select id="time" class="tm-native" tabindex="-1" aria-hidden="true" disabled></select>
+                <p class="fl-why" id="fl-why" aria-live="polite" hidden></p>
                 <p class="hint" data-i18n="leadHint">We take bookings up to 30 minutes before pick-up.</p>
                 <p class="err" id="time-err" hidden></p>
               </div>
@@ -1173,6 +1817,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <div class="wpane" id="pane-4" role="group" aria-labelledby="wz-title" hidden>
               <div>
                 <div class="stepper">
+                  <span class="st-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="3.6"/><path d="M5 20.5c.8-4 3.6-6.4 7-6.4s6.2 2.4 7 6.4"/></svg></span>
                   <div><span class="stepper-label" data-i18n="pax">Adults</span><span class="stepper-hint" data-i18n="paxHint">12 and over</span></div>
                   <div class="stepper-ctl">
                     <button type="button" class="st-btn" id="pax-dec" data-step="pax" data-d="-1" data-i18n-aria="less" aria-label="Fewer">−</button>
@@ -1181,6 +1826,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                   </div>
                 </div>
                 <div class="stepper">
+                  <span class="st-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.2" r="3"/><path d="M10.4 6.6c.4-1.3 1.6-1.9 2.9-1.6M7.6 20.5c.6-3.2 2.4-5.2 4.4-5.2s3.8 2 4.4 5.2"/></svg></span>
                   <div><span class="stepper-label" data-i18n="kids">Children under 12</span><span class="stepper-hint" data-i18n="kidsHint">Up to 4 people per taxi, adults included</span></div>
                   <div class="stepper-ctl">
                     <button type="button" class="st-btn" id="kids-dec" data-step="kids" data-d="-1" data-i18n-aria="less" aria-label="Fewer">−</button>
@@ -1193,6 +1839,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <div class="wpane" id="pane-5" role="group" aria-labelledby="wz-title" hidden>
               <div>
                 <div class="stepper">
+                  <span class="st-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7.5" width="14" height="12.5" rx="2.5"/><path d="M9.2 7.5V5.3c0-.7.5-1.3 1.2-1.3h3.2c.7 0 1.2.6 1.2 1.3v2.2M9.5 11.5v4.5M14.5 11.5v4.5M8 20v1.3M16 20v1.3"/></svg></span>
                   <div><span class="stepper-label" data-i18n="bagsL">Large bags</span><span class="stepper-hint" data-i18n="bagsLHint">Suitcases</span></div>
                   <div class="stepper-ctl">
                     <button type="button" class="st-btn" id="bagsL-dec" data-step="bagsL" data-d="-1" data-i18n-aria="less" aria-label="Fewer">−</button>
@@ -1201,6 +1848,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
                   </div>
                 </div>
                 <div class="stepper">
+                  <span class="st-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="8.5" width="11" height="11.5" rx="3"/><path d="M9.5 8.5V7a2.5 2.5 0 0 1 5 0v1.5M9.5 13.2h5"/></svg></span>
                   <div><span class="stepper-label" data-i18n="bagsS">Small bags</span><span class="stepper-hint" data-i18n="bagsSHint">Cabin bags</span></div>
                   <div class="stepper-ctl">
                     <button type="button" class="st-btn" id="bagsS-dec" data-step="bagsS" data-d="-1" data-i18n-aria="less" aria-label="Fewer">−</button>
@@ -1241,6 +1889,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
               </div>
               <div class="field" id="f-who" hidden>
                 <div class="rule rule-check">
+                  <svg class="rule-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-3 8.2-7 9.8-4-1.6-7-5.4-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg>
                   <p id="who-rule"></p>
                   <label class="check" for="who"><input type="checkbox" id="who"><span id="who-label"></span></label>
                 </div>
@@ -1261,20 +1910,22 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             <p class="ct-note is-warn" id="ct-call-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="ctRoaming">Make sure roaming is on and calls are not barred; otherwise we will not be able to call you.</span></p>
             <p class="ct-note" id="ct-net-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span id="ct-net-text"></span></p>
           </div>
+          </div>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <button type="submit" class="btn btn-sign cta-wide" id="submit" data-i18n="submit">Continue</button>
         </form>
 
         <div class="confirm" id="review" tabindex="-1" hidden>
+          <div class="bk-card">
           <div class="wz-head rv-head">
             <button type="button" class="wz-back" id="review-edit" data-i18n-aria="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <h3 class="wz-title" data-i18n="revTitle">Check your booking</h3>
             <span class="wz-count" id="rv-count"></span>
           </div>
+          <div class="wz-bar" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></div>
           <div class="rv-card">
-            <p class="rv-when" id="rv-when"></p>
             <div class="rv-route" id="rv-route"></div>
-            <div class="rv-who" id="rv-who"></div>
+            <div class="rv-rows"><p class="rv-row" id="rv-when"></p><div id="rv-who"></div></div>
             <div class="meter rv-price">
               <div class="meter-read" aria-live="polite">
                 <span class="meter-label" id="meter-label"></span>
@@ -1294,6 +1945,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           <p class="rule" id="review-rule" hidden></p>
           <ul class="rv-ok" id="rv-ok"></ul>
           <p class="rv-bell" id="review-driver" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="rv-bell-text"></span></p>
+          </div>
           <p class="err" id="review-error" role="alert" hidden></p>
           <p class="why" id="review-why" hidden></p>
           <button type="button" class="btn btn-sign cta-wide" id="review-confirm" data-i18n="revConfirm">Complete booking</button>
@@ -1308,41 +1960,43 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         </div>
 
         <div class="confirm" id="confirm" tabindex="-1" hidden>
-          <p class="confirm-ref" id="confirm-ref"></p>
-          <h3 data-i18n="confTitle">Booking recorded</h3>
-          <dl class="facts" id="confirm-facts"></dl>
-          <p class="hint" id="confirm-push" hidden></p>
-          <section class="ios-how" id="confirm-ios" hidden></section>
-          <p class="samplenote" id="confirm-note" data-i18n="confSample">Test page: the booking was recorded, but it will not be carried out.</p>
+          <div class="bk-card">
+            <div class="wz-head cf-head"><h3 data-i18n="confTitle">Booking recorded</h3><p class="confirm-ref" id="confirm-ref"></p></div>
+            <div class="wz-bar is-done" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cf-stage"><div class="cf-mini" id="confirm-card"></div></div>
+            <p class="rv-bell cf-bell" id="confirm-bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="confirm-bell-text"></span></p>
+            <p class="hint" id="confirm-push" hidden></p>
+            <section class="ios-how" id="confirm-ios" hidden></section>
+            <details class="mn-facts"><summary data-i18n="mnFacts">Booking details</summary><dl class="facts" id="confirm-facts"></dl></details>
+            <p class="samplenote" id="confirm-note" data-i18n="confSample">Test page: the booking was recorded, but it will not be carried out.</p>
+          </div>
           <div class="actions">
-            <button type="button" class="btn btn-primary" id="confirm-mine" data-i18n="mineTitle" hidden>My booking</button>
+            <button type="button" class="btn btn-sign cta-wide" id="confirm-mine" data-i18n="mineTitle" hidden>My booking</button>
             <a class="btn btn-primary" id="confirm-drivers" href="#drivers" data-i18n="confDrivers">Open the Drivers board</a>
-            <button type="button" class="btn" id="new-booking" data-i18n="confNew">New booking</button>
+            <button type="button" class="link-btn" id="new-booking" data-i18n="confNew">New booking</button>
           </div>
         </div>
 
         <div class="confirm" id="mine" tabindex="-1" hidden>
-          <!-- v46: the digital voucher, open at the top (owner 2/12/2026). Labels in Greek and English: for the police and a foreign passenger -->
-          <section class="vc" id="mine-voucher" aria-label="Ψηφιακό voucher · Digital voucher" hidden>
-            <div class="vc-head"><h3>ΕΔΧ ΤΑΞΙ<br>ΨΗΦΙΑΚΟ VOUCHER</h3><span>Digital taxi voucher</span></div>
-            <dl class="vc-grid">
-              <div class="vc-f"><dt>ΣΗΜΕΙΟ ΠΑΡΑΛΑΒΗΣ · PICK-UP POINT</dt><dd id="vc-pickup"></dd></div>
-              <div class="vc-f"><dt>ΣΤΟΙΧΕΙΑ ΜΙΣΘΩΤΗ · HIRER</dt><dd id="vc-hirer"></dd></div>
-              <div class="vc-f" id="vc-flight-row"><dt>ΑΡΙΘΜΟΣ ΠΤΗΣΗΣ · FLIGHT NO.</dt><dd id="vc-flight"></dd></div>
-              <div class="vc-f"><dt>ΗΜΕΡΟΜΗΝΙΑ · DATE</dt><dd id="vc-date"></dd></div>
-              <div class="vc-f"><dt>ΩΡΑ · TIME</dt><dd id="vc-time"></dd></div>
-              <div class="vc-f"><dt>ΑΡΙΘΜΟΣ ΚΥΚΛΟΦΟΡΙΑΣ ΤΑΞΙ · TAXI PLATE</dt><dd id="vc-plate"></dd></div>
-              <div class="vc-f"><dt>ΟΝΟΜΑΤΕΠΩΝΥΜΟ ΟΔΗΓΟΥ · DRIVER</dt><dd id="vc-driver"></dd></div>
-            </dl>
-            <p class="vc-ride"><span>Η ΔΙΑΔΡΟΜΗ ΣΑΣ · YOUR RIDE</span><b id="vc-ride"></b></p>
-          </section>
+          <p class="mn-sec" data-i18n="mineTitle">My booking</p>
           <div class="mn-ban" id="mine-ban">
             <p class="mn-ref" id="mine-ref"></p>
-            <h3 class="mn-head" id="mine-head"></h3>
+            <div class="mn-hrow"><span class="mn-badge" id="mine-badge" aria-hidden="true"></span><h3 class="mn-head" id="mine-head"></h3></div>
             <p class="mn-sub" id="mine-sub" aria-live="polite"></p>
+            <div class="mn-trk" id="mine-trk" aria-hidden="true" hidden><div class="mn-segs"><i></i><i></i><i></i><i></i></div><div class="mn-trl"><span data-i18n="trk1">Booked</span><span data-i18n="trk2">Assigned</span><span data-i18n="trk3">Final stage</span><span data-i18n="trk4">Pick-up</span></div></div>
             <span class="mn-pay" id="mine-pay" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span id="mine-pay-text"></span></span>
           </div>
+          <!-- v64 · «Έλεγχος πτήσης» (σκηνή 3): η πτήση, η καθυστέρηση, «Ο οδηγός ενημερώθηκε» μόνο όταν όντως ενημερώθηκε -->
+          <div class="mn-fl" id="mine-flight" hidden><p class="mn-sec"><span data-i18n="mnFlTitle">Flight check</span><em id="mine-fl-at"></em></p><div class="mn-stage" id="mine-fl-in"></div></div>
           <div class="mn-map" id="mine-map" role="img" hidden><div class="mn-map-in" id="mine-map-in"></div></div>
+          <p class="mn-sec" id="mine-taxi-sec" hidden><span data-i18n="mnTaxi">Your taxi</span></p>
+          <div class="mn-drv" id="mine-driver" hidden>
+            <div class="mn-drow"><span class="mn-av" id="mine-av" aria-hidden="true"></span><div class="mn-dt"><p class="mine-driver-name" id="mine-driver-name"></p><p class="mn-car" id="mine-driver-car"></p></div><div class="mn-plate" id="mine-driver-plate"></div></div>
+            <a class="mn-call" id="mine-call" href="#" data-i18n-aria="mineCall" aria-label="Call the driver"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h2.9l1.9 4.8-2 1.5a11.5 11.5 0 0 0 5.2 5.2l1.5-2 4.8 1.9v2.9a2.7 2.7 0 0 1-2.7 2.7C10.6 20.5 3.5 13.4 3.5 6.2a2.7 2.7 0 0 1 2.7-2.7z"/></svg><span data-i18n="mnCallBtn">Call</span></a>
+          </div>
+          <div class="mn-drv is-wait" id="mine-driver-wait" hidden>
+            <div class="mn-drow"><span class="mn-av" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6V12l2.9 1.9"/></svg></span><div class="mn-dt"><p class="mine-driver-name" data-i18n="mnWaitName">Name and plate</p><p class="mn-car" data-i18n="mnWaitWhen">At the final stage</p></div><div class="mn-plate"><span class="plate is-wait" aria-hidden="true"><i>GR</i><s></s></span></div></div>
+          </div>
           <!-- v53 · the passenger shows the taxi where they are (backlog 23, owner 4/12/2026): from the final stage until boarding -->
           <div class="mn-share" id="mine-share" hidden>
             <button type="button" class="btn mn-share-go" id="mine-share-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="shareGo">Show the taxi where you are</span></button>
@@ -1354,11 +2008,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             <button type="button" class="mn-shared-stop" id="mine-share-stop" data-i18n="shareStop">Stop</button>
           </div>
           <p class="mn-share-err" id="mine-share-err" role="status" hidden></p>
-          <div class="mn-drv" id="mine-driver" hidden>
-            <span class="mn-av" id="mine-av" aria-hidden="true"></span>
-            <div class="mn-dt"><p class="mine-driver-name" id="mine-driver-name"></p><p class="mn-plate" id="mine-driver-plate"></p></div>
-            <a class="mn-call" id="mine-call" href="#" data-i18n-aria="mineCall" aria-label="Call the driver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/></svg></a>
-          </div>
+          <!-- v46/v64: the digital voucher, the ticket of the story (σκηνή 4) under the taxi. Greek and English: for the police and a foreign passenger -->
+          <section class="vc" id="mine-voucher" aria-label="Ψηφιακό voucher · Digital voucher" hidden>
+            <div class="vc-head"><div><p class="vc-k">ΕΔΧ ΤΑΞΙ</p><h3>Ψηφιακό voucher</h3><span id="vc-sub">Digital taxi voucher</span></div><em class="vc-badge" id="vc-badge" aria-hidden="true"></em></div>
+            <div class="vc-perf" aria-hidden="true"></div>
+            <dl class="vc-grid">
+              <div class="vc-f"><dt>ΣΗΜΕΙΟ ΠΑΡΑΛΑΒΗΣ · PICK-UP POINT</dt><dd id="vc-pickup"></dd></div>
+              <div class="vc-f"><dt>ΣΤΟΙΧΕΙΑ ΜΙΣΘΩΤΗ · HIRER</dt><dd id="vc-hirer"></dd></div>
+              <div class="vc-f" id="vc-flight-row"><dt>ΑΡΙΘΜΟΣ ΠΤΗΣΗΣ · FLIGHT NO.</dt><dd id="vc-flight"></dd></div>
+              <div class="vc-2"><div class="vc-f"><dt>ΗΜΕΡΟΜΗΝΙΑ · DATE</dt><dd id="vc-date"></dd></div><div class="vc-f"><dt>ΩΡΑ · TIME</dt><dd id="vc-time"></dd></div></div>
+              <div class="vc-f"><dt>ΑΡΙΘΜΟΣ ΚΥΚΛΟΦΟΡΙΑΣ ΤΑΞΙ · TAXI PLATE</dt><dd id="vc-plate"></dd></div>
+              <div class="vc-f"><dt>ΟΝΟΜΑΤΕΠΩΝΥΜΟ ΟΔΗΓΟΥ · DRIVER</dt><dd id="vc-driver"></dd></div>
+            </dl>
+            <p class="vc-ride"><span>Η ΔΙΑΔΡΟΜΗ ΣΑΣ · YOUR RIDE</span><b id="vc-ride"></b></p>
+          </section>
           <section class="mine-how" id="mine-how" aria-labelledby="mine-how-title" hidden>
             <h4 id="mine-how-title" data-i18n="howLandTitle">When you land</h4>
             <div class="how-dia" id="mine-how-dia" hidden></div>
@@ -1889,9 +2552,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   var I18N = {
     el: {
+      sc1t: 'Ειδικοί στο αεροδρόμιο της Αθήνας', sc1s: 'Ταξί από και προς το αεροδρόμιο.', sc2t: 'Μία τιμή, από πριν', sc2s: 'Τη βλέπετε πριν κλείσετε.',
+      sc3t: 'Έλεγχος πτήσης', sc3s: 'Αν η πτήση αργήσει, ο οδηγός ενημερώνεται.', sc4t: 'Όνομα και πινακίδα πριν μπείτε', sc4s: 'Και ψηφιακό voucher για την παραλαβή.',
+      sc5t: 'Το ταξί σας περιμένει', sc5s: 'Στην έξοδο, την ώρα που βγαίνετε.', sc6t: 'Από επαγγελματίες οδηγούς', sc6s: 'Ξέρουμε πώς γίνεται σωστά κάθε παραλαβή.',
+      sc2a: 'Σύνταγμα, Αθήνα', sc2b: 'Αύριο · 14:35 · πτήση A3 1663', sc2c: 'Σταθερή τιμή', sc2d: 'Η κράτηση έγινε',
+      sc3a: 'Μιλάνο → Αθήνα', sc3b: 'προσγείωση', sc3c: 'Ο οδηγός ενημερώθηκε', sc3d: 'Νέα ώρα παραλαβής 15:20', sc3e: 'τώρα',
+      sc4a: 'Γιώργος Π.', sc4b: 'Skoda Octavia · κίτρινο ταξί', sc4c: 'Ψηφιακό voucher', sc4d: 'Digital taxi voucher · AIA, Έξοδος 5',
+      sc5a: 'Έξοδος 5', sc5b: 'Exit', sc6a: 'Φτιαγμένο για να είναι το πιο αξιόπιστο ταξί του αεροδρομίου.', storyAria: 'ODEX σε έξι εικόνες', spVer: 'Έκδοση',
+      trk1: 'Κράτηση', trk2: 'Ανάθεση', trk3: 'Τελικό στάδιο', trk4: 'Παραλαβή',
+      mnFlTitle: 'Έλεγχος πτήσης', mnFlAt: 'ενημέρωση {time}', mnTold: 'Ο οδηγός ενημερώθηκε', mnNewTime: 'Νέα ώρα παραλαβής {time}', mnPickTime: 'Ώρα παραλαβής {time}',
+      mnNow: 'τώρα', mnLanding: 'προσγείωση', mnTaxi: 'Το ταξί σας', mnCallBtn: 'Κλήση', mnWaitName: 'Όνομα και πινακίδα', mnWaitWhen: 'Στο τελικό στάδιο',
+      mnYellow: 'κίτρινο ταξί', mnSubTaken: 'Όνομα και πινακίδα του ταξί στο τελικό στάδιο.', cfFlight: 'πτήση {code}', fcLandLow: 'προσγείωση',
       // v44 · νέος σχεδιασμός για τον επιβάτη (εικόνα 1/12/2026, «ναι» του ιδιοκτήτη 2/12): πρώτη οθόνη, βήματα, επικοινωνία,
       // κάρτα πτήσης, έλεγχος με «Ολοκλήρωση», «Η κράτησή μου» με χάρτη. Ουδέτερα (υπάρχουν και γυναίκες οδηγοί).
-      h1a: 'Πτήση και ταξί', h1b: 'υπό έλεγχο',
+      h1a: 'Πτήση και ταξί,', h1b: 'υπό έλεγχο.',
       tr1: 'Επίσημο κίτρινο ταξί', tr2: 'Μία τιμή, γνωστή από πριν', tr3: 'Όνομα και πινακίδα πριν μπείτε',
       back: 'Πίσω', stepOf: 'Βήμα {n} από {all}', stepOfShort: '{n} από {all}', n7: 'Επικοινωνία',
       ctTitle: 'Πώς θέλετε να επικοινωνήσουμε μαζί σας;', ctPhone: 'Στο κινητό σας {phone}',
@@ -1950,11 +2624,11 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       errTooMany: 'Έχουν γίνει ήδη αρκετές κρατήσεις με αυτά τα στοιχεία. Δοκιμάστε αργότερα.',
       errBusy: 'Πολλές κρατήσεις αυτή τη στιγμή. Δοκιμάστε σε λίγα λεπτά.',
       tabCustomer: 'Σελίδα πελάτη', tabDrivers: 'Πίνακας οδηγών',
-      eyebrow: 'Ταξί από και προς το αεροδρόμιο',
+      eyebrow: 'Ταξί από και προς το αεροδρόμιο της Αθήνας',
       h1: 'Ταξί αεροδρομίου με την επίσημη χρέωση',
       // v50: «Όλα σε πραγματικό χρόνο» και τα τρία στάδια κάτω από τον τίτλο
       live: 'Όλα σε πραγματικό χρόνο', fl1: 'Έλεγχος πτήσης', fl2: 'Προγραμματισμός ταξί', fl3: 'Το ταξί σας περιμένει',
-      signRoute: 'Αεροδρόμιο ↔ κέντρο Αθήνας', signFlat: 'Σταθερή τιμή',
+      signRoute: 'Αεροδρόμιο ↔ Κέντρο Αθήνας', signFlat: 'Σταθερή τιμή',
       signDay: 'Ημέρα · 05:00\u2060–\u206024:00', signNight: 'Νύχτα · 00:00\u2060–\u206005:00',
       signFoot: 'Τιμή ανά ταξί, για διευθύνσεις εντός δακτυλίου.',
       bookTitle: 'Κλείστε το ταξί σας', goBook: 'Κλείστε το ταξί σας', ctaNote: 'Δωρεάν ακύρωση έως 2 ώρες πριν',
@@ -2112,8 +2786,19 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
       footer: 'Δείγμα σελίδας. Το όνομα, τα κείμενα και τα χιλιόμετρα είναι προσωρινά. Αποστάσεις και οδοί: © OpenStreetMap.'
     },
     en: {
+      sc1t: 'Athens Airport specialists', sc1s: 'Taxis to and from the airport.', sc2t: 'One price, up front', sc2s: 'You see it before you book.',
+      sc3t: 'Flight check', sc3s: 'If the flight is late, the driver is told.', sc4t: 'Name and plate before you get in', sc4s: 'And a digital voucher for the pick-up.',
+      sc5t: 'Your taxi is waiting', sc5s: 'At the exit, when you come out.', sc6t: 'By professional drivers', sc6s: 'We know how to get every pick-up right.',
+      sc2a: 'Syntagma, Athens', sc2b: 'Tomorrow · 14:35 · flight A3 1663', sc2c: 'Flat fare', sc2d: 'Booked',
+      sc3a: 'Milan → Athens', sc3b: 'landing', sc3c: 'Driver notified', sc3d: 'New pick-up time 15:20', sc3e: 'now',
+      sc4a: 'Giorgos P.', sc4b: 'Skoda Octavia · yellow taxi', sc4c: 'Digital voucher', sc4d: 'Digital taxi voucher · AIA, Exit 5',
+      sc5a: 'Exit 5', sc5b: '', sc6a: 'Built to be the most reliable taxi at the airport.', storyAria: 'ODEX in six pictures', spVer: 'Version',
+      trk1: 'Booked', trk2: 'Assigned', trk3: 'Final stage', trk4: 'Pick-up',
+      mnFlTitle: 'Flight check', mnFlAt: 'updated {time}', mnTold: 'Driver notified', mnNewTime: 'New pick-up time {time}', mnPickTime: 'Pick-up time {time}',
+      mnNow: 'now', mnLanding: 'landing', mnTaxi: 'Your taxi', mnCallBtn: 'Call', mnWaitName: 'Name and plate', mnWaitWhen: 'At the final stage',
+      mnYellow: 'yellow taxi', mnSubTaken: 'The name and plate of your taxi come at the final stage.', cfFlight: 'flight {code}', fcLandLow: 'landing',
       // v44 · the new look for the passenger
-      h1a: 'Flight and taxi,', h1b: 'under control',
+      h1a: 'Flight and taxi,', h1b: 'under control.',
       tr1: 'Official yellow taxi', tr2: 'One price, known in advance', tr3: 'Name and plate before you get in',
       back: 'Back', stepOf: 'Step {n} of {all}', stepOfShort: '{n} of {all}', n7: 'Contact',
       ctTitle: 'How should we contact you?', ctPhone: 'On your mobile {phone}',
@@ -2324,7 +3009,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '63', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '64', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
   var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
@@ -2471,6 +3156,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('lang-en').setAttribute(langAttr, String(S.lang === 'en'));
     if (PAGE) document.title = PAGE.title[S.lang];
     $('area-label').textContent = t(dirTitle());
+    if ($('sp-ver') && BACKEND && BACKEND.version) $('sp-ver').textContent = t('spVer') + ' ' + BACKEND.version;   // v64
     if (BACKEND) {
       $('chip').textContent = t('chipTest');
       $('test-note').textContent = t('testNote') + (BACKEND && BACKEND.version ? ' · v' + BACKEND.version : '');
@@ -2599,6 +3285,40 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   var ICON_OK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
   var ICON_LAND = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 21.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><g transform="translate(0 -1.8)"><path transform="rotate(30 12 12) translate(1.8 1.8) scale(.85)" d="M22 12c0-.8-.6-1.3-1.4-1.3h-5.4L10.6 4H8.7l2.4 6.7H6.2L4.6 8.6H3.2l1 3.4-1 3.4h1.4l1.6-2.1h4.9L8.7 20h1.9l4.6-6.7h5.4c.8 0 1.4-.5 1.4-1.3z"/></g></svg>';
 
+  // v64 · the icons of the story card (design/v64/make.py), used inside too, so the inside looks like the first screen
+  function ic6(d) { return '<svg class="ic6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var ICON6 = {
+    cal: ic6('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+    pin: ic6('<path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>'),
+    users: ic6('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.7-3.5 2.9-5.4 5.5-5.4s4.8 1.9 5.5 5.4"/><path d="M15.5 5.3a3 3 0 0 1 0 5.6M17.6 14.6c1.6.7 2.6 2.4 2.9 4.9"/>'),
+    id: ic6('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.6" r="2"/><path d="M5.9 16.3c.6-1.5 1.7-2.3 3.1-2.3s2.5.8 3.1 2.3M14.5 10h4M14.5 13.6h3"/>'),
+    arr: ic6('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    clock: ic6('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6V12l2.9 1.9"/>'),
+    check: ic6('<path d="M5 12.5l4.3 4.3L19 7.2"/>'),
+    x: ic6('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')
+  };
+  var PL_SVG = '<svg class="pl" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg>';
+  var APP_SVG = '<svg class="appi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#16181B"/><path d="M7.5 7l5 5-5 5M12.5 7l5 5-5 5" fill="none" stroke="#FFC800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HM_FMT = null;
+  function athHm(ms) {   // a moment (ms) as Greek clock time
+    try {
+      HM_FMT = HM_FMT || new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      return HM_FMT.format(new Date(ms));
+    } catch (e) { var x = new Date(ms); return ('0' + x.getHours()).slice(-2) + ':' + ('0' + x.getMinutes()).slice(-2); }
+  }
+  // the kind of flight, as one word on its own (the server says dom / in / out; the search says country and passport)
+  function kindText(d) {
+    if (!d) return '';
+    if (d.kind === 'dom' || d.country === 'GR') return t('flKindDom');
+    if (d.kind === 'in' || (d.kind == null && d.passport === false)) return t('flKindIn');
+    if (d.kind === 'out' || (d.kind == null && d.passport === true)) return t('flKindOut');
+    return '';
+  }
+  function flCode(f) {   // «A31663» → «A3 1663»
+    var c = String(f || '').toUpperCase().replace(/\s+/g, ''), m = /^([A-Z0-9]{2})0*([0-9]{1,4}[A-Z]?)$/.exec(c);
+    return m ? m[1] + ' ' + m[2] : c;
+  }
+
   function flightKey() {
     var v = latinCode($('flight').value).replace(/[^A-Z0-9]/g, '');
     return F.dir === 'from' && /\d/.test(v) && v.length >= 3 ? v : '';
@@ -2635,7 +3355,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     var el = $('flight-info'), h = '', cls = 'fl-note';
     if (F.dir === 'from' && FL.code && FL.code === flightKey()) {
       if (FL.st === 'wait') { h = esc(t('flLooking')); cls += ' is-wait'; }
-      else if (FL.st === 'ok') h = ICON_OK + '<span>' + esc((FL.data.airline ? FL.data.airline + ' · ' : '') + t('flFrom').replace('{city}', cityName(FL.data)) + flightKind(FL.data)) + '</span>';
+      else if (FL.st === 'ok') h = '<span class="fpl">' + PL_SVG + '</span><b>' + esc(cityName(FL.data) + ' → ' + t('flAthens')) + '</b>' +   // v64: as the card of the story
+        (FL.data.airline ? '<span class="fi-air">· ' + esc(FL.data.airline) + '</span>' : '') + (kindText(FL.data) ? '<em class="fi-kind">' + esc(kindText(FL.data)) + '</em>' : '');
       else if (FL.st === 'none') { cls = 'fl-warn'; h = '<b>' + esc(t('flNone').replace('{code}', FL.label)) + '</b><p>' + esc(t('flNoneHint')) + '</p>'; }
     }
     el.className = cls; el.innerHTML = h; el.hidden = !h;
@@ -2788,15 +3509,18 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
   }
   // Above the time: the flight and the suggested pick-up. Below it: a warning when the time does not suit the flight.
   function renderFlightTime() {
-    var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '', calm = false;
+    var p = flightPlanNow(), d = FL.data, card = '', warn = '', sug = '', calm = false, flWhy = '';
     if (F.dir === 'from' && F.date && FL.st === 'wait' && FL.code && FL.code === flightKey()) card = '<p class="fl-note is-wait">' + esc(t('flLooking')) + '</p>';
     if (p) {
       var why = p.kind === 'match' ? flightWhyText(d, p.time) : t(d.passport ? (handOnly() ? 'flHandPass' : 'flBagsPass') : (handOnly() ? 'flHand' : 'flBags'));
       var st = p.kind === 'none' ? null : flightStatus(d, p.landDate);
-      card = '<div class="fc"><div class="fc-top"><b>' + esc(d.code) + '</b>' + (st ? '<span class="fc-st is-' + st[1] + '">' + esc(t(st[0])) + '</span>' : '') + '</div>' +
-        '<p class="fc-route">' + esc(cityName(d) + ' → ' + t('flAthens') + (d.airline ? ' · ' + d.airline : '')) + '</p>' +
-        (p.kind === 'none' ? '' : p.kind === 'match' ? flightCardMatch(d, p) :
-          '<div class="fc-grid"><div><small>' + esc(p.landDate === F.date ? t('fcLand') : t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang))) + '</small><strong>' + esc(p.land) + '</strong></div></div>') + '</div>';
+      // v64: the flight card of the story (σκηνή 3); the suggested time goes in the time box, why under it
+      var meta = [d.airline, kindText(d), meetOn() ? t('fcInside') : (flightExit(d) ? t('mnExit').replace('{n}', flightExit(d)) : '')].filter(Boolean).join(' · ');
+      card = '<div class="fc"><div class="fc-top"><span class="fpl">' + PL_SVG + '</span><b>' + esc(d.code) + '</b><span class="fc-route">' + esc(cityName(d) + ' → ' + t('flAthens')) + '</span>' +
+        (st ? '<span class="fc-st is-' + st[1] + '">' + esc(t(st[0])) + '</span>' : '') + '</div>' +
+        (p.kind === 'none' ? '' : flightCardTime(d, p)) + (meta ? '<p class="fc-meta">' + esc(meta) + '</p>' : '') +
+        (p.kind === 'match' ? flightCardMore(p) : '') + '</div>';
+      flWhy = p.kind === 'match' ? (flightWhyText(d, p.time) + ' ' + flightWhere(d)).trim() : '';
       if (p.kind === 'match') {
         sug = p.date + ' ' + p.time;
         var key = FL.code + '|' + p.base + (F.alt ? '|alt' : ''), cur = F.time ? F.date + ' ' + F.time : '';
@@ -2833,18 +3557,20 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     }
     FL.sug = sug;
     $('fl-card').innerHTML = card; $('fl-card').hidden = !card;
+    $('fl-why').textContent = flWhy; $('fl-why').hidden = !flWhy;
     $('fl-warn').innerHTML = warn; $('fl-warn').hidden = !warn; $('fl-warn').classList.toggle('is-calm', calm);
     $('time-tag').hidden = !(sug && F.time && F.date + ' ' + F.time === sug);
   }
   // v57: the card of the flight he means: landing and suggested pick-up, with their days whenever a day differs; the day the
   // flight leaves when it lands the next day («+1 μέρα»); why this time; the other flight when it may be the one he means.
-  function flightCardMatch(d, p) {
+  // v64 · the landing on the card: «14:35 προσγείωση», with the day when the flight is not on the day he picked
+  function flightCardTime(d, p) {
     var multi = p.landDate !== p.base || p.date !== p.base || (p.depDay && p.depDay !== p.landDate) || !!F.fixFrom;   // v58: and after a correction
+    return '<div class="fc-time"><b>' + esc(p.land) + '</b><small>' + esc(multi ? t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang)) : t('fcLandLow')) + '</small></div>';
+  }
+  function flightCardMore(p) {
     var over = p.depDay && p.depDay !== p.landDate;
-    return '<div class="fc-grid"><div><small>' + esc(multi ? t('fcLands').replace('{day}', fmtDate(p.landDate, S.lang)) : t('fcLand')) + '</small><strong>' + esc(p.land) + '</strong></div>' +
-      '<div><small>' + esc(multi ? t('fcSugs').replace('{day}', fmtDate(p.date, S.lang)) : t('fcSug')) + '</small><strong class="fc-sug">' + esc(p.time) + '</strong></div></div>' +
-      (over ? '<p class="fc-dep">' + esc(t('fcDep').replace('{day}', fmtDate(p.depDay, S.lang)).replace('{time}', p.dep)) + '<b class="fc-plus">' + esc(t('fcPlus')) + '</b></p>' : '') +
-      '<p class="fc-why">' + esc((flightWhyText(d, p.time) + ' ' + flightWhere(d)).trim()) + '</p>' +
+    return (over ? '<p class="fc-dep">' + esc(t('fcDep').replace('{day}', fmtDate(p.depDay, S.lang)).replace('{time}', p.dep)) + '<b class="fc-plus">' + esc(t('fcPlus')) + '</b></p>' : '') +
       (p.alt ? '<button type="button" class="fl-alt">' + esc(t('flAlt').replace('{day}', fmtDate(p.alt.depDay, S.lang)).replace('{time}', p.alt.dep)) + '</button>' : '');
   }
   // «Αλλαγή σε …»: the day (if another) and the time the flight suits
@@ -3087,17 +3813,26 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (!pushCan() || (isIOS() && !standalone())) return 'rvBellPage';
     return Notification.permission === 'granted' ? 'rvBellOn' : (Notification.permission === 'denied' ? 'rvBellPage' : 'rvBellAsk');
   }
+  // v64: one end of the ride (a ring for the start, a pin for the end; ✓ when the address came from the list)
+  function rvPoint(label, main, sub, k, el, ok) {
+    return '<div class="rv-pt">' + (k ? '<span class="rv-d1" aria-hidden="true">' + ICON6.pin + '</span>' : '<span class="rv-d0" aria-hidden="true"></span>') +
+      '<div><span class="sr-only">' + esc(label) + ': </span><span class="rv-v">' + esc(main) + '</span>' + (el ? '<span class="rv-s rv-el" lang="el">' + esc(el) + '</span>' : '') +
+      (sub ? '<span class="rv-s">' + esc(sub) + '</span>' : '') + '</div>' + (ok ? '<span class="rv-okc" aria-hidden="true">' + ICON6.check + '</span>' : '') + '</div>';
+  }
+  function addrOk() { return !!F.pick && F.pick.verified !== false; }
+  function dayLong(iso) { var l = dayLabel(iso); return l === fmtDate(iso, S.lang) ? l : l + ', ' + fmtDate(iso, S.lang); }
   function renderReview() {
     if (!pending) return;
     var b = pending, lang = S.lang, L = I18N[lang], e = ends(b, lang, true), fl = reviewFlightLine(b), note = noteOf(b);
     var gl = b.latLine ? b.elLine || '' : '';   // v62: the Greek beneath the Latin
     renderMeter();
-    $('rv-count').textContent = t('stepOfShort').replace('{n}', STEPS + 1).replace('{all}', STEPS + 1);
-    $('rv-when').innerHTML = '<b>' + esc(dayLabel(b.date) + ' · ' + b.time) + '</b><small>' + esc(t('tmGreek')) + '</small>';
-    $('rv-route').innerHTML = endHtml(L.fPickup, e.pickup, b.dir === 'from' ? fl : note, 'is-a', b.dir === 'from' ? '' : gl) +
-      endHtml(L.fDrop, e.drop, b.dir === 'from' ? note : '', 'is-b', b.dir === 'from' ? gl : '');
-    $('rv-who').innerHTML = '<b>' + esc(b.name) + '</b><span>' + esc(fmtPeople(b.pax, b.kids, lang) + ' · ' + (b.bagsL || b.bagsS ? fmtBags(b.bagsL, b.bagsS, lang) : t('rvNoBags'))) + '</span>' +
-      '<span>' + esc(L.fContact + ': ' + contactName(b.contact, lang)) + ' · <span class="nw">' + esc(b.phoneIntl || b.phone) + '</span></span>';
+    $('rv-count').textContent = t('stepOf').replace('{n}', STEPS + 1).replace('{all}', STEPS + 1);
+    // v64: as the booking card of the story (σκηνή 2): the two ends, then when, who and how we contact them
+    $('rv-route').innerHTML = rvPoint(L.fPickup, e.pickup, b.dir === 'from' ? fl : note, 0, b.dir === 'from' ? '' : gl, b.dir === 'to' && addrOk()) +
+      rvPoint(L.fDrop, e.drop, b.dir === 'from' ? note : '', 1, b.dir === 'from' ? gl : '', b.dir === 'from' && addrOk());
+    $('rv-when').innerHTML = ICON6.cal + '<span>' + esc(dayLong(b.date)) + ' · <b>' + esc(b.time) + '</b> <small>' + esc(t('tmGreek')) + '</small></span>';
+    $('rv-who').innerHTML = '<div class="rv-row">' + ICON6.users + '<span>' + esc(fmtPeople(b.pax, b.kids, lang) + ' · ' + (b.bagsL || b.bagsS ? fmtBags(b.bagsL, b.bagsS, lang) : t('rvNoBags'))) + '</span></div>' +
+      '<div class="rv-row">' + ICON6.id + '<span><b>' + esc(b.name) + '</b> · ' + esc(contactName(b.contact, lang)) + ' · <span class="nw">' + esc(b.phoneIntl || b.phone) + '</span></span></div>';
     // v45: free cancellation up to 2 hours before from the airport, 1 hour to the airport
     $('rv-ok').innerHTML = (b.dir === 'from' ? ['rvOk1', 'rvOk2'] : ['rvOk1To']).map(function (k) { return '<li>' + ICON_TICK + '<span>' + esc(t(k)) + '</span></li>'; }).join('');
     $('rv-bell-text').textContent = t(bellKey());
@@ -3110,8 +3845,17 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
   function renderConfirm() {
     if (!lastBooking) return;
-    $('confirm-ref').textContent = t('ref') + ' ' + lastBooking.id;
-    $('confirm-facts').innerHTML = bookingFacts(lastBooking, S.lang, false);
+    var b = lastBooking, L = I18N[S.lang], q = quoteFor(b), e = ends(b, S.lang, true), bk = bellKey();
+    $('confirm-ref').textContent = b.id;
+    // v64 · the booking card of the story (σκηνή 2): where, when, the one price, and «✓ Η κράτηση έγινε»
+    $('confirm-card').innerHTML = '<div class="mr">' + ICON6.pin + '<b>' + esc(b.dir === 'from' ? e.drop : e.pickup) + '</b>' +
+        (addrOk() ? '<span class="rv-okc" aria-hidden="true">' + ICON6.check + '</span>' : '') + '</div>' +
+      '<div class="mr">' + ICON6.cal + '<span>' + esc([dayLabel(b.date) + ' · ' + b.time, b.dir === 'from' && b.flight ? t('cfFlight').replace('{code}', flCode(b.flight)) : ''].filter(Boolean).join(' · ')) + '</span></div>' +
+      '<div class="mp"><span>' + esc(q ? (q.type === 'flat' ? L.meterFlat : L.meterEst) : L.priceMeter) + '</span><b>' + esc(q ? fmtPrice(q, S.lang) : '—') + '</b></div>' +
+      '<div class="mbtn">' + ICON6.check + '<span>' + esc(t('sc2d')) + '</span></div>';
+    $('confirm-bell-text').textContent = t(bk === 'rvBellAsk' ? 'rvBellPage' : bk);
+    $('confirm-bell').hidden = !BACKEND;
+    $('confirm-facts').innerHTML = bookingFacts(b, S.lang, false);
     var ios = !!BACKEND && isIOS() && !standalone(), pushed = !!BACKEND && !!pushedRefs()[lastBooking.id];
     $('confirm-ios').innerHTML = ios ? iosHowHtml() : ''; $('confirm-ios').hidden = !ios;
     $('confirm-push').textContent = pushed ? t('pushOk') : ''; $('confirm-push').hidden = !pushed;
@@ -3706,6 +4450,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     F.step = n;
     F.visited[n] = true;
     renderSteps();
+    var pn = $('pane-' + PANE[n]);   // v64: the step slides in when it changes (and not again when the keyboard closes)
+    if (pn) { pn.classList.remove('pane-in'); void pn.offsetWidth; pn.classList.add('pane-in'); clearTimeout(go.t); go.t = setTimeout(function () { pn.classList.remove('pane-in'); }, 400); }
     renderBagsWarn();
     if (align) settleSoon(true);
   }
@@ -4164,7 +4910,8 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (mineLate(d)) return t('mineLate');   // v45: at the top, where it is seen
     if (mineDriver(d)) return [mineEta(d) || t('mnAt').replace('{time}', d.time), ex].filter(Boolean).join(' · ');
     if (!d.assigned && !d.driver) return t('mnSubNew');
-    return t(mineStatusKey(d));
+    var k = mineStatusKey(d);
+    return t(k === 'mineTaken' ? 'mnSubTaken' : k);   // v64: the short words of the image
   }
   // Until the Viva payment exists the ride is paid in the taxi (owner, 2/12/2026); «Διαδρομή πληρωμένη» only when it is paid.
   function minePay(d) {
@@ -4200,6 +4947,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     if (MAP.map) { try { MAP.map.remove(); } catch (e) { /* already gone */ } }
     MAP.map = null; MAP.taxi = null; MAP.goal = null; MAP.goalKey = ''; MAP.me = null; MAP.meText = ''; MAP.acc = null;
     MAP.ready = false; MAP.fitted = false; MAP.fitKey = '';
+  }
+  // v64: light or dark map, as the phone; the taxi from above, yellow, as in the story card
+  function mapStyleUrl() { return 'https://tiles.openfreemap.org/styles/' + (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'positron'); }
+  function carEl() {
+    var el = document.createElement('div');
+    el.className = 'mk-car';
+    el.innerHTML = '<svg viewBox="-11 -19 22 38" aria-hidden="true"><rect x="-9" y="-16.5" width="18" height="33" rx="6.5" fill="#FFC800" stroke="#16181B" stroke-opacity=".25"/>' +
+      '<rect x="-6.6" y="-10.5" width="13.2" height="6.4" rx="2" fill="#1B2433"/><rect x="-6.6" y="8" width="13.2" height="4.2" rx="1.6" fill="#1B2433"/>' +
+      '<rect x="-3.6" y="-1.8" width="7.2" height="3.8" rx="1" fill="#fff" stroke="#16181B" stroke-width=".7"/></svg>';
+    return el;
   }
   function markerEl(cls, text) {
     var el = document.createElement('div');
@@ -4242,11 +4999,12 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     loadMapLib().then(function (ml) {
       if ($('mine-map').hidden || !MINE.data) return;
       if (!MAP.map) {
-        MAP.map = new ml.Map({ container: 'mine-map-in', style: 'https://tiles.openfreemap.org/styles/dark', center: taxi || mePt || goal, zoom: 13,
+        MAP.map = new ml.Map({ container: 'mine-map-in', style: mapStyleUrl(), center: taxi || mePt || goal, zoom: 13,
           interactive: false, attributionControl: { compact: true }, fadeDuration: 0 });
         MAP.map.on('load', function () { MAP.ready = true; mapAcc(); });
       }
-      if (taxi) { if (MAP.taxi) MAP.taxi.setLngLat(taxi); else MAP.taxi = new ml.Marker({ element: markerEl('mk-taxi', 'TAXI') }).setLngLat(taxi).addTo(MAP.map); }
+      if (taxi) { if (MAP.taxi) MAP.taxi.setLngLat(taxi); else MAP.taxi = new ml.Marker({ element: carEl(), rotationAlignment: 'map' }).setLngLat(taxi).addTo(MAP.map); }
+      if (MAP.taxi && pos && pos.heading != null && isFinite(+pos.heading)) MAP.taxi.setRotation(+pos.heading);   // v64: the car points where it drives
       else if (MAP.taxi) { MAP.taxi.remove(); MAP.taxi = null; }
       var gk = goal ? goal.join(',') + '|' + goalText : '';
       if (gk !== MAP.goalKey) {
@@ -4360,41 +5118,32 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
      The arrivals hall with the exit, the kerb, the first road with its crossing, the island where the passenger waits, the
      second road where the taxi pulls in. A drawing of the order of the steps, not of the exact spot. Only the exit changes. */
   function diagramSvg(exitText, id) {
-    var W = 340, H = 206, dx = 86, cl = 'dia-clip-' + id, hall2 = t('diaHall2'), wait = t('mnWait');
-    function tx(x, y, s, a) { return '<text x="' + x + '" y="' + y + '" ' + a + '>' + esc(s) + '</text>'; }
-    var bw = Math.max(70, exitText.length * 7.8 + 22), pw = wait.length * 7.1 + 22, h = '';
-    h += '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t('diaAria')) + '">';
-    h += '<defs><clipPath id="' + cl + '"><rect width="' + W + '" height="' + H + '" rx="12"/></clipPath></defs><g clip-path="url(#' + cl + ')">';
-    h += '<rect width="' + W + '" height="' + H + '" fill="#1B1D20"/>';
-    // the arrivals hall, its glass doors and the exit sign
-    h += '<rect width="' + W + '" height="54" fill="#3A3D43"/><rect y="50" width="' + W + '" height="4" fill="#2C2F34"/>';
-    h += tx(W - 14, hall2 ? 22 : 29, t('diaHall'), 'text-anchor="end" font-size="12.5" font-weight="700" fill="#E3E4E6"');
-    if (hall2) h += tx(W - 14, 38, hall2, 'text-anchor="end" font-size="11" font-weight="600" fill="#A6A9B0"');
-    h += '<rect x="' + (dx - 27) + '" y="40" width="54" height="14" rx="2" fill="#7E93AB"/><rect x="' + (dx - 1) + '" y="40" width="2" height="14" fill="#3A3D43"/>';
-    h += '<rect x="' + (dx - bw / 2) + '" y="9" width="' + bw + '" height="24" rx="6" fill="#FFCF00"/>';
-    h += tx(dx, 26, exitText, 'text-anchor="middle" font-size="13.5" font-weight="800" fill="#16181B"');
-    // the kerb, the first road and its crossing
-    h += '<rect y="54" width="' + W + '" height="12" fill="#5A5E65"/>';
-    h += '<line x1="0" y1="88" x2="' + W + '" y2="88" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="14 12"/>';
-    for (var i = 0; i < 5; i++) h += '<rect x="' + (dx - 20) + '" y="' + (70 + i * 8.2) + '" width="40" height="4.6" rx="1" fill="#E9E9E4"/>';
-    h += tx(W - 14, 104, t('diaRoad1'), 'text-anchor="end" font-size="12" font-weight="700" fill="#A6A9B0"');
-    // the island
-    h += '<rect y="110" width="' + W + '" height="26" fill="#5A5E65"/><rect y="110" width="' + W + '" height="2" fill="#6E737B"/><rect y="134" width="' + W + '" height="2" fill="#6E737B"/>';
-    h += tx(W - 14, 127.5, t('diaIsland'), 'text-anchor="end" font-size="12" font-weight="700" fill="#F2F1EA"');
-    // the walk, and where to wait
-    h += '<path d="M' + dx + ' 58L' + dx + ' 112" stroke="#FFCF00" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5" fill="none"/>';
-    h += '<g transform="translate(' + dx + ',123)"><circle r="15" fill="rgba(255,207,0,.25)"/><circle r="8.5" fill="#FFCF00" stroke="#16181B" stroke-width="3"/></g>';
-    h += '<rect x="' + (dx + 22) + '" y="113" width="' + pw + '" height="21" rx="10.5" fill="#F2F1EA"/>';
-    h += tx(dx + 22 + pw / 2, 127.8, wait, 'text-anchor="middle" font-size="12.5" font-weight="800" fill="#16181B"');
-    // the second road, with the taxi pulling in to the island
-    h += '<line x1="0" y1="164" x2="' + W + '" y2="164" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="14 12"/>';
-    h += tx(W - 14, 183, t('diaRoad2'), 'text-anchor="end" font-size="12" font-weight="700" fill="#A6A9B0"');
-    h += '<g transform="translate(128,139)"><path d="M80 8h24M86 15h30M80 22h24" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>';
-    h += '<rect width="72" height="30" rx="8" fill="#FFCF00"/><rect x="10" y="4" width="12" height="22" rx="3.5" fill="#16181B" opacity=".85"/>';
-    h += '<rect x="54" y="5" width="10" height="20" rx="3.5" fill="#16181B" opacity=".6"/><rect x="25" y="8" width="25" height="14" rx="2.5" fill="#16181B"/>';
-    h += tx(37.5, 18.6, 'TAXI', 'text-anchor="middle" font-size="9" font-weight="900" fill="#FFCF00" letter-spacing=".4"') + '</g>';
-    h += '<rect y="194" width="' + W + '" height="12" fill="#25302A"/></g></svg>';
-    return h;
+    var wait = t('mnWait'), hall = t('diaHall'), sw = Math.max(64, Math.round(exitText.length * 6.9 + 18)), pw = Math.round(wait.length * 5.7 + 18);
+    function tx(x, y, str, cls, a) { return '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (a ? ' ' + a : '') + '>' + esc(str) + '</text>'; }
+    var h = '<svg viewBox="0 0 334 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t('diaAria')) + '">';
+    h += '<rect class="dw-bg" width="334" height="176"/>';
+    // the arrivals hall: its glass, the door and the yellow exit sign
+    h += '<rect class="dw-bld" y="8" width="334" height="60"/><rect class="dw-roof" y="8" width="334" height="7"/>';
+    for (var i = 0; i < 9; i++) h += '<rect class="dw-gl" x="' + (130 + 22 * i) + '" y="30" width="19" height="38" rx="1.5"/>';
+    h += tx(324, 26, hall, 'dw-hall', 'text-anchor="end"');
+    h += '<rect class="dw-door" x="28" y="44" width="40" height="24" rx="2"/><path d="M48 44v24" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>';
+    h += '<rect x="14" y="19" width="' + sw + '" height="21" rx="3" fill="#FFC800"/>' + tx(23, 33.6, exitText, 'dw-sign');
+    // the kerb, the first road, the island, the second road
+    h += '<rect class="dw-walk" y="68" width="334" height="10"/><rect class="dw-road" y="78" width="334" height="28"/><path class="dw-lane" d="M0 92h334"/>';
+    h += '<rect class="dw-isl" y="106" width="334" height="16"/><path class="dw-kerb" d="M0 106h334M0 122h334"/>';
+    h += '<rect class="dw-road" y="122" width="334" height="38"/><path class="dw-lane" d="M0 141h334"/><rect class="dw-walk" y="160" width="334" height="16"/>';
+    h += tx(324, 96, t('diaRoad1'), 'dw-txt', 'text-anchor="end"') + tx(12, 117.5, t('diaIsland'), 'dw-txt') + tx(12, 154, t('diaRoad2'), 'dw-txt');
+    // the walk from the exit to the island, the passengers waiting there, the taxi coming to them
+    h += '<path class="dw-path" d="M48 70c0 22 24 33 76 40"/><path class="dw-arr" d="M118 105.4l7.5 4.6-6.6 5.6"/>';
+    h += '<g class="dw-ppl" transform="translate(134 82.5) scale(1.42)"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/>' +
+      '<g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g>' +
+      '<rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></g>';
+    h += '<rect class="dw-pill" x="182" y="106.5" width="' + pw + '" height="15" rx="7.5"/>' + tx(182 + pw / 2, 117.2, wait, 'dw-pt', 'text-anchor="middle"');
+    h += '<g transform="translate(250 121) scale(1.28)"><rect x="28" y="1.2" width="9" height="3.6" rx="1" fill="#fff" stroke="#16181B" stroke-width=".8"/>' +
+      '<path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/>' +
+      '<path fill="#1B2433" d="M19.8 13.1l5.3-5.4c.7-.7 1.6-1.1 2.6-1.1H33.6v6.5zM35.4 6.6h5.4c1.2 0 2.3.5 3.1 1.3l4.9 5.2H35.4z"/>' +
+      '<circle cx="15" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="15" cy="23.2" r="1.8" fill="#A9B3C2"/><circle cx="50" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="50" cy="23.2" r="1.8" fill="#A9B3C2"/></g>';
+    return h + '</svg>';
   }
   function renderFaqDia() { var el = $('faq-dia'); if (el) el.innerHTML = diagramSvg(t('diaExits'), 'faq'); }
 
@@ -4440,12 +5189,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     vcValue('vc-hirer', d.name || '');
     vcValue('vc-pickup', vcPickup(d));
     $('vc-flight-row').hidden = !(d.dir === 'from' && d.flight);
-    vcValue('vc-flight', d.flight || '');
+    vcValue('vc-flight', flCode(d.flight));
     vcValue('vc-date', vcDate(d.date));
     vcValue('vc-time', d.time || '');
     if (drv && drv.plate) vcValue('vc-plate', drv.plate); else vcValue('vc-plate', wait, '', true);
     if (full) vcValue('vc-driver', full, latinName(full)); else vcValue('vc-driver', wait, '', true);
     $('vc-ride').textContent = d.dir === 'from' ? airport + ' → ' + place : place + ' → ' + airport;
+    var vx = mineExit(d), ready = !!(drv && drv.plate && full);   // v64: as the voucher of the story card
+    $('vc-sub').textContent = 'Digital taxi voucher · AIA' + (vx ? ', ' + t('mnExit').replace('{n}', vx) : '');
+    $('vc-badge').className = 'vc-badge ' + (ready ? 'is-ok' : 'is-wait');
+    $('vc-badge').innerHTML = ready ? ICON6.check : ICON6.clock;
     vcFit();
   }
 
@@ -4459,20 +5212,16 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('mine-head').textContent = d ? t(mineHead(d)) : (MINE.err ? t('mineTitle') : t('mineLoading'));
     $('mine-sub').textContent = d ? mineSub(d) : '';
     $('mine-sub').hidden = !$('mine-sub').textContent;
+    mineBadge(d); mineTrack(d); mineFlight(d);   // v64
     if (d && !over) pay = minePay(d);
     $('mine-pay-text').textContent = pay; $('mine-pay').hidden = !pay;
     $('mine-pay').classList.toggle('is-paid', !!(d && d.paid));
     if (d) renderShare(d); else { $('mine-share').hidden = true; $('mine-shared').hidden = true; $('mine-share-err').hidden = true; }
     mineMap(d);
-    $('mine-driver').hidden = !drv;
-    if (drv) {
-      var nm = lang === 'en' ? latinName(drv.name) : (drv.name || '');
-      $('mine-av').textContent = (nm || 'T').charAt(0).toUpperCase();
-      $('mine-driver-name').textContent = nm || t('mnCar');
-      $('mine-driver-plate').textContent = [t('mnCar'), drv.plate].filter(Boolean).join(' · ');
-      $('mine-call').hidden = !drv.phone;
-      $('mine-call').setAttribute('href', drv.phone ? 'tel:' + drv.phone : '#');
-    }
+    mineTaxi(d, drv, over);
+    // v64: at the final stage the taxi and the voucher come first and the flight after them (as in the approved image)
+    var flb = $('mine-flight'), after = drv ? $('mine-voucher') : $('mine-ban');
+    if (after.nextElementSibling !== flb) after.parentNode.insertBefore(flb, after.nextElementSibling);
     $('mine-how').hidden = !how;
     $('mine-how-title').textContent = t(drv ? 'mnWhere' : 'howLandTitle');
     $('mine-how-list').innerHTML = how ? mineHowKeys(d, !!drv).map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') : '';
@@ -4511,6 +5260,79 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     $('mine-yes').textContent = t(MINE.busy ? 'mineCancelling' : 'mineYes');
     $('mine-yes').disabled = MINE.busy; $('mine-no').disabled = MINE.busy;
     e.textContent = key ? t(key) : ''; e.hidden = !key;
+  }
+  // v64 · the badge before the words of the banner, and the four stages under them (as the bars of the story card)
+  function mineBadge(d) {
+    var b = $('mine-badge'), cls = '', h = '';
+    if (d) {
+      if (d.status === 'cancelled') { cls = 'is-stop'; h = ICON6.x; }
+      else if (mineDriver(d) && !mineArrived(d) && d.status !== 'onboard' && d.status !== 'done') { cls = 'is-live'; h = '<i></i>'; }
+      else if (d.assigned || d.driver || d.status === 'onboard' || d.status === 'done') { cls = 'is-ok'; h = ICON6.check; }
+      else { cls = 'is-wait'; h = ICON6.clock; }
+    }
+    b.className = 'mn-badge ' + cls; b.innerHTML = h;
+  }
+  function mineTrack(d) {
+    var box = $('mine-trk'), segs = box.querySelectorAll('.mn-segs i'), labs = box.querySelectorAll('.mn-trl span'), done, cur;
+    box.hidden = !d || d.status === 'cancelled';
+    if (box.hidden) return;
+    if (d.status === 'onboard' || d.status === 'done') { done = 4; cur = -1; }
+    else if (mineDriver(d) || mineArrived(d)) { done = 3; cur = 3; }
+    else if (d.assigned || d.driver) { done = 2; cur = 2; }
+    else { done = 1; cur = 1; }
+    for (var i = 0; i < 4; i++) {
+      segs[i].className = i < done ? 'done' : (i === cur ? 'cur' : '');
+      labs[i].className = i < done ? 'on' : (i === cur ? 'cur' : '');
+    }
+  }
+  // v64 · «Έλεγχος πτήσης» (σκηνή 3): the flight as the server sees it; «Ο οδηγός ενημερώθηκε» only when he really was told
+  function mineFlightHtml(d) {
+    var st = d.flight_status || '', dl = d.delay == null ? null : +d.delay, pill = '';
+    if (st === 'landed') pill = ['fcStLanded', 'ok'];
+    else if (st === 'cancelled') pill = ['fcStCancel', 'bad'];
+    else if (st === 'diverted') pill = ['fcStDiv', 'bad'];
+    else if (dl != null && dl >= 5) pill = ['+' + dl + '′', 'warn', 1];
+    else if (dl != null && dl <= -5) pill = ['−' + (-dl) + '′', 'ok', 1];
+    else if (st === 'estimated') pill = ['fcStOk', 'ok'];
+    else if (st === 'scheduled') pill = ['fcStSched', 'muted'];
+    var moved = d.sched && d.landing && d.sched !== d.landing;
+    var times = moved ? '<span class="was">' + esc(d.sched) + '</span>' + ICON6.arr + '<b>' + esc(d.landing) + '</b>' : '<b>' + esc(d.landing || d.sched || '') + '</b>';
+    var city = d.from ? cityName({ from: d.from, city: d.city }) : '', x = mineExit(d);
+    var meta = [kindText(d), d.meet ? t('mnInside') : (x ? t('mnExit').replace('{n}', x) : '')].filter(Boolean).join(' · ');
+    var h = '<div class="fc"><div class="fc-top"><span class="fpl">' + PL_SVG + '</span><b>' + esc(flCode(d.flight)) + '</b>' +
+      (city ? '<span class="fc-route">' + esc(city + ' → ' + t('flAthens')) + '</span>' : '') +
+      (pill ? '<span class="fc-st is-' + pill[1] + '">' + esc(pill[2] ? pill[0] : t(pill[0])) + '</span>' : '') + '</div>' +
+      (d.landing || d.sched ? '<div class="fc-time">' + times + '<small>' + esc(t('mnLanding')) + '</small></div>' : '') +
+      (meta ? '<p class="fc-meta">' + esc(meta) + '</p>' : '') + '</div>';
+    if (d.told != null) {
+      var ago = d.told_at ? Date.now() + SKEW - d.told_at : null;
+      h += '<div class="mn-note">' + APP_SVG + '<div><b>' + esc(t('mnTold')) + '</b><span>' +
+        esc(d.out ? t('mnNewTime').replace('{time}', d.out) : t('mnPickTime').replace('{time}', d.time)) + '</span></div>' +
+        (ago != null ? '<time>' + esc(ago < 120000 ? t('mnNow') : athHm(+d.told_at)) + '</time>' : '') + '</div>';
+    }
+    return h;
+  }
+  function mineFlight(d) {
+    var box = $('mine-flight'), on = !!d && d.dir === 'from' && !!d.flight && !mineOver(d) && d.status !== 'onboard';
+    box.hidden = !on;
+    if (!on) return;
+    $('mine-fl-in').innerHTML = mineFlightHtml(d);
+    $('mine-fl-at').textContent = d.checked_at ? t('mnFlAt').replace('{time}', athHm(+d.checked_at)) : '';
+  }
+  // v64 · the taxi (σκηνή 4): «Γιώργος Π.», «Skoda Octavia · κίτρινο ταξί», the plate; before the final stage, its place
+  function mineTaxi(d, drv, over) {
+    var wait = !!d && !drv && !over && !mineArrived(d) && d.status !== 'onboard';
+    $('mine-driver').hidden = !drv;
+    $('mine-driver-wait').hidden = !wait;
+    $('mine-taxi-sec').hidden = !drv && !wait;
+    if (!drv) return;
+    var full = String(drv.full_name || drv.name || ''), w = (S.lang === 'en' ? latinName(full) : full).trim().split(/\s+/).filter(Boolean);
+    $('mine-av').textContent = ((w[0] || 'T').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase();
+    $('mine-driver-name').textContent = w.length > 1 ? w[0] + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' : (w[0] || t('mnCar'));
+    $('mine-driver-car').textContent = [drv.car, t('mnYellow')].filter(Boolean).join(' · ');
+    $('mine-driver-plate').innerHTML = drv.plate ? '<span class="plate"><i>GR</i>' + esc(drv.plate) + '</span>' : '';
+    $('mine-call').hidden = !drv.phone;
+    $('mine-call').setAttribute('href', drv.phone ? 'tel:' + drv.phone : '#');
   }
   function mineHome() {
     var p = SAVE.prompt;
@@ -4932,8 +5754,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
           rememberMine(b, r.ref); draftDone(r.ref);
           (PERM || Promise.resolve()).then(function () { pushFor(b.secret, r.ref); });   // after the browser's answer, if it was asked
           lastBooking = b; pending = null; tried = {}; F.secret = '';
-          // v44: straight to «Η κράτησή μου» (the banner says that it was booked)
-          if (openMine(b.secret, true)) return;
+          // v64 (εικόνα 9/12 12:54): first the booking card with «Η κράτηση έγινε», then «Η κράτησή μου» with its button
           showPanel('confirm'); renderConfirm(); settleSoon(true);
           $('confirm').focus({ preventScroll: true });
           return;
@@ -5274,6 +6095,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
     CAL.drivers = { y: tp.y, m: tp.m };
     openMonthWithDays();
     bind();
+    storyInit(); splashInit();   // v64
     VP.w = window.innerWidth; VP.base = freeHeight();
     if (BACKEND) {   // the real page: closed days and bookings live on the server, not on this device
       document.documentElement.classList.add('is-site');
@@ -5302,6 +6124,74 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         mineFresh();   // v42: what changed while the passenger was elsewhere (e.g. a driver took it)
       });
     }
+  }
+
+  /* ---------- v64 · the story card of the first screen: 6 scenes, ~8″ a round, on their own (backlog 28, design/v64) ----------
+     A tap on the right goes on, on the left goes back, holding stops it. It stops when it is off the screen or the page is hidden,
+     and with «less motion» on the phone it does not move by itself. */
+  var STORY = { i: 0, timer: 0, vis: true, held: false, holdT: 0 };
+  var SCENE_MS = 1400;
+  function reducedMotion() { return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function storyShow(i) {
+    var st = $('story');
+    if (!st) return;
+    var sc = st.querySelectorAll('.scene'), cp = st.querySelectorAll('.cap'), sg = st.querySelectorAll('.segs i'), n = sc.length;
+    STORY.i = ((i % n) + n) % n;
+    for (var k = 0; k < n; k++) {
+      sc[k].classList.toggle('is-on', k === STORY.i);
+      cp[k].classList.toggle('is-on', k === STORY.i);
+      sg[k].className = k < STORY.i ? 'done' : '';
+    }
+    void sg[STORY.i].offsetWidth;   // its bar fills again from the start
+    sg[STORY.i].className = 'cur';
+  }
+  function storyRun() {
+    var st = $('story');
+    clearTimeout(STORY.timer);
+    if (!st) return;
+    var still = reducedMotion() || !STORY.vis || STORY.held || document.visibilityState === 'hidden';
+    st.classList.toggle('is-still', still);
+    if (!still) STORY.timer = setTimeout(function () { storyShow(STORY.i + 1); storyRun(); }, SCENE_MS);
+  }
+  function storyInit() {
+    var st = $('story');
+    if (!st) return;
+    var stage = st.querySelector('.stage');
+    st.style.setProperty('--scene', SCENE_MS + 'ms');
+    storyShow(0);
+    function release() { clearTimeout(STORY.holdT); if (STORY.held) { STORY.held = false; st.classList.remove('is-held'); storyShow(STORY.i); storyRun(); return true; } return false; }
+    stage.addEventListener('pointerdown', function () {
+      clearTimeout(STORY.holdT);
+      STORY.holdT = setTimeout(function () { STORY.held = true; st.classList.add('is-held'); storyRun(); }, 380);
+    });
+    stage.addEventListener('pointerup', function (ev) {
+      if (release()) return;
+      var r = stage.getBoundingClientRect();
+      storyShow(STORY.i + (ev.clientX - r.left < r.width / 3 ? -1 : 1)); storyRun();
+    });
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('pointerleave', release);
+    stage.addEventListener('keydown', function (ev) {
+      var k = ev.key, d = k === 'ArrowLeft' ? -1 : (k === 'ArrowRight' || k === 'Enter' || k === ' ' ? 1 : 0);
+      if (!d) return;
+      ev.preventDefault(); storyShow(STORY.i + d); storyRun();
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { STORY.vis = es[0].isIntersecting; storyRun(); }).observe(st);
+    document.addEventListener('visibilitychange', storyRun);
+    storyRun();
+  }
+  // The splash goes at the end of its animation, at a tap, or at the latest after its time.
+  function splashInit() {
+    var sp = $('splash'), gone = false;
+    if (!sp) return;
+    function hide() {
+      if (gone) return;
+      gone = true; sp.classList.add('is-gone');
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 400);
+    }
+    sp.addEventListener('click', hide);
+    sp.addEventListener('animationend', function (e) { if (e.target === sp) hide(); });
+    setTimeout(hide, reducedMotion() ? 1400 : (/\bis-short\b/.test(sp.className) ? 2000 : 3700));
   }
 
   // Keep a viewer's place when the page is republished.
