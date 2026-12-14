@@ -1940,7 +1940,8 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
 
 /* 3 · η ιστορία: οι σκηνές στη ροή (όχι η μία πάνω στην άλλη), όλες στο ίδιο κελί: το ύψος είναι της ψηλότερης και δεν αλλάζει
    από σκηνή σε σκηνή, και μεγαλώνει με τα γράμματα αντί να τα κόβει */
-.story .stage{display:grid;height:auto;min-height:186px}
+.story .stage{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:186px}
+.story .stage>.scene{min-width:0}
 .story .stage > .scene{position:relative;inset:auto;grid-area:1/1;min-height:186px}
 .story .s2,.story .s3,.story .s4{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 16px}
 .story .mini,.story .flight,.story .note,.story .drv,.story .vch{position:relative;left:auto;right:auto;top:auto;bottom:auto}
@@ -2060,6 +2061,15 @@ button.ml-line{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dw-txt{font:600 12px var(--font-body)}
 .dw-hall{font:650 12px var(--font-body)}
 .dw-pt{font:700 12px var(--font-body)}
+/* 9 · χωρίς άδεια λωρίδα κάτω (ο ιδιοκτήτης 14:14): η εφαρμογή ODEX (v11) απλώνει τη σελίδα ως το κάτω άκρο, κάτω από τη γραμμή
+   πλοήγησης του κινητού, και δίνει το ύψος της στο --odex-ib· τα τελευταία της σελίδας και τα κουμπιά της μένουν πάνω από αυτήν.
+   Στον browser το --odex-ib δεν υπάρχει: 0, όπως πριν. */
+:root{--ib:max(env(safe-area-inset-bottom,0px),var(--odex-ib,0px))}
+body{padding-bottom:var(--ib)}
+.undo{bottom:calc(14px + var(--ib))}
+.sp-ver{bottom:calc(28px + var(--ib))}
+.ccs-list{padding-bottom:calc(24px + var(--ib))}
+.book.is-over .cta-wide{bottom:calc(6px + var(--ib))}
 </style>
 </head>
 <body>
@@ -3226,7 +3236,7 @@ button.ml-line{cursor:pointer;-webkit-tap-highlight-color:transparent}
       v86n1: 'όνομα και πινακίδα θα έρθουν εδώ', v86n2: 'το ταξί σας είναι έτοιμο', v86n3f: 'το ταξί έρχεται στην έξοδό σας',
       v86n3t: 'το ταξί έρχεται στη διεύθυνσή σας', v86n4: 'το ταξί σας περιμένει', v86exitW: 'ΕΞΟΔΟΣ', v86exitT: 'Βγείτε από την Έξοδο {n}',
       v86exitQ: 'Εκτός Σένγκεν: Έξοδος 1 · Σένγκεν: Έξοδος 5', v86exitD: 'Περάστε τον πρώτο δρόμο και περιμένετε στη νησίδα. Το ταξί έρχεται εκεί.',
-      v86pickD: 'Το ταξί έρχεται σε αυτή τη διεύθυνση.', v86odexN: 'Μέχρι να οριστεί οδηγός', v86map: 'Χάρτης', v86flSub: 'Η πτήση σας, το voucher και ο χάρτης',
+      v86pickD: 'Το ταξί έρχεται σε αυτή τη διεύθυνση.', v86odexN: 'Μέχρι να εμφανιστεί ο οδηγός', v86map: 'Χάρτης', v86flSub: 'Η πτήση σας, το voucher και ο χάρτης',
       v86flNone: 'Η πτήση σας', v86cancel: 'Ακύρωση', v86call: 'Κλήση', v86det: 'Λεπτομέρειες κράτησης', v86code: 'Κωδικός',   // v73: η εικόνα design/flow3
       mlIos: 'Για ειδοποιήσεις στο iPhone: «Κοινοποίηση» → «Προσθήκη στην οθόνη Αφετηρίας», και ανοίξτε τη σελίδα από το εικονίδιο.',   // v73
       mlTitle: 'Οι κρατήσεις μου', mlKeep: 'Οι κρατήσεις μένουν σε αυτό το κινητό.',
@@ -3486,7 +3496,7 @@ button.ml-line{cursor:pointer;-webkit-tap-highlight-color:transparent}
       v86n1: 'name and plate will show here', v86n2: 'your taxi is ready', v86n3f: 'your taxi is coming to your exit',
       v86n3t: 'your taxi is coming to your address', v86n4: 'your taxi is waiting', v86exitW: 'EXIT', v86exitT: 'Go out at Exit {n}',
       v86exitQ: 'Non-Schengen: Exit 1 · Schengen: Exit 5', v86exitD: 'Cross the first road and wait on the island. Your taxi comes there.',
-      v86pickD: 'Your taxi comes to this address.', v86odexN: 'Until a driver is assigned', v86map: 'Map', v86flSub: 'Your flight, the voucher and the map',
+      v86pickD: 'Your taxi comes to this address.', v86odexN: 'Until your driver shows here', v86map: 'Map', v86flSub: 'Your flight, the voucher and the map',
       v86flNone: 'Your flight', v86cancel: 'Cancel', v86call: 'Call', v86det: 'Booking details', v86code: 'Code',   // v73
       mlIos: 'For notifications on iPhone: «Share» → «Add to Home Screen», then open the page from its icon.',   // v73
       mlTitle: 'My bookings', mlKeep: 'Your bookings stay on this phone.',
@@ -6729,7 +6739,7 @@ button.ml-line{cursor:pointer;-webkit-tap-highlight-color:transparent}
     if (r.status === 'onboard') note = '';
     else if (k === 1) note = t('v86n1');
     else if (k === 2) note = drv ? t('v86n2') : t('mlSoon');
-    else if (k === 3) note = t(r.dir === 'from' ? 'v86n3f' : 'v86n3t');
+    else if (k === 3) note = drv ? t(r.dir === 'from' ? 'v86n3f' : 'v86n3t') : t('mlSoon');   // v72: on its way before the half hour, the 30′ line
     else note = t('v86n4');
     return '<div class="mn-segs" aria-hidden="true">' + segs + '</div><p class="ml-stl"><b>' + esc(t('trk' + k)) + '</b>' + (note ? ' · ' + esc(note) : '') + '</p>';
   }
