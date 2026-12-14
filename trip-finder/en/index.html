@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0F1C" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<title>Trip Finder · Athens airport taxi (test)</title>
+<title>ODEX · Athens airport taxi (test)</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="alternate" hreflang="el" href="https://nikkaradimitris-cloud.github.io/trip-finder/">
 <link rel="alternate" hreflang="en" href="https://nikkaradimitris-cloud.github.io/trip-finder/en/">
@@ -1440,6 +1440,47 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .link-btn{align-self:center;margin-top:12px;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--pri);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 #confirm-drivers{margin-top:12px}
 
+/* v83 · after «Ολοκλήρωση» (image design/app-call): the app, then how we contact you */
+.is-after > h2{display:none}
+.is-after #after{border-top:0;padding-top:0}
+#after{gap:0}
+#after > .bk-card{gap:0}
+.af-head{gap:10px}
+.af-head h3{flex:1;min-width:0;font-size:20px;letter-spacing:-.015em}
+.af-ct{display:flex;flex-direction:column;gap:12px}
+.app-offer{margin-top:12px;border-radius:20px;background:var(--sf);box-shadow:var(--sh);padding:14px 14px 2px;border:1.5px solid color-mix(in srgb,var(--pri) 38%,transparent)}
+.ao-head{display:flex;align-items:center;gap:12px}
+.ao-app{width:46px;height:46px;flex:none;border-radius:12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.ao-head h4{margin:0;font-family:var(--font-body);text-transform:none;font-size:16.5px;font-weight:700;line-height:1.28;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.ao-list{list-style:none;padding:0;margin:10px 0 0}
+.ao-list li{display:flex;align-items:center;gap:11px;padding:9px 0 10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.38;color:var(--ink2)}
+.ao-list li > span:last-child{text-wrap:pretty}
+.ao-ic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--pris);color:var(--pri);display:grid;place-items:center}
+.ao-ic svg{width:19px;height:19px}
+#after .actions{display:flex;flex-direction:column;gap:0;align-items:stretch}
+#af-go{gap:10px}
+#af-go svg{width:21px;height:21px;flex:none}
+.af-skip{margin-top:10px;min-height:50px;border:0;border-radius:14px;background:var(--sf);color:var(--ink);box-shadow:var(--sh2);font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+.af-skip:active{transform:scale(.99)}
+.af-soon{margin-top:10px;text-align:center}
+#af-err{margin-top:12px}
+#af-go::after{display:none}   /* the download arrow says it already */
+@media (max-height:700px){   /* 360×640: the offer, the card and both buttons on one screen */
+  .af-head h3{font-size:18px}
+  .af-app .cf-stage{padding:8px}
+  .af-app .cf-mini{padding:7px 12px}
+  .af-app .cf-mini .mr{padding:3px 0;font-size:13.5px}
+  .af-app .cf-mini .mp{margin-top:3px;padding-top:5px}
+  .af-app .cf-mini .mp b{font-size:24px}
+  .app-offer{margin-top:8px;padding:10px 12px 0}
+  .ao-app{width:38px;height:38px;border-radius:10px}
+  .ao-head h4{font-size:15px}
+  .ao-list{margin-top:6px}
+  .ao-list li{padding:6px 0 7px;font-size:13.5px;line-height:1.33}
+  .ao-ic{width:32px;height:32px;border-radius:10px}
+  .af-skip{min-height:46px;margin-top:8px}
+}
+
 /* ---------- «Η κράτησή μου»: the booking, the flight (σκηνή 3), the taxi with its plate (σκηνή 4), the voucher, the exit (σκηνή 5) ---------- */
 #mine{gap:12px}
 .mn-sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 4px -3px;font-size:13px;font-weight:650;color:var(--ink2)}
@@ -1691,6 +1732,7 @@ input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .ml-pay{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
 .ml-pay p{display:inline-flex;align-items:center;gap:7px;min-width:0;margin:0;padding:6px 11px 6px 9px;border-radius:999px;background:var(--sf2);font-size:12.5px;font-weight:600;line-height:1.3;color:var(--ink2)}
 .ml-pay p svg{width:17px;height:17px;color:var(--mut)}
+.ml-pay p b{font-weight:800;color:var(--ink)}
 .ml-tg{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--sf2);color:var(--ink2);display:grid;place-items:center;cursor:pointer}
 .ml-tg svg{width:20px;height:20px;stroke-width:2.2;transition:transform .15s ease}
 .ml-card.is-open .ml-tg{background:var(--pris);color:var(--pri)}
@@ -1863,12 +1905,245 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
 /* v79 (owner 12/12/2026 19:28): the email line and «Αποθήκευση στο κινητό» light up three times, in the yellow of the v69 box */
 .ml-mail.is-blink,.mbx-lite.is-blink,.mn-home.is-blink{animation:mbxGlow 1.1s ease-in-out 3}
 @media (prefers-reduced-motion:reduce){.ml-mail.is-blink,.mbx-lite.is-blink,.mn-home.is-blink{animation:none}}
+
+/* ===== v86 (ο ιδιοκτήτης 14/12/2026 13:30–14:14): γράμματα που διαβάζονται στο 100% και στέκονται στο 130–150% (τα μεγάλα γράμματα
+   του κινητού, που η εφαρμογή ODEX εφαρμόζει στη σελίδα)· στόχοι αφής 48 με κενό 8· αντίθεση AA· η ιστορία χωράει και δεν πηδάει·
+   χωρίς άδειο χώρο κάτω από «Οι κρατήσεις μου»· η νέα κάρτα της κράτησης (εικόνα odex-booking-proposal). Τελευταίο· υπερισχύει. ===== */
+:root:not(#tf):not(#v64):not(#v86){--mut:#5B687D;--warnt:#8F5500;--ok-t:#08775A}
+@media (prefers-color-scheme:dark){:root:not(#tf):not(#v64):not(#v86){--mut:#8B98AF;--warnt:#F6B73C;--ok-t:#4FD1A5}}
+
+/* 1 · τίποτα κάτω από 13 */
+.fare-cap,.faresign-foot,.wz-count,.fc-st,.fl-note .fi-kind,#f-time > label,.tm-btn .tm-tag,.days5 .day-w,.days5 .day-m,
+.foot-note,.ft-copy,.fc-time small,.fc-meta,#review small,#review .meter-sub{font-size:13px}
+.field.fl > input:focus + label,.field.fl > input:not(:placeholder-shown) + label,.field.fl > input:-webkit-autofill + label{font-size:13px}
+.stepper-hint,.rv-pt .rv-s,.ml-dl small{font-size:13.5px}
+.tail .ft-biz .ft-biz-h{font-size:13px}
+#chip,.chip-v{font-size:12px}
+.ml-chip{font-size:13px}
+.ml-free{color:var(--ok-t)}
+
+/* 2 · στόχοι αφής: 48 (Google), με κενό */
+.lang-btn{min-height:44px;min-width:48px;padding:6px 14px;font-size:14px}
+.lang{padding:2px}
+.st-share{width:48px;height:48px}
+.caps{padding-right:56px}
+.wz-back{width:48px;height:48px}
+.book.is-typing .wz-back{width:44px;height:44px}
+.st-btn{width:48px;height:48px}
+.stepper-ctl{gap:8px}
+.ft-biz a,.tail .foot p > a{display:inline-flex;align-items:center;min-height:48px}
+.field > label.check{min-height:48px;align-items:center}
+.ml-mail a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.v86c .ml-mail{font-size:13.5px}
+.ml-who2 .mn-av.is-odex{font-size:13px}
+
+/* 3 · η ιστορία: οι σκηνές στη ροή (όχι η μία πάνω στην άλλη), όλες στο ίδιο κελί: το ύψος είναι της ψηλότερης και δεν αλλάζει
+   από σκηνή σε σκηνή, και μεγαλώνει με τα γράμματα αντί να τα κόβει */
+.story .stage{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:186px}
+.story .stage>.scene{min-width:0}
+.story .stage > .scene{position:relative;inset:auto;grid-area:1/1;min-height:186px}
+.story .s2,.story .s3,.story .s4{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 16px}
+.story .mini,.story .flight,.story .note,.story .drv,.story .vch{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.story .mr{font-size:14px}
+.story .mp{font-size:14px}
+.story .mbtn{height:auto;min-height:36px;font-size:14px}
+.story .fh{flex-wrap:wrap;row-gap:4px;font-size:14px}
+.story .fr{white-space:normal}
+.story .late{font-size:13px}
+.story .ft .fl{font-size:13px}
+.story .note b{font-size:14px}
+.story .note span{font-size:13.5px}
+.story .note time{font-size:13px}
+.story .drv > div{flex:1;min-width:0}
+.story .drv b{font-size:16px}
+.story .drv div span{font-size:13.5px}
+.story .drv .plate{font-size:14px}
+.story .vch b{font-size:15px}
+.story .vch span{font-size:13.5px}
+.story .sign5{font-size:14px}
+.story .sign5 small{font-size:12px}
+.story .s6 p{font-size:16px}
+/* οι λεζάντες: όλες στο ίδιο κελί, φαίνεται μόνο η τρέχουσα: η σελίδα από κάτω δεν πηδάει */
+.caps{display:grid;min-height:0}
+.caps .cap{display:block;grid-area:1/1;visibility:hidden}
+.caps .cap.is-on{visibility:visible}
+
+/* 4 · «Οι κρατήσεις μου»: χωρίς άδειο χώρο από κάτω (το ύψος της οθόνης χρειάζεται μόνο στα βήματα της φόρμας) */
+body.v-list .tail,body.v-mine .tail{min-height:0}
+
+/* 5 · με μεγάλα γράμματα: τίποτα δεν κόβεται */
+.fl-note .fi-air{white-space:normal;overflow:visible;text-overflow:clip}
+.ml-chip{white-space:normal;text-align:center}
+
+/* 6 · η κάρτα της κράτησης (εικόνα odex-booking-proposal) */
+.v86c .ml-top{align-items:flex-start;gap:10px}
+.ml-when2{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;min-width:0}
+.ml-when2 b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
+.ml-when2 span{font-size:16px;font-weight:700;color:var(--ink2)}
+.ml-sub{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:14px;line-height:1.35;color:var(--mut)}
+.ml-sub > span{min-width:0;overflow-wrap:anywhere}
+.ml-sub .ml-go{margin-left:auto;flex:none}
+.ml-chg{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--warnt)}
+.v86c .mn-segs{margin-top:12px}
+.v86c .mn-segs i{height:5px}
+.ml-stl{margin:6px 0 0;font-size:13.5px;line-height:1.35;font-weight:550;color:var(--mut)}
+.ml-stl b{color:var(--pri);font-weight:750}
+.ml-exit{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:18px;background:#FFF8D6;border:1.5px solid #F1D36A}
+.ml-exit.is-pick,.ml-exit.is-meet{background:var(--pris);border-color:color-mix(in srgb,var(--pri) 28%,transparent)}
+@media (prefers-color-scheme:dark){.ml-exit{background:#2B2309;border-color:#6E5A1A}.ml-exit.is-pick,.ml-exit.is-meet{background:var(--pris);border-color:#2C437A}}
+.ml-sign{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;min-height:84px;padding:6px 8px;border-radius:12px;
+  background:var(--taxi);color:#0B1A30;box-shadow:inset 0 0 0 3px #0B1A30;font-family:"TF Sign","Sofia Sans Extra Condensed",sans-serif;font-weight:800;line-height:1;text-align:center}
+.ml-sign b{font-size:44px;line-height:.9;white-space:nowrap}
+.ml-sign span{margin-top:5px;font-size:14px;letter-spacing:.06em}
+.ml-sign.is-ic{min-width:56px;min-height:56px;border-radius:14px;background:var(--sf);box-shadow:none;color:var(--pri)}
+.ml-sign.is-ic svg{width:28px;height:28px}
+.ml-exit > div{min-width:0}
+.ml-ext{margin:0;font-size:17px;font-weight:800;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.ml-exd{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--ink2)}
+.ml-card.is-short .ml-exd{display:none}
+.ml-card.is-short .ml-sign{min-width:60px;min-height:60px}
+.ml-card.is-short .ml-sign b{font-size:32px}
+.ml-card.is-short .ml-sign span{font-size:12px}
+.ml-who2{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:16px;background:var(--sf2)}
+.ml-who2 .mn-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--pri);font-weight:800;font-size:16px}
+.ml-who2 .mn-av.is-odex{font-size:13px;letter-spacing:.02em}
+.ml-wt{flex:1;min-width:0}
+.ml-wt p{margin:0}
+.ml-wt .mine-driver-name{font-size:17px;font-weight:750;color:var(--ink);overflow-wrap:anywhere}
+.ml-wt .mn-car{margin-top:2px;font-size:14px;color:var(--mut)}
+.ml-who2 .plate{flex:none;font-size:16px}
+.ml-acts{display:flex;gap:8px;margin-top:10px}
+.ml-act{flex:1 1 0;min-width:0;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border:0;border-radius:14px;
+  font:inherit;font-size:16px;font-weight:750;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer}
+.ml-act svg{flex:none;width:20px;height:20px}
+.ml-act.is-call{background:var(--pri);color:#fff}
+.ml-act.is-msg{background:var(--pris);color:var(--pri)}
+.ml-act.is-map{background:var(--sf2);color:var(--ink)}
+.ml-lines{margin-top:10px}
+.ml-line{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0;padding:10px 2px;border:0;border-top:1px solid var(--line);border-radius:0;
+  background:transparent;color:inherit;font:inherit;text-align:left}
+button.ml-line{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ml-ric{flex:none;width:38px;height:38px;border-radius:10px;background:var(--pris);color:var(--pri);display:grid;place-items:center}
+.ml-ric svg{width:19px;height:19px}
+.ml-rt{flex:1;min-width:0}
+.ml-rt b{display:block;font-size:16px;font-weight:700;color:var(--ink)}
+.ml-rt span{display:block;margin-top:1px;font-size:14px;line-height:1.35;color:var(--mut)}
+.ml-rv{flex:none;font-size:18px;font-weight:800;color:var(--ink)}
+.ml-line > svg:last-child{flex:none;width:18px;height:18px;color:var(--mut)}
+.ml-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.ml-foot .ml-free{margin:0;flex:1 1 200px;font-size:14px}
+.ml-stop.is-text{width:auto;min-height:48px;margin:0 0 0 auto;padding:0 6px;border:0;background:transparent;font-size:15px}
+.ml-det{border-top:1px solid var(--line)}
+.ml-det > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 4px 0 2px;font-size:15px;font-weight:700;color:var(--ink2);
+  cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.ml-det > summary::-webkit-details-marker{display:none}
+.ml-det > summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-3px)}
+.ml-det[open] > summary::after{transform:rotate(-135deg) translateY(-2px)}
+.ml-det .ml-dl{margin:0 0 8px;padding-top:0;border-top:0}
+.v86c .ml-mail{margin-top:12px}
+
+/* 7 · με μεγάλα γράμματα (130–150%): οι γραμμές σπάνε αντί να κόβονται, ο «Αριθμός» μεγαλώνει μαζί με τα γράμματα */
+.addr{grid-template-columns:minmax(0,1fr) minmax(96px,6.4em)}
+.fl-note{flex-wrap:wrap;row-gap:4px}
+.fl-note .fi-air{flex:1 1 auto;white-space:normal;overflow:visible;text-overflow:clip}
+.fc-top{flex-wrap:wrap;row-gap:4px}
+.fc-top .fc-route{white-space:normal}
+.stepper-hint{white-space:normal;overflow:visible;text-overflow:clip}
+.ml-who2 .mn-av{width:2.875em;height:2.875em}
+.ml-who2 .mn-av.is-odex{width:3.54em;height:3.54em}
+.stepper-label,.stepper-hint,.ml-wt .mn-car,.ml-wt .mine-driver-name{overflow-wrap:anywhere}
+.ml-who2{flex-wrap:wrap}
+.ml-wt{flex:1 1 100px}
+.ml-acts{flex-wrap:wrap}
+.ml-act{flex:1 1 6em;padding:6px 8px;gap:6px}
+/* 8 · το σχέδιο της εξόδου: γράμματα 12 (ήταν 9,5–10) */
+.dw-txt{font:600 12px var(--font-body)}
+.dw-hall{font:650 12px var(--font-body)}
+.dw-pt{font:700 12px var(--font-body)}
+/* 9 · χωρίς άδεια λωρίδα κάτω (ο ιδιοκτήτης 14:14): η εφαρμογή ODEX (v11) απλώνει τη σελίδα ως το κάτω άκρο, κάτω από τη γραμμή
+   πλοήγησης του κινητού, και δίνει το ύψος της στο --odex-ib· τα τελευταία της σελίδας και τα κουμπιά της μένουν πάνω από αυτήν.
+   Στον browser το --odex-ib δεν υπάρχει: 0, όπως πριν. */
+:root{--ib:max(env(safe-area-inset-bottom,0px),var(--odex-ib,0px))}
+body{padding-bottom:var(--ib)}
+.undo{bottom:calc(14px + var(--ib))}
+.sp-ver{bottom:calc(28px + var(--ib))}
+.ccs-list{padding-bottom:calc(24px + var(--ib))}
+.book.is-over .cta-wide{bottom:calc(6px + var(--ib))}
+
+/* ===== v87 (ο ιδιοκτήτης 14/12/2026 15:55–16:34· εικόνες odex-home-v87-proposal και odex-card-combo) ===== */
+/* 1 · κινητό: η φόρμα της κράτησης στη θέση του κουμπιού «Κλείστε το ταξί σας», αμέσως κάτω από τον τίτλο· από κάτω
+   η δωρεάν ακύρωση και οι τρεις γραμμές, μετά οι τιμές και τα κλειστά. Στον υπολογιστή η φόρμα μένει δίπλα, όπως ήταν. */
+@media (max-width:959.98px){
+  .split{display:flex;flex-direction:column;gap:16px}
+  .split > .hero{display:contents}
+  .hero > *{order:5;min-width:0;overflow-anchor:none}   /* the browser keeps the form in place (not a line that comes after it) */
+  .hero > .story,.hero > .eyebrow,.hero > h1{order:1}
+  .split > .book{order:2}
+  .hero > .cta-note{order:3}
+  .hero > .trust{order:4}
+}
+/* 2 · «Οι κρατήσεις μου» πάνω δεξιά: κίτρινο δαχτυλίδι όσο υπάρχει κράτηση σε εξέλιξη· τρεις παλμοί κάθε φορά που φαίνεται η αρχική */
+.top-nav.is-act .tn-btn{box-shadow:0 0 0 3px #FFCF00,var(--sh2)}
+.top-nav.is-act .tn-btn.is-pulse{animation:v87-pulse 1.6s ease-in-out 3}
+@keyframes v87-pulse{0%,100%{box-shadow:0 0 0 3px #FFCF00,var(--sh2)}50%{box-shadow:0 0 0 3px #FFCF00,0 0 0 10px rgba(255,207,0,.38),var(--sh2)}}
+@media (prefers-reduced-motion:reduce){.top-nav.is-act .tn-btn.is-pulse{animation:none}}
+/* 3 · η κάρτα: ώρα · τα 4 βήματα · έξοδος · οδηγός · «Λεπτομέρειες» */
+.v87c .ml-top{align-items:flex-start;gap:10px}
+.v7-prog{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.v7-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,auto)}
+.v7-steps li{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.v7-steps li::before,.v7-steps li::after{content:'';position:absolute;top:8px;height:3px;background:var(--line)}
+.v7-steps li::before{left:0;right:50%}
+.v7-steps li::after{left:50%;right:0}
+.v7-steps li:first-child::before,.v7-steps li:last-child::after{display:none}
+.v7-steps li.is-done::before,.v7-steps li.is-done::after,.v7-steps li.is-on::before{background:var(--ok)}
+.v7-steps i{position:relative;z-index:1;box-sizing:border-box;width:19px;height:19px;border-radius:50%;background:var(--sf);border:3px solid #8794A7}
+.v7-steps .is-done i{background:var(--ok);border-color:var(--ok)}
+.v7-steps .is-done i::after{content:'';position:absolute;left:3.6px;top:.6px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.v7-steps .is-on i{background:var(--pri);border-color:var(--pri);box-shadow:0 0 0 5px var(--pris)}
+.v7-steps span{margin-top:8px;padding:0 4px;font-size:13px;font-weight:650;line-height:1.25;color:var(--mut);hyphens:manual;overflow-wrap:normal}
+.v7-steps .is-done span{color:var(--ink2)}
+.v7-steps .is-on span{color:var(--pri);font-weight:800}
+.v7-eta{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:10px}
+.v7-eta b{font-size:19px;font-weight:800;color:var(--ink)}
+.v7-eta .ml-act.is-map{flex:none;width:auto;min-height:48px;margin-left:auto;padding:0 2px 0 12px;gap:2px;border-radius:12px;background:none;color:var(--pri);font-size:15px;font-weight:750}
+.v7-eta .ml-act.is-map svg{width:18px;height:18px}
+.v87c .ml-exit,.v87c .ml-exit.is-pick,.v87c .ml-exit.is-meet{margin:14px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.v87c .ml-sign{min-width:70px;min-height:64px;padding:4px 6px;border-radius:10px}
+.v87c .ml-sign b{font-size:30px}
+.v87c .ml-sign span{margin-top:3px;font-size:13px}
+.v87c .ml-sign.is-ic{min-width:52px;min-height:52px}
+.v87c .ml-ext{font-size:17px}
+.v87c .ml-who2{margin:12px 0 0;padding:12px 0 0;gap:10px;border-radius:0;background:none;border-top:1px solid var(--line)}
+.v87c .ml-who2 .mn-av{width:44px;height:44px;background:var(--pris)}
+.v7-who .plate{display:inline-flex;margin-top:5px;font-size:15px}
+.v7-who .ml-act{flex:none;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;gap:0;border-radius:50%}
+.v7-who .ml-act svg{width:22px;height:22px}
+.v87c .ml-det{margin-top:12px}
+.v87c .ml-det > summary{min-height:56px;padding:6px 4px 6px 0;font-size:16px;color:var(--ink)}
+.v87c .ml-det > summary small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--mut)}
+.v87c .ml-det .ml-lines{margin-top:0}
+.v87c > .ml-mail{margin:12px 0 0}
+.v87c .ml-det .ml-dl{margin:10px 0 6px}
+.v87c .ml-det .ml-foot,.v87c .ml-det .ml-ask{margin-bottom:6px}
+.v87c .ml-mail{font-size:13.5px}
+/* 4 · με πολύ μεγάλα γράμματα (150%) οι 4 λέξεις δεν χωρούν ούτε με παύλα: τα βήματα το ένα κάτω από το άλλο */
+.v7-prog{container-type:inline-size;font-size:16px}   /* the em of the query below: 16px × the phone's text size */
+@container (max-width:14.5em){
+  .v7-steps{grid-template-columns:minmax(0,1fr)}
+  .v7-steps li{flex-direction:row;gap:12px;min-height:38px;text-align:left}
+  .v7-steps li::before,.v7-steps li::after{left:8px;right:auto;width:3px;height:50%}
+  .v7-steps li::before{top:0}
+  .v7-steps li::after{top:50%}
+  .v7-steps i{flex:none}
+  .v7-steps span{margin-top:0;padding:0}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="odex-sign" viewBox="0 0 172.8 69"><rect width="172.8" height="51.2" rx="6.4" fill="#FFCF00"/><path fill="#16181B" d="M23.94 40.2Q18.14 40.2 15.15 37.4Q12.16 34.61 12.16 29.28V21.92Q12.16 16.55 15.15 13.78Q18.14 11 23.94 11Q29.79 11 32.77 13.78Q35.76 16.55 35.76 21.92V29.28Q35.76 34.61 32.77 37.4Q29.79 40.2 23.94 40.2ZM23.94 34.86Q26.82 34.86 28.22 33.34Q29.61 31.81 29.61 28.93V22.27Q29.61 19.39 28.22 17.86Q26.82 16.34 23.94 16.34Q21.15 16.34 19.73 17.86Q18.31 19.39 18.31 22.27V28.93Q18.31 31.81 19.73 33.34Q21.15 34.86 23.94 34.86ZM42.51 39.68Q41.95 39.68 41.95 39.12V12.08Q41.95 11.52 42.51 11.52H51.88Q58.63 11.52 61.9 14.64Q65.17 17.75 65.17 23.86V26.74Q65.17 33.19 61.92 36.43Q58.68 39.68 51.88 39.68ZM48.1 34.43H51.5Q55.41 34.43 57.24 32.46Q59.06 30.48 59.06 26.61V23.99Q59.06 20.42 57.24 18.59Q55.41 16.77 51.5 16.77H48.1ZM71.66 39.68Q71.1 39.68 71.1 39.12V12.08Q71.1 11.52 71.66 11.52H88.82Q89.37 11.52 89.37 12.08V16.34Q89.37 16.85 88.82 16.85H77.25V22.96H87.78Q88.34 22.96 88.34 23.51V27.47Q88.34 27.99 87.78 27.99H77.25V34.35H88.82Q89.37 34.35 89.37 34.86V39.12Q89.37 39.68 88.82 39.68ZM93.42 39.68Q93.07 39.68 92.99 39.49Q92.9 39.29 93.07 39.04L102.06 25.23L93.63 12.16Q93.46 11.91 93.54 11.71Q93.63 11.52 93.93 11.52H99.91Q100.34 11.52 100.51 11.86L103.91 17.37Q104.38 18.14 104.83 19.04Q105.28 19.95 105.67 20.76H105.8Q106.18 19.9 106.72 18.91Q107.26 17.93 107.69 17.19L110.91 11.86Q111.13 11.52 111.56 11.52H117.36Q117.66 11.52 117.77 11.71Q117.88 11.91 117.66 12.16L109.28 25.28L118.18 39.04Q118.35 39.29 118.24 39.49Q118.14 39.68 117.84 39.68H111.86Q111.43 39.68 111.17 39.34L107.6 33.49Q107.17 32.76 106.64 31.75Q106.1 30.74 105.63 29.79H105.54Q105.07 30.69 104.55 31.68Q104.03 32.67 103.6 33.36L99.95 39.29Q99.74 39.68 99.26 39.68Z"/><rect x="129.28" y="7.68" width="35.84" height="35.84" rx="4.48" fill="#16181B"/><path fill="#FFCF00" d="M139.42 17.28L143.48 17.28L148.84 25.6L143.48 33.92L139.42 33.92L144.78 25.6ZM145.56 17.28L149.62 17.28L154.98 25.6L149.62 33.92L145.56 33.92L150.92 25.6Z"/><path fill="currentColor" d="M3.23 68.3Q3.11 68.3 3.11 68.16V65.71L0.66 60.96Q0.62 60.89 0.65 60.85Q0.68 60.8 0.75 60.8H2.01Q2.14 60.8 2.17 60.89L3.19 63.06Q3.35 63.4 3.5 63.74Q3.66 64.09 3.8 64.42H3.81Q3.96 64.07 4.11 63.74Q4.26 63.4 4.42 63.04L5.43 60.89Q5.48 60.8 5.59 60.8H6.83Q6.9 60.8 6.93 60.85Q6.95 60.89 6.92 60.96L4.48 65.71V68.16Q4.48 68.3 4.34 68.3ZM8.44 68.3Q8.32 68.3 8.32 68.16V60.94Q8.32 60.8 8.44 60.8H12.83Q12.95 60.8 12.95 60.94V61.88Q12.95 62.01 12.83 62.01H9.69V63.93H12.55Q12.68 63.93 12.68 64.06V64.94Q12.68 65.08 12.55 65.08H9.69V67.08H12.83Q12.95 67.08 12.95 67.22V68.16Q12.95 68.3 12.83 68.3ZM15.08 68.3Q14.96 68.3 14.96 68.16V60.94Q14.96 60.8 15.08 60.8H16.2Q16.33 60.8 16.33 60.94V67.08H19.34Q19.48 67.08 19.48 67.22V68.16Q19.48 68.3 19.34 68.3ZM21.11 68.3Q20.99 68.3 20.99 68.16V60.94Q20.99 60.8 21.11 60.8H22.24Q22.36 60.8 22.36 60.94V67.08H25.37Q25.51 67.08 25.51 67.22V68.16Q25.51 68.3 25.37 68.3ZM29.72 68.44Q28.21 68.44 27.46 67.71Q26.7 66.98 26.7 65.62V63.48Q26.7 62.1 27.46 61.38Q28.21 60.66 29.72 60.66Q31.22 60.66 31.98 61.38Q32.73 62.1 32.73 63.48V65.62Q32.73 66.98 31.98 67.71Q31.22 68.44 29.72 68.44ZM29.72 67.23Q30.54 67.23 30.95 66.8Q31.36 66.37 31.36 65.55V63.55Q31.36 62.72 30.95 62.29Q30.54 61.86 29.72 61.86Q28.91 61.86 28.49 62.29Q28.07 62.72 28.07 63.55V65.55Q28.07 66.37 28.49 66.8Q28.91 67.23 29.72 67.23ZM36.14 68.3Q36.03 68.3 36 68.18L33.97 60.95Q33.92 60.8 34.1 60.8H35.21Q35.33 60.8 35.36 60.91L36.45 65.01Q36.55 65.31 36.61 65.64Q36.67 65.97 36.73 66.29Q36.8 66.6 36.85 66.88H36.88Q36.99 66.48 37.11 66.08Q37.22 65.69 37.35 65.29L38.22 62.49L37.79 61.1Q37.77 61.03 37.81 60.99Q37.85 60.95 37.91 60.95H39.03Q39.14 60.95 39.17 61.06L40.31 65.31Q40.43 65.7 40.52 66.09Q40.61 66.49 40.7 66.88H40.71Q40.77 66.6 40.83 66.27Q40.9 65.94 40.96 65.6Q41.03 65.26 41.1 64.97L42.15 60.91Q42.18 60.8 42.3 60.8H43.45Q43.61 60.8 43.56 60.95L41.59 68.18Q41.56 68.3 41.44 68.3H40.07Q39.95 68.3 39.91 68.18L39.25 65.83Q39.13 65.42 39.02 65.02Q38.92 64.62 38.82 64.25H38.8Q38.69 64.62 38.58 65.01Q38.47 65.4 38.34 65.8L37.62 68.19Q37.58 68.3 37.47 68.3ZM49.56 68.3Q49.42 68.3 49.42 68.16V62.01H47.45Q47.32 62.01 47.32 61.88V60.94Q47.32 60.8 47.45 60.8H52.78Q52.91 60.8 52.91 60.94V61.88Q52.91 62.01 52.78 62.01H50.81V68.16Q50.81 68.3 50.67 68.3ZM53.17 68.3Q53.02 68.3 53.05 68.15L55.52 60.9Q55.56 60.8 55.67 60.8H57.14Q57.26 60.8 57.3 60.9L59.78 68.15Q59.83 68.3 59.68 68.3H58.47Q58.35 68.3 58.32 68.19L56.84 63.49Q56.73 63.11 56.62 62.74Q56.51 62.37 56.41 61.99H56.38Q56.28 62.36 56.17 62.73Q56.06 63.1 55.95 63.47L54.51 68.18Q54.47 68.3 54.35 68.3ZM54.74 66.73 55 65.61H57.78L58.05 66.73ZM60.57 68.3Q60.49 68.3 60.47 68.25Q60.45 68.21 60.49 68.14L62.91 64.44L60.64 60.96Q60.61 60.89 60.62 60.85Q60.64 60.8 60.72 60.8H62.05Q62.14 60.8 62.2 60.88L63.25 62.55Q63.38 62.76 63.51 62.99Q63.64 63.22 63.76 63.43H63.77Q63.89 63.2 64.03 62.96Q64.17 62.71 64.3 62.51L65.31 60.88Q65.37 60.8 65.47 60.8H66.75Q66.83 60.8 66.85 60.85Q66.87 60.89 66.83 60.96L64.58 64.45L66.96 68.14Q67.01 68.21 66.98 68.25Q66.96 68.3 66.88 68.3H65.55Q65.45 68.3 65.39 68.22L64.28 66.44Q64.14 66.24 64 65.98Q63.86 65.72 63.73 65.48H63.71Q63.58 65.71 63.44 65.96Q63.3 66.21 63.16 66.42L62.04 68.21Q61.98 68.3 61.88 68.3ZM68.46 68.3Q68.33 68.3 68.33 68.16V60.94Q68.33 60.8 68.46 60.8H69.57Q69.71 60.8 69.71 60.94V68.16Q69.71 68.3 69.57 68.3ZM75.35 66.21Q74.92 66.21 74.69 65.99Q74.47 65.77 74.47 65.4V65.21Q74.47 64.83 74.69 64.61Q74.92 64.39 75.35 64.39Q75.8 64.39 76.02 64.61Q76.23 64.83 76.23 65.21V65.4Q76.23 65.77 76.02 65.99Q75.8 66.21 75.35 66.21ZM80.27 68.3Q80.12 68.3 80.16 68.15L82.63 60.9Q82.67 60.8 82.78 60.8H84.25Q84.37 60.8 84.41 60.9L86.89 68.15Q86.94 68.3 86.79 68.3H85.57Q85.46 68.3 85.42 68.19L83.95 63.49Q83.83 63.11 83.73 62.74Q83.62 62.37 83.51 61.99H83.49Q83.39 62.36 83.28 62.73Q83.17 63.1 83.06 63.47L81.61 68.18Q81.58 68.3 81.45 68.3ZM81.84 66.73 82.11 65.61H84.89L85.16 66.73ZM89.28 68.3Q89.15 68.3 89.15 68.16V62.01H87.18Q87.04 62.01 87.04 61.88V60.94Q87.04 60.8 87.18 60.8H92.5Q92.64 60.8 92.64 60.94V61.88Q92.64 62.01 92.5 62.01H90.53V68.16Q90.53 68.3 90.39 68.3ZM94.39 68.3Q94.26 68.3 94.26 68.16V60.94Q94.26 60.8 94.39 60.8H95.5Q95.64 60.8 95.64 60.94V63.88H98.84V60.94Q98.84 60.8 98.98 60.8H100.09Q100.21 60.8 100.21 60.94V68.16Q100.21 68.3 100.09 68.3H98.98Q98.84 68.3 98.84 68.16V65.07H95.64V68.16Q95.64 68.3 95.5 68.3ZM102.49 68.3Q102.37 68.3 102.37 68.16V60.94Q102.37 60.8 102.49 60.8H106.88Q107 60.8 107 60.94V61.88Q107 62.01 106.88 62.01H103.74V63.93H106.6Q106.73 63.93 106.73 64.06V64.94Q106.73 65.08 106.6 65.08H103.74V67.08H106.88Q107 67.08 107 67.22V68.16Q107 68.3 106.88 68.3ZM109.13 68.3Q109.01 68.3 109.01 68.16V60.94Q109.01 60.8 109.13 60.8H110.76Q110.87 60.8 110.92 60.89L112.76 64.61Q112.96 64.99 113.12 65.34Q113.29 65.7 113.42 66.02Q113.56 66.34 113.67 66.62H113.7Q113.68 66.31 113.67 65.95Q113.65 65.58 113.65 65.22Q113.64 64.85 113.64 64.55V60.94Q113.64 60.8 113.77 60.8H114.84Q114.98 60.8 114.98 60.94V68.16Q114.98 68.3 114.84 68.3H113.24Q113.13 68.3 113.08 68.21L111.3 64.61Q111.12 64.27 110.96 63.91Q110.79 63.55 110.64 63.19Q110.48 62.84 110.35 62.52H110.31Q110.32 62.87 110.33 63.24Q110.35 63.6 110.35 63.97Q110.35 64.34 110.35 64.7V68.16Q110.35 68.3 110.21 68.3ZM119.47 68.44Q118.01 68.44 117.35 67.85Q116.69 67.26 116.77 66.2Q116.79 66.01 116.93 66.01H118Q118.15 66.01 118.14 66.18Q118.14 66.74 118.48 67Q118.83 67.26 119.54 67.26Q120.24 67.26 120.57 67.03Q120.91 66.81 120.91 66.34Q120.91 66.12 120.83 65.96Q120.75 65.79 120.56 65.66Q120.36 65.53 120.03 65.39L118.37 64.68Q117.82 64.44 117.49 64.16Q117.16 63.88 117.02 63.51Q116.88 63.15 116.88 62.68Q116.89 61.7 117.53 61.19Q118.18 60.67 119.45 60.67Q120.34 60.67 120.96 60.92Q121.59 61.17 121.9 61.64Q122.2 62.12 122.14 62.83Q122.11 63.03 122 63.03H120.91Q120.84 63.03 120.81 62.99Q120.77 62.94 120.79 62.83Q120.82 62.37 120.46 62.1Q120.1 61.83 119.43 61.83Q118.85 61.83 118.55 62.04Q118.26 62.24 118.26 62.65Q118.26 62.87 118.34 63.04Q118.42 63.2 118.62 63.34Q118.82 63.48 119.16 63.63L120.8 64.33Q121.36 64.55 121.68 64.84Q122.01 65.12 122.15 65.48Q122.3 65.85 122.28 66.35Q122.28 67.35 121.61 67.89Q120.93 68.44 119.47 68.44ZM126.17 68.3Q126.02 68.3 126.05 68.15L128.52 60.9Q128.56 60.8 128.67 60.8H130.14Q130.26 60.8 130.3 60.9L132.78 68.15Q132.83 68.3 132.68 68.3H131.47Q131.35 68.3 131.32 68.19L129.84 63.49Q129.73 63.11 129.62 62.74Q129.51 62.37 129.4 61.99H129.38Q129.28 62.36 129.17 62.73Q129.06 63.1 128.95 63.47L127.5 68.18Q127.47 68.3 127.34 68.3ZM127.73 66.73 128 65.61H130.78L131.05 66.73ZM134.21 68.3Q134.09 68.3 134.09 68.16V60.94Q134.09 60.8 134.21 60.8H135.32Q135.46 60.8 135.46 60.94V68.16Q135.46 68.3 135.32 68.3ZM137.73 68.3Q137.6 68.3 137.6 68.16V60.94Q137.6 60.8 137.73 60.8H140.13Q141.61 60.8 142.28 61.37Q142.96 61.93 142.96 63.02Q142.96 63.81 142.6 64.35Q142.24 64.9 141.53 65.1V65.13L143.37 68.14Q143.42 68.21 143.39 68.25Q143.36 68.3 143.28 68.3H142.01Q141.91 68.3 141.85 68.21L140.12 65.31H138.97V68.16Q138.97 68.3 138.84 68.3ZM138.97 64.22H140.07Q140.86 64.22 141.22 63.95Q141.58 63.67 141.58 63.07Q141.58 62.47 141.25 62.22Q140.92 61.97 140.13 61.97H138.97ZM145.2 68.3Q145.08 68.3 145.08 68.16V60.94Q145.08 60.8 145.2 60.8H147.33Q148.82 60.8 149.52 61.42Q150.23 62.05 150.23 63.25Q150.23 64.43 149.51 65.05Q148.78 65.68 147.34 65.68H146.45V68.16Q146.45 68.3 146.31 68.3ZM146.45 64.51H147.32Q148.1 64.51 148.48 64.21Q148.85 63.91 148.85 63.26Q148.85 62.57 148.48 62.28Q148.1 61.98 147.31 61.98H146.45ZM154.82 68.44Q153.31 68.44 152.55 67.71Q151.8 66.98 151.8 65.62V63.48Q151.8 62.1 152.55 61.38Q153.31 60.66 154.82 60.66Q156.32 60.66 157.07 61.38Q157.83 62.1 157.83 63.48V65.62Q157.83 66.98 157.07 67.71Q156.32 68.44 154.82 68.44ZM154.82 67.23Q155.63 67.23 156.04 66.8Q156.45 66.37 156.45 65.55V63.55Q156.45 62.72 156.04 62.29Q155.63 61.86 154.82 61.86Q154 61.86 153.59 62.29Q153.17 62.72 153.17 63.55V65.55Q153.17 66.37 153.59 66.8Q154 67.23 154.82 67.23ZM159.97 68.3Q159.84 68.3 159.84 68.16V60.94Q159.84 60.8 159.97 60.8H162.37Q163.85 60.8 164.52 61.37Q165.2 61.93 165.2 63.02Q165.2 63.81 164.84 64.35Q164.48 64.9 163.77 65.1V65.13L165.61 68.14Q165.66 68.21 165.63 68.25Q165.6 68.3 165.52 68.3H164.25Q164.15 68.3 164.09 68.21L162.36 65.31H161.22V68.16Q161.22 68.3 161.08 68.3ZM161.22 64.22H162.32Q163.11 64.22 163.47 63.95Q163.83 63.67 163.83 63.07Q163.83 62.47 163.49 62.22Q163.16 61.97 162.37 61.97H161.22ZM168.81 68.3Q168.67 68.3 168.67 68.16V62.01H166.7Q166.56 62.01 166.56 61.88V60.94Q166.56 60.8 166.7 60.8H172.02Q172.16 60.8 172.16 60.94V61.88Q172.16 62.01 172.02 62.01H170.05V68.16Q170.05 68.3 169.92 68.3Z"/></symbol></defs></svg>
 <!-- v64 · the splash (design/v64/splash-story.html, splash-short.html): the whole story the first time on a phone, then only the flight -->
-<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><rect width="172.8" height="51.2" rx="6.4" fill="#FFCF00"/><path fill="#16181B" d="M23.94 40.2Q18.14 40.2 15.15 37.4Q12.16 34.61 12.16 29.28V21.92Q12.16 16.55 15.15 13.78Q18.14 11 23.94 11Q29.79 11 32.77 13.78Q35.76 16.55 35.76 21.92V29.28Q35.76 34.61 32.77 37.4Q29.79 40.2 23.94 40.2ZM23.94 34.86Q26.82 34.86 28.22 33.34Q29.61 31.81 29.61 28.93V22.27Q29.61 19.39 28.22 17.86Q26.82 16.34 23.94 16.34Q21.15 16.34 19.73 17.86Q18.31 19.39 18.31 22.27V28.93Q18.31 31.81 19.73 33.34Q21.15 34.86 23.94 34.86ZM42.51 39.68Q41.95 39.68 41.95 39.12V12.08Q41.95 11.52 42.51 11.52H51.88Q58.63 11.52 61.9 14.64Q65.17 17.75 65.17 23.86V26.74Q65.17 33.19 61.92 36.43Q58.68 39.68 51.88 39.68ZM48.1 34.43H51.5Q55.41 34.43 57.24 32.46Q59.06 30.48 59.06 26.61V23.99Q59.06 20.42 57.24 18.59Q55.41 16.77 51.5 16.77H48.1ZM71.66 39.68Q71.1 39.68 71.1 39.12V12.08Q71.1 11.52 71.66 11.52H88.82Q89.37 11.52 89.37 12.08V16.34Q89.37 16.85 88.82 16.85H77.25V22.96H87.78Q88.34 22.96 88.34 23.51V27.47Q88.34 27.99 87.78 27.99H77.25V34.35H88.82Q89.37 34.35 89.37 34.86V39.12Q89.37 39.68 88.82 39.68ZM93.42 39.68Q93.07 39.68 92.99 39.49Q92.9 39.29 93.07 39.04L102.06 25.23L93.63 12.16Q93.46 11.91 93.54 11.71Q93.63 11.52 93.93 11.52H99.91Q100.34 11.52 100.51 11.86L103.91 17.37Q104.38 18.14 104.83 19.04Q105.28 19.95 105.67 20.76H105.8Q106.18 19.9 106.72 18.91Q107.26 17.93 107.69 17.19L110.91 11.86Q111.13 11.52 111.56 11.52H117.36Q117.66 11.52 117.77 11.71Q117.88 11.91 117.66 12.16L109.28 25.28L118.18 39.04Q118.35 39.29 118.24 39.49Q118.14 39.68 117.84 39.68H111.86Q111.43 39.68 111.17 39.34L107.6 33.49Q107.17 32.76 106.64 31.75Q106.1 30.74 105.63 29.79H105.54Q105.07 30.69 104.55 31.68Q104.03 32.67 103.6 33.36L99.95 39.29Q99.74 39.68 99.26 39.68Z"/><rect x="129.28" y="7.68" width="35.84" height="35.84" rx="4.48" fill="#16181B"/><path class="sp-go" fill="#FFCF00" d="M139.42 17.28L143.48 17.28L148.84 25.6L143.48 33.92L139.42 33.92L144.78 25.6ZM145.56 17.28L149.62 17.28L154.98 25.6L149.62 33.92L145.56 33.92L150.92 25.6Z"/><path fill="currentColor" d="M3.23 68.3Q3.11 68.3 3.11 68.16V65.71L0.66 60.96Q0.62 60.89 0.65 60.85Q0.68 60.8 0.75 60.8H2.01Q2.14 60.8 2.17 60.89L3.19 63.06Q3.35 63.4 3.5 63.74Q3.66 64.09 3.8 64.42H3.81Q3.96 64.07 4.11 63.74Q4.26 63.4 4.42 63.04L5.43 60.89Q5.48 60.8 5.59 60.8H6.83Q6.9 60.8 6.93 60.85Q6.95 60.89 6.92 60.96L4.48 65.71V68.16Q4.48 68.3 4.34 68.3ZM8.44 68.3Q8.32 68.3 8.32 68.16V60.94Q8.32 60.8 8.44 60.8H12.83Q12.95 60.8 12.95 60.94V61.88Q12.95 62.01 12.83 62.01H9.69V63.93H12.55Q12.68 63.93 12.68 64.06V64.94Q12.68 65.08 12.55 65.08H9.69V67.08H12.83Q12.95 67.08 12.95 67.22V68.16Q12.95 68.3 12.83 68.3ZM15.08 68.3Q14.96 68.3 14.96 68.16V60.94Q14.96 60.8 15.08 60.8H16.2Q16.33 60.8 16.33 60.94V67.08H19.34Q19.48 67.08 19.48 67.22V68.16Q19.48 68.3 19.34 68.3ZM21.11 68.3Q20.99 68.3 20.99 68.16V60.94Q20.99 60.8 21.11 60.8H22.24Q22.36 60.8 22.36 60.94V67.08H25.37Q25.51 67.08 25.51 67.22V68.16Q25.51 68.3 25.37 68.3ZM29.72 68.44Q28.21 68.44 27.46 67.71Q26.7 66.98 26.7 65.62V63.48Q26.7 62.1 27.46 61.38Q28.21 60.66 29.72 60.66Q31.22 60.66 31.98 61.38Q32.73 62.1 32.73 63.48V65.62Q32.73 66.98 31.98 67.71Q31.22 68.44 29.72 68.44ZM29.72 67.23Q30.54 67.23 30.95 66.8Q31.36 66.37 31.36 65.55V63.55Q31.36 62.72 30.95 62.29Q30.54 61.86 29.72 61.86Q28.91 61.86 28.49 62.29Q28.07 62.72 28.07 63.55V65.55Q28.07 66.37 28.49 66.8Q28.91 67.23 29.72 67.23ZM36.14 68.3Q36.03 68.3 36 68.18L33.97 60.95Q33.92 60.8 34.1 60.8H35.21Q35.33 60.8 35.36 60.91L36.45 65.01Q36.55 65.31 36.61 65.64Q36.67 65.97 36.73 66.29Q36.8 66.6 36.85 66.88H36.88Q36.99 66.48 37.11 66.08Q37.22 65.69 37.35 65.29L38.22 62.49L37.79 61.1Q37.77 61.03 37.81 60.99Q37.85 60.95 37.91 60.95H39.03Q39.14 60.95 39.17 61.06L40.31 65.31Q40.43 65.7 40.52 66.09Q40.61 66.49 40.7 66.88H40.71Q40.77 66.6 40.83 66.27Q40.9 65.94 40.96 65.6Q41.03 65.26 41.1 64.97L42.15 60.91Q42.18 60.8 42.3 60.8H43.45Q43.61 60.8 43.56 60.95L41.59 68.18Q41.56 68.3 41.44 68.3H40.07Q39.95 68.3 39.91 68.18L39.25 65.83Q39.13 65.42 39.02 65.02Q38.92 64.62 38.82 64.25H38.8Q38.69 64.62 38.58 65.01Q38.47 65.4 38.34 65.8L37.62 68.19Q37.58 68.3 37.47 68.3ZM49.56 68.3Q49.42 68.3 49.42 68.16V62.01H47.45Q47.32 62.01 47.32 61.88V60.94Q47.32 60.8 47.45 60.8H52.78Q52.91 60.8 52.91 60.94V61.88Q52.91 62.01 52.78 62.01H50.81V68.16Q50.81 68.3 50.67 68.3ZM53.17 68.3Q53.02 68.3 53.05 68.15L55.52 60.9Q55.56 60.8 55.67 60.8H57.14Q57.26 60.8 57.3 60.9L59.78 68.15Q59.83 68.3 59.68 68.3H58.47Q58.35 68.3 58.32 68.19L56.84 63.49Q56.73 63.11 56.62 62.74Q56.51 62.37 56.41 61.99H56.38Q56.28 62.36 56.17 62.73Q56.06 63.1 55.95 63.47L54.51 68.18Q54.47 68.3 54.35 68.3ZM54.74 66.73 55 65.61H57.78L58.05 66.73ZM60.57 68.3Q60.49 68.3 60.47 68.25Q60.45 68.21 60.49 68.14L62.91 64.44L60.64 60.96Q60.61 60.89 60.62 60.85Q60.64 60.8 60.72 60.8H62.05Q62.14 60.8 62.2 60.88L63.25 62.55Q63.38 62.76 63.51 62.99Q63.64 63.22 63.76 63.43H63.77Q63.89 63.2 64.03 62.96Q64.17 62.71 64.3 62.51L65.31 60.88Q65.37 60.8 65.47 60.8H66.75Q66.83 60.8 66.85 60.85Q66.87 60.89 66.83 60.96L64.58 64.45L66.96 68.14Q67.01 68.21 66.98 68.25Q66.96 68.3 66.88 68.3H65.55Q65.45 68.3 65.39 68.22L64.28 66.44Q64.14 66.24 64 65.98Q63.86 65.72 63.73 65.48H63.71Q63.58 65.71 63.44 65.96Q63.3 66.21 63.16 66.42L62.04 68.21Q61.98 68.3 61.88 68.3ZM68.46 68.3Q68.33 68.3 68.33 68.16V60.94Q68.33 60.8 68.46 60.8H69.57Q69.71 60.8 69.71 60.94V68.16Q69.71 68.3 69.57 68.3ZM75.35 66.21Q74.92 66.21 74.69 65.99Q74.47 65.77 74.47 65.4V65.21Q74.47 64.83 74.69 64.61Q74.92 64.39 75.35 64.39Q75.8 64.39 76.02 64.61Q76.23 64.83 76.23 65.21V65.4Q76.23 65.77 76.02 65.99Q75.8 66.21 75.35 66.21ZM80.27 68.3Q80.12 68.3 80.16 68.15L82.63 60.9Q82.67 60.8 82.78 60.8H84.25Q84.37 60.8 84.41 60.9L86.89 68.15Q86.94 68.3 86.79 68.3H85.57Q85.46 68.3 85.42 68.19L83.95 63.49Q83.83 63.11 83.73 62.74Q83.62 62.37 83.51 61.99H83.49Q83.39 62.36 83.28 62.73Q83.17 63.1 83.06 63.47L81.61 68.18Q81.58 68.3 81.45 68.3ZM81.84 66.73 82.11 65.61H84.89L85.16 66.73ZM89.28 68.3Q89.15 68.3 89.15 68.16V62.01H87.18Q87.04 62.01 87.04 61.88V60.94Q87.04 60.8 87.18 60.8H92.5Q92.64 60.8 92.64 60.94V61.88Q92.64 62.01 92.5 62.01H90.53V68.16Q90.53 68.3 90.39 68.3ZM94.39 68.3Q94.26 68.3 94.26 68.16V60.94Q94.26 60.8 94.39 60.8H95.5Q95.64 60.8 95.64 60.94V63.88H98.84V60.94Q98.84 60.8 98.98 60.8H100.09Q100.21 60.8 100.21 60.94V68.16Q100.21 68.3 100.09 68.3H98.98Q98.84 68.3 98.84 68.16V65.07H95.64V68.16Q95.64 68.3 95.5 68.3ZM102.49 68.3Q102.37 68.3 102.37 68.16V60.94Q102.37 60.8 102.49 60.8H106.88Q107 60.8 107 60.94V61.88Q107 62.01 106.88 62.01H103.74V63.93H106.6Q106.73 63.93 106.73 64.06V64.94Q106.73 65.08 106.6 65.08H103.74V67.08H106.88Q107 67.08 107 67.22V68.16Q107 68.3 106.88 68.3ZM109.13 68.3Q109.01 68.3 109.01 68.16V60.94Q109.01 60.8 109.13 60.8H110.76Q110.87 60.8 110.92 60.89L112.76 64.61Q112.96 64.99 113.12 65.34Q113.29 65.7 113.42 66.02Q113.56 66.34 113.67 66.62H113.7Q113.68 66.31 113.67 65.95Q113.65 65.58 113.65 65.22Q113.64 64.85 113.64 64.55V60.94Q113.64 60.8 113.77 60.8H114.84Q114.98 60.8 114.98 60.94V68.16Q114.98 68.3 114.84 68.3H113.24Q113.13 68.3 113.08 68.21L111.3 64.61Q111.12 64.27 110.96 63.91Q110.79 63.55 110.64 63.19Q110.48 62.84 110.35 62.52H110.31Q110.32 62.87 110.33 63.24Q110.35 63.6 110.35 63.97Q110.35 64.34 110.35 64.7V68.16Q110.35 68.3 110.21 68.3ZM119.47 68.44Q118.01 68.44 117.35 67.85Q116.69 67.26 116.77 66.2Q116.79 66.01 116.93 66.01H118Q118.15 66.01 118.14 66.18Q118.14 66.74 118.48 67Q118.83 67.26 119.54 67.26Q120.24 67.26 120.57 67.03Q120.91 66.81 120.91 66.34Q120.91 66.12 120.83 65.96Q120.75 65.79 120.56 65.66Q120.36 65.53 120.03 65.39L118.37 64.68Q117.82 64.44 117.49 64.16Q117.16 63.88 117.02 63.51Q116.88 63.15 116.88 62.68Q116.89 61.7 117.53 61.19Q118.18 60.67 119.45 60.67Q120.34 60.67 120.96 60.92Q121.59 61.17 121.9 61.64Q122.2 62.12 122.14 62.83Q122.11 63.03 122 63.03H120.91Q120.84 63.03 120.81 62.99Q120.77 62.94 120.79 62.83Q120.82 62.37 120.46 62.1Q120.1 61.83 119.43 61.83Q118.85 61.83 118.55 62.04Q118.26 62.24 118.26 62.65Q118.26 62.87 118.34 63.04Q118.42 63.2 118.62 63.34Q118.82 63.48 119.16 63.63L120.8 64.33Q121.36 64.55 121.68 64.84Q122.01 65.12 122.15 65.48Q122.3 65.85 122.28 66.35Q122.28 67.35 121.61 67.89Q120.93 68.44 119.47 68.44ZM126.17 68.3Q126.02 68.3 126.05 68.15L128.52 60.9Q128.56 60.8 128.67 60.8H130.14Q130.26 60.8 130.3 60.9L132.78 68.15Q132.83 68.3 132.68 68.3H131.47Q131.35 68.3 131.32 68.19L129.84 63.49Q129.73 63.11 129.62 62.74Q129.51 62.37 129.4 61.99H129.38Q129.28 62.36 129.17 62.73Q129.06 63.1 128.95 63.47L127.5 68.18Q127.47 68.3 127.34 68.3ZM127.73 66.73 128 65.61H130.78L131.05 66.73ZM134.21 68.3Q134.09 68.3 134.09 68.16V60.94Q134.09 60.8 134.21 60.8H135.32Q135.46 60.8 135.46 60.94V68.16Q135.46 68.3 135.32 68.3ZM137.73 68.3Q137.6 68.3 137.6 68.16V60.94Q137.6 60.8 137.73 60.8H140.13Q141.61 60.8 142.28 61.37Q142.96 61.93 142.96 63.02Q142.96 63.81 142.6 64.35Q142.24 64.9 141.53 65.1V65.13L143.37 68.14Q143.42 68.21 143.39 68.25Q143.36 68.3 143.28 68.3H142.01Q141.91 68.3 141.85 68.21L140.12 65.31H138.97V68.16Q138.97 68.3 138.84 68.3ZM138.97 64.22H140.07Q140.86 64.22 141.22 63.95Q141.58 63.67 141.58 63.07Q141.58 62.47 141.25 62.22Q140.92 61.97 140.13 61.97H138.97ZM145.2 68.3Q145.08 68.3 145.08 68.16V60.94Q145.08 60.8 145.2 60.8H147.33Q148.82 60.8 149.52 61.42Q150.23 62.05 150.23 63.25Q150.23 64.43 149.51 65.05Q148.78 65.68 147.34 65.68H146.45V68.16Q146.45 68.3 146.31 68.3ZM146.45 64.51H147.32Q148.1 64.51 148.48 64.21Q148.85 63.91 148.85 63.26Q148.85 62.57 148.48 62.28Q148.1 61.98 147.31 61.98H146.45ZM154.82 68.44Q153.31 68.44 152.55 67.71Q151.8 66.98 151.8 65.62V63.48Q151.8 62.1 152.55 61.38Q153.31 60.66 154.82 60.66Q156.32 60.66 157.07 61.38Q157.83 62.1 157.83 63.48V65.62Q157.83 66.98 157.07 67.71Q156.32 68.44 154.82 68.44ZM154.82 67.23Q155.63 67.23 156.04 66.8Q156.45 66.37 156.45 65.55V63.55Q156.45 62.72 156.04 62.29Q155.63 61.86 154.82 61.86Q154 61.86 153.59 62.29Q153.17 62.72 153.17 63.55V65.55Q153.17 66.37 153.59 66.8Q154 67.23 154.82 67.23ZM159.97 68.3Q159.84 68.3 159.84 68.16V60.94Q159.84 60.8 159.97 60.8H162.37Q163.85 60.8 164.52 61.37Q165.2 61.93 165.2 63.02Q165.2 63.81 164.84 64.35Q164.48 64.9 163.77 65.1V65.13L165.61 68.14Q165.66 68.21 165.63 68.25Q165.6 68.3 165.52 68.3H164.25Q164.15 68.3 164.09 68.21L162.36 65.31H161.22V68.16Q161.22 68.3 161.08 68.3ZM161.22 64.22H162.32Q163.11 64.22 163.47 63.95Q163.83 63.67 163.83 63.07Q163.83 62.47 163.49 62.22Q163.16 61.97 162.37 61.97H161.22ZM168.81 68.3Q168.67 68.3 168.67 68.16V62.01H166.7Q166.56 62.01 166.56 61.88V60.94Q166.56 60.8 166.7 60.8H172.02Q172.16 60.8 172.16 60.94V61.88Q172.16 62.01 172.02 62.01H170.05V68.16Q170.05 68.3 169.92 68.3Z"/></svg><div class="sp-run"><span class="sp-track"></span><span class="sp-fill"></span><span class="sp-pin"><svg class="sp-ppl" viewBox="0 0 30 26.2"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/><g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g><rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></svg></span><span class="sp-car"><svg class="sp-taxi" viewBox="0 0 64 30" aria-hidden="true"><rect x="28" y="1.2" width="9" height="3.6" rx="1" fill="#fff" stroke="#16181B" stroke-width=".8"/><path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/><path fill="#1B2433" d="M19.8 13.1l5.3-5.4c.7-.7 1.6-1.1 2.6-1.1H33.6v6.5zM35.4 6.6h5.4c1.2 0 2.3.5 3.1 1.3l4.9 5.2H35.4z"/><circle cx="15" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="15" cy="23.2" r="1.8" fill="#A9B3C2"/><circle cx="50" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="50" cy="23.2" r="1.8" fill="#A9B3C2"/><rect x="59.6" y="15.2" width="2.6" height="1.8" rx=".6" fill="#fff"/></svg></span><span class="sp-roll"><span class="sp-bob"><svg class="sp-plane" viewBox="0 0 28 16"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span></span></div></div><p class="sp-ver" id="sp-ver">Version 80</p></div><script>(function (w, d) {
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><rect width="172.8" height="51.2" rx="6.4" fill="#FFCF00"/><path fill="#16181B" d="M23.94 40.2Q18.14 40.2 15.15 37.4Q12.16 34.61 12.16 29.28V21.92Q12.16 16.55 15.15 13.78Q18.14 11 23.94 11Q29.79 11 32.77 13.78Q35.76 16.55 35.76 21.92V29.28Q35.76 34.61 32.77 37.4Q29.79 40.2 23.94 40.2ZM23.94 34.86Q26.82 34.86 28.22 33.34Q29.61 31.81 29.61 28.93V22.27Q29.61 19.39 28.22 17.86Q26.82 16.34 23.94 16.34Q21.15 16.34 19.73 17.86Q18.31 19.39 18.31 22.27V28.93Q18.31 31.81 19.73 33.34Q21.15 34.86 23.94 34.86ZM42.51 39.68Q41.95 39.68 41.95 39.12V12.08Q41.95 11.52 42.51 11.52H51.88Q58.63 11.52 61.9 14.64Q65.17 17.75 65.17 23.86V26.74Q65.17 33.19 61.92 36.43Q58.68 39.68 51.88 39.68ZM48.1 34.43H51.5Q55.41 34.43 57.24 32.46Q59.06 30.48 59.06 26.61V23.99Q59.06 20.42 57.24 18.59Q55.41 16.77 51.5 16.77H48.1ZM71.66 39.68Q71.1 39.68 71.1 39.12V12.08Q71.1 11.52 71.66 11.52H88.82Q89.37 11.52 89.37 12.08V16.34Q89.37 16.85 88.82 16.85H77.25V22.96H87.78Q88.34 22.96 88.34 23.51V27.47Q88.34 27.99 87.78 27.99H77.25V34.35H88.82Q89.37 34.35 89.37 34.86V39.12Q89.37 39.68 88.82 39.68ZM93.42 39.68Q93.07 39.68 92.99 39.49Q92.9 39.29 93.07 39.04L102.06 25.23L93.63 12.16Q93.46 11.91 93.54 11.71Q93.63 11.52 93.93 11.52H99.91Q100.34 11.52 100.51 11.86L103.91 17.37Q104.38 18.14 104.83 19.04Q105.28 19.95 105.67 20.76H105.8Q106.18 19.9 106.72 18.91Q107.26 17.93 107.69 17.19L110.91 11.86Q111.13 11.52 111.56 11.52H117.36Q117.66 11.52 117.77 11.71Q117.88 11.91 117.66 12.16L109.28 25.28L118.18 39.04Q118.35 39.29 118.24 39.49Q118.14 39.68 117.84 39.68H111.86Q111.43 39.68 111.17 39.34L107.6 33.49Q107.17 32.76 106.64 31.75Q106.1 30.74 105.63 29.79H105.54Q105.07 30.69 104.55 31.68Q104.03 32.67 103.6 33.36L99.95 39.29Q99.74 39.68 99.26 39.68Z"/><rect x="129.28" y="7.68" width="35.84" height="35.84" rx="4.48" fill="#16181B"/><path class="sp-go" fill="#FFCF00" d="M139.42 17.28L143.48 17.28L148.84 25.6L143.48 33.92L139.42 33.92L144.78 25.6ZM145.56 17.28L149.62 17.28L154.98 25.6L149.62 33.92L145.56 33.92L150.92 25.6Z"/><path fill="currentColor" d="M3.23 68.3Q3.11 68.3 3.11 68.16V65.71L0.66 60.96Q0.62 60.89 0.65 60.85Q0.68 60.8 0.75 60.8H2.01Q2.14 60.8 2.17 60.89L3.19 63.06Q3.35 63.4 3.5 63.74Q3.66 64.09 3.8 64.42H3.81Q3.96 64.07 4.11 63.74Q4.26 63.4 4.42 63.04L5.43 60.89Q5.48 60.8 5.59 60.8H6.83Q6.9 60.8 6.93 60.85Q6.95 60.89 6.92 60.96L4.48 65.71V68.16Q4.48 68.3 4.34 68.3ZM8.44 68.3Q8.32 68.3 8.32 68.16V60.94Q8.32 60.8 8.44 60.8H12.83Q12.95 60.8 12.95 60.94V61.88Q12.95 62.01 12.83 62.01H9.69V63.93H12.55Q12.68 63.93 12.68 64.06V64.94Q12.68 65.08 12.55 65.08H9.69V67.08H12.83Q12.95 67.08 12.95 67.22V68.16Q12.95 68.3 12.83 68.3ZM15.08 68.3Q14.96 68.3 14.96 68.16V60.94Q14.96 60.8 15.08 60.8H16.2Q16.33 60.8 16.33 60.94V67.08H19.34Q19.48 67.08 19.48 67.22V68.16Q19.48 68.3 19.34 68.3ZM21.11 68.3Q20.99 68.3 20.99 68.16V60.94Q20.99 60.8 21.11 60.8H22.24Q22.36 60.8 22.36 60.94V67.08H25.37Q25.51 67.08 25.51 67.22V68.16Q25.51 68.3 25.37 68.3ZM29.72 68.44Q28.21 68.44 27.46 67.71Q26.7 66.98 26.7 65.62V63.48Q26.7 62.1 27.46 61.38Q28.21 60.66 29.72 60.66Q31.22 60.66 31.98 61.38Q32.73 62.1 32.73 63.48V65.62Q32.73 66.98 31.98 67.71Q31.22 68.44 29.72 68.44ZM29.72 67.23Q30.54 67.23 30.95 66.8Q31.36 66.37 31.36 65.55V63.55Q31.36 62.72 30.95 62.29Q30.54 61.86 29.72 61.86Q28.91 61.86 28.49 62.29Q28.07 62.72 28.07 63.55V65.55Q28.07 66.37 28.49 66.8Q28.91 67.23 29.72 67.23ZM36.14 68.3Q36.03 68.3 36 68.18L33.97 60.95Q33.92 60.8 34.1 60.8H35.21Q35.33 60.8 35.36 60.91L36.45 65.01Q36.55 65.31 36.61 65.64Q36.67 65.97 36.73 66.29Q36.8 66.6 36.85 66.88H36.88Q36.99 66.48 37.11 66.08Q37.22 65.69 37.35 65.29L38.22 62.49L37.79 61.1Q37.77 61.03 37.81 60.99Q37.85 60.95 37.91 60.95H39.03Q39.14 60.95 39.17 61.06L40.31 65.31Q40.43 65.7 40.52 66.09Q40.61 66.49 40.7 66.88H40.71Q40.77 66.6 40.83 66.27Q40.9 65.94 40.96 65.6Q41.03 65.26 41.1 64.97L42.15 60.91Q42.18 60.8 42.3 60.8H43.45Q43.61 60.8 43.56 60.95L41.59 68.18Q41.56 68.3 41.44 68.3H40.07Q39.95 68.3 39.91 68.18L39.25 65.83Q39.13 65.42 39.02 65.02Q38.92 64.62 38.82 64.25H38.8Q38.69 64.62 38.58 65.01Q38.47 65.4 38.34 65.8L37.62 68.19Q37.58 68.3 37.47 68.3ZM49.56 68.3Q49.42 68.3 49.42 68.16V62.01H47.45Q47.32 62.01 47.32 61.88V60.94Q47.32 60.8 47.45 60.8H52.78Q52.91 60.8 52.91 60.94V61.88Q52.91 62.01 52.78 62.01H50.81V68.16Q50.81 68.3 50.67 68.3ZM53.17 68.3Q53.02 68.3 53.05 68.15L55.52 60.9Q55.56 60.8 55.67 60.8H57.14Q57.26 60.8 57.3 60.9L59.78 68.15Q59.83 68.3 59.68 68.3H58.47Q58.35 68.3 58.32 68.19L56.84 63.49Q56.73 63.11 56.62 62.74Q56.51 62.37 56.41 61.99H56.38Q56.28 62.36 56.17 62.73Q56.06 63.1 55.95 63.47L54.51 68.18Q54.47 68.3 54.35 68.3ZM54.74 66.73 55 65.61H57.78L58.05 66.73ZM60.57 68.3Q60.49 68.3 60.47 68.25Q60.45 68.21 60.49 68.14L62.91 64.44L60.64 60.96Q60.61 60.89 60.62 60.85Q60.64 60.8 60.72 60.8H62.05Q62.14 60.8 62.2 60.88L63.25 62.55Q63.38 62.76 63.51 62.99Q63.64 63.22 63.76 63.43H63.77Q63.89 63.2 64.03 62.96Q64.17 62.71 64.3 62.51L65.31 60.88Q65.37 60.8 65.47 60.8H66.75Q66.83 60.8 66.85 60.85Q66.87 60.89 66.83 60.96L64.58 64.45L66.96 68.14Q67.01 68.21 66.98 68.25Q66.96 68.3 66.88 68.3H65.55Q65.45 68.3 65.39 68.22L64.28 66.44Q64.14 66.24 64 65.98Q63.86 65.72 63.73 65.48H63.71Q63.58 65.71 63.44 65.96Q63.3 66.21 63.16 66.42L62.04 68.21Q61.98 68.3 61.88 68.3ZM68.46 68.3Q68.33 68.3 68.33 68.16V60.94Q68.33 60.8 68.46 60.8H69.57Q69.71 60.8 69.71 60.94V68.16Q69.71 68.3 69.57 68.3ZM75.35 66.21Q74.92 66.21 74.69 65.99Q74.47 65.77 74.47 65.4V65.21Q74.47 64.83 74.69 64.61Q74.92 64.39 75.35 64.39Q75.8 64.39 76.02 64.61Q76.23 64.83 76.23 65.21V65.4Q76.23 65.77 76.02 65.99Q75.8 66.21 75.35 66.21ZM80.27 68.3Q80.12 68.3 80.16 68.15L82.63 60.9Q82.67 60.8 82.78 60.8H84.25Q84.37 60.8 84.41 60.9L86.89 68.15Q86.94 68.3 86.79 68.3H85.57Q85.46 68.3 85.42 68.19L83.95 63.49Q83.83 63.11 83.73 62.74Q83.62 62.37 83.51 61.99H83.49Q83.39 62.36 83.28 62.73Q83.17 63.1 83.06 63.47L81.61 68.18Q81.58 68.3 81.45 68.3ZM81.84 66.73 82.11 65.61H84.89L85.16 66.73ZM89.28 68.3Q89.15 68.3 89.15 68.16V62.01H87.18Q87.04 62.01 87.04 61.88V60.94Q87.04 60.8 87.18 60.8H92.5Q92.64 60.8 92.64 60.94V61.88Q92.64 62.01 92.5 62.01H90.53V68.16Q90.53 68.3 90.39 68.3ZM94.39 68.3Q94.26 68.3 94.26 68.16V60.94Q94.26 60.8 94.39 60.8H95.5Q95.64 60.8 95.64 60.94V63.88H98.84V60.94Q98.84 60.8 98.98 60.8H100.09Q100.21 60.8 100.21 60.94V68.16Q100.21 68.3 100.09 68.3H98.98Q98.84 68.3 98.84 68.16V65.07H95.64V68.16Q95.64 68.3 95.5 68.3ZM102.49 68.3Q102.37 68.3 102.37 68.16V60.94Q102.37 60.8 102.49 60.8H106.88Q107 60.8 107 60.94V61.88Q107 62.01 106.88 62.01H103.74V63.93H106.6Q106.73 63.93 106.73 64.06V64.94Q106.73 65.08 106.6 65.08H103.74V67.08H106.88Q107 67.08 107 67.22V68.16Q107 68.3 106.88 68.3ZM109.13 68.3Q109.01 68.3 109.01 68.16V60.94Q109.01 60.8 109.13 60.8H110.76Q110.87 60.8 110.92 60.89L112.76 64.61Q112.96 64.99 113.12 65.34Q113.29 65.7 113.42 66.02Q113.56 66.34 113.67 66.62H113.7Q113.68 66.31 113.67 65.95Q113.65 65.58 113.65 65.22Q113.64 64.85 113.64 64.55V60.94Q113.64 60.8 113.77 60.8H114.84Q114.98 60.8 114.98 60.94V68.16Q114.98 68.3 114.84 68.3H113.24Q113.13 68.3 113.08 68.21L111.3 64.61Q111.12 64.27 110.96 63.91Q110.79 63.55 110.64 63.19Q110.48 62.84 110.35 62.52H110.31Q110.32 62.87 110.33 63.24Q110.35 63.6 110.35 63.97Q110.35 64.34 110.35 64.7V68.16Q110.35 68.3 110.21 68.3ZM119.47 68.44Q118.01 68.44 117.35 67.85Q116.69 67.26 116.77 66.2Q116.79 66.01 116.93 66.01H118Q118.15 66.01 118.14 66.18Q118.14 66.74 118.48 67Q118.83 67.26 119.54 67.26Q120.24 67.26 120.57 67.03Q120.91 66.81 120.91 66.34Q120.91 66.12 120.83 65.96Q120.75 65.79 120.56 65.66Q120.36 65.53 120.03 65.39L118.37 64.68Q117.82 64.44 117.49 64.16Q117.16 63.88 117.02 63.51Q116.88 63.15 116.88 62.68Q116.89 61.7 117.53 61.19Q118.18 60.67 119.45 60.67Q120.34 60.67 120.96 60.92Q121.59 61.17 121.9 61.64Q122.2 62.12 122.14 62.83Q122.11 63.03 122 63.03H120.91Q120.84 63.03 120.81 62.99Q120.77 62.94 120.79 62.83Q120.82 62.37 120.46 62.1Q120.1 61.83 119.43 61.83Q118.85 61.83 118.55 62.04Q118.26 62.24 118.26 62.65Q118.26 62.87 118.34 63.04Q118.42 63.2 118.62 63.34Q118.82 63.48 119.16 63.63L120.8 64.33Q121.36 64.55 121.68 64.84Q122.01 65.12 122.15 65.48Q122.3 65.85 122.28 66.35Q122.28 67.35 121.61 67.89Q120.93 68.44 119.47 68.44ZM126.17 68.3Q126.02 68.3 126.05 68.15L128.52 60.9Q128.56 60.8 128.67 60.8H130.14Q130.26 60.8 130.3 60.9L132.78 68.15Q132.83 68.3 132.68 68.3H131.47Q131.35 68.3 131.32 68.19L129.84 63.49Q129.73 63.11 129.62 62.74Q129.51 62.37 129.4 61.99H129.38Q129.28 62.36 129.17 62.73Q129.06 63.1 128.95 63.47L127.5 68.18Q127.47 68.3 127.34 68.3ZM127.73 66.73 128 65.61H130.78L131.05 66.73ZM134.21 68.3Q134.09 68.3 134.09 68.16V60.94Q134.09 60.8 134.21 60.8H135.32Q135.46 60.8 135.46 60.94V68.16Q135.46 68.3 135.32 68.3ZM137.73 68.3Q137.6 68.3 137.6 68.16V60.94Q137.6 60.8 137.73 60.8H140.13Q141.61 60.8 142.28 61.37Q142.96 61.93 142.96 63.02Q142.96 63.81 142.6 64.35Q142.24 64.9 141.53 65.1V65.13L143.37 68.14Q143.42 68.21 143.39 68.25Q143.36 68.3 143.28 68.3H142.01Q141.91 68.3 141.85 68.21L140.12 65.31H138.97V68.16Q138.97 68.3 138.84 68.3ZM138.97 64.22H140.07Q140.86 64.22 141.22 63.95Q141.58 63.67 141.58 63.07Q141.58 62.47 141.25 62.22Q140.92 61.97 140.13 61.97H138.97ZM145.2 68.3Q145.08 68.3 145.08 68.16V60.94Q145.08 60.8 145.2 60.8H147.33Q148.82 60.8 149.52 61.42Q150.23 62.05 150.23 63.25Q150.23 64.43 149.51 65.05Q148.78 65.68 147.34 65.68H146.45V68.16Q146.45 68.3 146.31 68.3ZM146.45 64.51H147.32Q148.1 64.51 148.48 64.21Q148.85 63.91 148.85 63.26Q148.85 62.57 148.48 62.28Q148.1 61.98 147.31 61.98H146.45ZM154.82 68.44Q153.31 68.44 152.55 67.71Q151.8 66.98 151.8 65.62V63.48Q151.8 62.1 152.55 61.38Q153.31 60.66 154.82 60.66Q156.32 60.66 157.07 61.38Q157.83 62.1 157.83 63.48V65.62Q157.83 66.98 157.07 67.71Q156.32 68.44 154.82 68.44ZM154.82 67.23Q155.63 67.23 156.04 66.8Q156.45 66.37 156.45 65.55V63.55Q156.45 62.72 156.04 62.29Q155.63 61.86 154.82 61.86Q154 61.86 153.59 62.29Q153.17 62.72 153.17 63.55V65.55Q153.17 66.37 153.59 66.8Q154 67.23 154.82 67.23ZM159.97 68.3Q159.84 68.3 159.84 68.16V60.94Q159.84 60.8 159.97 60.8H162.37Q163.85 60.8 164.52 61.37Q165.2 61.93 165.2 63.02Q165.2 63.81 164.84 64.35Q164.48 64.9 163.77 65.1V65.13L165.61 68.14Q165.66 68.21 165.63 68.25Q165.6 68.3 165.52 68.3H164.25Q164.15 68.3 164.09 68.21L162.36 65.31H161.22V68.16Q161.22 68.3 161.08 68.3ZM161.22 64.22H162.32Q163.11 64.22 163.47 63.95Q163.83 63.67 163.83 63.07Q163.83 62.47 163.49 62.22Q163.16 61.97 162.37 61.97H161.22ZM168.81 68.3Q168.67 68.3 168.67 68.16V62.01H166.7Q166.56 62.01 166.56 61.88V60.94Q166.56 60.8 166.7 60.8H172.02Q172.16 60.8 172.16 60.94V61.88Q172.16 62.01 172.02 62.01H170.05V68.16Q170.05 68.3 169.92 68.3Z"/></svg><div class="sp-run"><span class="sp-track"></span><span class="sp-fill"></span><span class="sp-pin"><svg class="sp-ppl" viewBox="0 0 30 26.2"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/><g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g><rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></svg></span><span class="sp-car"><svg class="sp-taxi" viewBox="0 0 64 30" aria-hidden="true"><rect x="28" y="1.2" width="9" height="3.6" rx="1" fill="#fff" stroke="#16181B" stroke-width=".8"/><path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/><path fill="#1B2433" d="M19.8 13.1l5.3-5.4c.7-.7 1.6-1.1 2.6-1.1H33.6v6.5zM35.4 6.6h5.4c1.2 0 2.3.5 3.1 1.3l4.9 5.2H35.4z"/><circle cx="15" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="15" cy="23.2" r="1.8" fill="#A9B3C2"/><circle cx="50" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="50" cy="23.2" r="1.8" fill="#A9B3C2"/><rect x="59.6" y="15.2" width="2.6" height="1.8" rx=".6" fill="#fff"/></svg></span><span class="sp-roll"><span class="sp-bob"><svg class="sp-plane" viewBox="0 0 28 16"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span></span></div></div><p class="sp-ver" id="sp-ver">Version 87</p></div><script>(function (w, d) {
   var s = d.getElementById('splash');
   try {
     // not for a link straight to a booking (a notification), nor for the automatic checks
@@ -1888,7 +2163,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           <a class="lang-btn" id="lang-el" href="/trip-finder/" hreflang="el" lang="el" aria-current="false">ΕΛ</a>
           <a class="lang-btn" id="lang-en" href="/trip-finder/en/" hreflang="en" lang="en" aria-current="true">EN</a>
         </div>
-        <span class="chip" id="chip" data-i18n="chip">Test · <span class="chip-v">v80</span></span>
+        <span class="chip" id="chip" data-i18n="chip">Test · <span class="chip-v">v87</span></span>
       </div>
     </div>
     <!-- v71 · μία ροή (design/flow2/proposal-flow2.png): «Οι κρατήσεις μου ›» on the home page, «‹ Αρχική» / «‹ Οι κρατήσεις μου» inside -->
@@ -1907,7 +2182,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
             <div class="scene s1 is-on"><svg class="logo big" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><use href="#odex-sign"/></svg><div class="route"><i class="done"></i><span class="fly"><svg class="pl" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span></div></div>
             <div class="scene s2"><div class="mini"><div class="mr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg><b data-i18n="sc2a">Syntagma, Athens</b><em class="ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg></em></div><div class="mr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="sc2b">Tomorrow · 14:35 · flight A3 1663</span></div><div class="mp"><span data-i18n="sc2c">Flat fare</span><b>50<small>€</small></b></div><div class="mbtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg><span data-i18n="sc2d">Booked</span></div></div></div>
             <div class="scene s3"><div class="flight"><div class="fh"><span class="fpl"><svg class="pl" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 4h2.6l3 4h14.9c2.6 0 4.5.9 4.5 1.9s-1.9 1.9-4.5 1.9h-5.4l-4.4 3.3h-2.5l2.6-3.3H5c-1.3 0-2.2-.7-2.4-1.7z"/></svg></span><b>A3 1663</b><span class="fr" data-i18n="sc3a">Milan → Athens</span><em class="late">+20′</em></div><div class="ft"><span class="was">14:35</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>14:55</b><span class="fl" data-i18n="sc3b">landing</span></div></div><div class="note"><svg class="appi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#16181B"/><path d="M7.5 7l5 5-5 5M12.5 7l5 5-5 5" fill="none" stroke="#FFC800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-i18n="sc3c">Driver notified</b><span data-i18n="sc3d">New pick-up time 15:20</span></div><time data-i18n="sc3e">now</time></div></div>
-            <div class="scene s4"><div class="drv"><span class="av6" data-i18n="sc4i">GP</span><div><b data-i18n="sc4a">Giorgos P.</b><span data-i18n="sc4b">Skoda Octavia · yellow taxi</span></div><span class="plate"><i>GR</i><span data-i18n="sc4p">TAE 1234</span></span></div><div class="vch"><div><b data-i18n="sc4c">Digital voucher</b><span data-i18n="sc4d">Digital taxi voucher · AIA, Exit 5</span></div><em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg></em></div></div>
+            <div class="scene s4"><div class="drv"><span class="av6" data-i18n="sc4i">GP</span><div><b data-i18n="sc4a">Giorgos P.</b><span data-i18n="sc4b">Skoda Octavia</span></div><span class="plate"><i>GR</i><span data-i18n="sc4p">TAE 1234</span></span></div><div class="vch"><div><b data-i18n="sc4c">Digital voucher</b><span data-i18n="sc4d">Digital taxi voucher · AIA, Exit 5</span></div><em><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg></em></div></div>
             <div class="scene s5"><div class="term"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sign5"><span data-i18n="sc5a">Exit 5</span> <small data-i18n="sc5b"></small></div><div class="road"></div><span class="car"><svg class="taxi" viewBox="0 0 64 30" aria-hidden="true"><rect x="28" y="1.2" width="9" height="3.6" rx="1" fill="#fff" stroke="#16181B" stroke-width=".8"/><path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/><path fill="#1B2433" d="M19.8 13.1l5.3-5.4c.7-.7 1.6-1.1 2.6-1.1H33.6v6.5zM35.4 6.6h5.4c1.2 0 2.3.5 3.1 1.3l4.9 5.2H35.4z"/><circle cx="15" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="15" cy="23.2" r="1.8" fill="#A9B3C2"/><circle cx="50" cy="23.2" r="4.6" fill="#1B2433"/><circle cx="50" cy="23.2" r="1.8" fill="#A9B3C2"/><rect x="59.6" y="15.2" width="2.6" height="1.8" rx=".6" fill="#fff"/></svg></span><span class="pp"><svg class="ppl" viewBox="0 0 30 26.2" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/><g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g><rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></svg></span></div>
             <div class="scene s6"><svg class="logo mid" viewBox="0 0 172.8 69" aria-hidden="true" focusable="false"><use href="#odex-sign"/></svg><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-3 8.2-7 9.8-4-1.6-7-5.4-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg><span data-i18n="sc6a">Built to be the most reliable taxi at the airport.</span></p></div>
           </div>
@@ -1928,7 +2203,6 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span data-i18n="tr2">One price, known in advance</span></div>
           <div class="tr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="10.5" r="2"/><path d="M5 16c.5-1.5 1.6-2.3 3-2.3s2.5.8 3 2.3"/><line x1="14.5" y1="10" x2="19" y2="10"/><line x1="14.5" y1="14" x2="19" y2="14"/></svg><span data-i18n="tr3">Name and plate before you get in</span></div>
         </div>
-        <a class="btn btn-sign go-book" href="#book-card" data-i18n="goBook">Book your taxi</a>
         <p class="cta-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="ctaNote">Free cancellation up to 2 hours before</span></p>
         <div class="faresign">
           <div class="faresign-head"><span data-i18n="signRoute">Airport ↔ Athens city centre</span><span data-i18n="signFlat">Flat fare</span></div>
@@ -1938,8 +2212,10 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           </div>
           <p class="faresign-foot" data-i18n="signFoot">Price per taxi, for addresses inside the city-centre ring.</p>
         </div>
-        <div class="onboard" aria-labelledby="onboard-title" role="group">
-          <h2 id="onboard-title" data-i18n="onboardTitle">Amenities</h2>
+        <!-- v87 (owner 14/12/2026 15:56): «Παροχές» closed, as «Ο τιμοκατάλογος» -->
+        <section class="section fold" aria-labelledby="onboard-title">
+          <details>
+          <summary><h2 id="onboard-title" data-i18n="onboardTitle">Amenities</h2></summary>
           <div class="perks">
             <div class="perk">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 3.5l3 2.5 3-2.5M9 20.500l3-2.5 3 2.5"/></svg>
@@ -1958,7 +2234,8 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
               <h3 data-i18n="p4">Professional driver</h3>
         </div>
           </div>
-        </div>
+          </details>
+        </section>
         <section class="section fold" aria-labelledby="tariff-title">
           <details>
           <summary><h2 id="tariff-title" data-i18n="tariffTitle">The fares</h2></summary>
@@ -1999,7 +2276,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
             <h3 class="wz-title" id="wz-title" data-i18n="n1">Ride</h3>
             <span class="wz-count" id="wz-count"></span>
           </div>
-          <div class="wz-bar" id="wz-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="wz-bar" id="wz-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="wpane" id="pane-3" role="group" aria-labelledby="wz-title">
               <div class="field" id="f-dir">
                 <div class="seg2">
@@ -2151,20 +2428,6 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
                 <p class="err" id="who-err" hidden></p>
               </div>
           </div>
-          <div class="wpane" id="pane-7" role="group" aria-labelledby="wz-title" hidden>
-            <div class="field" id="f-contact">
-              <p class="ct-q" id="ct-q" data-i18n="ctTitle">How should we contact you?</p>
-              <p class="ct-phone" id="ct-phone"></p>
-              <div class="ct-opts" role="radiogroup" aria-labelledby="ct-q">
-              <input type="radio" name="contact" id="ct-viber" value="viber"><label for="ct-viber" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="ct-t"><b>Viber</b><small data-i18n="ctNetSub">Message and call over the internet</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-              <input type="radio" name="contact" id="ct-whatsapp" value="whatsapp"><label for="ct-whatsapp" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="ct-t"><b>WhatsApp</b><small data-i18n="ctNetSub">Message and call over the internet</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-              <input type="radio" name="contact" id="ct-call" value="call"><label for="ct-call" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/></svg></span><span class="ct-t"><b data-i18n="ctCall">Normal call</b><small data-i18n="ctCallSub">We call your mobile</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
-              </div>
-              <p class="err" id="contact-err" hidden></p>
-            </div>
-            <p class="ct-note is-warn" id="ct-call-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="ctRoaming">Make sure roaming is on and calls are not barred; otherwise we will not be able to call you.</span></p>
-            <p class="ct-note" id="ct-net-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span id="ct-net-text"></span></p>
-          </div>
           </div>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <button type="submit" class="btn btn-sign cta-wide" id="submit" data-i18n="submit">Continue</button>
@@ -2177,7 +2440,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
             <h3 class="wz-title" data-i18n="revTitle">Check your booking</h3>
             <span class="wz-count" id="rv-count"></span>
           </div>
-          <div class="wz-bar" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></div>
+          <div class="wz-bar" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></div>
           <div class="rv-card">
             <div class="rv-route" id="rv-route"></div>
             <div class="rv-rows"><p class="rv-row" id="rv-when"></p><div id="rv-who"></div></div>
@@ -2203,7 +2466,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           <!-- v75 (owner 12/12/2026 15:16, 1): the note for the driver at the last step, right above «Ολοκλήρωση»; still part of the form -->
           <div class="field fl rv-note" id="f-note">
             <input type="text" id="note" form="booking-form" autocomplete="off" placeholder=" " enterkeyhint="done">
-            <label for="note" data-i18n="note">Note for the driver (optional)</label>
+            <label for="note" data-i18n="note">Note for the driver</label>
           </div>
           </div>
           <p class="err" id="review-error" role="alert" hidden></p>
@@ -2219,10 +2482,55 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           <button type="button" class="save-later" id="save-later" data-i18n="saveHere" hidden>Continue here, without notifications</button>
         </div>
 
+        <!-- v83 (owner 13/12/2026 02:35–03:00, image design/app-call): after «Ολοκλήρωση», first the passenger app (Android;
+             only on the preview until it is on Google Play), then how we contact the passenger: the step that left the form -->
+        <div class="confirm" id="after" tabindex="-1" hidden>
+          <div class="bk-card">
+            <div class="wz-head cf-head af-head">
+              <button type="button" class="wz-back" id="af-back" data-i18n-aria="back" aria-label="Back" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <h3 id="af-title">Η κράτηση καταχωρήθηκε</h3><p class="confirm-ref" id="af-ref"></p>
+            </div>
+            <div class="wz-bar is-done" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="af-app" id="af-app">
+              <div class="cf-stage"><div class="cf-mini" id="af-card"></div></div>
+              <section class="app-offer" aria-labelledby="ao-title">
+                <div class="ao-head"><svg class="ao-app" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#16181B"/><path d="M7.5 7l5 5-5 5M12.5 7l5 5-5 5" fill="none" stroke="#FFC800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h4 id="ao-title" data-i18n="aoTitle">Download the app for better updates and tracking of your taxi</h4></div>
+                <ul class="ao-list">
+                  <li><span class="ao-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h2.9l1.9 4.8-2 1.5a11.5 11.5 0 0 0 5.2 5.2l1.5-2 4.8 1.9v2.9a2.7 2.7 0 0 1-2.7 2.7C10.6 20.5 3.5 13.4 3.5 6.2a2.7 2.7 0 0 1 2.7-2.7z"/></svg></span><span data-i18n="ao1">Calls go through the app, with no roaming needed on your phone.</span></li>
+                  <li><span class="ao-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.6A6 6 0 0 0 6 8.6c0 6.6-2.7 8.4-2.7 8.4h17.4S18 15.2 18 8.6z"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></svg></span><span data-i18n="ao2">Notifications are more interactive and immediate.</span></li>
+                  <li><span class="ao-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v2.9M12 18.6v2.9M2.5 12h2.9M18.6 12h2.9"/></svg></span><span data-i18n="ao3">Taxi tracking works better.</span></li>
+                </ul>
+              </section>
+            </div>
+            <div class="af-ct" id="af-ct" hidden>
+                <div class="field" id="f-contact">
+                  <p class="ct-q" id="ct-q" data-i18n="ctTitle">How should we contact you?</p>
+                  <p class="ct-phone" id="ct-phone"></p>
+                  <div class="ct-opts" role="radiogroup" aria-labelledby="ct-q">
+                  <input type="radio" name="contact" id="ct-viber" value="viber"><label for="ct-viber" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="ct-t"><b>Viber</b><small data-i18n="ctNetSub">Message and call over the internet</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+                  <input type="radio" name="contact" id="ct-whatsapp" value="whatsapp"><label for="ct-whatsapp" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="ct-t"><b>WhatsApp</b><small data-i18n="ctNetSub">Message and call over the internet</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+                  <input type="radio" name="contact" id="ct-call" value="call"><label for="ct-call" class="ct-opt"><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/></svg></span><span class="ct-t"><b data-i18n="ctCall">Normal call</b><small data-i18n="ctCallSub">We call your mobile</small></span><span class="ct-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+                  </div>
+                  <p class="err" id="contact-err" hidden></p>
+                </div>
+                <p class="ct-note is-warn" id="ct-call-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="ctRoaming">Make sure roaming is on and calls are not barred; otherwise we will not be able to call you.</span></p>
+                <p class="ct-note" id="ct-net-note" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span id="ct-net-text"></span></p>
+            </div>
+          </div>
+          <p class="err" id="af-err" role="alert" hidden></p>
+          <div class="actions af-actions">
+            <button type="button" class="btn btn-sign cta-wide" id="af-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8v11M7.2 10.4l4.8 4.8 4.8-4.8"/><path d="M4.8 19.6h14.4"/></svg><span data-i18n="aoGet">Download the app</span></button>
+            <button type="button" class="af-skip" id="af-skip" data-i18n="aoSkip">Continue without the app</button>
+            <button type="button" class="btn btn-sign cta-wide" id="af-save" data-i18n="submit" hidden>Continue</button>
+            <button type="button" class="link-btn" id="af-get2" data-i18n="aoGet" hidden>Download the app</button>
+            <p class="hint af-soon" id="af-soon" data-i18n="aoSoon" hidden>The app is not on Google Play yet; it shows here only on the preview.</p>
+          </div>
+        </div>
+
         <div class="confirm" id="confirm" tabindex="-1" hidden>
           <div class="bk-card">
             <div class="wz-head cf-head"><h3 data-i18n="confTitle">Booking recorded</h3><p class="confirm-ref" id="confirm-ref"></p></div>
-            <div class="wz-bar is-done" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="wz-bar is-done" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="mbx-slot" id="confirm-mbox" hidden></div>   <!-- v69 · «Ελέγξτε το email σας» -->
             <div class="cf-stage"><div class="cf-mini" id="confirm-card"></div></div>
             <p class="rv-bell cf-bell" id="confirm-bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="confirm-bell-text"></span></p>
@@ -2313,7 +2621,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
         </div>
       </section>
 
-      <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v80</p>   <!-- v71: at the bottom (the owner 12/12 00:32: the button in its place); v72: above the footer, so that the page still ends with it (v51) -->
+      <p class="testnote" id="test-note">Test page. Bookings are not carried out yet. · v87</p>   <!-- v71: at the bottom (the owner 12/12 00:32: the button in its place); v72: above the footer, so that the page still ends with it (v51) -->
       <footer class="foot">
         <div class="ft-brand"><svg class="ft-logo" viewBox="0 0 172.8 69" role="img" aria-label="ODEX — Yellow Taxi, Athens Airport"><use href="#odex-sign"/></svg>
           <p class="foot-who" data-i18n="footWho">Official yellow Athens taxi, to and from the airport.</p></div>
@@ -2331,7 +2639,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           <p><a href="mailto:odex@subby.cloud">odex@subby.cloud</a></p>
         </div>
         <p data-i18n="footer" class="foot-note">Test page. Maps, distances and streets: © OpenStreetMap contributors.</p>
-        <p class="ft-copy">© 2026 ODEX · <span id="ft-ver">Version 80</span></p>
+        <p class="ft-copy">© 2026 ODEX · <span id="ft-ver">Version 87</span></p>
       </footer>
     </div>
 
@@ -2832,9 +3140,9 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       sc5t: 'Το ταξί σας περιμένει', sc5s: 'Στην έξοδο, την ώρα που βγαίνετε.', sc6t: 'Από επαγγελματία οδηγό ταξί', sc6s: 'Ξέρουμε πώς γίνεται σωστά κάθε παραλαβή.',
       sc2a: 'Σύνταγμα, Αθήνα', sc2b: 'Αύριο · 14:35 · πτήση A3 1663', sc2c: 'Σταθερή τιμή', sc2d: 'Η κράτηση έγινε',
       sc3a: 'Μιλάνο → Αθήνα', sc3b: 'προσγείωση', sc3c: 'Ο οδηγός ενημερώθηκε', sc3d: 'Νέα ώρα παραλαβής 15:20', sc3e: 'τώρα',
-      sc4i: 'ΓΠ', sc4p: 'ΤΑΕ 1234', sc4a: 'Γιώργος Π.', sc4b: 'Skoda Octavia · κίτρινο ταξί', sc4c: 'Ψηφιακό voucher', sc4d: 'Digital taxi voucher · AIA, Έξοδος 5',
+      sc4i: 'ΓΠ', sc4p: 'ΤΑΕ 1234', sc4a: 'Γιώργος Π.', sc4b: 'Skoda Octavia', sc4c: 'Ψηφιακό voucher', sc4d: 'Digital taxi voucher · AIA, Έξοδος 5',
       sc5a: 'Έξοδος 5', sc5b: 'Exit', sc6a: 'Φτιαγμένο για να είναι το πιο αξιόπιστο ταξί του αεροδρομίου.', storyAria: 'ODEX σε έξι εικόνες', spVer: 'Έκδοση',
-      trk1: 'Καταχωρήθηκε', trk2: 'Σε οδηγό', trk3: 'Καθ’ οδόν', trk4: 'Έφτασε',   // v71: «Καθ’ οδόν» (owner 12/12 00:15)   // v68: οι φάσεις του ιδιοκτήτη (11/12 12:36)
+      trk1: 'Καταχωρήθηκε', trk2: 'Ανατέθηκε', trk3: 'Ξεκίνησε', trk4: 'Έφτασε',   // v87: τα λόγια του ιδιοκτήτη 14/12 16:09   // v71: «Καθ’ οδόν» (owner 12/12 00:15)   // v68: οι φάσεις του ιδιοκτήτη (11/12 12:36)
       mnFlTitle: 'Έλεγχος πτήσης', mnFlAt: 'ενημέρωση {time}', mnTold: 'Ο οδηγός ενημερώθηκε', mnNewTime: 'Νέα ώρα παραλαβής {time}', mnPickTime: 'Ώρα παραλαβής {time}',
       mnNow: 'τώρα', mnLanding: 'προσγείωση', mnTaxi: 'Το ταξί σας', mnCallBtn: 'Κλήση', mnWaitName: 'Όνομα και πινακίδα', mnWaitWhen: 'Μόλις πάει σε οδηγό',
       mnYellow: 'κίτρινο ταξί', mnSubTaken: 'Όνομα και πινακίδα του ταξί μόλις πάει σε οδηγό.', cfFlight: 'πτήση {code}', fcLandLow: 'προσγείωση',
@@ -2843,6 +3151,9 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       h1a: 'Πτήση και ταξί,', h1b: 'υπό έλεγχο.',
       tr1: 'Επίσημο κίτρινο ταξί', tr2: 'Μία τιμή, γνωστή από πριν', tr3: 'Όνομα και πινακίδα πριν μπείτε',
       back: 'Πίσω', stepOf: 'Βήμα {n} από {all}', stepOfShort: '{n} από {all}', n7: 'Επικοινωνία',
+      aoTitle: 'Κατεβάστε την εφαρμογή για καλύτερη ενημέρωση και παρακολούθηση του ταξί σας', ao1: 'Η κλήση γίνεται μέσω της εφαρμογής, χωρίς να χρειάζεται περιαγωγή στο κινητό σας.',
+      ao2: 'Οι ειδοποιήσεις είναι πιο διαδραστικές και άμεσες.', ao3: 'Ο εντοπισμός του ταξί λειτουργεί καλύτερα.', aoGet: 'Κατέβασμα εφαρμογής', aoSkip: 'Συνέχεια χωρίς εφαρμογή',
+      aoSoon: 'Η εφαρμογή δεν έχει βγει ακόμα στο Google Play· εδώ φαίνεται μόνο στην προεπισκόπηση.', ctErr: 'Δεν αποθηκεύτηκε. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά.',
       ctTitle: 'Πώς θέλετε να επικοινωνήσουμε μαζί σας;', ctPhone: 'Στο κινητό σας {phone}',
       ctNetSub: 'Μήνυμα και κλήση μέσω ίντερνετ', ctCall: 'Κανονική κλήση', ctCallSub: 'Σας καλούμε στο κινητό',
       ctRoaming: 'Βεβαιωθείτε ότι η περιαγωγή είναι ενεργή και δεν έχετε φραγή κλήσεων· αλλιώς δεν θα μπορούμε να σας καλέσουμε.',
@@ -2933,7 +3244,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       meetLabel: 'Παραλαβή μέσα από το αεροδρόμιο (+{m})', infoAria: 'Τι σημαίνει;',
       meetInfo: 'Απολαύστε την άφιξή σας. Σε αυτήν την παροχή, ερχόμαστε μέσα στο αεροδρόμιο να σας παραλάβουμε και να σας οδηγήσουμε στο όχημα.', bMeet: 'Παραλαβή μέσα από το αεροδρόμιο', tMeet: 'Παραλαβή μέσα από το αεροδρόμιο', apDep: 'Αεροδρόμιο Αθηνών, αναχωρήσεις',
       area: 'Περιοχή', areaPh: 'Περιοχή, ξενοδοχείο ή υπηρεσία', street: 'Οδός', streetPh: 'π.χ. Ερμού', streetPort: 'Πύλη ή πλοίο', streetPortPh: 'π.χ. Πύλη Ε7',
-      number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση για τον οδηγό (προαιρετικό)',   // v75: at the check it needs to say for whom (owner's words)
+      number: 'Αριθμός', numberPh: 'π.χ. 12', note: 'Σημείωση για τον οδηγό',   // v75: at the check it needs to say for whom (owner's words)
       noteKm: 'Σημείωση δείγματος: τα χιλιόμετρα είναι κατά προσέγγιση. Στην κανονική σελίδα θα τα μετράει ο χάρτης από τη διεύθυνση.',
       calPrev: 'Προηγούμενος μήνας', calNext: 'Επόμενος μήνας',
       legOpen: 'Διαθέσιμη', legFull: 'Πλήρες', fullTag: 'Πλήρες', dToday: 'Σήμερα', dTomorrow: 'Αύριο',
@@ -2988,9 +3299,18 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       mbAirport: 'Αεροδρόμιο', mbNew: 'Καταχωρήθηκε', mbArrived: 'Το ταξί έφτασε', mbOnboard: 'Σε διαδρομή', mbDone: 'Ολοκληρώθηκε', mbCancelled: 'Ακυρώθηκε',
       // v68 · «Οι κρατήσεις μου» (ο ιδιοκτήτης 11/12/2026 12:13–13:12, εικόνα design/mine/proposal-mine.png, «Ναι» 13:13)
       mbTaken: 'Σε οδηγό', mbStarted: 'Καθ’ οδόν', mbEta: 'Καθ’ οδόν · {n}′',
-      navHome: 'Αρχική', mlOdex: 'ODEX', mlYourDrv: 'Το ταξί σας', shareAria: 'Κοινοποίηση', shareText: 'Ταξί από και προς το αεροδρόμιο της Αθήνας, με κράτηση από πριν.', shareCopied: 'Ο σύνδεσμος αντιγράφηκε', mlMailSent: 'Σας στείλαμε email για επιβεβαίωση στο {email}', mlMailGo: 'Άνοιγμα',   // v71
+      navHome: 'Αρχική', mlOdex: 'ODEX', mlYourDrv: 'Το ταξί σας', mlCharged: 'Χρεώθηκε', shareAria: 'Κοινοποίηση', shareText: 'Ταξί από και προς το αεροδρόμιο της Αθήνας, με κράτηση από πριν.', shareCopied: 'Ο σύνδεσμος αντιγράφηκε', mlMailSent: 'Σας στείλαμε email για επιβεβαίωση στο {email}', mlMailGo: 'Άνοιγμα',   // v71
       mlSoon: 'Όνομα και πινακίδα του ταξί 30′ πριν το ραντεβού.',   // v72: ο ιδιοκτήτης 12/12 00:28 και η εικόνα design/flow2
-      mlMoreFrom: 'Πτήση, voucher και έξοδος', mlMoreMap: 'Ο χάρτης με το ταξί',   // v73: η εικόνα design/flow3
+      mlMoreFrom: 'Πτήση, voucher και έξοδος', mlMoreMap: 'Ο χάρτης με το ταξί',
+      // v86: η κάρτα της κράτησης (εικόνα odex-booking-proposal, ο ιδιοκτήτης 14/12)
+      v86n1: 'όνομα και πινακίδα θα έρθουν εδώ', v86n2: 'το ταξί σας είναι έτοιμο', v86n3f: 'το ταξί έρχεται στην έξοδό σας',
+      v86n3t: 'το ταξί έρχεται στη διεύθυνσή σας', v86n4: 'το ταξί σας περιμένει', v86exitW: 'ΕΞΟΔΟΣ', v86exitT: 'Βγείτε από την Έξοδο {n}',
+      v86exitQ: 'Εκτός Σένγκεν: Έξοδος 1 · Σένγκεν: Έξοδος 5', v86exitD: 'Περάστε τον πρώτο δρόμο και περιμένετε στη νησίδα. Το ταξί έρχεται εκεί.',
+      v86pickD: 'Το ταξί έρχεται σε αυτή τη διεύθυνση.', v86odexN: 'Μέχρι να εμφανιστεί ο οδηγός', v86map: 'Χάρτης', v86flSub: 'Η πτήση σας, το voucher και ο χάρτης',
+      v86flNone: 'Η πτήση σας', v86cancel: 'Ακύρωση', v86call: 'Κλήση', v86det: 'Λεπτομέρειες κράτησης', v86code: 'Κωδικός',
+      v87s1: 'Καταχω\u00ADρήθηκε', v87s2: 'Ανατέ\u00ADθηκε', v87s3: 'Ξεκίνη\u00ADσε', v87s4: 'Έφτα\u00ADσε', v87steps: 'Πρόοδος της κράτησης',   // v87: σπάνε με παύλα όταν δεν χωρούν
+      v87eta: 'Φτάνει σε {n}′', v87exitD: 'Περιμένετε στη νησίδα', v87odexN: 'Ο οδηγός εμφανίζεται 30′ πριν', v87det: 'Λεπτομέρειες',
+      v87pF: 'πτήση, voucher', v87pP: 'πληρωμή', v87pC: 'ακύρωση',   // v73: η εικόνα design/flow3
       mlIos: 'Για ειδοποιήσεις στο iPhone: «Κοινοποίηση» → «Προσθήκη στην οθόνη Αφετηρίας», και ανοίξτε τη σελίδα από το εικονίδιο.',   // v73
       mlTitle: 'Οι κρατήσεις μου', mlKeep: 'Οι κρατήσεις μένουν σε αυτό το κινητό.',
       mlMsg: 'Μήνυμα', mlCall: 'Τηλέφωνο', mlCtDrv: 'Επικοινωνία με τον οδηγό', mlCtOdex: 'Επικοινωνία με το ODEX (ώσπου να πάει σε οδηγό)',
@@ -3089,7 +3409,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       sc5t: 'Your taxi is waiting', sc5s: 'At the exit, when you come out.', sc6t: 'By a professional taxi driver', sc6s: 'We know how to get every pick-up right.',
       sc2a: 'Syntagma, Athens', sc2b: 'Tomorrow · 14:35 · flight A3 1663', sc2c: 'Flat fare', sc2d: 'Booked',
       sc3a: 'Milan → Athens', sc3b: 'landing', sc3c: 'Driver notified', sc3d: 'New pick-up time 15:20', sc3e: 'now',
-      sc4i: 'GP', sc4p: 'TAE 1234', sc4a: 'Giorgos P.', sc4b: 'Skoda Octavia · yellow taxi', sc4c: 'Digital voucher', sc4d: 'Digital taxi voucher · AIA, Exit 5',
+      sc4i: 'GP', sc4p: 'TAE 1234', sc4a: 'Giorgos P.', sc4b: 'Skoda Octavia', sc4c: 'Digital voucher', sc4d: 'Digital taxi voucher · AIA, Exit 5',
       sc5a: 'Exit 5', sc5b: '', sc6a: 'Built to be the most reliable taxi at the airport.', storyAria: 'ODEX in six pictures', spVer: 'Version',
       trk1: 'Booked', trk2: 'Assigned', trk3: 'On its way', trk4: 'Arrived',
       mnFlTitle: 'Flight check', mnFlAt: 'updated {time}', mnTold: 'Driver notified', mnNewTime: 'New pick-up time {time}', mnPickTime: 'Pick-up time {time}',
@@ -3099,6 +3419,9 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       h1a: 'Flight and taxi,', h1b: 'under control.',
       tr1: 'Official yellow taxi', tr2: 'One price, known in advance', tr3: 'Name and plate before you get in',
       back: 'Back', stepOf: 'Step {n} of {all}', stepOfShort: '{n} of {all}', n7: 'Contact',
+      aoTitle: 'Download the app for better updates and tracking of your taxi', ao1: 'Calls go through the app, with no roaming needed on your phone.',
+      ao2: 'Notifications are more interactive and immediate.', ao3: 'Taxi tracking works better.', aoGet: 'Download the app', aoSkip: 'Continue without the app',
+      aoSoon: 'The app is not on Google Play yet; it shows here only on the preview.', ctErr: 'Not saved. Check your connection and press again.',
       ctTitle: 'How should we contact you?', ctPhone: 'On your mobile {phone}',
       ctNetSub: 'Message and call over the internet', ctCall: 'Normal call', ctCallSub: 'We call your mobile',
       ctRoaming: 'Make sure roaming is on and calls are not barred; otherwise we will not be able to call you.',
@@ -3185,7 +3508,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       meetLabel: 'Pick-up inside the airport (+{m})', infoAria: 'What does this mean?',
       meetInfo: 'Enjoy your arrival. With this service, the driver comes inside the airport to meet you and walks you to the car.', bMeet: 'Pick-up inside the airport', tMeet: 'Pick-up inside the airport', apDep: 'Athens Airport, departures',
       area: 'Area', areaPh: 'Area, hotel or service', street: 'Street', streetPh: 'e.g. Ermou', streetPort: 'Gate or ship', streetPortPh: 'e.g. Gate E7',
-      number: 'Number', numberPh: 'e.g. 12', note: 'Note for the driver (optional)',
+      number: 'Number', numberPh: 'e.g. 12', note: 'Note for the driver',
       noteKm: 'Sample note: distances are approximate. On the real page the map will measure them from the address.',
       calPrev: 'Previous month', calNext: 'Next month',
       legOpen: 'Available', legFull: 'Fully booked', fullTag: 'Full', dToday: 'Today', dTomorrow: 'Tomorrow',
@@ -3239,9 +3562,18 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       mineTitle: 'My booking', mineLoading: 'Loading…', mineDrop: 'Delete', mineDel: 'Delete', mineDeleted: 'Booking deleted', mineUndo: 'Undo',
       mbAirport: 'Airport', mbNew: 'Booked', mbArrived: 'Taxi arrived', mbOnboard: 'On board', mbDone: 'Completed', mbCancelled: 'Cancelled',
       mbTaken: 'Driver assigned', mbStarted: 'On its way', mbEta: 'On its way · {n}′',
-      navHome: 'Home', mlOdex: 'ODEX', mlYourDrv: 'Your driver', shareAria: 'Share', shareText: 'Taxi to and from Athens airport, booked in advance.', shareCopied: 'Link copied', mlMailSent: 'We sent a confirmation email to {email}', mlMailGo: 'Open',   // v71
+      navHome: 'Home', mlOdex: 'ODEX', mlYourDrv: 'Your driver', mlCharged: 'Charged', shareAria: 'Share', shareText: 'Taxi to and from Athens airport, booked in advance.', shareCopied: 'Link copied', mlMailSent: 'We sent a confirmation email to {email}', mlMailGo: 'Open',   // v71
       mlSoon: 'The name and plate of your taxi 30′ before pick-up.',   // v72
-      mlMoreFrom: 'Flight, voucher and exit', mlMoreMap: 'The map with your taxi',   // v73
+      mlMoreFrom: 'Flight, voucher and exit', mlMoreMap: 'The map with your taxi',
+      // v86
+      v86n1: 'name and plate will show here', v86n2: 'your taxi is ready', v86n3f: 'your taxi is coming to your exit',
+      v86n3t: 'your taxi is coming to your address', v86n4: 'your taxi is waiting', v86exitW: 'EXIT', v86exitT: 'Go out at Exit {n}',
+      v86exitQ: 'Non-Schengen: Exit 1 · Schengen: Exit 5', v86exitD: 'Cross the first road and wait on the island. Your taxi comes there.',
+      v86pickD: 'Your taxi comes to this address.', v86odexN: 'Until your driver shows here', v86map: 'Map', v86flSub: 'Your flight, the voucher and the map',
+      v86flNone: 'Your flight', v86cancel: 'Cancel', v86call: 'Call', v86det: 'Booking details', v86code: 'Code',
+      v87s1: 'Booked', v87s2: 'Assigned', v87s3: 'On its way', v87s4: 'Arrived', v87steps: 'Booking progress',
+      v87eta: 'Arrives in {n}′', v87exitD: 'Wait on the island', v87odexN: 'Your driver shows here 30′ before', v87det: 'Details',
+      v87pF: 'flight, voucher', v87pP: 'payment', v87pC: 'cancellation',   // v73
       mlIos: 'For notifications on iPhone: «Share» → «Add to Home Screen», then open the page from its icon.',   // v73
       mlTitle: 'My bookings', mlKeep: 'Your bookings stay on this phone.',
       mlMsg: 'Message', mlCall: 'Call', mlCtDrv: 'Contact your driver', mlCtOdex: 'Contact ODEX (until a driver has it)',
@@ -3321,9 +3653,9 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
   };
 
   var STORE_KEY = 'tripfinder-sample-v1';
-  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '80', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
+  var BACKEND = { url: 'https://yrfowznimigzwfdxvgni.supabase.co', key: 'sb_publishable_J8zuHpei58lHaTrmha-zVg_DvRgK8W-', test: true, version: '87', vapid: 'BNJ8_953XUJ8eog5L-VSrgmM8CK_a8cvGWi2l6if39nyMQemqV_6I2gYsqA1F7QKkwvlBYe48_V3gauuaAQqXno' };
   // The public pages: one address per language ({ lang, title: { el, en } }). The address decides the language.
-  var PAGE = {"lang": "en", "title": {"el": "Trip Finder · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "Trip Finder · Athens airport taxi (test)"}};
+  var PAGE = {"lang": "en", "title": {"el": "ODEX · ταξί αεροδρομίου Αθήνας (δοκιμαστική)", "en": "ODEX · Athens airport taxi (test)"}};
   var MINE_KEY = 'tripfinder-my-bookings';
   var MINE = { secret: '', data: null, err: '', msg: '', ask: false, busy: false, timer: 0, gen: 0, pushBusy: false, pushMsg: '' };   // «Η κράτησή μου» on screen
   var PUSH_AUTO = {};   // v41: bookings whose notifications were turned on by themselves (once each)
@@ -4039,14 +4371,15 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
   // beforehand. With a call: roaming on and no call barring. With Viber or WhatsApp: the internet on when they arrive.
   var CONTACTS = ['viber', 'whatsapp', 'call'];
   function contactName(c, lang) { return c === 'viber' ? 'Viber' : c === 'whatsapp' ? 'WhatsApp' : c === 'call' ? I18N[lang || S.lang].ctCall : ''; }
+  // v83: on the screen after «Ολοκλήρωση» (AFTER), for the booking just made, no longer a step of the form
   function renderContact() {
-    var c = F.contact, pi = phoneInfo($('phone').value, F.country);
+    var c = AFTER.contact, b = AFTER.b, tel = b ? (b.phoneIntl || b.phone || '') : '';
     CONTACTS.forEach(function (k) { $('ct-' + k).checked = c === k; });
-    $('ct-phone').textContent = pi.intl ? t('ctPhone').replace('{phone}', pi.intl) : '';
-    $('ct-phone').hidden = !pi.intl;
+    $('ct-phone').textContent = tel ? t('ctPhone').replace('{phone}', tel) : '';
+    $('ct-phone').hidden = !tel;
     $('ct-call-note').hidden = c !== 'call';
     $('ct-net-note').hidden = c !== 'viber' && c !== 'whatsapp';
-    $('ct-net-text').textContent = t(F.dir === 'to' ? 'ctNetTo' : 'ctNetFrom');
+    $('ct-net-text').textContent = t(b && b.dir === 'to' ? 'ctNetTo' : 'ctNetFrom');
   }
 
   function peopleFull() { return F.pax + F.kids >= T.maxPeople; }
@@ -4141,6 +4474,8 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
   }
   var ICON_TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
   function bellKey() {
+    var app = appBellKey();   // v85: μέσα στην εφαρμογή ODEX οι ειδοποιήσεις είναι της εφαρμογής
+    if (app) return app;
     if (!pushCan() || (isIOS() && !standalone())) return 'rvBellPage';
     return Notification.permission === 'granted' ? 'rvBellOn' : (Notification.permission === 'denied' ? 'rvBellPage' : 'rvBellAsk');
   }
@@ -4163,7 +4498,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       rvPoint(L.fDrop, e.drop, b.dir === 'from' ? note : '', 1, b.dir === 'from' ? gl : '', b.dir === 'from' && addrOk());
     $('rv-when').innerHTML = ICON6.cal + '<span>' + esc(dayLong(b.date)) + ' · <b>' + esc(b.time) + '</b> <small>' + esc(t('tmGreek')) + '</small></span>';
     $('rv-who').innerHTML = '<div class="rv-row">' + ICON6.users + '<span>' + esc(fmtPeople(b.pax, b.kids, lang) + ' · ' + (b.bagsL || b.bagsS ? fmtBags(b.bagsL, b.bagsS, lang) : t('rvNoBags'))) + '</span></div>' +
-      '<div class="rv-row">' + ICON6.id + '<span><b>' + esc(b.name) + '</b> · ' + esc(contactName(b.contact, lang)) + ' · <span class="nw">' + esc(b.phoneIntl || b.phone) + '</span></span></div>' +
+      '<div class="rv-row">' + ICON6.id + '<span><b>' + esc(b.name) + '</b>' + (b.contact ? ' · ' + esc(contactName(b.contact, lang)) : '') + ' · <span class="nw">' + esc(b.phoneIntl || b.phone) + '</span></span></div>' +
       (b.email ? '<div class="rv-row">' + ICON6.mail + '<span class="em-addr">' + esc(b.email) + '</span></div>' : '');   // v67
     // v45: free cancellation up to 2 hours before from the airport, 1 hour to the airport
     $('rv-ok').innerHTML = (b.dir === 'from' ? ['rvOk1', 'rvOk2'] : ['rvOk1To']).map(function (k) { return '<li>' + ICON_TICK + '<span>' + esc(t(k)) + '</span></li>'; }).join('');
@@ -4201,7 +4536,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
 
   function renderCustomer() {
     renderAddr(); renderDirMode(); renderFlightMode(); renderFlightInfo(); renderPayMode(); renderNameMode(); renderCal('cal', 'customer'); renderDateOut(); renderTimes(); renderSteppers(); renderMeter(); renderTariff();
-    renderReview(); renderConfirm(); renderMine(); renderMineBar(); renderSave(); renderContact(); renderEmailSug();
+    renderReview(); renderConfirm(); renderMine(); renderMineBar(); renderSave(); renderContact(); renderAfter(); renderEmailSug();
     renderSteps();
     liveValidate();
   }
@@ -4766,13 +5101,14 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
 
   // The booking panel shows one step at a time. The yellow button checks that step and moves on.
   // v44 (owner, 1/12/2026 23:46): the luggage comes before the time, so the pick-up suggested from the flight is right
-  // from the start; then the details and how we contact the passenger (Viber / WhatsApp / call); the check is step 8.
+  // from the start; then the details. v83 (owner 13/12/2026): how we contact the passenger (Viber / WhatsApp / call) left the
+  // form: it comes after «Ολοκλήρωση» (afterBooked). Six steps; the check is step 7.
   // Step n shows the pane PANE[n]; the panes keep their old numbers (1 day, 2 time, 3 route, 4 people, 5 luggage, 6 details).
-  var STEPS = 7;
-  var PANE = [0, 3, 1, 4, 5, 2, 6, 7];
-  var STEP_NAME = ['', 'n1', 'n2', 'n4', 'n5', 'n3', 'n6', 'n7'];
+  var STEPS = 6;
+  var PANE = [0, 3, 1, 4, 5, 2, 6];
+  var STEP_NAME = ['', 'n1', 'n2', 'n4', 'n5', 'n3', 'n6'];
   var LUGGAGE_STEP = 4;
-  var STEP_FIELDS = { 1: ['dir', 'flight', 'area', 'street', 'number'], 2: ['date'], 3: [], 4: ['pay'], 5: ['time'], 6: ['name', 'phone', 'email', 'who'], 7: ['contact'] };
+  var STEP_FIELDS = { 1: ['dir', 'flight', 'area', 'street', 'number'], 2: ['date'], 3: [], 4: ['pay'], 5: ['time'], 6: ['name', 'phone', 'email', 'who'] };
   function stepOf(field) {
     for (var n = 1; n <= STEPS; n++) if (STEP_FIELDS[n].indexOf(field) !== -1) return n;
     return 1;
@@ -4787,7 +5123,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     return STEP_FIELDS[n].every(function (f) { return !c[f]; });
   }
 
-  // v44: «Βήμα n από 8», the name of the step, a bar of segments and «Πίσω» (design 1/12/2026)
+  // v44: «Βήμα n από 8» (v83: από 7), the name of the step, a bar of segments and «Πίσω» (design 1/12/2026)
   function renderSteps() {
     var n, bar = $('wz-bar').children;
     for (n = 1; n <= STEPS; n++) $('pane-' + PANE[n]).hidden = n !== F.step;
@@ -4795,7 +5131,6 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     $('wz-count').textContent = t('stepOf').replace('{n}', F.step).replace('{all}', STEPS + 1);
     $('wz-back').hidden = F.step <= 1;
     for (n = 0; n < bar.length; n++) bar[n].className = n < F.step ? 'is-on' : '';
-    if (F.step === STEPS) renderContact();
   }
 
   function go(n, align) {
@@ -4906,7 +5241,11 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
 
   function onViewport() {
     var w = window.innerWidth, h = freeHeight();
+    var turned = !!VP.w && w !== VP.w;
     if (w !== VP.w) { VP.w = w; VP.base = h; VP.kb = 0; }   // first run, or the phone was turned
+    // v87: the phone turned (or the window changed width) in the middle of a booking: the card back in its place. The browser used
+    // to keep it there by itself; with the form above the closed «Παροχές», «Τιμοκατάλογος» and «Πώς γίνεται» it no longer does.
+    if (turned && !typing && !LIST.open && (PANEL === 'review' || PANEL === 'save' || (PANEL === 'form' && F.step > 1))) settleSoon(true);
     if (h > VP.base) VP.base = h;
     var open = VP.base - h > KB_MIN;
     if (open) VP.kb = VP.kb ? Math.min(VP.kb, h) : h;   // the tallest keyboard seen decides, so the layout stays the same from field to field
@@ -4956,7 +5295,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     list[at + 1].focus({ preventScroll: true });
   }
 
-  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who', 'contact'];
+  var ALL_FIELDS = ['date', 'time', 'dir', 'flight', 'area', 'street', 'number', 'pay', 'name', 'phone', 'email', 'who'];
 
   function checks(v) {
     var nowMs = athensNowMs(), dateOk = !!v.date && dayStatus(v.date, nowMs) === 'open';
@@ -4970,7 +5309,6 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       date: dateOk ? null : 'errDate',
       time: dateOk && v.time && timeChoices(v.date, nowMs).indexOf(v.time) !== -1 ? null : 'errTime',
       flight: v.dir !== 'from' || (/\d/.test(v.flight) && v.flight.replace(/\s/g, '').length >= 3) ? null : 'errFlight',
-      contact: v.contact === 'viber' || v.contact === 'whatsapp' || v.contact === 'call' ? null : 'errContact',
       pay: v.dir !== 'to' || v.pay === 'cash' || v.pay === 'card' ? null : 'errPay',
       name: /\d/.test(v.name) ? 'errNameDigits' : (letters >= 2 ? null : 'errName'),
       who: v.tick ? null : 'errWho',
@@ -4999,10 +5337,12 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     $('book-card').classList.toggle('is-review', which === 'review');
     $('book-card').classList.toggle('is-mine', which === 'mine');
     $('book-card').classList.toggle('is-save', which === 'save');
+    $('book-card').classList.toggle('is-after', which === 'after');   // v83
     $('booking-form').hidden = which !== 'form';
     $('review').hidden = which !== 'review';
     $('save').hidden = which !== 'save';
     $('confirm').hidden = which !== 'confirm';
+    $('after').hidden = which !== 'after';
     $('mine').hidden = which !== 'mine';
     if (which !== 'mine') { clearTimeout(MINE.timer); MINE.secret = ''; MINE.gen++; mapDrop(); }   // stops asking the server
     renderMineBar();
@@ -5016,7 +5356,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
      Only the first screen (the list, or the form's first step) leaves the page. A step is added only right after a tap
      (browsers skip steps a page adds by itself); each step says which screen it is, and the steps of a booking already made,
      or of a visit before the page opened again, lead straight back to the first screen. */
-  var NAV = { d: 0, stack: [], k: 1, id: 'v70.' + Date.now().toString(36), popping: false, quiet: false, qt: 0, top: false };
+  var NAV = { d: 0, stack: [], k: 1, id: 'v70.' + Date.now().toString(36), popping: false, quiet: false, qt: 0, top: false, list: false };
   function navNow() {   // the screen now shown, as a step of the history
     if (PANEL === 'mine') return { v: 'mine', s: MINE.secret };
     if (PANEL === 'confirm') return { v: 'confirm', ref: lastBooking ? lastBooking.id : '' };
@@ -5052,6 +5392,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       NAV.quiet = false; navSync();
       // v71: the browser puts the page back where that step was left (at the form); after a booking its card is on top
       if (NAV.top) { NAV.top = false; window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
+      navListAfter();   // v87
       return;
     }
     NAV.popping = true;
@@ -5129,10 +5470,16 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     else if (mode === 'mine') { if (!navBackToV('list')) navList(); }   // a booking → «Οι κρατήσεις μου»
     else if (!navBackToV('form')) navHomePage();                      // → «Αρχική»
   }
+  function navListAfter() {   // v87: after a booking, «Οι κρατήσεις μου» as the step after the home page
+    if (!NAV.list) return;
+    NAV.list = false;
+    navPush();
+    navList();
+  }
   function navDrop(top) {   // the screens above the first one are gone (a booking made): its steps go too
     if (!NAV.d) { navSync(); return; }
     NAV.quiet = true; NAV.top = !!top; clearTimeout(NAV.qt);
-    NAV.qt = setTimeout(function () { NAV.quiet = false; NAV.top = false; }, 1500);
+    NAV.qt = setTimeout(function () { NAV.quiet = false; NAV.top = false; navListAfter(); }, 1500);   // v87: the list even if the browser said nothing
     history.go(-NAV.d);
   }
   function navStart() {   // as the page opens (again): its first screen; the steps of a visit before lead back to it
@@ -5680,7 +6027,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
      The arrivals hall with the exit, the kerb, the first road with its crossing, the island where the passenger waits, the
      second road where the taxi pulls in. A drawing of the order of the steps, not of the exact spot. Only the exit changes. */
   function diagramSvg(exitText, id) {
-    var wait = t('mnWait'), hall = t('diaHall'), hall2 = t('diaHall2'), sw = Math.max(64, Math.round(exitText.length * 6.9 + 18)), pw = Math.round(wait.length * 5.7 + 18);
+    var wait = t('mnWait'), hall = t('diaHall'), hall2 = t('diaHall2'), sw = Math.max(64, Math.round(exitText.length * 6.9 + 18)), pw = Math.round(wait.length * 7 + 20);   // v86: γράμματα 12
     function tx(x, y, str, cls, a) { return '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (a ? ' ' + a : '') + '>' + esc(str) + '</text>'; }
     var h = '<svg viewBox="0 0 334 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t('diaAria')) + '">';
     h += '<rect class="dw-bg" width="334" height="176"/>';
@@ -5701,7 +6048,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     h += '<g class="dw-ppl" transform="translate(134 82.5) scale(1.42)"><g fill="currentColor"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/>' +
       '<g transform="translate(11 0)"><circle cx="5" cy="3" r="2.6"/><path d="M2.4 7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.6H7.6V25H5.6v-7.2h-.8V25H2.8v-9.7H.7V8.7A1.7 1.7 0 0 1 2.4 7z"/></g>' +
       '<rect x="22.5" y="14.5" width="6.5" height="10" rx="1.2"/><rect x="24.7" y="11.6" width="2" height="3.2" rx=".6"/><circle cx="23.8" cy="25.3" r=".85"/><circle cx="27.7" cy="25.3" r=".85"/></g></g>';
-    h += '<rect class="dw-pill" x="182" y="106.5" width="' + pw + '" height="15" rx="7.5"/>' + tx(182 + pw / 2, 117.2, wait, 'dw-pt', 'text-anchor="middle"');
+    h += '<rect class="dw-pill" x="182" y="105" width="' + pw + '" height="18" rx="9"/>' + tx(182 + pw / 2, 118.3, wait, 'dw-pt', 'text-anchor="middle"');
     h += '<g transform="translate(254 121) scale(1.28)"><rect x="25.5" y="-1.6" width="16" height="6.4" rx="1.5" fill="#fff" stroke="#16181B" stroke-width=".7" stroke-opacity=".5"/>' +
       '<text x="33.5" y="3.3" text-anchor="middle" font-size="5" font-weight="800" fill="#16181B" letter-spacing=".2">TAXI</text>' +
       '<path fill="#FFC800" d="M2 19.5c0-3 1.7-4.6 4.6-5l10.6-1.6 6-6.1c1.2-1.2 2.7-1.8 4.4-1.8h12.8c1.8 0 3.4.7 4.6 1.9l5.2 5.4 7.4 1.2c2.6.4 4.4 2.3 4.4 4.9v2.6c0 1.2-.9 2.1-2.1 2.1H4.1C2.9 23.1 2 22.2 2 21z"/>' +
@@ -6150,7 +6497,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     clearTimeout(MB.poll);
     MB.poll = setTimeout(function () {
       MB.poll = 0;
-      if (PANEL !== 'form' || LIST.open || document.hidden) { mbPoll(false); return; }
+      if (PANEL !== 'form' || document.hidden) { mbPoll(false); return; }   // v87: also in «Οι κρατήσεις μου», where the box is now
       api('tf_my_booking', { p_secret: b.secret }, 12000).then(function (d) {
         if (d && d.ok && d.email) {
           var s2 = mbFeed(b.secret, d.ref, d.email, !!d.email_ok, d.email_sent !== false, !!d.meet);
@@ -6267,7 +6614,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
      when the page opens: the page as before, with these cards above the form. Asked again every 20″ while a taxi is on its way. */
   var MINE_SUM = { by: {}, at: 0, busy: false, timer: 0, ok: false, key: '' };
   var PANEL = 'form';
-  var LIST = { open: false, ask: '', busy: '', err: {} };   // v71: «Οι κρατήσεις μου» on screen (from the button at the top); v73: cancel in the card
+  var LIST = { open: false, ask: '', busy: '', err: {}, det: {} };   // v71: «Οι κρατήσεις μου» on screen (from the button at the top); v73: cancel in the card
   var ML_ICON = {
     back: ic6('<path d="M15 5l-7 7 7 7"/>'),
     go: ic6('<path d="M9.5 6l6 6-6 6"/>'),
@@ -6410,6 +6757,16 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
   }
   // v73 (image design/flow3, owner 12/12 12:51): full: the card of «Οι κρατήσεις μου», with everything the booking's page had
   // (where, people · luggage, free cancellation, «Ακύρωση κράτησης»); else the short card of the home page, whose tap opens the list
+  // v81 (owner 12/12 20:01): the completed booking shows what the driver collected and, next to it, the estimate the passenger
+  // saw when booking. 'charged' = the final amount of «Ολοκλήρωση» (the same as «Είσπραξε στο ταξί» in the driver's app).
+  function listCharged(r) {
+    var v = r.charged == null ? NaN : +r.charged;
+    if (!(v > 0)) return '';
+    var q = r.shown && typeof r.shown === 'object' && r.shown.type !== 'meter' && +r.shown.from > 0 ? r.shown : null;
+    var est = q ? ' · ' + t(q.type === 'flat' ? 'meterFlat' : 'meterEst') + ' ' + fmtPrice({ type: q.type, from: +q.from, to: +(q.to || q.from) }, S.lang) : '';
+    return '<div class="ml-pay ml-paid"><p>' + (r.pay === 'cash' ? ML_ICON.cash : ML_ICON.card) + '<span>' + esc(t('mlCharged')) + ' <b>' +
+      esc(fmtMoney(v, S.lang)) + '</b>' + esc(est) + '</span></p></div>';
+  }
   function listCard(x, r, full) {
     var sec = esc(x.secret), ref = esc(x.ref), dir = (r ? r.dir : x.dir) === 'from' ? 'from' : 'to';
     var when = '<span>' + esc(dayLabel(String((r && r.date) || x.date)) + ' · ' + ((r && r.time) || x.time) + ' · ' + x.ref) + '</span>';
@@ -6422,34 +6779,97 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       esc(chip[1]) + '</em></div>';
     if (r.status === 'cancelled' || r.status === 'done') {
       return '<div class="ml-card is-over" data-ref="' + ref + '">' + head + '<div class="ml-route">' + route + '</div><div class="ml-when">' + when +
-        '<button type="button" class="ml-del" data-drop="' + sec + '">' + ML_ICON.bin + '<span>' + esc(t('mineDel')) + '</span></button></div></div>';
+        '<button type="button" class="ml-del" data-drop="' + sec + '">' + ML_ICON.bin + '<span>' + esc(t('mineDel')) + '</span></button></div>' +
+        (r.status === 'done' ? listCharged(r) : '') + '</div>';
     }
-    // v72: the driver once the server shows him (30′ before); before, «Σε οδηγό» says when, and ODEX answers
+    // v87 (owner 14/12/2026 16:09–16:34, image odex-card-combo: «με μία ματιά»): when; the four phases with their words
+    // (Καταχωρήθηκε · Ανατέθηκε · Ξεκίνησε · Έφτασε) and, on its way, in how long it comes and the map; where to go out (or
+    // where the taxi comes); who comes, with «Μήνυμα» / «Κλήση». All the rest in the closed «Λεπτομέρειες». (v86: odex-booking-proposal.)
     var st = listMailSt(x), drv = n >= 2 && r.card ? r.card : null, tel = telOf(drv ? drv.phone : (mineOpen(r) ? r.odex_phone : ''));
-    var h = '<div class="ml-card" data-ref="' + ref + '"' + (full ? '' : ' data-list="1" role="link" tabindex="0"') + '>' + head +
-      '<div class="ml-route">' + route + (full ? '' : ML_ICON.go.replace('class="ic6"', 'class="ic6 ml-go"')) + '</div>' +
-      '<div class="ml-when">' + when + (drv && listChanged(x) ? '<span class="ml-chg">' + esc(t('mlChg')) + '</span>' : '') + '</div>' +
-      (!drv && n >= 2 && mineOpen(r) ? '<p class="ml-soon">' + esc(t('mlSoon')) + '</p>' : '') + trackHtml(n) +
-      '<div class="ml-pay"><p>' + (r.pay === 'cash' ? ML_ICON.cash : ML_ICON.card) + '<span>' + esc(minePay(r)) + '</span></p></div>';
-    if (drv) h += drvBlock(drv);   // v78 (owner 12/12 16:15): from the half hour the card shows the taxi too: name, car, plate
-    if (tel) h += contactRow(drv ? t('mlYourDrv') : t('mlOdex'), r.contact, tel);   // the owner 12:51 (11/12): always in view
-    return h + listMailLine(st) + (full ? listMore(x, r) : '') + '</div>';
+    var live = mineLive(r), day = dayLabel(String(r.date || x.date)), hm = r.time || x.time;
+    var h = '<div class="ml-card v87c' + (full ? '' : ' is-short') + '" data-ref="' + ref + '"' + (full ? '' : ' data-list="1" role="link" tabindex="0"') + '>' +
+      '<div class="ml-top"><p class="ml-when2"><b>' + esc(hm) + '</b><span>· ' + esc(day) + '</span></p>' +
+      (full ? '' : ML_ICON.go.replace('class="ic6"', 'class="ic6 ml-go"')) + '</div>' +
+      '<p class="ml-sub"><span>' + esc(listRoute(r, x)) + '</span></p>' +
+      (drv && listChanged(x) ? '<p class="ml-chg">' + esc(t('mlChg')) + '</p>' : '') +
+      v87Steps(n, r, full && live, sec) + v86Where(r, x) + v87Who(r, drv, tel);
+    // the email line only while there is something to do (not confirmed: it lights up three times, v79) or just confirmed: under the
+    // card's essentials, not hidden in «Λεπτομέρειες»
+    return h + (full ? listMailLine(st) + listMore(x, r) : '') + '</div>';
   }
-  function listMore(x, r) {   // v73: the rest of the full card
-    var sec = esc(x.secret), from = r.dir === 'from', live = mineLive(r), busy = LIST.busy === x.secret, err = LIST.err[x.secret];
-    var h = '<div class="ml-dl">' + detailsHtml(r, mineBooking(r), x, S.lang) + '</div>';
-    // the booking's page only when it has more to show: the flight, the voucher and the exit; the map in the last half hour
-    if (from || live) h += '<button type="button" class="ml-xt" data-open="' + sec + '">' + (live ? ML_ICON.map : ML_ICON.plane) + '<span>' +
-      esc(t(live ? 'mlMoreMap' : 'mlMoreFrom')) + '</span>' + ML_ICON.go + '</button>';
-    if (mineOpen(r)) {   // as the server's can_cancel
+  function listMore(x, r) {   // v87: everything else, in the closed «Λεπτομέρειες» (owner 16:09: «τα υπόλοιπα κρύψ' τα»)
+    var sec = esc(x.secret), from = r.dir === 'from', busy = LIST.busy === x.secret, err = LIST.err[x.secret], pay = v86Pay(r);
+    var drv = minePhase(r) >= 2 && r.card ? r.card : null, can = mineOpen(r), h = '<div class="ml-lines">';
+    // the booking's page: the flight, the voucher, the exit drawing and, in the last half hour, the map
+    if (from) h += '<button type="button" class="ml-line" data-open="' + sec + '"><span class="ml-ric">' + ML_ICON.plane + '</span><span class="ml-rt"><b>' +
+      esc(r.flight ? flCode(r.flight) : t('v86flNone')) + '</b><span>' + esc(t('v86flSub')) + '</span></span>' + ML_ICON.go + '</button>';
+    h += '<div class="ml-line"><span class="ml-ric">' + (r.pay === 'cash' ? ML_ICON.cash : ML_ICON.card) + '</span><span class="ml-rt"><b>' + esc(pay[0]) + '</b>' +
+      (pay[2] ? '<span>' + esc(pay[2]) + '</span>' : '') + '</span>' + (pay[1] ? '<b class="ml-rv">' + esc(pay[1]) + '</b>' : '') + '</div></div>';
+    h += '<div class="ml-dl">' + detailsHtml(r, mineBooking(r), x, S.lang) +
+      (r.name ? '<p class="is-name">' + ICON6.id + '<span>' + esc(r.name) + '</span></p>' : '') +
+      (drv && (drv.car || drv.plate) ? '<p class="is-car">' + V87_CAR + '<span>' + esc([drv.car, drv.plate].filter(Boolean).join(' · ')) + '</span></p>' : '') +
+      '<p class="is-code">' + V86_TAG + '<span>' + esc(t('v86code')) + ' ' + esc(x.ref) + '</span></p></div>';
+    if (can) {   // as the server's can_cancel
       var free = mineLate(r) ? '' : mineFreeLine(r, x), gone = !!free && free.indexOf(t('mineFreeOver').split('{time}')[0]) === 0;   // v45: when late, «Σε οδηγό» says it is free
-      if (free) h += '<p class="ml-free' + (gone ? ' is-gone' : '') + '">' + (gone ? ICON6.clock : ICON6.check) + '<span>' + esc(free) + '</span></p>';   // ended: no green ✓
-      h += LIST.ask === x.secret ? '<div class="ml-ask" role="group"><p>' + esc(t('mineAsk')) + '</p><div><button type="button" class="ml-stop" data-yes="' + sec + '"' +
+      if (LIST.ask === x.secret) {
+        h += '<div class="ml-ask" role="group"><p>' + esc(t('mineAsk')) + '</p><div><button type="button" class="ml-stop" data-yes="' + sec + '"' +
           (busy ? ' disabled' : '') + '>' + esc(t(busy ? 'mineCancelling' : 'mineYes')) + '</button><button type="button" class="ml-no" data-no="1"' + (busy ? ' disabled' : '') + '>' +
-          esc(t('mineNo')) + '</button></div></div>'
-        : '<button type="button" class="ml-stop" data-ask="' + sec + '">' + esc(t('mineCancel')) + '</button>';
+          esc(t('mineNo')) + '</button></div></div>';
+      } else {
+        h += '<div class="ml-foot">' + (free ? '<p class="ml-free' + (gone ? ' is-gone' : '') + '">' + (gone ? ICON6.clock : ICON6.check) + '<span>' + esc(free) + '</span></p>' : '<span></span>') +
+          '<button type="button" class="ml-stop is-text" data-ask="' + sec + '">' + esc(t('v86cancel')) + '</button></div>';
+      }
     }
-    return h + (err ? '<p class="ml-err" role="alert">' + esc(t(err)) + '</p>' : '');
+    var what = [from ? t('v87pF') : '', t('v87pP'), can ? t('v87pC') : ''].filter(Boolean).join(', ');
+    return '<details class="ml-det" data-ref="' + esc(x.ref) + '"' + (LIST.det[x.ref] || LIST.ask === x.secret ? ' open' : '') + '><summary><span>' + esc(t('v87det')) +
+      '<small>' + esc(what.charAt(0).toUpperCase() + what.slice(1)) + '</small></span></summary>' + h + '</details>' +
+      (err ? '<p class="ml-err" role="alert">' + esc(t(err)) + '</p>' : '');
+  }
+  // v86: the pieces of the card
+  var V86_TAG = ic6('<path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7l8.3 8.3a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0z"/><circle cx="8" cy="8" r="1.4"/>');
+  var V87_CAR = ic6('<path d="M5 16.5h14v-4l-2.2-5H7.2L5 12.5zM5 12.5h14"/><circle cx="8.2" cy="16.6" r="1.7"/><circle cx="15.8" cy="16.6" r="1.7"/>');
+  // v87: the four phases with their words (owner 16:09), done in green with a tick, the current one in blue; the long words
+  // break with a hyphen when they do not fit (large text, small phones). On its way: in how long it comes; the map in the last half hour.
+  function v87Steps(n, r, map, sec) {
+    var k = r.status === 'onboard' ? 5 : Math.max(1, Math.min(4, n)), h = '<ol class="v7-steps" aria-label="' + esc(t('v87steps')) + '">', e, when = '';
+    for (var i = 1; i <= 4; i++) h += '<li' + (i < k ? ' class="is-done"' : (i === k ? ' class="is-on" aria-current="step"' : '')) + '><i></i><span>' + esc(t('v87s' + i)) + '</span></li>';
+    h += '</ol>';
+    if (k === 3) { e = listEta(r); when = e == null ? '' : (e < 60 ? t('mnEtaNow') : t('v87eta').replace('{n}', Math.max(1, Math.round(e / 60)))); }
+    if (when || (map && k < 5)) h += '<div class="v7-eta">' + (when ? '<b>' + esc(when) + '</b>' : '<span></span>') +
+      (map && k < 5 ? '<button type="button" class="ml-act is-map" data-open="' + sec + '">' + esc(t('v86map')) + ML_ICON.go + '</button>' : '') + '</div>';
+    return '<div class="v7-prog">' + h + '</div>';
+  }
+  function v87Who(r, drv, tel) {   // v87: who comes (the driver from the half hour; before it, ODEX) and two round buttons
+    var who;
+    if (drv) {
+      var full = String(drv.full_name || drv.name || ''), w = (S.lang === 'en' ? latinName(full) : full).trim().split(/\s+/).filter(Boolean);
+      var av = ((w[0] || 'T').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase();
+      who = '<span class="mn-av" aria-hidden="true">' + esc(av) + '</span><div class="ml-wt"><p class="mine-driver-name">' + esc(drvShort(drv) || t('mnCar')) + '</p>' +
+        (drv.plate ? '<span class="plate"><i>GR</i>' + esc(drv.plate) + '</span>' : '') + '</div>';
+    } else if (tel) {
+      who = '<span class="mn-av is-odex" aria-hidden="true">ODEX</span><div class="ml-wt"><p class="mine-driver-name">' + esc(t('mlOdex')) + '</p><p class="mn-car">' +
+        esc(t('v87odexN')) + '</p></div>';
+    } else return '';
+    return '<div class="ml-who2 v7-who">' + who + (tel ? '<a class="ml-act is-msg" href="' + esc(msgHref(r.contact, tel)) + '"' +
+      (r.contact === 'whatsapp' ? ' target="_blank" rel="noopener"' : '') + ' aria-label="' + esc(t('mlMsg')) + '">' + ML_ICON.chat + '</a><a class="ml-act is-call" href="tel:' +
+      esc(tel) + '" aria-label="' + esc(t('v86call')) + '">' + ML_ICON.phone + '</a>' : '') + '</div>';
+  }
+  function v86Where(r, x) {
+    if (r.dir === 'from') {
+      if (r.meet) return '<div class="ml-exit is-meet"><span class="ml-sign is-ic">' + ICON6.users + '</span><div><p class="ml-ext">' + esc(t('mnInside')) +
+        '</p><p class="ml-exd">' + esc(t('howMeet')) + '</p></div></div>';
+      var n = mineExit(r);
+      return '<div class="ml-exit"><span class="ml-sign"><b>' + (n || '1·5') + '</b><span>' + esc(t('v86exitW')) + '</span></span><div><p class="ml-ext">' +
+        esc(n ? t('v86exitT').replace('{n}', n) : t('v86exitQ')) + '</p><p class="ml-exd">' + esc(t('v87exitD')) + '</p></div></div>';
+    }
+    return '<div class="ml-exit is-pick"><span class="ml-sign is-ic">' + ICON6.pin + '</span><div><p class="ml-ext">' + esc(placeLine(mineBooking(r), S.lang) || listRoute(r, x)) +
+      '</p><p class="ml-exd">' + esc(t('v86pickD')) + '</p></div></div>';
+  }
+  function v86Pay(r) {   // as minePay, in two pieces: what, and the price on the right; under it, which price it is
+    var q = r.shown && typeof r.shown === 'object' && r.shown.type !== 'meter' && +r.shown.from > 0 ? r.shown : null;
+    var price = q ? fmtPrice({ type: q.type, from: +q.from, to: +(q.to || q.from) }, S.lang) : '';
+    var what = r.paid ? t('mnPaid') : (r.dir === 'to' && r.pay ? I18N[S.lang][r.pay === 'card' ? 'payCard' : 'payCash'] + ', ' + t('inTaxi') : t('mnPayTaxi'));
+    return [what, price, q ? t(q.type === 'flat' ? 'meterFlat' : 'meterEst') : ''];
   }
   function listCancel(secret) {   // v73: «Ναι, ακύρωση» in the card (as cancelMine on the booking's page)
     if (LIST.busy) return;
@@ -6511,16 +6931,17 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     if (listView) act.some(function (x) { var st = listMailSt(x); if (st && st.meet && (!st.ok || st.just)) mx = x.secret; return !!mx; });
     MB.at.ml = mx;
     mbRender('ml');
-    // v71: the home page: the booking just made, otherwise the nearest in progress, on top (owner 12/12 00:15, 1)
-    var top = home && BACKEND ? (lastBooking && act.filter(function (x) { return x.ref === lastBooking.id; })[0]) || act[0] || null : null;
+    // v87 (owner 14/12/2026 16:02): the booking is no longer on the home page (v71); it lives in «Οι κρατήσεις μου», whose
+    // button at the top pulses while a booking is in progress
+    var top = null;
     var hst = top ? listMailSt(top) : null;
     $('home-top').hidden = !top;
     $('ht-card').innerHTML = top ? listCard(top, MINE_SUM.by[top.ref], false) : '';
     MB.at.ht = hst && hst.meet && (!hst.ok || hst.just) ? top.secret : '';
     mbRender('ht');
-    renderTopNav(all.length);
+    renderTopNav(all.length, act.length);
     if (BACKEND) listPush(act);   // v73
-    if (shown.length || top) {
+    if (shown.length || (home && BACKEND && act.length)) {   // v87: on the home page too, for the button's pulse
       var fresh = sumKey(all) !== MINE_SUM.key;
       if (!fromServer || fresh) mineSumLoad(all, fresh);
       var live = act.some(function (x) { var r = MINE_SUM.by[x.ref]; return !!r && minePhase(r) >= 3; }), wait = live ? 20000 : 60000;
@@ -6533,17 +6954,21 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
   }
   // v71: one button at the top, in the place of the test line (owner 12/12 00:32): «Οι κρατήσεις μου ›» on the home page;
   // inside, on the other side, «‹ Αρχική» (the list) and «‹ Οι κρατήσεις μου» (a booking)
-  function renderTopNav(n) {
+  // v87 (owner 16:02): with a booking in progress, «Οι κρατήσεις μου» pulses three times each time the home page shows, then keeps
+  // a yellow ring (blinking that does not stop is not allowed by the accessibility rules Google follows; without motion: the ring)
+  function renderTopNav(n, live) {
     var box = $('top-nav'), b = $('top-nav-btn');
     if (!box) return;
     var mode = !BACKEND ? '' : (PANEL === 'mine' ? (n ? 'mine' : 'home') : (PANEL === 'form' ? (LIST.open ? 'home' : (n ? 'open' : '')) : ''));
     box.hidden = !mode;
-    box.className = 'top-nav ' + (mode === 'open' ? 'is-r' : 'is-l');
+    box.className = 'top-nav ' + (mode === 'open' ? 'is-r' : 'is-l') + (mode === 'open' && live ? ' is-act' : '');
     var key = mode ? mode + '|' + n + '|' + S.lang : '';
     if (b.getAttribute('data-k') === key) return;
     b.setAttribute('data-k', key); b.setAttribute('data-nav', mode);
     b.innerHTML = !mode ? '' : (mode === 'open' ? '<span>' + esc(t('mlTitle')) + '</span><em>' + n + '</em>' + ML_ICON.go
       : ML_ICON.back + '<span>' + esc(t(mode === 'mine' ? 'mlTitle' : 'navHome')) + '</span>');
+    b.classList.remove('is-pulse');
+    if (mode === 'open' && live) { void b.offsetWidth; b.classList.add('is-pulse'); }
   }
   function listTap(ev) {   // v73: the home card opens «Οι κρατήσεις μου»; in the list its buttons do their own thing
     var drop = ev.target.closest('[data-drop]'), ask = ev.target.closest('[data-ask]'), yes = ev.target.closest('[data-yes]'), y;
@@ -6573,6 +6998,88 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       bags_small: p.bags_small, pay: p.pay || null, shown: p.shown || null, contact: p.contact || '', meet: !!p.meet, driver: false, assigned: false,
       card: null, started: false, eta: null, odex_phone: null, email: p.email || '', email_ok: false, email_sent: !!p.email };
   }
+  /* ---------- v83 (owner 13/12/2026 02:35–03:00, image design/app-call): after «Ολοκλήρωση» ----------
+     First the passenger app (Android): «Κατεβάστε την εφαρμογή…», «Κατέβασμα εφαρμογής» / «Συνέχεια χωρίς εφαρμογή». Until the
+     app is on Google Play (BACKEND.app, its address there), only the preview shows it. Without the app (iPhone, computer,
+     «Συνέχεια χωρίς εφαρμογή»): how we contact the passenger, the step that left the form (tf_set_contact). Then, as before
+     (bookedHome), the booking on top of the home page. Who leaves without choosing keeps no way of contact: the driver
+     sees only «Κλήση». The app's own window adds «ODEXApp/» to its user agent: there the app is never offered. */
+  var APP = { url: (BACKEND && BACKEND.app) || '', preview: /\/preview\//.test(location.pathname) };
+  var AFTER = { b: null, p: null, view: '', contact: '', busy: false, ok: false };
+  function isAndroid() { return /Android/i.test(navigator.userAgent || ''); }
+  function inOdexApp() { return /\bODEXApp\//.test(navigator.userAgent || ''); }
+  // v85 (ODEX 4β, 13/12/2026): μέσα στην εφαρμογή η σελίδα δεν βγάζει ειδοποιήσεις· τις βγάζει η εφαρμογή, που λέει
+  // στο window.ODEXAPP.n αν θα φτάνουν: 'on' = ναι, 'ask' = θα ρωτήσει μετά την «Ολοκλήρωση», 'off' = όχι.
+  // Εφαρμογή χωρίς ODEXAPP (πριν από την 4β): όπως πριν («θα δείτε εδώ»).
+  function appBellKey() {
+    var a = inOdexApp() && window.ODEXAPP;
+    if (!a || !a.n) return '';
+    return a.n === 'on' ? 'rvBellOn' : (a.n === 'ask' ? 'rvBellAsk' : 'rvBellPage');
+  }
+  function appOffered() { return !!BACKEND && isAndroid() && !inOdexApp() && (!!APP.url || APP.preview); }
+  function afterBooked(b, p) {
+    // v84: inside the ODEX app the driver calls through the app (server call): no app offer, no Viber/WhatsApp/call.
+    if (inOdexApp()) { AFTER.b = null; AFTER.p = null; bookedHome(b, p); return; }
+    AFTER.b = b; AFTER.p = p; AFTER.contact = ''; AFTER.busy = false; AFTER.ok = addrOk();
+    showAfter(appOffered() ? 'app' : 'ct');
+    navDrop(true);   // as after any booking: its steps leave the history and «πίσω» leaves the page
+  }
+  function showAfter(view) {
+    AFTER.view = view;
+    $('af-soon').hidden = true; $('af-err').hidden = true;
+    contactErr(false);
+    showPanel('after'); renderAfter();
+    window.scrollTo(0, 0); settleSoon(true);
+    $('after').focus({ preventScroll: true });
+  }
+  function afterMini(b) {   // the card of «Η κράτηση καταχωρήθηκε», without its green button: the title says it (image, 03:10)
+    var L = I18N[S.lang], q = quoteFor(b), e = ends(b, S.lang, true);
+    return '<div class="mr">' + ICON6.pin + '<b>' + esc(b.dir === 'from' ? e.drop : e.pickup) + '</b>' +
+        (AFTER.ok ? '<span class="rv-okc" aria-hidden="true">' + ICON6.check + '</span>' : '') + '</div>' +
+      '<div class="mr">' + ICON6.cal + '<span>' + esc([dayLabel(b.date) + ' · ' + b.time, b.dir === 'from' && b.flight ? t('cfFlight').replace('{code}', flCode(b.flight)) : ''].filter(Boolean).join(' · ')) + '</span></div>' +
+      '<div class="mp"><span>' + esc(q ? (q.type === 'flat' ? L.meterFlat : L.meterEst) : L.priceMeter) + '</span><b>' + esc(q ? fmtPrice(q, S.lang) : '—') + '</b></div>';
+  }
+  function renderAfter() {
+    var b = AFTER.b, app = AFTER.view === 'app';
+    if (!b || PANEL !== 'after') return;
+    $('af-app').hidden = !app; $('af-ct').hidden = app;
+    $('af-title').textContent = t(app ? 'confTitle' : 'n7');
+    $('af-ref').textContent = b.id || '';
+    $('af-back').hidden = app || !appOffered();
+    $('af-go').hidden = !app; $('af-skip').hidden = !app;
+    $('af-save').hidden = app; $('af-get2').hidden = app || !appOffered();
+    $('af-save').disabled = AFTER.busy;
+    $('af-save').textContent = t(AFTER.busy ? 'sending' : 'submit');
+    if (app) $('af-card').innerHTML = afterMini(b);
+    else renderContact();
+  }
+  function appGet() {
+    var b = AFTER.b;
+    if (APP.url && b) {   // Google Play gives the app «b=<secret>» on its first opening: the booking goes in by itself
+      location.href = APP.url + (APP.url.indexOf('?') === -1 ? '?' : '&') + 'referrer=' + encodeURIComponent('b=' + b.secret);
+      return;
+    }
+    $('af-soon').hidden = false; settleSoon(true);   // the preview: the app is not out yet
+  }
+  function contactErr(on) {
+    $('f-contact').classList.toggle('has-err', !!on);
+    $('contact-err').textContent = on ? t('errContact') : ''; $('contact-err').hidden = !on;
+  }
+  function contactSave() {
+    var b = AFTER.b, c = AFTER.contact;
+    if (!b || AFTER.busy) return;
+    if (CONTACTS.indexOf(c) === -1) { contactErr(true); flashField('contact'); settleSoon(true); return; }
+    AFTER.busy = true; $('af-err').hidden = true; renderAfter();
+    (function attempt(i) {
+      api('tf_set_contact', { p_secret: b.secret, p_contact: c }, 10000).then(function (r) {
+        if (r && (r.ok || r.error === 'none' || r.error === 'over')) { finish(); return; }   // gone or over meanwhile: nothing to ask here
+        fail();
+      }, function () { if (i < 2) setTimeout(function () { attempt(i + 1); }, 800 * (i + 1)); else fail(); });
+    })(0);
+    function finish() { var p = AFTER.p; AFTER.busy = false; p.contact = c; AFTER.b = null; AFTER.p = null; bookedHome(b, p); }
+    function fail() { AFTER.busy = false; renderAfter(); $('af-err').textContent = t('ctErr'); $('af-err').hidden = false; settleSoon(true); }
+  }
+
   function bookedHome(b, p) {
     MINE_SUM.by[b.id] = provRow(b.id, p);
     draftDrop(); $('booking-form').reset(); F = blankForm(); tried = {}; addrReset();   // a clean form for the next booking
@@ -6580,7 +7087,11 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     if (b.email) mbFeed(b.secret, b.id, b.email, false, true, !!b.meet);
     showPanel('form'); applyI18n(); renderCustomer();
     window.scrollTo(0, 0);
-    navDrop(true);   // the steps of this booking leave the history: «πίσω» leaves the page; the page stays at the top
+    // v87 (owner 16:02): then straight to «Οι κρατήσεις μου», where the booking now lives (not on the home page), as a step after
+    // the home page: «πίσω» there leads to the home page, and from it out of the page
+    NAV.list = true;
+    navDrop(true);   // the steps of this booking leave the history; the page stays at the top
+    if (!NAV.quiet) navListAfter();   // nothing to drop: at once
     if (b.email && b.meet) mbAlert();   // v69: lit ×3, «κλικ», vibration — only with «Παραλαβή από μέσα» (owner 12/12 00:28)
     if (b.email) mbPoll(false);
   }
@@ -6609,7 +7120,9 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     if (b && b.length) { for (i = 0; i < b.length; i++) if (b[i] && b[i].brand === 'Google Chrome') return true; return false; }
     return /Chrome\/\d/.test(u) && !/; wv\)|Version\/\d|SamsungBrowser|EdgA?\/|OPR\/|OPT\/|YaBrowser|UCBrowser|DuckDuckGo|Firefox|Vivaldi|MiuiBrowser|HuaweiBrowser|HeyTapBrowser/i.test(u);
   }
-  function wantChrome() { return !!BACKEND && isAndroid() && !inChrome(); }
+  // v84 (owner 13/12/2026 12:39): never inside the ODEX app — there the app itself rings and notifies, and Chrome
+  // cannot be opened from it (the passenger was stuck at «Άνοιγμα στο Chrome»).
+  function wantChrome() { return !!BACKEND && isAndroid() && !inChrome() && !inOdexApp(); }
   // The same address, opened by Android in Chrome (intent link). Without Chrome on the phone, Android offers it in Play.
   function chromeUrl(hash) {
     var l = window.location;
@@ -6861,7 +7374,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
           (PERM || Promise.resolve()).then(function () { pushFor(b.secret, r.ref); });   // after the browser's answer, if it was asked
           lastBooking = b; pending = null; tried = {}; F.secret = '';
           NAV.k++;   // v70: «πίσω» from here goes to the first screen, not to the form of this booking
-          if (BACKEND) { bookedHome(b, body.p); return; }   // v71: on top of the home page
+          if (BACKEND) { afterBooked(b, body.p); return; }   // v83: the app / the way of contact, then (bookedHome, v87) «Οι κρατήσεις μου»
           // v64 (εικόνα 9/12 12:54): first the booking card with «Η κράτηση έγινε», then «Η κράτησή μου» with its button
           showPanel('confirm'); renderConfirm(); settleSoon(true);
           $('confirm').focus({ preventScroll: true });
@@ -7020,13 +7533,20 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
         hintField(F.dir === 'from' && !$('flight').value.trim() ? 'flight' : 'area', 'route');   // v75: the first field to fill
       });
     });
-    // v44: how we contact the passenger
+    // v44: how we contact the passenger (v83: after «Ολοκλήρωση»)
     CONTACTS.forEach(function (k) {
       $('ct-' + k).addEventListener('change', function () {
-        if ($('ct-' + k).checked) F.contact = k;
-        renderContact(); validate(['contact']); liveValidate();
+        if ($('ct-' + k).checked) AFTER.contact = k;
+        $('f-contact').classList.remove('is-flash', 'is-flash3');   // chosen: the yellow of «Διαλέξτε…» goes at once
+        contactErr(false); renderContact();
       });
     });
+    // v83: after «Ολοκλήρωση»: the app, «Συνέχεια χωρίς εφαρμογή», the way of contact
+    $('af-go').addEventListener('click', appGet);
+    $('af-get2').addEventListener('click', appGet);
+    $('af-skip').addEventListener('click', function () { showAfter('ct'); });
+    $('af-back').addEventListener('click', function () { showAfter('app'); });
+    $('af-save').addEventListener('click', contactSave);
     $('wz-back').addEventListener('click', function () {   // v70: the browser's step back when it is that screen
       if (F.step > 1 && !navBackTo({ v: 'form', step: F.step - 1 })) go(F.step - 1, true);
     });
@@ -7152,11 +7672,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
       if (!$('meet-tip').hidden && !ev.target.closest('#meet-tip, #meet-info')) meetTip(false);
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('meet-tip').hidden) meetTip(false); });
-    // «Κλείστε ταξί» at the top of the page (phones): down to the booking form in one tap
-    document.querySelector('.go-book').addEventListener('click', function (ev) {
-      ev.preventDefault();
-      $('book-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    // v87 (owner 14/12/2026 15:55): no «Κλείστε το ταξί σας» button; the booking form itself is in its place
     $('review-confirm').addEventListener('click', confirmBooking);
     $('review-edit').addEventListener('click', function () {   // v70: as the phone's «πίσω»
       if (!NET.sending && !navBackTo({ v: 'form', step: F.step })) editBooking();
@@ -7187,6 +7703,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
     $('new-booking').addEventListener('click', newBooking);
     $('confirm-mine').addEventListener('click', function () { if (lastBooking && lastBooking.secret) openMine(lastBooking.secret, false, true); });
     $('mine-bar').addEventListener('click', listTap);   // v68/v71
+    $('mine-bar').addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.classList && d.classList.contains('ml-det')) LIST.det[d.getAttribute('data-ref')] = d.open; }, true);   // v86
     $('home-top').addEventListener('click', listTap);   // v71
     $('mine-bar').addEventListener('keydown', listKey);
     $('home-top').addEventListener('keydown', listKey);
@@ -7255,7 +7772,7 @@ body.v-list .faq,body.v-mine .faq{margin:18px 0 8px}
         if (document.visibilityState !== 'visible') return;
         if (!NET.sending && (!$('save').hidden || !$('review').hidden)) draftBooked();   // v41: booked meanwhile in the other window
         mineFresh();   // v42: what changed while the passenger was elsewhere (e.g. a driver took it)
-        if (lastBooking && PANEL === 'form' && !LIST.open) mbPoll(true);   // v69/v71: back from the email
+        if (lastBooking && PANEL === 'form') mbPoll(true);   // v69/v71: back from the email (v87: also in «Οι κρατήσεις μου»)
         if (MB.at.ml && !$('mine-bar').hidden) mineSumLoad(listItems(), true);   // v69: the list's box turns green too
       });
     }

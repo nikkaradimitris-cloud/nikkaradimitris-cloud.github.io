@@ -1,4 +1,4 @@
-// Trip Finder · ο «βοηθός» της σελίδας στο κινητό (v40–v42): δείχνει τις ειδοποιήσεις της κράτησης και, όταν πατηθεί
+// ODEX · ο «βοηθός» της σελίδας στο κινητό (v40–v42): δείχνει τις ειδοποιήσεις της κράτησης και, όταν πατηθεί
 // μία, ανοίγει «Η κράτησή μου». Δεν κρατά τίποτα στη μνήμη: η σελίδα έρχεται πάντα φρέσκια από το δίκτυο.
 'use strict';
 
@@ -17,7 +17,7 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
   var url = new URL(d.path || './', self.registration.scope).href;
-  var jobs = [self.registration.showNotification(d.title || 'Trip Finder', {
+  var jobs = [self.registration.showNotification(d.title || 'ODEX', {
     body: d.body || '',
     icon: new URL('icon-192.png', self.registration.scope).href,
     tag: d.tag || 'trip-finder',
