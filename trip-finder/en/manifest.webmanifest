@@ -1,6 +1,6 @@
 {
- "name": "ODEX",
- "short_name": "ODEX",
+ "name": "ODEX Web",
+ "short_name": "ODEX Web",
  "lang": "en",
  "dir": "ltr",
  "id": "./",
@@ -11,13 +11,13 @@
  "theme_color": "#F4F6FA",
  "icons": [
   {
-   "src": "../icon-192.png",
+   "src": "../web-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "../icon-512.png",
+   "src": "../web-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
