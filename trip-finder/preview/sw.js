@@ -19,7 +19,7 @@ self.addEventListener('push', function (e) {
   var url = new URL(d.path || './', self.registration.scope).href;
   var jobs = [self.registration.showNotification(d.title || 'ODEX', {
     body: d.body || '',
-    icon: new URL('icon-192.png', self.registration.scope).href,
+    icon: new URL('web-192.png', self.registration.scope).href,   // v96: της αποθηκευμένης σελίδας, όχι της εφαρμογής
     tag: d.tag || 'trip-finder',
     renotify: true,
     lang: d.lang || 'el',
