@@ -2180,7 +2180,7 @@ body.v-steps #book-card{order:-1}
   var s = d.getElementById('splash');
   try {
     // not for a link straight to a booking (a notification), nor for the automatic checks
-    if ((w.navigator.webdriver && !/[?&]splash\b/.test(w.location.search)) || /^#(b|ref|verify|app)=/.test(w.location.hash)) { s.parentNode.removeChild(s); return; }
+    if ((w.navigator.webdriver && !/[?&]splash\b/.test(w.location.search)) || /^#(b|ref|verify)=/.test(w.location.hash)) { s.parentNode.removeChild(s); return; }
     if (w.localStorage.getItem('odex-splash')) s.className += ' is-short'; else w.localStorage.setItem('odex-splash', '1');
   } catch (e) { s.className += ' is-short'; }
 })(window, document);</script>
@@ -6890,9 +6890,10 @@ body.v-steps #book-card{order:-1}
     $('mail-note-text').textContent = text; $('mail-note').hidden = false; $('mail-note').classList.toggle('is-bad', !ok);
     clearTimeout(MAILNOTE); MAILNOTE = setTimeout(function () { $('mail-note').hidden = true; }, 9000);
   }
-  // v99: app: «Κατέβασμα εφαρμογής» of the same email. It confirms the address like the other button and, on Android, goes on to
-  // Google Play, with the booking for the app when it is on this phone. Where there is no app to give (iPhone, computer, or not
-  // out yet) the booking opens; the preview says why.
+  // v99: app: «Κατέβασμα εφαρμογής» of the same email (?app#verify=…). It confirms the address like the other button and, on
+  // Android, goes on to Google Play, with the booking for the app when it is on this phone. Where there is no app to give
+  // (iPhone, computer, or not out yet) the booking opens; the preview says why. A phone that already has the app opens it
+  // there (App Links): the app keeps the #verify and drops the ?app (odex-app: src/App.tsx, webLink).
   function verifyMail(token, app) {
     api('tf_verify_email', { p_token: token }, 15000).then(function (r) {
       var toApp = app && appOffered();
@@ -6971,10 +6972,11 @@ body.v-steps #book-card{order:-1}
     return x ? openMine(x.secret, true) : false;
   }
   function mineFromHash() {
-    var v = /^#(verify|app)=([0-9a-f]{64})$/.exec(window.location.hash || '');   // v67: the link of the email; v99: its app button
+    var v = /^#verify=([0-9a-f]{64})$/.exec(window.location.hash || '');   // v67: the link of the email
     if (v && BACKEND) {
-      try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) { /* stays */ }
-      verifyMail(v[2], v[1] === 'app');
+      var app = /^\?app$/.test(window.location.search);   // v99: ?app#verify=…: its «Κατέβασμα εφαρμογής»
+      try { history.replaceState(history.state, '', window.location.pathname + (app ? '' : window.location.search)); } catch (e) { /* stays */ }
+      verifyMail(v[1], app);
       return false;
     }
     var r = /^#ref=(TF-[0-9]{1,6})$/.exec(decodeURIComponent(window.location.hash || ''));
@@ -8241,7 +8243,7 @@ body.v-steps #book-card{order:-1}
       // v90 (owner 16/12/2026 10:41, 3): the booking half done comes back everywhere (it was only on the saved page), unless
       // the page was opened for something else (the email's link, a booking, «Άνοιγμα στο Chrome»)
       var hash0 = window.location.hash || '';   // read before mineFromHash() takes it out of the address
-      if (!mineFromHash() && !draftFromHash() && !/^#(verify|app|ref|b|d)=/.test(hash0)) draftResume();   // v68: then «Οι κρατήσεις μου», no longer the nearest booking itself
+      if (!mineFromHash() && !draftFromHash() && !/^#(verify|ref|b|d)=/.test(hash0)) draftResume();   // v68: then «Οι κρατήσεις μου», no longer the nearest booking itself
       ['input', 'change', 'click'].forEach(function (e) { document.addEventListener(e, draftKeep, true); });   // v90
       window.addEventListener('pagehide', draftAuto);
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') draftAuto(); });
